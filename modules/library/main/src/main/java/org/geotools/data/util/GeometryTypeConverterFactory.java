@@ -48,6 +48,7 @@ import org.locationtech.jts.geom.MultiPoint;
 import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
+import org.locationtech.jts.operation.linemerge.LineMerger;
 
 /**
  * Converter factory performing conversions among JTS geometries of different types.
@@ -196,7 +197,16 @@ public class GeometryTypeConverterFactory implements ConverterFactory {
                     if (sourceGeometry.isEmpty()) destGeometry = gFac.createLineString(new Coordinate[0]);
                     else if (source instanceof MultiLineString string && sourceGeometry.getNumGeometries() == 1)
                         destGeometry = string.getGeometryN(0).copy();
-                    else {
+                    else if (isLineCollection(sourceGeometry)) {
+                        LineMerger merger = new LineMerger();
+                        merger.add(sourceGeometry);
+                        List<LineString> merged = new ArrayList<>(merger.getMergedLineStrings());
+                        if (merged.size() != 1) {
+                            throw new IllegalArgumentException(
+                                    "Cannot convert a collection of lines to a single LineString without changing its topology");
+                        }
+                        destGeometry = merged.get(0);
+                    } else {
                         if (LOGGER.isLoggable(Level.FINE))
                             LOGGER.fine("Converting Geometry "
                                     + source.toString()
@@ -263,6 +273,15 @@ public class GeometryTypeConverterFactory implements ConverterFactory {
             // at least 2 points
             coordinates = growCoordinatesNum(coordinates, 2);
             return coordinates;
+        }
+
+        private boolean isLineCollection(Geometry geometry) {
+            if (!(geometry instanceof GeometryCollection collection)) return false;
+            for (int i = 0; i < collection.getNumGeometries(); i++) {
+                Geometry component = collection.getGeometryN(i);
+                if (!(component instanceof LineString) && !isLineCollection(component)) return false;
+            }
+            return true;
         }
 
         /** Gets a set of coordinates valid to create a polygon: - at least 4 coordinates - closed path */

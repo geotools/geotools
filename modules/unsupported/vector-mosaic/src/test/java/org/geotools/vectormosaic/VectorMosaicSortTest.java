@@ -19,6 +19,7 @@ package org.geotools.vectormosaic;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -32,6 +33,7 @@ import java.util.List;
 import java.util.Map;
 import org.geotools.api.data.DataStore;
 import org.geotools.api.data.Query;
+import org.geotools.api.data.QueryCapabilities;
 import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.filter.FilterFactory;
 import org.geotools.api.filter.sort.SortBy;
@@ -41,6 +43,7 @@ import org.geotools.data.property.PropertyDataStore;
 import org.geotools.data.property.PropertyDataStoreFactory;
 import org.geotools.data.simple.SimpleFeatureIterator;
 import org.geotools.factory.CommonFactoryFinder;
+import org.geotools.util.factory.Hints;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -61,9 +64,15 @@ public class VectorMosaicSortTest {
     private static final SortBy ORBIT_DESC = FF.sort("orbit", SortOrder.DESCENDING);
 
     private static DataStore mosaicStore;
+    private static DataStore rejectingStore;
     private static SortingPropertyDataStore sortingIndex;
     private static SortingPropertyDataStore sortingGranules;
     private static DataStore sortingStore;
+    private static SortingPropertyDataStore nativeIndex;
+    private static SortingPropertyDataStore nativeGranules;
+    private static DataStore nativeStore;
+    private static SortingPropertyDataStore fileOrderGranules;
+    private static DataStore fileOrderStore;
     private static DataStore objectStore;
 
     private VectorMosaicFeatureSource source;
@@ -81,18 +90,31 @@ public class VectorMosaicSortTest {
                 VectorMosaicStoreFactory.PREFERRED_DATASTORE_SPI.getName(), PropertyDataStoreFactory.class.getName());
         VectorMosaicStoreFactory factory = new VectorMosaicStoreFactory();
         mosaicStore = factory.createDataStore(params);
+        params.put(VectorMosaicStoreFactory.REJECT_FULL_SCAN_SORT.getName(), true);
+        rejectingStore = factory.createDataStore(params);
 
         // The index and the granules sort the natural order natively, and the granules come from the repository by
         // name
-        DefaultRepository sortingRepository = new DefaultRepository();
-        sortingIndex =
-                new SortingPropertyDataStore(new File("src/test/resources/org.geotools.vectormosaic.sortnative"));
-        sortingGranules =
-                new SortingPropertyDataStore(new File("src/test/resources/org.geotools.vectormosaic.sort/granules"));
-        sortingRepository.register("delegate", sortingIndex);
-        sortingRepository.register("granules", sortingGranules);
-        params.put(VectorMosaicStoreFactory.REPOSITORY_PARAM.getName(), sortingRepository);
-        sortingStore = factory.createDataStore(params);
+        params.remove(VectorMosaicStoreFactory.REJECT_FULL_SCAN_SORT.getName());
+        File indexDir = new File("src/test/resources/org.geotools.vectormosaic.sortnative");
+        File granulesDir = new File("src/test/resources/org.geotools.vectormosaic.sort/granules");
+        sortingIndex = new SortingPropertyDataStore(indexDir);
+        sortingGranules = new SortingPropertyDataStore(granulesDir);
+        sortingStore = createStore(factory, params, sortingIndex, sortingGranules);
+
+        // the index and the granules sort every query natively
+        nativeIndex = new SortingPropertyDataStore(indexDir, sortBy -> true);
+        nativeGranules = new SortingPropertyDataStore(granulesDir, sortBy -> true);
+        nativeStore = createStore(factory, params, nativeIndex, nativeGranules);
+
+        // the granules claim every sort and return the file order, like a FlatGeobuf file with a spatial index
+        fileOrderGranules = new SortingPropertyDataStore(granulesDir) {
+            @Override
+            boolean canSort(SortBy... sortBy) {
+                return true;
+            }
+        };
+        fileOrderStore = createStore(factory, params, sortingIndex, fileOrderGranules);
 
         // the granules have an attribute that is not serializable
         DefaultRepository objectRepository = new DefaultRepository();
@@ -102,12 +124,28 @@ public class VectorMosaicSortTest {
         objectStore = factory.createDataStore(params);
     }
 
+    private static DataStore createStore(
+            VectorMosaicStoreFactory factory, Map<String, Object> params, DataStore index, DataStore granules)
+            throws IOException {
+        DefaultRepository repository = new DefaultRepository();
+        repository.register("delegate", index);
+        repository.register("granules", granules);
+        params.put(VectorMosaicStoreFactory.REPOSITORY_PARAM.getName(), repository);
+        return factory.createDataStore(params);
+    }
+
     @AfterClass
     public static void disposeStores() {
         mosaicStore.dispose();
+        rejectingStore.dispose();
         sortingStore.dispose();
         sortingIndex.dispose();
         sortingGranules.dispose();
+        nativeStore.dispose();
+        nativeIndex.dispose();
+        nativeGranules.dispose();
+        fileOrderStore.dispose();
+        fileOrderGranules.dispose();
         objectStore.dispose();
     }
 
@@ -124,6 +162,10 @@ public class VectorMosaicSortTest {
         source.getSchema();
         sortingIndex.sorts.clear();
         sortingGranules.sorts.clear();
+        sortingGranules.queryHints.clear();
+        nativeIndex.sorts.clear();
+        nativeGranules.sorts.clear();
+        fileOrderGranules.sorts.clear();
     }
 
     /** Granules with the same day come out in index order, and reading stops at the granule holding the limit. */
@@ -167,13 +209,27 @@ public class VectorMosaicSortTest {
      */
     @Test
     public void testSortGroupOneGranule() throws IOException {
-        useStore(sortingStore);
+        useStore(nativeStore);
         Query query = sortQuery(ORBIT_ASC, VALUE_ASC);
         query.setMaxFeatures(2);
 
         assertEquals(List.of("G1.2", "G1.1"), readIds(query));
         assertEquals(1, tracker.getCount());
-        assertEquals(List.of(List.of(VALUE_ASC)), sortingGranules.sorts);
+        assertEquals(List.of(List.of(VALUE_ASC)), nativeGranules.sorts);
+    }
+
+    /**
+     * The granule store claims it sorts on value but returns the file order. The mosaic sends the sort only to stores
+     * that sort natively, so it sorts each granule itself.
+     */
+    @Test
+    public void testSortGroupOneGranuleFileOrder() throws IOException {
+        useStore(fileOrderStore);
+        Query query = sortQuery(ORBIT_ASC, VALUE_ASC);
+        query.setMaxFeatures(2);
+
+        assertEquals(List.of("G1.2", "G1.1"), readIds(query));
+        assertEquals(List.of(List.of(), List.of()), fileOrderGranules.sorts);
     }
 
     /**
@@ -181,13 +237,35 @@ public class VectorMosaicSortTest {
      */
     @Test
     public void testSortGroupSharedDay() throws IOException {
-        useStore(sortingStore);
+        useStore(nativeStore);
 
         List<String> expected =
                 List.of("G4.3", "G2.3", "G2.1", "G2.2", "G4.2", "G4.1", "G1.2", "G1.1", "G1.3", "G3.2", "G3.3", "G3.1");
         assertEquals(expected, readIds(sortQuery(DAY_ASC, VALUE_ASC)));
         List<SortBy> value = List.of(VALUE_ASC);
-        assertEquals(List.of(List.of(), List.of(), value, value), sortingGranules.sorts);
+        assertEquals(List.of(List.of(), List.of(), value, value), nativeGranules.sorts);
+    }
+
+    /** The index store sorts the natural order natively, so it gets it after the day as a tie-breaker. */
+    @Test
+    public void testSortIndexAttributeNaturalOrderTieBreaker() throws IOException {
+        useStore(nativeStore);
+        Query query = sortQuery(DAY_ASC, VALUE_ASC);
+        query.setMaxFeatures(1);
+
+        assertEquals(List.of("G4.3"), readIds(query));
+        assertEquals(List.of(List.of(DAY_ASC, SortBy.NATURAL_ORDER)), nativeIndex.sorts);
+    }
+
+    /** The index store sorts only a lone natural order natively, so it gets the index sort alone. */
+    @Test
+    public void testSortIndexAttributeNoTieBreaker() throws IOException {
+        useStore(sortingStore);
+        Query query = sortQuery(DAY_ASC, VALUE_ASC);
+        query.setMaxFeatures(1);
+
+        assertEquals(List.of("G4.3"), readIds(query));
+        assertEquals(List.of(List.of(DAY_ASC)), sortingIndex.sorts);
     }
 
     /** Day 1 is in G2 and G4, which both hold value 8. The orbit, an index attribute, decides their order. */
@@ -354,12 +432,67 @@ public class VectorMosaicSortTest {
     /** The filter matches only G3, so the granule store sorts it. */
     @Test
     public void testSortGranuleAttributeOneGranule() throws IOException {
-        useStore(sortingStore);
+        useStore(nativeStore);
         Query query = sortQuery(VALUE_ASC);
         query.setFilter(FF.equals(FF.property("orbit"), FF.literal(3)));
 
         assertEquals(List.of("G3.2", "G3.3", "G3.1"), readIds(query));
-        assertEquals(List.of(List.of(VALUE_ASC)), sortingGranules.sorts);
+        assertEquals(List.of(List.of(VALUE_ASC)), nativeGranules.sorts);
+    }
+
+    /** The granule stores read with the hints of the mosaic query. */
+    @Test
+    public void testGranuleHints() throws IOException {
+        useStore(sortingStore);
+        Query query = new Query(TYPE_NAME);
+        query.setHints(new Hints(Hints.MAX_MEMORY_SORT, 5));
+
+        assertEquals(12, readIds(query).size());
+        assertEquals(4, sortingGranules.queryHints.size());
+        for (Hints granuleHints : sortingGranules.queryHints) {
+            assertEquals(5, granuleHints.get(Hints.MAX_MEMORY_SORT));
+        }
+    }
+
+    /** The store rejects the query before it opens any granule. */
+    @Test
+    public void testRejectFullScanSort() throws IOException {
+        useStore(rejectingStore);
+        Query query = sortQuery(VALUE_ASC, DAY_ASC);
+
+        IOException e = assertThrows(IOException.class, () -> source.getReader(query));
+        assertEquals(
+                "Cannot sort Sorted_mosaic on value: the first sort attribute must be one of the index attributes "
+                        + "[day, orbit], because parameter rejectFullScanSort is enabled",
+                e.getMessage());
+        assertEquals(0, tracker.getCount());
+    }
+
+    /** The index cannot sort the natural order followed by more keys. */
+    @Test
+    public void testRejectFullScanSortIdentifierFirst() throws IOException {
+        useStore(rejectingStore);
+        Query query = sortQuery(SortBy.NATURAL_ORDER, VALUE_ASC);
+
+        IOException e = assertThrows(IOException.class, () -> source.getReader(query));
+        assertEquals(
+                "Cannot sort Sorted_mosaic on the feature identifier: the first sort attribute must be one of the "
+                        + "index attributes [day, orbit], because parameter rejectFullScanSort is enabled",
+                e.getMessage());
+    }
+
+    /** The mosaic sorts the reverse order on the whole result, so the store rejects the query. */
+    @Test
+    public void testRejectFullScanSortReverseOrder() throws IOException {
+        useStore(rejectingStore);
+        Query query = sortQuery(SortBy.REVERSE_ORDER);
+
+        IOException e = assertThrows(IOException.class, () -> source.getReader(query));
+        assertEquals(
+                "Cannot sort Sorted_mosaic on the feature identifier: the first sort attribute must be one of the "
+                        + "index attributes [day, orbit], because parameter rejectFullScanSort is enabled",
+                e.getMessage());
+        assertEquals(0, tracker.getCount());
     }
 
     /** Paging sends the natural order to the index and to each granule. */
@@ -375,6 +508,46 @@ public class VectorMosaicSortTest {
         List<SortBy> natural = List.of(SortBy.NATURAL_ORDER);
         assertEquals(List.of(natural), sortingIndex.sorts);
         assertEquals(List.of(natural, natural, natural), sortingGranules.sorts);
+    }
+
+    /** The capabilities report only the sorts the store accepts with rejectFullScanSort. */
+    @Test
+    public void testRejectFullScanSortCapabilities() throws IOException {
+        useStore(rejectingStore);
+        QueryCapabilities capabilities = source.getQueryCapabilities();
+
+        assertTrue(capabilities.supportsSorting(DAY_ASC, VALUE_ASC));
+        assertTrue(capabilities.supportsSorting(SortBy.NATURAL_ORDER));
+        assertFalse(capabilities.supportsSorting(VALUE_ASC, DAY_ASC));
+        assertFalse(capabilities.supportsSorting(SortBy.REVERSE_ORDER));
+    }
+
+    /** Without rejectFullScanSort, the store sorts a granule attribute on the whole result. */
+    @Test
+    public void testFullScanSortCapabilities() throws IOException {
+        QueryCapabilities capabilities = source.getQueryCapabilities();
+
+        assertTrue(capabilities.supportsSorting(VALUE_ASC, DAY_ASC));
+        assertTrue(capabilities.supportsSorting(SortBy.REVERSE_ORDER));
+    }
+
+    @Test
+    public void testRejectFullScanSortIndexSort() throws IOException {
+        useStore(rejectingStore);
+        Query query = sortQuery(DAY_ASC, VALUE_ASC);
+        query.setMaxFeatures(3);
+
+        assertEquals(List.of("G4.3", "G2.3", "G2.1"), readIds(query));
+    }
+
+    @Test
+    public void testRejectFullScanSortNaturalOrderPaging() throws IOException {
+        useStore(rejectingStore);
+        Query query = new Query(TYPE_NAME);
+        query.setStartIndex(4);
+        query.setMaxFeatures(3);
+
+        assertEquals(List.of("G2.2", "G2.3", "G3.1"), readIds(query));
     }
 
     private static Query sortQuery(SortBy... sortBy) {

@@ -135,9 +135,7 @@ fi
 git checkout -b rel_$tag $rev
 
 # update versions
-pushd build > /dev/null
-ant -f build.xml release -Drelease=$tag -Dseries=$series
-popd > /dev/null
+update_release_version $tag $series
 
 # build the release
 if [ "$SKIP_BUILD" != true ]; then

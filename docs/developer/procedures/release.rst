@@ -47,19 +47,12 @@ Since we don't make any release from main, ensure you select the right nightly d
 
 To obtain information about the current environment::
 
-   ant -f build/build.xml info
-   
-:: 
+   build/release/rename.sh info
 
-     [echo] version: '27-SNAPSHOT'
-     [echo] date: 'September 10 2021'
-     [echo] series: 'latest' (used for url references)
-     [echo] 
-     [echo] The `release` target requires next release version:
-     [echo]   ant release -Drelease='27.0'
-     [echo] 
-     [echo] The `latest` target requires next snapshot version:
-     [echo]   ant latest -Drelease='28-SNAPSHOT'
+::
+
+   version: 27-SNAPSHOT
+   series: latest
 
 Release in JIRA
 ---------------
@@ -90,10 +83,10 @@ When creating the first release candidate of a series, there are some extra step
 
 * `GitHub branch protection <https://github.com/geotools/geotools/settings/branches>`_ uses wild cards to protect the new branch (so no further configuration is required).
 
-* Checkout the main branch and use `branch.xml` to update the version in all ``pom.xml`` files and a few miscellaneous files; for example, if changing main from ``27-SNAPSHOT`` to ``28-SNAPSHOT``::
+* Checkout the main branch and use `rename.sh` to update the version in all ``pom.xml`` files; for example, changing main from ``27-SNAPSHOT`` to ``28-SNAPSHOT``::
 
     git checkout main
-    ant -f build/build.xml latest -Drelease=28-SNAPSHOT
+    build/release/rename.sh latest
 
 * Edit the Dependabot configuration file, `.github/dependabot.yml`, increasing the 2 numbered target branches by one (eg. `27.x -> 28.x` and `26.x -> 27.x`) (leaving `main`) ::
 
@@ -131,7 +124,7 @@ When creating the first release candidate of a series, there are some extra step
   
     git checkout 28.x
     git pull
-    ant -f build/build.xml stable
+    build/release/rename.sh series stable
     git add .
     git commit -m "Change 28.x to stable branch"
     git push upstream 28.x
@@ -140,7 +133,7 @@ When creating the first release candidate of a series, there are some extra step
   
     git checkout 27.x
     git pull
-    ant -f build/build.xml maintenance
+    build/release/rename.sh series maintenance
     git add .
     git commit -m "Change 27.x to maintenance branch"
     git push upstream 27.x
@@ -149,7 +142,7 @@ When creating the first release candidate of a series, there are some extra step
   
     git checkout 26.x
     git pull
-    ant -f build/build.xml archive
+    build/release/rename.sh series archive
     git add .
     git commit -m "Change 26.x to archive branch"
     git push upstream 26.x

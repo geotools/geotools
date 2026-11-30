@@ -89,11 +89,69 @@ function is_version_num() {
   fi
 }
 
+# get_pom_property <pom> <property>
+# gets the value of the first <property> element in a pom file
+function get_pom_property() {
+  grep "<$2>" $1 | head -n 1 | sed 's/<.*>\(.*\)<\/.*>/\1/g' | sed 's/ //g'
+}
+
 # get_pom_version <pom>
-# gets the version declared in a pom file
+# gets the version declared in a pom file, using the <revision> property when present
 function get_pom_version() {
-  local pom=$1
-  echo `grep "<version>" $pom | head -n 1 | sed 's/<.*>\(.*\)<\/.*>/\1/g' | sed 's/ //g'`
+  if grep -q "<revision>" $1; then
+    get_pom_property $1 revision
+  else
+    get_pom_property $1 version
+  fi
+}
+
+# sed_i <expression> <file>...
+# in-place sed for both GNU (linux) and BSD (macos) sed
+function sed_i() {
+  local expr=$1
+  shift
+  local file
+  sed -i.bak "$expr" "$@"
+  for file in "$@"; do
+    rm -f "$file.bak"
+  done
+}
+
+# update_version <current> <release> <pathspec>...
+# replaces <current> with <release> in git tracked files matching <pathspec>
+function update_version() {
+  local current=$1
+  local release=$2
+  shift 2
+  local files=`git grep -l -F "$current" -- "$@"`
+  if [ -n "$files" ]; then
+    sed_i "s#${current//./\\.}#$release#g" $files
+  fi
+}
+
+# update_release_version <release> [<series>]
+# changes the version read from pom.xml to <release>, and fills in the release README
+function update_release_version() {
+  local current=`get_pom_version pom.xml`
+  local series=${2:-`get_pom_property pom.xml series`}
+  update_version ">$current<" ">$1<" '*pom.xml'
+  local date=`date '+%B %e %Y' | tr -s ' '`
+  sed_i "s#@RELEASE@#$1#g; s#@DATE@#$date#g; s#@LINK@#$series#g" release/src/markdown/README.md
+}
+
+# update_snapshot_version <release>
+# changes the version read from pom.xml to <release>-SNAPSHOT
+function update_snapshot_version() {
+  local current=`get_pom_version pom.xml`
+  update_version ">$current<" ">$1-SNAPSHOT<" '*pom.xml' 'docs/*pom3.xml'
+}
+
+# update_series <series>
+# changes the series read from pom.xml to <series>, used for documentation links
+function update_series() {
+  local current=`get_pom_property pom.xml series`
+  update_version "docs.geotools.org/$current" "docs.geotools.org/$1" docs/common.py
+  update_version "<series>$current<" "<series>$1<" pom.xml
 }
 
 # get_jira_id <tag>

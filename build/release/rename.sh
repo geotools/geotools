@@ -20,8 +20,8 @@ function usage() {
   echo "Examples:"
   echo " $0 release 36.0"
   echo " $0 release 35.3 stable"
-  echo " $0 latest           (36-SNAPSHOT -> 37-SNAPSHOT)"
-  echo " $0 latest 37.0      (36-SNAPSHOT -> 37.0-SNAPSHOT)"
+  echo " $0 latest           (36.0-SNAPSHOT -> 37.0-SNAPSHOT)"
+  echo " $0 latest 38.0      (36.0-SNAPSHOT -> 38.0-SNAPSHOT)"
   echo " $0 series stable    (latest -> stable)"
 }
 
@@ -50,7 +50,7 @@ case "$1" in
       usage
       exit 1
     fi
-    release=${2:-$(( ${current%%[.-]*} + 1 ))}
+    release=${2:-$(( ${current%%[.-]*} + 1 )).0}
     echo "renaming $current to $release-SNAPSHOT"
     update_snapshot_version $release
     ;;

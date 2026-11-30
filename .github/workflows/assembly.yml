@@ -38,6 +38,14 @@ jobs:
     - name: Disable checksum offloading
       # See: https://github.com/actions/virtual-environments/issues/1187#issuecomment-686735760
       run: sudo ethtool -K "$(ip route show default | awk '{print $5; exit}')" tx off rx off
+    - name: Change to an unpublished -TEST version to check release tooling
+      run: |
+        . build/release/functions
+        old=$(get_pom_version pom.xml)
+        update_release_version ${old%-SNAPSHOT}-TEST
+        if git grep -F ">$old<" -- '*pom.xml' || git grep -F "@RELEASE@" -- release/src/markdown/README.md; then
+          exit 1
+        fi
     - name: Build with Maven
       run: |
         mvn -B clean install -DskipTests -Dall -T1C --file pom.xml
@@ -73,6 +81,8 @@ jobs:
         cd `ls -d geotools-*/`
         
         
-    - name: Remove SNAPSHOT jars from repository
+    - name: Remove SNAPSHOT and -TEST jars from repository
+      if: always()
       run: |
         find ~/.m2/repository -name "*SNAPSHOT*" -type d | xargs rm -rf {}
+        find ~/.m2/repository -name "*-TEST" -type d | xargs rm -rf {}

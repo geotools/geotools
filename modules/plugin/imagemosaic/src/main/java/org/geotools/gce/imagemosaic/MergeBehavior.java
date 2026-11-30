@@ -18,6 +18,7 @@ package org.geotools.gce.imagemosaic;
 
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
+import java.awt.image.DataBuffer;
 import java.awt.image.RenderedImage;
 import java.util.Arrays;
 import org.eclipse.imagen.ImageLayout;
@@ -104,7 +105,26 @@ public enum MergeBehavior {
             // put in the same envelope
             sources = harmonizeSources(sources, backgroundValues, inputThreshold, sourceAlpha, sourceROI, localHints);
 
-            return new ImageWorker(localHints).setImage(sources[0]).max(sources).getRenderedImage();
+            // ImageN's float algebra clamps a NaN destination NoData to a finite value.
+            // Use double precision for the reduction to preserve NaN, then restore the input type.
+            boolean preserveFloatNaN = sources[0].getSampleModel().getDataType() == DataBuffer.TYPE_FLOAT
+                    && backgroundValues != null
+                    && backgroundValues.length > 0
+                    && Double.isNaN(backgroundValues[0]);
+            if (preserveFloatNaN) {
+                for (int i = 0; i < sources.length; i++) {
+                    sources[i] = new ImageWorker(sources[i]).format(DataBuffer.TYPE_DOUBLE).getRenderedImage();
+                }
+            }
+
+            ImageWorker worker = new ImageWorker(localHints)
+                    .setImage(sources[0])
+                    .setBackground(backgroundValues)
+                    .max(sources);
+            if (preserveFloatNaN) {
+                worker.format(DataBuffer.TYPE_FLOAT);
+            }
+            return worker.getRenderedImage();
         }
     },
     MIN {

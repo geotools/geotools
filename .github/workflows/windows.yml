@@ -28,9 +28,14 @@ jobs:
     - name: Disable network offloading
       # See: https://github.com/actions/virtual-environments/issues/1187#issuecomment-686735760
       run: Disable-NetAdapterChecksumOffload -Name * -TcpIPv4 -UdpIPv4 -TcpIPv6 -UdpIPv6
+    - name: Disable Windows Defender real-time scanning
+      # The scanner keeps newly written files open, so the build can fail to write them again
+      run: Set-MpPreference -DisableRealtimeMonitoring $true
     - name: Build with Maven
+      # Put SNAPSHOT jars downloaded from remote repositories on the classpath under their timestamped
+      # names, which are written once, instead of copies Maven can rewrite while other test JVMs read them
       run: |
-        mvn --% -B clean install -Dall -T1C --file pom.xml -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss,SSS
+        mvn --% -B clean install -Dall -T1C -Daether.artifactResolver.snapshotNormalization=false --file pom.xml -Dmaven.wagon.httpconnectionManager.ttlSeconds=120 -Dorg.slf4j.simpleLogger.showDateTime=true -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss,SSS
     - name: Remove SNAPSHOT jars from repository
       run: |
         cmd --% /c for /f %i in ('dir /a:d /s /b %userprofile%\*SNAPSHOT*') do rd /s /q %i

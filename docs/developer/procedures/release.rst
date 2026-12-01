@@ -29,17 +29,17 @@ Versions and revisions
 
 When performing a release we don't require a "code freeze" in which no developers can commit to the repository. Instead we release from a revision that is known to pass all tests, including unit/integration tests on the GeoServer side. These instructions are valid in case you are making a release in combination with GeoServer. If you are making a stand alone release, it's up to you to choose the proper GIT revision number for the GeoTools released to be picked from.
 
-To obtain the GeoServer, GWC and GeoTools revisions that have passed testing, navigate to `geoserver.org/download > Development <https://geoserver.org/download>`__, find the correct series (e.g. 2.17.x) and download a “binary” nightly build. From the download check the :file:`src/target/VERSION.txt` file. For example:
+To obtain the GeoServer, GWC and GeoTools revisions that have passed testing, navigate to `geoserver.org/download > Development <https://geoserver.org/download>`__, find the correct series (e.g. 3.0.x) and download a “binary” nightly build. From the download check the :file:`src/target/VERSION.txt` file. For example:
 
 .. code-block:: none
 
-    version = 2.17-SNAPSHOT
+    version = 3.0.3-SNAPSHOT
     git revision = 1ee183d9af205080f1543dc94616bbe3b3e4f890
-    git branch = origin/2.17.x
+    git branch = origin/3.0.x
     build date = 19-Jul-2020 04:41
-    geotools version = 23-SNAPSHOT
+    geotools version = 35.3-SNAPSHOT
     geotools revision = 3bde6940610d228e01aec9de7c222823a2638664
-    geowebcache version = 1.17-SNAPSHOT
+    geowebcache version = 2.0.3-SNAPSHOT
     geowebcache revision = 27eec3fb31b8b4064ce8cc0894fa84d0ff97be61/27eec
     hudson build = -1
 
@@ -47,19 +47,19 @@ Since we don't make any release from main, ensure you select the right nightly d
 
 To obtain information about the current environment::
 
-   build/release/rename.sh info
+   build/release/version.sh
 
 ::
 
-   version: 27-SNAPSHOT
-   series: latest
+   geotools: 35.3-SNAPSHOT
+   series: stable
 
 Release in JIRA
 ---------------
 
 1. Navigate to the `GeoTools project page <https://osgeo-org.atlassian.net/projects/GEOT?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased>`_ in JIRA.
 
-2. Add a new version for the next version to be released after the current release. For example, if you are releasing GeoTools 27.1, create version 27.2.  Enter the current date as the Start Date and use the date from the `release schedule <https://github.com/geoserver/geoserver/wiki/Release-Schedule>`_ for the Release Date.
+2. Add a new version for the next version to be released after the current release. For example, if you are releasing GeoTools 35.3, create version 35.4.  Enter the current date as the Start Date and use the date from the `release schedule <https://github.com/geoserver/geoserver/wiki/Release-Schedule>`_ for the Release Date.
 
 3. Click in the Actions column for the version you are releasing and select Release. Update the Release Date to the current date when prompted. If there are still unsolved issues remaining in this release, you will be prompted to move them to an unreleased version. If so, choose the new version you created in step 2 above.
 
@@ -76,45 +76,45 @@ When creating the first release candidate of a series, there are some extra step
     git pull
     git status
 
-* Create the new stable branch and push it to GitHub; for example, if main is ``27-SNAPSHOT`` and the remote for the official GeoTools is called ``upstream``::
+* Create the new stable branch and push it to GitHub; for example, if main is ``35.0-SNAPSHOT`` and the remote for the official GeoTools is called ``upstream``::
 
-    git checkout -b 27.x
-    git push --set-upstream upstream 27.x
+    git checkout -b 35.x
+    git push --set-upstream upstream 35.x
 
 * `GitHub branch protection <https://github.com/geotools/geotools/settings/branches>`_ uses wild cards to protect the new branch (so no further configuration is required).
 
-* Checkout the main branch and use `rename.sh` to update the version in all ``pom.xml`` files; for example, changing main from ``27-SNAPSHOT`` to ``28-SNAPSHOT``::
+* Checkout the main branch and use `version.sh` to update the version in all ``pom.xml`` files; for example, changing main from ``35.0-SNAPSHOT`` to ``36.0-SNAPSHOT``::
 
     git checkout main
-    build/release/rename.sh latest
+    build/release/version.sh rename 36.0
 
-* Edit the Dependabot configuration file, `.github/dependabot.yml`, increasing the 2 numbered target branches by one (eg. `27.x -> 28.x` and `26.x -> 27.x`) (leaving `main`) ::
+* Edit the Dependabot configuration file, `.github/dependabot.yml`, increasing the 2 numbered target branches by one (eg. `34.x -> 35.x` and `33.x -> 34.x`) (leaving `main`) ::
 
       - package-ecosystem: 'github-actions'
         directory: '/'
         schedule:
           interval: 'monthly'
-        target-branch: '27.x'
+        target-branch: '35.x'
         open-pull-requests-limit: 10
 
   There is no need to edit the file in other branches, as the configuration is inherited from the main branch.
 
 * Commit the changes and push to the main branch on GitHub::
 
-    git commit -am "Update version to 28-SNAPSHOT"
-    git push geotools main
+    git commit -am "Update version to 36.0-SNAPSHOT"
+    git push upstream main
       
-* Create the new release candidate version in `JIRA <https://osgeo-org.atlassian.net/projects/GEOT>`_ for issues on main; for example, if `main` branch is now ``28-SNAPSHOT``, create a Jira version ``28-RC1`` for the first release of the ``28.x`` series
+* Create the new release candidate version in `JIRA <https://osgeo-org.atlassian.net/projects/GEOT?selectedItem=com.atlassian.jira.jira-projects-plugin%3Arelease-page&status=released-unreleased>`_ for issues on main; for example, if `main` branch is now ``36.0-SNAPSHOT``, create a Jira version ``36-RC1`` for the first release of the ``36.x`` series
 
-* Create the new ``GeoTools $VER Releases`` (e.g. ``GeoTools 27 Releases``) folder in `SourceForge <https://sourceforge.net/projects/geotools/files/>`__
+* Create the new ``GeoTools $VER Releases`` (e.g. ``GeoTools 35 Releases``) folder in `SourceForge <https://sourceforge.net/projects/geotools/files/>`__
 
 * Update the jobs on build.geoserver.org:
   
-  * Disable the previous maintenance jobs, and remove them from the geotools view.
+  * Disable the previous maintenance jobs, and remove them from the geotools view. `Job > Configure <https://build.geoserver.org/view/geotools/job/geotools-33.x/configure>`_ > toggle Enabled to Disabled in top right corner.
     
     Even if you wish to continue build prior branches please disable the documentation builds.
 
-  * For the new stable branch create new jobs, duplicate from the two existing ``stable`` jobs (geotools-27.x and geotools-27.x-docs), editing branch specifier to the new branch (e.g. `27.x` -> `28.x`)
+  * For the new stable branch create new jobs, duplicate from the two existing ``stable`` jobs (geotools-34.x and geotools-34.x-docs), editing branch specifier to the new branch (e.g. `34.x` -> `35.x`) and Post-build Actions (geowebcache-2.0.x,geotools-35.x-docs). GeoTools view https://build.geoserver.org/view/geotools/ > + New Item > geotools-35.x > Copy from > geotools-34.x > Save. Replace versions. Save.
 
 * Announce on the developer mailing list that the new stable branch has been created.
 
@@ -122,30 +122,30 @@ When creating the first release candidate of a series, there are some extra step
   
   For the new `stable` (old `main`) branch, (and assuming the remote for the official GeoTools is called ``upstream``)::
   
-    git checkout 28.x
+    git checkout 35.x
     git pull
-    build/release/rename.sh series stable
+    build/release/version.sh series stable
     git add .
-    git commit -m "Change 28.x to stable branch"
-    git push upstream 28.x
+    git commit -m "Change 35.x to stable branch"
+    git push upstream 35.x
 
   For the new `maintenance` (old `stable`) branch::
   
-    git checkout 27.x
+    git checkout 34.x
     git pull
-    build/release/rename.sh series maintenance
+    build/release/version.sh series maintenance
     git add .
-    git commit -m "Change 27.x to maintenance branch"
-    git push upstream 27.x
+    git commit -m "Change 34.x to maintenance branch"
+    git push upstream 34.x
   
   For the old `maintenance` (now `archive`) branch::
   
-    git checkout 26.x
+    git checkout 33.x
     git pull
-    build/release/rename.sh series archive
+    build/release/version.sh series archive
     git add .
-    git commit -m "Change 26.x to archive branch"
-    git push upstream 26.x
+    git commit -m "Change 33.x to archive branch"
+    git push upstream 33.x
 
   
   This change will update the `pom.xml` series used to determine where documentation from the branch is published (or **not** published, if we ever have to create an emergency release for archived branches - so that the correct maintenance docs are not overwritten.)
@@ -268,6 +268,13 @@ to the SourceForge FRS server, and also deploy the artifacts to the public geoto
 
 #. Navigate to `SourceForge <https://sourceforge.net/projects/geotools/>`__ and verify that the artifacts have been uploaded properly.
 #. If this is the latest **stable** release, make its ``-bin.zip`` the default download for all platforms (use the "i" button).
+#. Advance the branch to the next snapshot version (not after a release candidate); for example, after releasing ``35.3`` from ``35.x``::
+
+     git checkout 35.x
+     git pull
+     build/release/version.sh advance
+     git commit -am "Advance 35.x to 35.4-SNAPSHOT"
+     git push upstream 35.x
 
 Release notes
 -------------
@@ -284,7 +291,7 @@ Publish release notes to GitHub tag:
    * Layout: Issue key with link
    * Issue types: All
    
-   Change the heading from :kbd:`Release notes - GeoTools - Version 26.1` to :kbd:`Release notes`, and apply the change with :guilabel:`Done`.
+   Change the heading from :kbd:`Release notes - GeoTools - Version 35.3` to :kbd:`Release notes`, and apply the change with :guilabel:`Done`.
 
    Use :guilabel:`Copy to clipboard` to obtain the markdown, similar to the following:
    
@@ -306,7 +313,7 @@ Publish release notes to GitHub tag:
    
    Locate the new tag from the list, and use :menuselection:`... --> Create release`
    
-   * Release title: `GeoTools 26.1`
+   * Release title: `GeoTools 35.3`
    * Write: Paste the markdown from Jira release notes editor
    * Release label: Choose `Latest` for stable releases, and `None` for maintenance and support releases
 
@@ -324,7 +331,7 @@ Announce on GeoTools Blog
 #. You will need to correct the following information: 
 
    * Update the SourceForge links above to reflect the release
-   * Update the Release Notes with link to GitHub release URL: https://github.com/geotools/geotools/releases/tag/26.1
+   * Update the Release Notes with link to GitHub release URL: https://github.com/geotools/geotools/releases/tag/35.3
    * Paste the Release Notes hyperlinks from Jira, after using a tool like https://www.htmlwasher.com/ to clean up the HTML.
    * For a new stable series, be sure to thank those involved with the release (testing, completed proposals, docs, and so on)
 
@@ -340,14 +347,14 @@ Cut and paste from the blog post to the following:
 1. geotools-devel@lists.sourceforge.net
    
    * To: geotools-devel@lists.sourceforge.net
-   * Subject: 26.1 Released
+   * Subject: 35.3 Released
    
 2. geotools-gt2-users@lists.sourceforge.net
    
    Let the user list know:
    
    * To: geotools-gt2-users@lists.sourceforge.net
-   * Subject: GeoTools 26.1 Released
+   * Subject: GeoTools 35.3 Released
 
 3. Open Source Geospatial Foundation
    

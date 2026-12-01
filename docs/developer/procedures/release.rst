@@ -47,11 +47,11 @@ Since we don't make any release from main, ensure you select the right nightly d
 
 To obtain information about the current environment::
 
-   build/release/rename.sh info
+   build/release/version.sh
 
 ::
 
-   version: 35.3-SNAPSHOT
+   geotools: 35.3-SNAPSHOT
    series: stable
 
 Release in JIRA
@@ -83,10 +83,10 @@ When creating the first release candidate of a series, there are some extra step
 
 * `GitHub branch protection <https://github.com/geotools/geotools/settings/branches>`_ uses wild cards to protect the new branch (so no further configuration is required).
 
-* Checkout the main branch and use `rename.sh` to update the version in all ``pom.xml`` files; for example, changing main from ``35.0-SNAPSHOT`` to ``36.0-SNAPSHOT``::
+* Checkout the main branch and use `version.sh` to update the version in all ``pom.xml`` files; for example, changing main from ``35.0-SNAPSHOT`` to ``36.0-SNAPSHOT``::
 
     git checkout main
-    build/release/rename.sh latest
+    build/release/version.sh rename 36.0
 
 * Edit the Dependabot configuration file, `.github/dependabot.yml`, increasing the 2 numbered target branches by one (eg. `34.x -> 35.x` and `33.x -> 34.x`) (leaving `main`) ::
 
@@ -124,7 +124,7 @@ When creating the first release candidate of a series, there are some extra step
   
     git checkout 35.x
     git pull
-    build/release/rename.sh series stable
+    build/release/version.sh series stable
     git add .
     git commit -m "Change 35.x to stable branch"
     git push upstream 35.x
@@ -133,7 +133,7 @@ When creating the first release candidate of a series, there are some extra step
   
     git checkout 34.x
     git pull
-    build/release/rename.sh series maintenance
+    build/release/version.sh series maintenance
     git add .
     git commit -m "Change 34.x to maintenance branch"
     git push upstream 34.x
@@ -142,7 +142,7 @@ When creating the first release candidate of a series, there are some extra step
   
     git checkout 33.x
     git pull
-    build/release/rename.sh series archive
+    build/release/version.sh series archive
     git add .
     git commit -m "Change 33.x to archive branch"
     git push upstream 33.x
@@ -268,6 +268,13 @@ to the SourceForge FRS server, and also deploy the artifacts to the public geoto
 
 #. Navigate to `SourceForge <https://sourceforge.net/projects/geotools/>`__ and verify that the artifacts have been uploaded properly.
 #. If this is the latest **stable** release, make its ``-bin.zip`` the default download for all platforms (use the "i" button).
+#. Advance the branch to the next snapshot version (not after a release candidate); for example, after releasing ``35.3`` from ``35.x``::
+
+     git checkout 35.x
+     git pull
+     build/release/version.sh advance
+     git commit -am "Advance 35.x to 35.4-SNAPSHOT"
+     git push upstream 35.x
 
 Release notes
 -------------

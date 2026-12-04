@@ -22,9 +22,19 @@ import static org.junit.Assert.assertTrue;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
+import java.awt.Transparency;
+import java.awt.color.ColorSpace;
+import java.awt.image.BandedSampleModel;
+import java.awt.image.ComponentColorModel;
+import java.awt.image.DataBuffer;
+import java.awt.image.Raster;
+import java.awt.image.RenderedImage;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.net.URL;
+import org.eclipse.imagen.TiledImage;
+import org.eclipse.imagen.media.mosaic.MosaicDescriptor;
+import org.eclipse.imagen.media.range.RangeFactory;
 import org.geotools.api.parameter.GeneralParameterValue;
 import org.geotools.api.parameter.ParameterValue;
 import org.geotools.api.referencing.operation.MathTransform2D;
@@ -35,6 +45,7 @@ import org.geotools.coverage.grid.io.AbstractGridFormat;
 import org.geotools.coverage.grid.io.GridCoverage2DReader;
 import org.geotools.gce.imagemosaic.granulecollector.DefaultSubmosaicProducerFactory;
 import org.geotools.geometry.GeneralBounds;
+import org.geotools.image.ImageWorker;
 import org.geotools.referencing.operation.matrix.XAffineTransform;
 import org.geotools.referencing.operation.transform.AffineTransform2D;
 import org.geotools.test.TestData;
@@ -43,6 +54,43 @@ import org.junit.Test;
 public class RasterLayerResponseTest {
 
     private static final double DELTA = 1E-5;
+
+    @Test
+    public void testMaxMergePreservesNoDataAndValidZero() {
+        float noData = Float.NaN;
+        RenderedImage first = floatImage(0, noData, noData, noData, 0, 3, 5);
+        RenderedImage second = floatImage(1, noData, noData, noData, 2, noData, 7);
+        RenderedImage merged = MergeBehavior.MAX
+                .process(
+                        new RenderedImage[] {first, second},
+                        new double[] {noData},
+                        new double[][] {{0}},
+                        null,
+                        null,
+                        MosaicDescriptor.MOSAIC_TYPE_OVERLAY,
+                        null);
+        Raster result = merged.getData();
+
+        assertEquals(DataBuffer.TYPE_FLOAT, result.getSampleModel().getDataType());
+        assertTrue(new ImageWorker(merged).getNoData().contains(Float.NaN));
+        assertTrue(Float.isNaN(result.getSampleFloat(0, 0, 0)));
+        assertTrue(Float.isNaN(result.getSampleFloat(1, 0, 0)));
+        assertEquals(0, result.getSampleFloat(2, 0, 0), DELTA);
+        assertEquals(3, result.getSampleFloat(3, 0, 0), DELTA);
+        assertEquals(5, result.getSampleFloat(4, 0, 0), DELTA);
+        assertEquals(7, result.getSampleFloat(5, 0, 0), DELTA);
+    }
+
+    private static RenderedImage floatImage(int minX, float noData, float... samples) {
+        var sampleModel = new BandedSampleModel(DataBuffer.TYPE_FLOAT, samples.length, 1, 1);
+        var colorModel = new ComponentColorModel(
+                ColorSpace.getInstance(ColorSpace.CS_GRAY), false, false, Transparency.OPAQUE, DataBuffer.TYPE_FLOAT);
+        var image = new TiledImage(minX, 0, samples.length, 1, minX, 0, sampleModel, colorModel);
+        for (int x = 0; x < samples.length; x++) {
+            image.setSample(minX + x, 0, 0, samples[x]);
+        }
+        return new ImageWorker(image).setNoData(RangeFactory.create(noData, noData)).getRenderedImage();
+    }
 
     @Test
     public void testHeterogeneous() throws Exception {

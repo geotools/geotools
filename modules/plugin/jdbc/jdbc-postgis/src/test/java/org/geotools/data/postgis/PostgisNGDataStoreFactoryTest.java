@@ -48,28 +48,28 @@ import org.postgresql.jdbc.SslMode;
 public class PostgisNGDataStoreFactoryTest {
 
     @Mock
-    private DataSource ds = null;
+    private DataSource ds;
 
     @Mock
-    private Connection conn = null;
+    private Connection conn;
 
     @Mock
-    private PgConnection pgConn = null;
+    private PgConnection pgConn;
 
     @Mock
-    private DatabaseMetaData md = null;
+    private DatabaseMetaData md;
 
     @Mock
-    private Statement st1 = null;
+    private Statement st1;
 
     @Mock
-    private Statement st2 = null;
+    private Statement st2;
 
     @Mock
-    private ResultSet rs1 = null;
+    private ResultSet rs1;
 
     @Mock
-    private ResultSet rs2 = null;
+    private ResultSet rs2;
 
     private JDBCDataStore store = null;
 

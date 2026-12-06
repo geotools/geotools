@@ -1088,8 +1088,8 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
         SimpleFeatureType type = DataUtilities.createType("junk", "a:Point,b:java.lang.Float,c:java.lang.Double");
         DefaultFeatureCollection features = new DefaultFeatureCollection();
 
-        Double aFloat = 123456.78901234567890123456789;
-        Double aDouble = 1234567890.123456789;
+        Double aFloat = 123456.78901234567;
+        Double aDouble = 1234567890.1234567;
 
         SimpleFeatureBuilder build = new SimpleFeatureBuilder(type);
         build.add(new GeometryFactory().createPoint(new Coordinate(1, -1)));

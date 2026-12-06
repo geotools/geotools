@@ -4882,7 +4882,7 @@ public class ImageMosaicReaderTest {
 
         GridCoverage2D coverage = reader.read(new GeneralParameterValue[] {ggValue, interpValue});
         NoDataContainer noData = (NoDataContainer) coverage.getProperty(NoDataContainer.GC_NODATA);
-        assertEquals(9.96920996838686905e+36, noData.getAsSingleValue(), 0.1);
+        assertEquals(9.969209968386869E+36, noData.getAsSingleValue(), 0.1);
 
         // check the pixels have the expected values
         RenderedImage ri = coverage.getRenderedImage();
@@ -4891,7 +4891,7 @@ public class ImageMosaicReaderTest {
         float[] pixel = new float[1];
         // nodata got preserved (an interpolated value showed up before the fix)
         ri.getData().getPixel(0, 0, pixel);
-        assertEquals(9.96920996838686905e+36, pixel[0], 0.1);
+        assertEquals(9.969209968386869E+36, pixel[0], 0.1);
         ri.getData().getPixel(0, 1, pixel);
         assertEquals(311.92, pixel[0], 0.1);
         ri.getData().getPixel(0, 2, pixel);

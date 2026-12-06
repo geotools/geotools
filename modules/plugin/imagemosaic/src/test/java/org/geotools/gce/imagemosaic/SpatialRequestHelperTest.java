@@ -328,7 +328,7 @@ public class SpatialRequestHelperTest extends Assert {
                         -1.9868610903408341,
                         -1.1430930819885086,
                         51.938491047471814,
-                        52.705668101075581,
+                        52.70566810107558,
                         DefaultGeographicCRS.WGS84))));
 
         ///// TEST

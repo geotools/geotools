@@ -1778,7 +1778,6 @@
                 -Xep:FallThrough:OFF \
                 -Xep:Finalize:OFF \
                 -Xep:Finally:OFF \
-                -Xep:FloatingPointLiteralPrecision:OFF \
                 -Xep:FutureReturnValueIgnored:OFF \
                 -Xep:HidingField:OFF \
                 -Xep:ImmutableEnumChecker:OFF \

@@ -245,7 +245,7 @@ public class DataUtilsTest implements DataTypesDefinition {
                 0);
         Assert.assertEquals(
                 "Decoding float from bytes stream",
-                9.147676375112406E-41f,
+                9.1477E-41f,
                 DataUtils.decodeFloat(new byte[] {0, 0, (byte) 0xFF, 0}),
                 0);
         Assert.assertEquals(

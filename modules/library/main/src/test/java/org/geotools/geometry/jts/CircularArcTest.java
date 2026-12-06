@@ -456,8 +456,8 @@ public class CircularArcTest {
     @Test
     public void testGeot7333() {
         // Correctly rounded center and radius computed with an arbitrary precision library
-        Coordinate CENTER = new Coordinate(3.85765333609684929e+07, 2.54452296045322483e+06);
-        double RADIUS = 3.99598457401221629e-01;
+        Coordinate CENTER = new Coordinate(38576533.36096849, 2544522.960453225);
+        double RADIUS = 0.39959845740122163;
 
         // We test 3 permutations of the control points to cover all branches in the center
         // computation routine.

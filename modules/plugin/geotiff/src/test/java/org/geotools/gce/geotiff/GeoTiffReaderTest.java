@@ -1299,7 +1299,7 @@ public class GeoTiffReaderTest {
 
             Range noDataRange = iw.getNoData();
             double noData = noDataRange.getMin().doubleValue();
-            assertEquals(-3.40282306073709653E38, noData, 0d);
+            assertEquals(-3.4028230607370965E+38, noData, 0d);
 
             // The pixel in the top right corner should be nodata, check that the range contains it
             Raster data = iw.getRenderedImage().getData();

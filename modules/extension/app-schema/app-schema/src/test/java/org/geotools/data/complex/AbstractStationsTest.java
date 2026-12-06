@@ -86,7 +86,7 @@ public abstract class AbstractStationsTest {
 
     static final Name MEASUREMENT_MANY_TO_ONE_MAPPING = Types.typeName("measurementsManyToOne");
 
-    static FilterFactory ff;
+    FilterFactory ff;
 
     WKTWriter writer = new WKTWriter();
 

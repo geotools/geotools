@@ -64,7 +64,7 @@ public class SweValuesTest {
 
     public static final String SWE_VALUES_MAPPING = "/test-data/sweValuesAsList.xml";
 
-    private static FilterFactory ff;
+    private FilterFactory ff;
 
     private static FeatureSource<FeatureType, Feature> obsSource;
 

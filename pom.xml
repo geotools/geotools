@@ -1798,7 +1798,6 @@
                 -Xep:NonOverridingEquals:OFF \
                 -Xep:ReferenceEquality:OFF \
                 -Xep:SelfAssertion:OFF \
-                -Xep:StaticAssignmentInConstructor:OFF \
                 -Xep:StringCaseLocaleUsage:OFF \
                 -Xep:StringSplitter:OFF \
                 -Xep:SynchronizeOnNonFinalField:OFF \

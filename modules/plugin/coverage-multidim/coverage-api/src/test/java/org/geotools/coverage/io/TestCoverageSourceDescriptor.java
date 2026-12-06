@@ -112,8 +112,6 @@ public class TestCoverageSourceDescriptor extends CoverageSourceDescriptor {
         }
     }
 
-    private static SpatialDomain testSpatialDomain;
-
     private static TemporalDomain testTemporalDomain = new TestTemporalDomain(
             DefaultTemporalCRS.JAVA, Collections.singleton(new DateRange(new Date(10000), new Date(20000))));
 
@@ -131,8 +129,7 @@ public class TestCoverageSourceDescriptor extends CoverageSourceDescriptor {
         List<AdditionalDomain> additionalDomains = Collections.emptyList();
         setAdditionalDomains(additionalDomains);
         setHasAdditionalDomains(false);
-        testSpatialDomain = new TestSpatialDomain();
-        setSpatialDomain(testSpatialDomain);
+        setSpatialDomain(new TestSpatialDomain());
         setTemporalDomain(testTemporalDomain);
     }
 }

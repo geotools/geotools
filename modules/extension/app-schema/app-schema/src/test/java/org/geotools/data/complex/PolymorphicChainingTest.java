@@ -51,7 +51,7 @@ public class PolymorphicChainingTest extends AppSchemaTestSupport {
 
     static final Name ARTIFACT = Types.typeName(EX_NS, "Artifact");
 
-    static FilterFactory ff;
+    FilterFactory ff;
 
     private static final String schemaBase = "/test-data/";
 

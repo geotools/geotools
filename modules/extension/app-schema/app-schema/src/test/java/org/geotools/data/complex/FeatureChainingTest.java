@@ -98,7 +98,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
 
     static final Name CONTROLLED_CONCEPT = Types.typeName(GSMLNS, "ControlledConcept");
 
-    static FilterFactory ff;
+    FilterFactory ff;
 
     private NamespaceSupport namespaces = new NamespaceSupport();
 

@@ -1822,7 +1822,6 @@
                 -Xep:ThreadLocalUsage:OFF \
                 -Xep:ThreadPriorityCheck:OFF \
                 -Xep:ThreeLetterTimeZoneID:OFF \
-                -Xep:TypeParameterShadowing:OFF \
                 -Xep:TypeParameterUnusedInFormals:OFF \
                 -Xep:UndefinedEquals:OFF \
                 -Xep:UnnecessaryAssignment:OFF \

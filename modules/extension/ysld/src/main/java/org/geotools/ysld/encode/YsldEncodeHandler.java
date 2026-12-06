@@ -257,9 +257,9 @@ public abstract class YsldEncodeHandler<T> implements Iterator<Object> {
         return nullIf(expr, value, String.class);
     }
 
-    <T> Expression nullIf(Expression expr, T value, Class<T> clazz) {
+    <V> Expression nullIf(Expression expr, V value, Class<V> clazz) {
         if (expr instanceof Literal) {
-            T t = expr.evaluate(null, clazz);
+            V t = expr.evaluate(null, clazz);
             if (t != null && t.equals(value)) {
                 return null;
             }

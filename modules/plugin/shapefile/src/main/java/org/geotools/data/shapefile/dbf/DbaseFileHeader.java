@@ -884,6 +884,6 @@ public class DbaseFileHeader {
 
     /** Returns the expected file size for the given number of records in the file */
     public long getLengthForRecords(int records) {
-        return headerLength + records * recordLength;
+        return headerLength + (long) records * recordLength;
     }
 }

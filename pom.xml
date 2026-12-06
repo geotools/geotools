@@ -1780,7 +1780,6 @@
                 -Xep:ImmutableEnumChecker:OFF \
                 -Xep:InconsistentCapitalization:OFF \
                 -Xep:InlineMeSuggester:OFF \
-                -Xep:IntLongMath:OFF \
                 -Xep:InvalidBlockTag:OFF \
                 -Xep:InvalidInlineTag:OFF \
                 -Xep:InvalidLink:OFF \

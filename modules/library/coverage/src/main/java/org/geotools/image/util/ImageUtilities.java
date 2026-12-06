@@ -905,11 +905,11 @@ public final class ImageUtilities {
         long dy0Denom = 1;
 
         // Formula requires srcMaxX + 1 = (x0 + w - 1) + 1 = x0 + w
-        long dx1Num = x0 + w;
+        long dx1Num = (long) x0 + w;
         long dx1Denom = 1;
 
         // Formula requires srcMaxY + 1 = (y0 + h - 1) + 1 = y0 + h
-        long dy1Num = y0 + h;
+        long dy1Num = (long) y0 + h;
         long dy1Denom = 1;
 
         dx0Num *= scaleXRationalNum;

@@ -2806,7 +2806,7 @@ public class StreamingRenderer implements GTRenderer {
                     continue;
                 }
 
-                if (symbolizer instanceof TextSymbolizer textSymbolizer && drawMe.feature instanceof Feature) {
+                if (symbolizer instanceof TextSymbolizer textSymbolizer && drawMe.feature != null) {
                     labelCache.put(drawMe.layerId, textSymbolizer, drawMe.feature, shape, null);
                     paintCommands++;
                 } else {

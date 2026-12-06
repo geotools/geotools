@@ -66,9 +66,7 @@ public class StyleAttributeExtractorTruncated extends StyleAttributeExtractor im
     @Override
     public void visit(TextSymbolizer text) {
 
-        if (text instanceof TextSymbolizer) {
-            if (text.getGraphic() != null) text.getGraphic().accept(this);
-        }
+        if (text.getGraphic() != null) text.getGraphic().accept(this);
 
         if (text.getFill() != null) {
             text.getFill().accept(this);

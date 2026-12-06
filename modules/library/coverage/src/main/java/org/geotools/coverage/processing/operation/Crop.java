@@ -413,7 +413,7 @@ public class Crop extends Operation2D {
                     cropRoi,
                     roiTolerance,
                     forceMosaic,
-                    hints instanceof Hints ? hints : new Hints(hints),
+                    hints != null ? hints : new Hints(),
                     source,
                     sourceCornerGridToWorld);
         } else {

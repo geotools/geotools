@@ -1232,10 +1232,6 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     protected Object visitBinarySpatialOperator(BinarySpatialOperator filter, Object extraData) {
         // basic checks
         if (filter == null) throw new NullPointerException("Filter to be encoded cannot be null");
-        if (!(filter instanceof BinarySpatialOperator))
-            throw new IllegalArgumentException("This filter is not a binary spatial operator, "
-                    + "can't do SDO relate against it: "
-                    + filter.getClass());
 
         // extract the property name and the geometry literal
         BinarySpatialOperator op = filter;

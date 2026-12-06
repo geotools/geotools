@@ -72,7 +72,6 @@ public class UnnamedExtensionTest {
         assertEquals("European Petroleum Survey Group", authority.getTitle().toString());
         assertTrue(Citations.identifierMatches(authority, "EPSG"));
         assertFalse(Citations.identifierMatches(authority, "ESRI"));
-        assertTrue(factory instanceof UnnamedExtension);
     }
 
     /** Tests the vendor. */

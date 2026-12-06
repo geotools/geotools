@@ -746,15 +746,10 @@ public class DuplicatingStyleVisitor implements StyleVisitor {
         copy.setPriority(copy(text.getPriority()));
         copy.getOptions().putAll(text.getOptions());
 
-        if (text instanceof TextSymbolizer) {
-            TextSymbolizer text2 = text;
-            TextSymbolizer copy2 = copy;
-
-            copy2.setGraphic(copy(text2.getGraphic()));
-            copy2.setSnippet(copy(text2.getSnippet()));
-            copy2.setFeatureDescription(copy(text2.getFeatureDescription()));
-            copy2.setOtherText(copy(text2.getOtherText()));
-        }
+        copy.setGraphic(copy(text.getGraphic()));
+        copy.setSnippet(copy(text.getSnippet()));
+        copy.setFeatureDescription(copy(text.getFeatureDescription()));
+        copy.setOtherText(copy(text.getOtherText()));
 
         if (STRICT && !copy.equals(text)) {
             throw new IllegalStateException("Was unable to duplicate provided TextSymbolizer:" + text);

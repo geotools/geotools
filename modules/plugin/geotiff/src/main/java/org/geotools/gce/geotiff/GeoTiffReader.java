@@ -837,7 +837,7 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
     }
 
     private ImageInputStream getImageInputStream() throws IOException {
-        if (inStream instanceof ImageInputStream && !closeMe) {
+        if (inStream != null && !closeMe) {
             return inStream;
         } else if (inStreamSPI == null) {
             return ImageIO.createImageInputStream(source);

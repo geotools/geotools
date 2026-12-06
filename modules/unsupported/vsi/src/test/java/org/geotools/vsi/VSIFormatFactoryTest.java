@@ -16,6 +16,7 @@
  */
 package org.geotools.vsi;
 
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeNoException;
 import static org.junit.Assume.assumeTrue;
@@ -44,6 +45,6 @@ public final class VSIFormatFactoryTest {
 
     @Test
     public void testCreateFormat() {
-        assertTrue(new VSIFormatFactory().createFormat() instanceof VSIFormat);
+        assertNotNull(new VSIFormatFactory().createFormat());
     }
 }

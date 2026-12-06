@@ -62,9 +62,7 @@ public class TextParser extends SymbolizerParser<TextSymbolizer> {
         context.push("graphic", new GraphicParser(factory) {
             @Override
             protected void graphic(Graphic g) {
-                if (sym instanceof TextSymbolizer) {
-                    sym.setGraphic(g);
-                }
+                sym.setGraphic(g);
             }
         });
     }

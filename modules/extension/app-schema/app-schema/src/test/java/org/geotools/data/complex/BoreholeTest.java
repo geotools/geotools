@@ -146,7 +146,6 @@ public class BoreholeTest extends AppSchemaTestSupport {
             Name typeName = Types.typeName(XMMLNS, "BoreholeType");
             ComplexFeatureTypeImpl borehole = (ComplexFeatureTypeImpl) typeRegistry.getAttributeType(typeName);
             assertNotNull(borehole);
-            assertTrue(borehole instanceof FeatureType);
 
             AttributeType superType = borehole.getSuper();
             assertNotNull(superType);

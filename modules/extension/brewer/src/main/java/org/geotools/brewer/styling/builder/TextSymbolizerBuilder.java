@@ -169,7 +169,7 @@ public class TextSymbolizerBuilder extends SymbolizerBuilder<TextSymbolizer> {
             PointPlacementBuilder builder = new PointPlacementBuilder(this);
             builder.reset((PointPlacement) otherPlacement);
             placement = builder;
-        } else if (symbolizer.getLabelPlacement() instanceof LabelPlacement) {
+        } else if (symbolizer.getLabelPlacement() instanceof LinePlacement) {
             LinePlacementBuilder builder = new LinePlacementBuilder(this);
             builder.reset((LinePlacement) otherPlacement);
             placement = builder;

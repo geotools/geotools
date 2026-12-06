@@ -276,8 +276,7 @@ class MBtilesCache {
                     // java-vector-tile uses the exact same Coordinate object for first and
                     // last
                     // element of a ring, but we don't want to transform it twice
-                    if (seq instanceof CoordinateSequence
-                            && i > 0 // don't consider points
+                    if (i > 0 // don't consider points
                             && i == seq.size() - 1
                             && seq.getCoordinate(0) == seq.getCoordinate(i)) {
                         return;

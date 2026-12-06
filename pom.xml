@@ -1800,7 +1800,6 @@
                 -Xep:JUnitAmbiguousTestClass:OFF \
                 -Xep:LockOnNonEnclosingClassLiteral:OFF \
                 -Xep:LongDoubleConversion:OFF \
-                -Xep:MalformedInlineTag:OFF \
                 -Xep:MissingFail:OFF \
                 -Xep:MissingSummary:OFF \
                 -Xep:MixedMutabilityReturnType:OFF \

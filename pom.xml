@@ -1831,7 +1831,6 @@
                 -Xep:UnnecessaryStringBuilder:OFF \
                 -Xep:UnrecognisedJavadocTag:OFF \
                 -Xep:UnsynchronizedOverridesSynchronized:OFF \
-                -Xep:UnusedLabel:OFF \
                 -Xep:UnusedMethod:OFF \
                 -Xep:UnusedNestedClass:OFF \
                 -Xep:UnusedVariable:OFF \

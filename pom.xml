@@ -1761,7 +1761,6 @@
                 <arg>-Xplugin:ErrorProne -XepExcludedPaths:\Q${project.build.directory}\E/generated-sources/.*  \
                 -Xep:AlmostJavadoc:OFF \
                 -Xep:AssertionFailureIgnored:OFF \
-                -Xep:AssertThrowsMultipleStatements:OFF \
                 -Xep:CatchFail:OFF \
                 -Xep:ClassInitializationDeadlock:OFF \
                 -Xep:CollectionUndefinedEquality:OFF \

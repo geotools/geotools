@@ -48,13 +48,11 @@ public class OrFunctionTest {
 
     @Test
     public void testOrFunction3() throws IllegalFilterException {
-        assertThrows(IllegalArgumentException.class, () -> {
-            FilterFactoryImpl ff = new FilterFactoryImpl();
-            Function abs_left = ff.function("abs", ff.literal(-12));
-            Function equalsTo_right = ff.function("equalTo", ff.literal("string1"), ff.literal("string2"));
-            Function orFunction = ff.function("or", abs_left, equalsTo_right);
-            orFunction.evaluate(new Object());
-        });
+        FilterFactoryImpl ff = new FilterFactoryImpl();
+        Function abs_left = ff.function("abs", ff.literal(-12));
+        Function equalsTo_right = ff.function("equalTo", ff.literal("string1"), ff.literal("string2"));
+        Function orFunction = ff.function("or", abs_left, equalsTo_right);
+        assertThrows(IllegalArgumentException.class, () -> orFunction.evaluate(new Object()));
     }
 
     @Test

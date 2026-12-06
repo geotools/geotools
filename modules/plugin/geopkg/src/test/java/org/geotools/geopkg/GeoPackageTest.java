@@ -388,10 +388,8 @@ public class GeoPackageTest {
             // now we open the same geopackage without setting readonly.
             // this should fail, which serves to show that there is a problem and also ensures that
             // the test geopackage has not had the incomplete transation fixed
-            IOException ex = Assert.assertThrows(IOException.class, () -> {
-                GeoPackage gpkg = new GeoPackage(hasIncompleteTransaction.toFile());
-                gpkg.features();
-            });
+            IOException ex = Assert.assertThrows(
+                    IOException.class, () -> new GeoPackage(hasIncompleteTransaction.toFile()).features());
             assertThat(ex.getCause(), instanceOf(SQLException.class));
         } finally {
             // we need to restore owner write or CI agents might not be able to unlink these files

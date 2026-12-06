@@ -139,7 +139,7 @@ public class NamedIdentifier implements ReferenceIdentifier, GenericName, Compar
      *     <td nowrap>&nbsp;{@link #getVersion}</td>
      *   </tr>
      *   <tr>
-     *     <td nowrap>&nbsp;{@link #REMARKS_KEY "remarks"}&nbsp;</td>
+     *     <td nowrap>&nbsp;{@link org.geotools.api.referencing.IdentifiedObject#REMARKS_KEY "remarks"}&nbsp;</td>
      *     <td nowrap>&nbsp;{@link String} or {@link InternationalString}&nbsp;</td>
      *     <td nowrap>&nbsp;{@link #getRemarks}</td>
      *   </tr>

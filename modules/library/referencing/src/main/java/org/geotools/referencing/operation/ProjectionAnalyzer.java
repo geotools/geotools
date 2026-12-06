@@ -81,9 +81,9 @@ final class ProjectionAnalyzer {
     private final Matrix projectedScale;
 
     /**
-     * The transform for the map projection alone, without the {@link #geographicScale} and {@link #projectedScale}
-     * parts. In Geotools implementation, it should be an instance of {@link MapProjection}. May be {@code null} if we
-     * can't handle the {@linkplain #projection}.
+     * The transform for the map projection alone, without the geographic scale and {@link #projectedScale} parts. In
+     * Geotools implementation, it should be an instance of {@link MapProjection}. May be {@code null} if we can't
+     * handle the {@linkplain #projection}.
      */
     private final MathTransform transform;
 
@@ -93,7 +93,7 @@ final class ProjectionAnalyzer {
     /**
      * Constructs a {@code ProjectionAnalyzer} for the specified projected CRS. This constructor inspects the
      * {@linkplain ProjectedCRS#getConversionFromBase conversion from base} and splits {@link ConcatenatedTransform} in
-     * their {@link #geographicScale}, {@link #projectedScale} and {@link #transform} components.
+     * their {@code geographicScale}, {@link #projectedScale} and {@link #transform} components.
      */
     private ProjectionAnalyzer(final ProjectedCRS crs) {
         Matrix geographicScale = null;

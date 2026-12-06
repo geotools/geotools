@@ -247,7 +247,6 @@ public class FeatureTypeMapping {
         return namespaces;
     }
 
-    /** Has to be called after {@link #setTargetType(FeatureType)} */
     public void setTargetFeature(AttributeDescriptor feature) {
         this.target = feature;
     }

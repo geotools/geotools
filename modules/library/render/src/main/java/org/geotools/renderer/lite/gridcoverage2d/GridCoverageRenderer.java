@@ -880,7 +880,7 @@ public final class GridCoverageRenderer {
 
     /**
      * Paint this grid coverage. The caller must ensure that <code>graphics</code> has an affine transform mapping "real
-     * world" coordinates in the coordinate system given by {@link #getCoordinateSystem}.
+     * world" coordinates in the destination CRS given to the constructor.
      *
      * @param graphics the {@link Graphics2D} context in which to paint.
      * @throws UnsupportedOperationException if the transformation from grid to coordinate system in the GridCoverage is
@@ -915,8 +915,8 @@ public final class GridCoverageRenderer {
 
     /**
      * Paint the coverage read from the reader (using advanced projection handling). The caller must ensure that <code>
-     * graphics</code> has an affine transform mapping "real world" coordinates in the coordinate system given by
-     * {@link #getCoordinateSystem}.
+     * graphics</code> has an affine transform mapping "real world" coordinates in the destination CRS given to the
+     * constructor.
      *
      * @param graphics the {@link Graphics2D} context in which to paint.
      * @throws UnsupportedOperationException if the transformation from grid to coordinate system in the GridCoverage is

@@ -276,7 +276,7 @@ public class OrderedAxisCRSAuthorityFactory extends TransformedAuthorityFactory
      * Compares two axis for order. This method is invoked automatically by the {@link #replace(CoordinateSystem)
      * replace} method for ordering the axis in a coordinate system. The default implementation orders the axis
      * according their {@linkplain CoordinateSystemAxis#getDirection direction}, using the direction table given at
-     * {@linkplain #OrderedAxisAuthorityFactory(AbstractAuthorityFactory, Hints, AxisDirection[]) construction time}
+     * {@linkplain #OrderedAxisCRSAuthorityFactory(AbstractAuthorityFactory, Hints, AxisDirection[]) construction time}
      * (see also the class description). Subclasses may override this method if they want to define a more sophesticated
      * axis ordering.
      *

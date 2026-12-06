@@ -113,8 +113,8 @@ public class GeneralGridGeometry implements GridGeometry, Serializable {
     public static final int GRID_RANGE_BITMASK = 4;
 
     /**
-     * A bitmask to specify the validity of the {@linkplain #getGridToCoordinateSystem grid to CRS} transform. This is
-     * given as an argument to the {@link #isDefined} method.
+     * A bitmask to specify the validity of the {@linkplain #getGridToCRS() grid to CRS} transform. This is given as an
+     * argument to the {@link #isDefined} method.
      *
      * @since 2.2
      */
@@ -500,8 +500,8 @@ public class GeneralGridGeometry implements GridGeometry, Serializable {
 
     /**
      * Returns the bounding box of "real world" coordinates for this grid geometry. This envelope is the
-     * {@linkplain #getGridRange grid range} {@linkplain #getGridToCoordinateSystem transformed} to the "real world"
-     * coordinate system.
+     * {@linkplain #getGridRange grid range} {@linkplain #getGridToCRS() transformed} to the "real world" coordinate
+     * system.
      *
      * @return The bounding box in "real world" coordinates (never {@code null}).
      * @throws InvalidGridGeometryException if this grid geometry has no envelope (i.e. <code>

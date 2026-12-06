@@ -877,8 +877,8 @@ public class AppSchemaDataAccessConfigurator {
     }
 
     /**
-     * Parses the target xml schema files and stores the generated types in {@link #typeRegistry} and
-     * AttributeDescriptors in {@link #descriptorRegistry}.
+     * Parses the target xml schema files and stores the generated types and attribute descriptors in
+     * {@link #typeRegistry}.
      *
      * <p>The list of file names to parse is obtained from config.getTargetSchemasUris(). If a file name contained in
      * that list is a relative path (i.e., does not starts with file: or http:, config.getBaseSchemasUrl() is used to

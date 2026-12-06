@@ -774,7 +774,7 @@ public abstract class DirectEpsgFactory extends DirectAuthorityFactory
 
     /**
      * Returns a prepared statement for the specified name. Most {@link PreparedStatement} creations are performed
-     * through this method, except {@link #getNumericalIdentifier} and {@link #createObject}.
+     * through this method, except {@link #toPrimaryKey} and {@link #createObject}.
      *
      * @param key A key uniquely identifying the caller (e.g. {@code "Ellipsoid"} for {@link #createEllipsoid}).
      * @param sql The SQL statement to use if for creating the {@link PreparedStatement} object. Will be used only if no

@@ -193,7 +193,7 @@ public class BufferedCoordinateOperationFactory extends AbstractCoordinateOperat
     }
 
     /**
-     * Invoked by {@link #AbstractCoordinateOperationFactory} when the {@link #hints} map should be initialized. The
+     * Invoked by {@link AbstractCoordinateOperationFactory} when the {@link #hints} map should be initialized. The
      * {@link Hints#COORDINATE_OPERATION_FACTORY} can not always be provided at construction time, because the backing
      * factory may be lazily created.
      */

@@ -76,7 +76,7 @@ public final class ClassesTest {
     }
 
     /**
-     * Tests the {@link #boundOfParameterizedAttribute} method.
+     * Tests the {@link Classes#boundOfParameterizedAttribute} method.
      *
      * @throws NoSuchFieldException Should never occur.
      * @throws NoSuchMethodException Should never occur.

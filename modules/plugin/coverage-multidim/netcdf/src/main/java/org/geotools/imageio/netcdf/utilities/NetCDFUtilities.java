@@ -360,22 +360,22 @@ public class NetCDFUtilities {
     }
 
     /**
-     * The dimension <strong>relative to the rank</strong> in {@link #variable} to use as image width. The actual
+     * The dimension <strong>relative to the rank</strong> in {@code variable} to use as image width. The actual
      * dimension is {@code variable.getRank() - X_DIMENSION}. Is hard-coded because the loop in the {@code read} method
      * expects this order.
      */
     public static final int X_DIMENSION = 1;
 
     /**
-     * The dimension <strong>relative to the rank</strong> in {@link #variable} to use as image height. The actual
+     * The dimension <strong>relative to the rank</strong> in {@code variable} to use as image height. The actual
      * dimension is {@code variable.getRank() - Y_DIMENSION}. Is hard-coded because the loop in the {@code read} method
      * expects this order.
      */
     public static final int Y_DIMENSION = 2;
 
     /**
-     * The default dimension <strong>relative to the rank</strong> in {@link #variable} to use as Z dimension. The
-     * actual dimension is {@code variable.getRank() - Z_DIMENSION}.
+     * The default dimension <strong>relative to the rank</strong> in {@code variable} to use as Z dimension. The actual
+     * dimension is {@code variable.getRank() - Z_DIMENSION}.
      *
      * <p>
      */

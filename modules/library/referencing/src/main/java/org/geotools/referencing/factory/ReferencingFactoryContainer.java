@@ -104,7 +104,7 @@ public class ReferencingFactoryContainer extends ReferencingFactory {
      * MATH_TRANSFORM} {@code FACTORY} hints.
      *
      * <p>This constructor is public mainly for {@link org.geotools.util.factory.FactoryCreator} usage. Consider
-     * invoking <code>{@linkplain #createInstance createInstance}(userHints)</code> instead.
+     * invoking <code>{@linkplain #instance instance}(userHints)</code> instead.
      *
      * @param userHints The hints, or {@code null} if none.
      */

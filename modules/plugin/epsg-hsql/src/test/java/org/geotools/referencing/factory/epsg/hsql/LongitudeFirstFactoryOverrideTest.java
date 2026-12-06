@@ -35,7 +35,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 /**
- * Makes sure the {@link testCoordinateOperationFactoryUsingWKT} is not ignored when referencing is setup in "Longitude
+ * Makes sure the {@link CoordinateOperationFactoryUsingWKT} is not ignored when referencing is setup in "Longitude
  * first" mode.
  *
  * @author Oscar Fonts

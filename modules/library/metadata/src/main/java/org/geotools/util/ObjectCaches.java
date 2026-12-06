@@ -64,7 +64,7 @@ public final class ObjectCaches {
      *
      * </blockquote>
      *
-     * {@link #createFromCoordinateReferenceSystemCodes}.
+     * Created by {@link ObjectCaches#toKey(Citation, String, String)}.
      */
     private static final class Pair {
         private final String source, target;

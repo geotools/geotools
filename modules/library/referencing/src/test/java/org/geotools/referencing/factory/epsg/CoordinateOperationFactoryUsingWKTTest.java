@@ -39,7 +39,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
- * Tests the {@link testCoordinateOperationFactoryUsingWKT} public methods.
+ * Tests the {@link CoordinateOperationFactoryUsingWKT} public methods.
  *
  * @author Oscar Fonts
  */

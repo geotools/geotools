@@ -115,7 +115,8 @@ public interface CoverageAccess {
      *
      * <p>
      *
-     * @return Param a {@link Map} describing the {@link Map} for {@link #connect(Map)}.
+     * @return a {@link Map} describing the parameters of {@link #access(Name, Map, AccessType, Hints,
+     *     ProgressListener)}.
      */
     public Map<String, Parameter<?>> getAccessParameterInfo(CoverageAccess.AccessType accessType);
 

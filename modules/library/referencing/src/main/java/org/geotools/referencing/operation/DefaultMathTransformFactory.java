@@ -274,7 +274,7 @@ public class DefaultMathTransformFactory extends ReferencingFactory implements M
      * switch as needed.
      *
      * <p>The {@linkplain OperationMethod operation method} used can be obtained by a call to
-     * {@link #getLastUsedMethod}.
+     * {@link #getLastMethodUsed}.
      *
      * @param baseCRS The source coordinate reference system.
      * @param parameters The parameter values for the transform.
@@ -394,7 +394,7 @@ public class DefaultMathTransformFactory extends ReferencingFactory implements M
      *     not been supplied, or has illegal value.
      * @see #getDefaultParameters
      * @see #getAvailableMethods
-     * @see #getLastUsedMethod
+     * @see #getLastMethodUsed
      */
     @Override
     public MathTransform createParameterizedTransform(ParameterValueGroup parameters)

@@ -37,8 +37,8 @@ public interface PropertyAccessor {
     /**
      * Accesses a property of <param>object</param> via xpath expression.
      *
-     * <p>{@link #canHandle(Object, String)} should be called before calling this method to ensure that the property can
-     * be safely accessed.
+     * <p>{@link #canHandle(Object, String, Class)} should be called before calling this method to ensure that the
+     * property can be safely accessed.
      *
      * @param object The target object.
      * @param xpath An xpath expression denoting a property of the target object.
@@ -51,8 +51,8 @@ public interface PropertyAccessor {
     /**
      * Sets a property of <param>object</param> via xpath expression.
      *
-     * <p>{@link #canHandle(Object, String)} should be called before calling this method to ensure that the property can
-     * be safely accessed.
+     * <p>{@link #canHandle(Object, String, Class)} should be called before calling this method to ensure that the
+     * property can be safely accessed.
      *
      * @param object The target object.
      * @param xpath An xpath expression denoting a property of the target object.

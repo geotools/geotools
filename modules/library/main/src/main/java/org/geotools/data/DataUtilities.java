@@ -151,7 +151,7 @@ import org.locationtech.jts.geom.Polygon;
  *       SimpleFeatureCollection,SimpleFeatureSource
  *   <li>{@link #list} to quickly copy features into a memory based list
  *   <li>{@link #reader} methods to convert to FeatureReader
- *   <li>{@link #expression} setup a FeatureSource wrapper around the provided data
+ *   <li>{@link #source} setup a FeatureSource wrapper around the provided data
  * </ul>
  *
  * <p>SimpleFeatureType and SimpleFeature encoding/decoding from String as used by the PropertyDataStore tutorials.
@@ -200,7 +200,7 @@ public class DataUtilities {
     /** Type map used by {@link #createType(String, String)} methods */
     static Map<String, Class> typeMap = new HashMap<>();
 
-    /** Reverse type map used by {@link #encodeType(FeatureType)} */
+    /** Reverse type map used by {@link #encodeType(SimpleFeatureType)} */
     static Map<Class, String> typeEncode = new HashMap<>();
 
     static FilterFactory ff = CommonFactoryFinder.getFilterFactory();

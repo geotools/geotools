@@ -1119,7 +1119,7 @@ public final class CRS {
     /**
      * Looks up an EPSG code for the given {@linkplain CoordinateReferenceSystem coordinate reference system}). This is
      * a convenience method for <code>{@linkplain
-     * #lookupIdentifier(Citations, IdentifiedObject, boolean) lookupIdentifier}({@linkplain
+     * #lookupIdentifier(Citation, CoordinateReferenceSystem, boolean) lookupIdentifier}({@linkplain
      * Citations#EPSG}, crs, fullScan)</code> except that code is parsed as an integer.
      *
      * @param crs The coordinate reference system instance, or {@code null}.
@@ -1521,7 +1521,7 @@ public final class CRS {
     }
 
     /**
-     * Implementation of {@link #transform(MathTransform, Rectangle2D, Rectangle2D)} with the opportunity to save the
+     * Implementation of {@link #transform(MathTransform2D, Rectangle2D, Rectangle2D)} with the opportunity to save the
      * projected center coordinate. This method sets {@code point} to the center of the source envelope projected to the
      * target CRS.
      */

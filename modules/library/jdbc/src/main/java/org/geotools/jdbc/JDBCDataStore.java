@@ -142,7 +142,8 @@ import org.locationtech.jts.geom.Point;
  * <h3>Spatial Functions</h3>
  *
  * The set of spatial operations or functions that are supported by the specific database are reported with a
- * {@link FilterCapabilities} instance. This is specified using {@link #setFilterCapabilities(FilterCapabilities)}.
+ * {@link FilterCapabilities} instance. {@link #getFilterCapabilities()} returns the one declared by the
+ * {@link FilterToSQL} of the dialect.
  *
  * @author Justin Deoliveira, The Open Planning Project
  */

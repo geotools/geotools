@@ -352,7 +352,7 @@ public class ManyAuthoritiesFactory extends AuthorityFactoryAdapter
      * Returns {@code true} if the specified factory should be excluded from the search. We exclude adapters around
      * {@link AllAuthoritiesFactory}. This code actually aims to exclude {@link URN_AuthorityFactory} and similar
      * adapters around all factories, since it leads to duplicated search and innacurate identifier to be returned by
-     * {@link #findIdentifier}.
+     * {@link Finder#findIdentifier}.
      */
     private static boolean exclude(final AuthorityFactory factory) {
         if (ManyAuthoritiesFactory.class.isInstance(factory)) {

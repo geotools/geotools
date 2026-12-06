@@ -37,7 +37,7 @@ import org.geotools.util.logging.Logging;
 
 /**
  * Loads and caches NTv2 grid files. Thisthat incorporates a soft cache mechanism to keep grids in memory when first
- * loaded. It also checks NTv2 grid file format in {@link #isNTv2Grid(String)} method.
+ * loaded. It also checks NTv2 grid file format in {@link #isNTv2Grid(URL)} method.
  *
  * @author Oscar Fonts
  */

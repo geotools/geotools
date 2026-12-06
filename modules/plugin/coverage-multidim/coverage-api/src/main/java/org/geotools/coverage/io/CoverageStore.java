@@ -30,12 +30,12 @@ import org.geotools.api.util.ProgressListener;
 public interface CoverageStore extends CoverageSource {
 
     /**
-     * Describes the required (and optional) parameters that can be passed to the {@link #update(CoverageReadRequest,
+     * Describes the required (and optional) parameters that can be passed to the {@link #update(CoverageUpdateRequest,
      * ProgressListener)} method.
      *
      * <p>
      *
-     * @return Param a {@link Map} describing the {@link Map} for {@link #update(CoverageReadRequest,
+     * @return Param a {@link Map} describing the {@link Map} for {@link #update(CoverageUpdateRequest,
      *     ProgressListener)}.
      */
     public Map<String, Parameter<?>> getUpdateParameterInfo();

@@ -670,7 +670,7 @@ public abstract class SQLDialect {
      * Encodes the spatial extent function of a geometry column in a SELECT statement.
      *
      * <p>This method must also be sure to properly encode the name of the column with the
-     * {@link #encodeColumnName(String, StringBuffer)} function.
+     * {@link #encodeColumnName(String, String, StringBuffer)} function.
      */
     public abstract void encodeGeometryEnvelope(String tableName, String geometryColumn, StringBuffer sql);
 
@@ -756,10 +756,10 @@ public abstract class SQLDialect {
     /**
      * Decodes a geometry value from the result of a query specifying the column as an index.
      *
-     * <p>See {@link #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory)} for a more in depth
-     * description.
+     * <p>See {@link #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory, Connection, Hints)}
+     * for a more in depth description.
      *
-     * @see #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory)
+     * @see #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory, Connection, Hints)
      */
     public Geometry decodeGeometryValue(
             GeometryDescriptor descriptor,

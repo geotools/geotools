@@ -85,7 +85,7 @@ public class WeakHashSet<E> extends AbstractSet<E> implements CheckedCollection<
 
     /**
      * The next size value at which to resize. This value should be <code>
-     * {@link #table}.length*{@link #loadFactor}</code>.
+     * {@link #table}.length*{@link #LOAD_FACTOR}</code>.
      */
     private int threshold;
 

@@ -98,8 +98,9 @@ public class XPath extends XPathUtil {
     private CoordinateReferenceSystem crs;
 
     /**
-     * Used to create specific attribute descriptors for {@link #set(Attribute, String, Object, String, AttributeType)}
-     * when the actual attribute instance is of a derived type of the corresponding one declared in the feature type.
+     * Used to create specific attribute descriptors for {@link #set(Attribute, StepList, Object, String, AttributeType,
+     * boolean, Expression)} when the actual attribute instance is of a derived type of the corresponding one declared
+     * in the feature type.
      */
     private FeatureTypeFactory descriptorFactory;
 

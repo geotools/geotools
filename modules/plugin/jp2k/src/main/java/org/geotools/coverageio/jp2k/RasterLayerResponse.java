@@ -252,7 +252,7 @@ class RasterLayerResponse {
     /** Logger. */
     private static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(RasterLayerResponse.class);
 
-    /** The GridCoverage produced after a {@link #compute()} method call */
+    /** The GridCoverage produced after a {@link #createResponse()} method call */
     private GridCoverage2D gridCoverage;
 
     /** The {@link RasterLayerRequest} originating this response */
@@ -319,7 +319,7 @@ class RasterLayerResponse {
      * Compute the coverage request and produce a grid coverage which will be returned by {@link #createResponse()}. The
      * produced grid coverage may be {@code null} in case of empty request.
      *
-     * @return the {@link GridCoverage} produced as computation of this response using the {@link #compute()} method.
+     * @return the {@link GridCoverage} produced as computation of this response.
      * @uml.property name="gridCoverage"
      */
     public GridCoverage2D createResponse() throws IOException {

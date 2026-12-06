@@ -74,7 +74,8 @@ import org.xml.sax.EntityResolver;
 /**
  * This abstract class comprises a sort of compliance tests for {@link GetParser<SimpleFeature>} implementations.
  *
- * <p>Subclasses shall just provide an implementation for {@link #getParser(QName, SimpleFeatureType, String)}
+ * <p>Subclasses shall just provide an implementation for {@link #getParser(QName, URL, SimpleFeatureType, URL, String,
+ * Configuration)}
  *
  * <p>Note this test depends on {@link EmfAppSchemaParser} to function correctly in order to obtain the test
  * FeatureTypes from the DescribeFeatureType response samples under {@code test-data/}.

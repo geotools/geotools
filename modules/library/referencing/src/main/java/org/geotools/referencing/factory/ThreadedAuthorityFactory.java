@@ -92,7 +92,7 @@ import org.geotools.util.factory.Hints;
  * @author Martin Desruisseaux (IRD)
  */
 public class ThreadedAuthorityFactory extends AbstractAuthorityFactory implements BufferedFactory {
-    /** The default value for {@link #maxStrongReferences}. */
+    /** The default value for {@code maxStrongReferences}. */
     static final int DEFAULT_MAX = 20;
 
     /**
@@ -109,7 +109,7 @@ public class ThreadedAuthorityFactory extends AbstractAuthorityFactory implement
     /** The cache for referencing objects. */
     private final OldReferencingObjectCache objectCache;
 
-    /** The pool of objects identified by {@link find}. */
+    /** The pool of objects identified by {@link Finder#find}. */
     private final Map<IdentifiedObject, IdentifiedObject> findPool = new WeakHashMap<>();
 
     /**

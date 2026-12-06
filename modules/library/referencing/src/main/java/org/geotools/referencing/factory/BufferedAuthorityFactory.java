@@ -118,7 +118,7 @@ public class BufferedAuthorityFactory extends AbstractAuthorityFactory implement
      */
     private final int maxStrongReferences;
 
-    /** The pool of objects identified by {@link #find}. */
+    /** The pool of objects identified by {@link Finder#find}. */
     private final Map<IdentifiedObject, IdentifiedObject> findPool = new WeakHashMap<>();
 
     /**

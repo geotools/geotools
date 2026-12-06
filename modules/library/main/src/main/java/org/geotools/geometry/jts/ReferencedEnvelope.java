@@ -826,7 +826,7 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * @param yDim The dimension of {@code that} envelope to compare to the <var>y</var> dimension of {@code this}
      *     envelope.
      * @param eps A small tolerance number for floating point number comparaisons. This value will be scaled according
-     *     this envelope {@linkplain #width width} and {@linkplain #height height}.
+     *     this envelope {@linkplain #getWidth() width} and {@linkplain #getHeight() height}.
      * @return {@code true} if the envelope bounds are the same (up to the specified tolerance level) in the specified
      *     dimensions, or {@code false} otherwise.
      */

@@ -87,7 +87,9 @@ public interface CoverageSource {
          * which has some holes.
          *
          * @todo should we consider {@link GridEnvelope}?? or RasterLayout which also contains tiling information???
-         *     This has also an impact on the {@link #getOptimalDataBlockSizes()} method, which may become useless
+         *     This has also an impact on the
+         *     {@link org.geotools.api.coverage.grid.GridCoverage#getOptimalDataBlockSizes()} method, which may become
+         *     useless
          */
         public abstract Set<? extends RasterLayout> getRasterElements(
                 final boolean overall, final ProgressListener listener) throws IOException;

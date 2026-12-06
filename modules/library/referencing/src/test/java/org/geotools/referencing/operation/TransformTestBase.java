@@ -71,8 +71,8 @@ public abstract class TransformTestBase {
     }
 
     /**
-     * Returns the hints to be used by {@link #setUp} in order to fetch the factories. The default implementation
-     * returns {@code null}. Subclasses can override.
+     * Returns the hints to be used by {@link #setUpFactories} in order to fetch the factories. The default
+     * implementation returns {@code null}. Subclasses can override.
      */
     protected Hints getHintsForTesting() {
         return null;

@@ -66,7 +66,6 @@ import org.geotools.data.crs.ReprojectFeatureReader;
 import org.geotools.data.sort.SortedFeatureReader;
 import org.geotools.data.util.NullProgressListener;
 import org.geotools.factory.CommonFactoryFinder;
-import org.geotools.feature.FeatureCollection;
 import org.geotools.feature.FeatureTypes;
 import org.geotools.feature.SchemaException;
 import org.geotools.feature.simple.SimpleFeatureTypeBuilder;
@@ -83,18 +82,18 @@ import org.geotools.util.factory.Hints;
 /**
  * Abstract implementation of FeatureSource.
  *
- * <p>This feature source works off of operations provided by {@link FeatureCollection}. Individual
- * SimpleFeatureCollection implementations are provided by subclasses:
+ * <p>Subclasses provide access to the data by implementing:
  *
  * <ul>
- *   {@link #all(ContentState)}: Access to entire dataset {@link #filtered(ContentState, Filter)}: Access to filtered
- *   dataset
+ *   <li>{@link #getReaderInternal(Query)}: the features matching a query
+ *   <li>{@link #getCountInternal(Query)}: their number
+ *   <li>{@link #getBoundsInternal(Query)}: their bounds
  * </ul>
  *
  * <p>Even though a feature source is read-only, this class is transaction aware. (see
  * {@link #setTransaction(Transaction)}. The transaction is taken into account during operations such as
- * {@link #getCount()} and {@link #getBounds()} since these values may be affected by another operation (like writing to
- * a FeautreStore) working against the same transaction.
+ * {@link #getCount(Query)} and {@link #getBounds()} since these values may be affected by another operation (like
+ * writing to a FeautreStore) working against the same transaction.
  *
  * <p>Subclasses must also implement the {@link #buildFeatureType()} method which builds the schema for the feature
  * source.
@@ -1319,12 +1318,13 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
     /**
      * Determines if the {@link #getDataStore() datastore} can perform feature locking natively.
      *
-     * <p>If {@link #getWriterInternal(Query, int)} returns a {@link FeatureWriter feature writer} that supports feature
-     * locking natively, it should override this method to return <code>true
+     * <p>If {@link ContentFeatureStore#getWriterInternal(Query, int)} returns a {@link FeatureWriter feature writer}
+     * that supports feature locking natively, it should override this method to return <code>true
      * </code>.
      *
      * <p>Not overriding this method or returning <code>false</code> will cause {@link ContentFeatureStore} to use the
-     * {@link InProcessLockingManager} to return a {@link #getWriter FeatureWriter} that honors locks.
+     * {@link InProcessLockingManager} to return a {@link ContentFeatureStore#getWriter FeatureWriter} that honors
+     * locks.
      */
     protected boolean canLock() {
         return false;

@@ -55,7 +55,7 @@ public class FactoryCreator extends FactoryRegistry {
     private final Map<Class<?>, List<Reference<?>>> cache = new HashMap<>();
 
     /**
-     * Objects under construction for each implementation class. Used by {@link #safeCreate} as a guard against infinite
+     * Objects under construction for each implementation class. Used by {@link #createSafe} as a guard against infinite
      * recursivity.
      */
     private final Set<Class<?>> underConstruction = new HashSet<>();

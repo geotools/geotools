@@ -1192,7 +1192,7 @@ public final class GeoTools {
      * Adds the specified listener to the list of objects to inform when system-wide configuration changed.
      *
      * @param listener The listener to add.
-     * @deprecated Use {@link #addConfigurationListener(FactoryChangeListener)} instead, which provdes details of
+     * @deprecated Use {@link #addConfigurationListener(FactoryChangeListener)} instead, which provides details of
      *     configuration change to listeners.
      */
     @Deprecated
@@ -1214,7 +1214,7 @@ public final class GeoTools {
      * Removes the specified listener from the list of objects to inform when system-wide configuration changed.
      *
      * @param listener The listener to remove.
-     * @deprecated Use {@link #removeConfigurationListener(FactoryChangeListener)} instead, which provdes details of
+     * @deprecated Use {@link #removeChangeListener(FactoryChangeListener)} instead, which provides details of
      *     configuration change to listeners.
      */
     @Deprecated

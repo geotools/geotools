@@ -63,7 +63,7 @@ public final class ScriptTest {
     /**
      * Run "Molodensky.txt".
      *
-     * @throws IOException If {@link #MT_MOLODENSKY_SCRIPT} can't be read.
+     * @throws IOException If {@code scripts/Molodensky.txt} can't be read.
      * @throws FactoryException if a line can't be parsed.
      * @throws TransformException if the transformation can't be run.
      */

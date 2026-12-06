@@ -136,9 +136,10 @@ abstract class IndexColorOperation extends Operation2D {
     }
 
     /**
-     * Transforms the supplied RGB colors. This method is automatically invoked by {@link #doOperation(ParameterList)}
-     * for each band in the source {@link GridCoverage2D}. The {@code ARGB} array contains the ARGB values from the
-     * current source and should be overridden with new ARGB values for the destination image.
+     * Transforms the supplied RGB colors. This method is automatically invoked by
+     * {@link #doOperation(ParameterValueGroup, Hints)} for each band in the source {@link GridCoverage2D}. The
+     * {@code ARGB} array contains the ARGB values from the current source and should be overridden with new ARGB values
+     * for the destination image.
      *
      * @param ARGB Alpha, Red, Green and Blue components to transform.
      * @param band The band number, from 0 to the number of bands in the image -1.

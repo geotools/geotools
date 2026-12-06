@@ -482,7 +482,7 @@ public class GeoPackage implements Closeable {
      * Adds an epsg crs to the geopackage, registering it in the spatial_ref_sys table.
      *
      * <p>This method will look up the <tt>srid</tt> in the local epsg database. Use
-     * {@link #addCRS(CoordinateReferenceSystem, int)} to specify an explicit CRS, authority, code entry.
+     * {@link #addCRS(CoordinateReferenceSystem, String, int)} to specify an explicit CRS, authority, code entry.
      */
     public void addCRS(int srid) throws IOException {
         try {
@@ -805,8 +805,8 @@ public class GeoPackage implements Closeable {
     /**
      * Creates a new feature entry in the geopackage.
      *
-     * <p>The resulting feature dataset will be empty. The {@link #writer(FeatureEntry, boolean, Transaction)} method
-     * returns a writer object that can be used to populate the dataset.
+     * <p>The resulting feature dataset will be empty. The {@link #writer(FeatureEntry, boolean, Filter, Transaction)}
+     * method returns a writer object that can be used to populate the dataset.
      *
      * @param entry Contains metadata about the feature entry.
      * @param schema The schema of the feature dataset.

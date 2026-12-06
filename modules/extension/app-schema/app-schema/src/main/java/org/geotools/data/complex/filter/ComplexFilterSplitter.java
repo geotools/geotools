@@ -320,7 +320,7 @@ public class ComplexFilterSplitter extends PostPreProcessFilterSplittingVisitor 
             // error on attribute check
             checkAttributeFound(expression, exprSteps, nestedAttrExtractor, existsAttrExtractor, fcAttrs);
             // encoding of filters on multiple nested attributes is not (yet) supported
-            if (fcAttrs.size() == 1 || !fcAttrs.isEmpty() && validateNoClientProperties(fcAttrs)) {
+            if (fcAttrs.size() == 1 || (!fcAttrs.isEmpty() && validateNoClientProperties(fcAttrs))) {
                 FeatureChainedAttributeDescriptor nestedAttrDescr = fcAttrs.get(0);
                 if (nestedAttrDescr.chainSize() > 1 && nestedAttrDescr.isJoiningEnabled()) {
                     FeatureTypeMapping featureMapping = nestedAttrDescr.getFeatureTypeOwningAttribute();

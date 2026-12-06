@@ -292,7 +292,7 @@ public class GeoTiffReaderTest {
         for (int i = 0; i < numFiles; i++) {
             StringBuilder buffer = new StringBuilder();
             final String path = files[i].getAbsolutePath().toLowerCase();
-            if (!path.endsWith("tif") && !path.endsWith("tiff")
+            if ((!path.endsWith("tif") && !path.endsWith("tiff"))
                     || path.contains("no_crs")
                     || path.contains("esri_pe_string")) continue;
 

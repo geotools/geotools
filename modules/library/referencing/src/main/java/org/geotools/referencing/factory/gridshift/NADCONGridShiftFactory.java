@@ -119,11 +119,11 @@ public class NADCONGridShiftFactory extends ReferencingFactory implements Buffer
         String latGridName = URLs.urlToFile(latGridURL).getPath();
         String longGridName = URLs.urlToFile(longGridURL).getPath();
         try {
-            if (latGridName.endsWith(".las") && longGridName.endsWith(".los")
-                    || latGridName.endsWith(".LAS") && longGridName.endsWith(".LOS")) {
+            if ((latGridName.endsWith(".las") && longGridName.endsWith(".los"))
+                    || (latGridName.endsWith(".LAS") && longGridName.endsWith(".LOS"))) {
                 return loadBinaryGrid(latGridURL, longGridURL);
-            } else if (latGridName.endsWith(".laa") && longGridName.endsWith(".loa")
-                    || latGridName.endsWith(".LAA") && longGridName.endsWith(".LOA")) {
+            } else if ((latGridName.endsWith(".laa") && longGridName.endsWith(".loa"))
+                    || (latGridName.endsWith(".LAA") && longGridName.endsWith(".LOA"))) {
                 return loadTextGrid(latGridURL, longGridURL);
             } else {
                 throw new FactoryException(MessageFormat.format(

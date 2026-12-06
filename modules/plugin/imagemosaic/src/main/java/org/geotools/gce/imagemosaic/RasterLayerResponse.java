@@ -354,7 +354,7 @@ public class RasterLayerResponse {
             }
             if (!footprintBehavior.handleFootprints()
                     || inclusionGeometry == null
-                    || footprintBehavior.handleFootprints() && intersects) {
+                    || (footprintBehavior.handleFootprints() && intersects)) {
 
                 // find the right filter for this granule
                 boolean found = false;

@@ -144,8 +144,8 @@ public class DirectedGraphSerializerTest extends BasicGraphSerializerTest {
                     Node n0 = n.getEdges().get(0).getOtherNode(n);
                     Node n1 = n.getEdges().get(1).getOtherNode(n);
 
-                    assertTrue(n0.getObject().equals("0.0") && n1.getObject().equals("0.1")
-                            || n0.getObject().equals("0.1") && n1.getObject().equals("0.0"));
+                    assertTrue((n0.getObject().equals("0.0") && n1.getObject().equals("0.1"))
+                            || (n0.getObject().equals("0.1") && n1.getObject().equals("0.0")));
                 } else if (st.countTokens() == k + 1) {
                     // leaf
                     assertEquals(1, n.getDegree());
@@ -173,8 +173,8 @@ public class DirectedGraphSerializerTest extends BasicGraphSerializerTest {
 
                     String parentid = id.substring(0, id.length() - 2);
 
-                    assertTrue(parent.equals(parentid) && c0.equals(id + ".0") && c1.equals(id + ".1")
-                            || parent.equals(parentid) && c1.equals(id + ".0") && c0.equals(id + ".1"));
+                    assertTrue((parent.equals(parentid) && c0.equals(id + ".0") && c1.equals(id + ".1"))
+                            || (parent.equals(parentid) && c1.equals(id + ".0") && c0.equals(id + ".1")));
                 }
 
                 return 0;

@@ -2174,8 +2174,8 @@ public class Utils {
         int colorComponentsDifference = Math.abs(defNumComponents - actualNumComponents);
 
         if (colorComponentsDifference != 0) {
-            if (defNumComponents == 1 && defaultCM instanceof ComponentColorModel
-                    || actualNumComponents == 1 && actualCM instanceof ComponentColorModel) {
+            if ((defNumComponents == 1 && defaultCM instanceof ComponentColorModel)
+                    || (actualNumComponents == 1 && actualCM instanceof ComponentColorModel)) {
                 // gray expansion can be performed
                 return false;
             }

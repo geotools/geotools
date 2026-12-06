@@ -1008,7 +1008,7 @@ public class NetCDFUtilities {
                     namedMonth = true;
                     dateLength++;
                     continue; // Letters are legal for month only.
-                } else if (field == 1 || monthFirst && field == 2) {
+                } else if (field == 1 || (monthFirst && field == 2)) {
                     dateSeparator = c;
                     dateLength++;
                 } else if (c == dateSeparator) {
@@ -1019,7 +1019,7 @@ public class NetCDFUtilities {
                     appendZ = true;
                 }
 
-                if ((field == 1 || yearLast && field == 3) && digitCount <= 2) {
+                if ((field == 1 || (yearLast && field == 3)) && digitCount <= 2) {
                     twoDigitYear = true;
                 }
 

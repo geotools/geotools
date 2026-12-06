@@ -322,7 +322,7 @@ public class GeometryClipper {
             double x = cs.getX(i);
             double y = cs.getY(i);
             // check if the current segment lies on the bbox side fully
-            if (x == px && (x == xmin || x == xmax) || y == py && (y == ymin || y == ymax)) {
+            if ((x == px && (x == xmin || x == xmax)) || (y == py && (y == ymin || y == ymax))) {
                 px = x;
                 py = y;
             } else {
@@ -385,14 +385,14 @@ public class GeometryClipper {
 
             // use this to determine which bounding lines for the clip region the
             // containing line hits first (from which side, to which other side)
-            if (deltaX > 0 || deltaX == 0 && x0 > xmax) {
+            if (deltaX > 0 || (deltaX == 0 && x0 > xmax)) {
                 xIn = xmin;
                 xOut = xmax;
             } else {
                 xIn = xmax;
                 xOut = xmin;
             }
-            if (deltaY > 0 || deltaY == 0 && y0 > ymax) {
+            if (deltaY > 0 || (deltaY == 0 && y0 > ymax)) {
                 yIn = ymin;
                 yOut = ymax;
             } else {

@@ -329,8 +329,8 @@ public class AppSchemaDataAccessConfigurator {
                 boolean usedDataAccess = false;
                 for (FeatureTypeMapping mapping : featureTypeMappings) {
                     if (mapping.getSource().getDataStore() == dataAccess
-                            || mapping.getIndexSource() != null
-                                    && Objects.equals(mapping.getIndexSource().getDataStore(), dataAccess)) {
+                            || (mapping.getIndexSource() != null
+                                    && Objects.equals(mapping.getIndexSource().getDataStore(), dataAccess))) {
                         usedDataAccess = true;
                         break;
                     }

@@ -1357,9 +1357,9 @@ public class ImageWorker {
         boolean computeRescale = false;
         for (int i = 0; i < length; i++) {
             final double delta = extrema[1][i] - extrema[0][i];
-            if (Math.abs(delta) > 1E-6 // maximum and minimum does not coincide
+            if ((Math.abs(delta) > 1E-6 // maximum and minimum does not coincide
                             && (extrema[1][i] - 255 > 1E-6 // the maximum is greater than 255
-                                    || extrema[0][i] < -1E-6) // the minimum is smaller than 0
+                                    || extrema[0][i] < -1E-6)) // the minimum is smaller than 0
                     || offsetAdjustment > 0) // noData has been remapped to byte
             {
                 // we need to rescale
@@ -3834,10 +3834,10 @@ public class ImageWorker {
                             LOGGER.log(Level.SEVERE, e.getMessage(), e);
                         }
                         hasSameNodata = nodata == null
-                                || sBgValues != null
+                                || (sBgValues != null
                                         && this.nodata != null
                                         && sBgValues.length > 0
-                                        && sBgValues[0] == this.nodata.getMin().doubleValue();
+                                        && sBgValues[0] == this.nodata.getMin().doubleValue());
                     }
                 }
 
@@ -3891,10 +3891,10 @@ public class ImageWorker {
                         }
                     }
                     hasSameNodata = nodata == null
-                            || sBgValues != null
+                            || (sBgValues != null
                                     && this.nodata != null
                                     && sBgValues.length > 0
-                                    && sBgValues[0] == this.nodata.getMin().doubleValue();
+                                    && sBgValues[0] == this.nodata.getMin().doubleValue());
                 }
 
                 if (sInterp == interpolation && (nodata == null || hasSameNodata) && (r == null || similarROI)) {
@@ -5269,7 +5269,7 @@ public class ImageWorker {
                 Range oldNoData = (Range)
                         (sourceParamBlock.getNumParameters() > 3 ? sourceParamBlock.getObjectParameter(4) : null);
                 boolean hasSameNodata =
-                        oldNoData == null && nodata == null || oldNoData != null && oldNoData.equals(nodata);
+                        (oldNoData == null && nodata == null) || (oldNoData != null && oldNoData.equals(nodata));
                 if (property == null || property.equals(Image.UndefinedProperty) || !(property instanceof ROI)) {
                     paramBlk.setParameter("warp", warp)
                             .setParameter("interpolation", interpolation)

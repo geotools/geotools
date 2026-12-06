@@ -515,7 +515,7 @@ public class IntersectionFeatureCollection implements VectorProcess {
         public boolean hasNext() {
             //   logger.info("qui");
             logger.finer("HAS NEXT");
-            while (next == null && delegate.hasNext() || next == null && added) {
+            while ((next == null && delegate.hasNext()) || (next == null && added)) {
                 //     logger.info("qui nel while");
                 if (complete) {
                     first = delegate.next();

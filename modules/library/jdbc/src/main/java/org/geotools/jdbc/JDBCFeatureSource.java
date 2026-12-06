@@ -504,9 +504,9 @@ public class JDBCFeatureSource extends ContentFeatureSource {
 
         try {
 
-            if (postFilter != null && postFilter != Filter.INCLUDE
-                    || query.getMaxFeatures() < Integer.MAX_VALUE && !canLimit(query)
-                    || query.getStartIndex() != null && query.getStartIndex() > 0 && !canOffset(query)) {
+            if ((postFilter != null && postFilter != Filter.INCLUDE)
+                    || (query.getMaxFeatures() < Integer.MAX_VALUE && !canLimit(query))
+                    || (query.getStartIndex() != null && query.getStartIndex() > 0 && !canOffset(query))) {
                 // calculate manually, don't use datastore optimization
                 getDataStore().getLogger().fine("Calculating bounds manually");
 

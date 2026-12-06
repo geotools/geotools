@@ -130,8 +130,8 @@ public final class EfficientInverseColorMapComputation {
      */
     public int getIndexNearest(int red, int green, int blue) {
         return mapBuf[
-                        (red << 2 * bits - truncationBits & redQuantizationMask)
-                                + (green << 1 * bits - truncationBits & greenQuantizationMask)
+                        ((red << (2 * bits - truncationBits)) & redQuantizationMask)
+                                + ((green << (1 * bits - truncationBits)) & greenQuantizationMask)
                                 + (blue >> truncationBits & blueQuantizationMask)]
                 & 0xFF;
     }

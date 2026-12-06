@@ -4071,7 +4071,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
                 throw new RuntimeException("Failed to encode group by expressions", e);
             }
             FilterToSQL filterToSQL = getFilterToSQL(featureType);
-            boolean countQuery = isUniqueCount || groupByComplexExpressions && "count".equals(function);
+            boolean countQuery = isUniqueCount || (groupByComplexExpressions && "count".equals(function));
             if (countQuery) sql2.append("count(*)");
             else if (groupByComplexExpressions) {
                 sql2.append(function).append("(");
@@ -4777,7 +4777,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         // if we cannot, don't bother checking the query
         if (!dialect.isLimitOffsetSupported()) return false;
 
-        return limit != Integer.MAX_VALUE || offset != null && offset > 0;
+        return limit != Integer.MAX_VALUE || (offset != null && offset > 0);
     }
 
     /**

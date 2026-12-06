@@ -660,7 +660,7 @@ public class LabelCacheImpl implements LabelCache {
             Geometry geom = labelItem.getGeometry();
             if (geom instanceof Point || geom instanceof MultiPoint)
                 paintPointLabel(painter, tempTransform, displayArea, glyphs);
-            else if (geom instanceof LineString && !(geom instanceof LinearRing) || geom instanceof MultiLineString) {
+            else if ((geom instanceof LineString && !(geom instanceof LinearRing)) || geom instanceof MultiLineString) {
                 // letter conflict should be used if not disabled, and if there is any letter to
                 // paint (not laying out a symbol with conflict resolution, with an empty label)
                 if (!DISABLE_LETTER_LEVEL_CONFLICT
@@ -900,7 +900,7 @@ public class LabelCacheImpl implements LabelCache {
                         } else {
                             // for straight labels, check overrun only if
                             // required
-                            if (allowOverruns || startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength()) {
+                            if (allowOverruns || (startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength())) {
                                 painter.paintStraightLabel(tx);
                                 painted = true;
                             }
@@ -1106,7 +1106,7 @@ public class LabelCacheImpl implements LabelCache {
                         } else {
                             // for straight labels, check overrun only if
                             // required
-                            if (allowOverruns || startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength()) {
+                            if (allowOverruns || (startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength())) {
                                 painter.paintStraightLabel(tx);
                                 painted = true;
                             }
@@ -1499,7 +1499,7 @@ public class LabelCacheImpl implements LabelCache {
         Rectangle2D iconBounds = independentGraphicBounds(labelItem, point);
         boolean conflict = labelItem.isConflictResolutionEnabled()
                 && (glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround())
-                        || iconBounds != null && glyphs.labelsWithinDistance(iconBounds, labelItem.getSpaceAround()));
+                        || (iconBounds != null && glyphs.labelsWithinDistance(iconBounds, labelItem.getSpaceAround())));
         boolean inside = displayArea.contains(transformed) && (iconBounds == null || encloses(displayArea, iconBounds));
         if (!(inside || labelItem.isPartialsEnabled()) || conflict) {
             return false;
@@ -1727,8 +1727,8 @@ public class LabelCacheImpl implements LabelCache {
 
         Rectangle2D transformed = transformBounds(tempTransform, painter.getFullLabelBounds());
         if (!(displayArea.contains(transformed) || labelItem.isPartialsEnabled())
-                || labelItem.isConflictResolutionEnabled()
-                        && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround())
+                || (labelItem.isConflictResolutionEnabled()
+                        && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround()))
                 || goodnessOfFit(painter, tempTransform, pg)
                         < painter.getLabel().getGoodnessOfFit()) {
             // try the alternate rotation if possible
@@ -1738,8 +1738,8 @@ public class LabelCacheImpl implements LabelCache {
 
                 transformed = transformBounds(tempTransform, painter.getFullLabelBounds());
                 if (!(displayArea.contains(transformed) || labelItem.isPartialsEnabled())
-                        || labelItem.isConflictResolutionEnabled()
-                                && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround())
+                        || (labelItem.isConflictResolutionEnabled()
+                                && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround()))
                         || goodnessOfFit(painter, tempTransform, pg)
                                 < painter.getLabel().getGoodnessOfFit()) {
                     textStyle.flipRotation(pg.getGeometry());

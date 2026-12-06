@@ -1002,8 +1002,8 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
         if (resource == null) {
             result.add(new DefaultHarvestedSource(source, false, "Unrecognized source type"));
             return result;
-        } else if (source instanceof File file && !file.exists()
-                || HarvestedResource.FILE_COLLECTION == resource && singleFileList(source)) {
+        } else if ((source instanceof File file && !file.exists())
+                || (HarvestedResource.FILE_COLLECTION == resource && singleFileList(source))) {
             result.add(new DefaultHarvestedSource(source, false, "Specified file path does not exist"));
             return result;
         }

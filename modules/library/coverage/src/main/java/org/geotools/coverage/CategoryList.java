@@ -296,7 +296,7 @@ class CategoryList extends AbstractList<Category> implements Serializable {
         int high = array.length - 1;
         final boolean keyIsNaN = Double.isNaN(key);
         while (low <= high) {
-            final int mid = low + high >> 1;
+            final int mid = (low + high) >> 1;
             final double midVal = array[mid];
             if (midVal < key) { // Neither val is NaN, midVal is smaller
                 low = mid + 1;

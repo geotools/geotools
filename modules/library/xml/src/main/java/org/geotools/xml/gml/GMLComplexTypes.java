@@ -3866,8 +3866,8 @@ public class GMLComplexTypes {
         private int searchByName(ElementValue[] value, SimpleFeatureType ft, int i, int j) {
             for (int k = 0; k < ft.getAttributeCount() && j == -1; k++) {
                 // TODO use equals
-                if (ft.getDescriptor(k).getLocalName() == null
-                                && value[i].getElement().getName() == null
+                if ((ft.getDescriptor(k).getLocalName() == null
+                                && value[i].getElement().getName() == null)
                         || ft.getDescriptor(k)
                                 .getLocalName()
                                 .equals(value[i].getElement().getName())) j = k;

@@ -584,7 +584,7 @@ final class Resampler2D extends GridCoverage2D {
         final Map<String, Object> imageProperties = new HashMap<>();
         Warp warp = null;
         if (allSteps.isIdentity()
-                || allSteps instanceof AffineTransform transform1 && XAffineTransform.isIdentity(transform1, EPS)) {
+                || (allSteps instanceof AffineTransform transform1 && XAffineTransform.isIdentity(transform1, EPS))) {
             sourceImage = PlanarImage.wrapRenderedImage(sourceCoverage.getRenderedImage());
             w.setImage(sourceImage);
             if (targetBB.equals(sourceBB)) {
@@ -791,8 +791,8 @@ final class Resampler2D extends GridCoverage2D {
             return null;
         }
         while (!equivalent(coverage.getGridGeometry(), targetGG)
-                || !CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem())
-                        && !CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem2D())) {
+                || (!CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem())
+                        && !CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem2D()))) {
             if (!(coverage instanceof Resampler2D)) {
                 return null;
             }

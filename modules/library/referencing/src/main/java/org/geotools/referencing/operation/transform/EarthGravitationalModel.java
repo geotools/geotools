@@ -173,7 +173,7 @@ public final class EarthGravitationalModel extends VerticalTransform {
      * <p>Tip (used in some place in this class): {@code locatingArray(n+1)} == {@code locatingArray(n) + n + 1}.
      */
     private static int locatingArray(final int n) {
-        return (n + 1) * n >> 1;
+        return ((n + 1) * n) >> 1;
     }
 
     /**

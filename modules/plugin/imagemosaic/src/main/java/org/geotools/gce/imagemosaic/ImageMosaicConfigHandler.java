@@ -1003,7 +1003,7 @@ public class ImageMosaicConfigHandler {
                 // We did find some MosaicConfigurations
                 Set<String> keys = configurations.keySet();
                 boolean useName =
-                        indexerFile != null && indexerFile.getAbsolutePath().endsWith("xml")
+                        (indexerFile != null && indexerFile.getAbsolutePath().endsWith("xml"))
                                 || configurations.size() > 1;
                 if (haveConfigs || !supportsEmpty) {
                     for (String key : keys) {
@@ -1021,7 +1021,7 @@ public class ImageMosaicConfigHandler {
                 // one coverage does not have the default name
                 if (supportsEmpty
                         || useName
-                        || !keys.isEmpty() && !base.equals(keys.iterator().next())) {
+                        || (!keys.isEmpty() && !base.equals(keys.iterator().next()))) {
                     File mosaicFile = null;
                     File originFile = null;
                     if (indexerFile.getAbsolutePath().endsWith("xml")) {

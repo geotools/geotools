@@ -188,7 +188,8 @@ public final class Interpolator2D extends GridCoverage2D {
         boolean hasROI = roiProp != null;
         Object noDataProp = CoverageUtilities.getNoDataProperty(coverage);
         boolean hasNoData = noDataProp != null;
-        if (interpolations.length == 0 || interpolations[0] instanceof InterpolationNearest && !hasROI && !hasNoData) {
+        if (interpolations.length == 0
+                || (interpolations[0] instanceof InterpolationNearest && !hasROI && !hasNoData)) {
             return coverage;
         }
         return new Interpolator2D(coverage, interpolations, 0, be);

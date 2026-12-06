@@ -485,7 +485,7 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
 
             if (gtcs != null
                     && metadata != null
-                    && (metadata.hasModelTrasformation() || metadata.hasPixelScales() && metadata.hasTiePoints())) {
+                    && (metadata.hasModelTrasformation() || (metadata.hasPixelScales() && metadata.hasTiePoints()))) {
                 this.raster2Model = GeoTiffMetadata2CRSAdapter.getRasterToModel(metadata);
             } else {
                 // world file
@@ -1006,7 +1006,7 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
 
     private CoordinateReferenceSystem getCRS(Object source) {
         CoordinateReferenceSystem crs = null;
-        if (source instanceof File || source instanceof URL rL && rL.getProtocol() == "file") {
+        if (source instanceof File || (source instanceof URL rL && rL.getProtocol() == "file")) {
             // getting name for the prj file
             final String sourceAsString;
 

@@ -64,7 +64,7 @@ class ShapefileFeatureStore extends ContentFeatureStore {
         ShapefileFeatureReader reader = (ShapefileFeatureReader) delegate.getReaderInternal(Query.ALL);
         ShapefileFeatureWriter writer;
         ShapefileDataStore ds = getDataStore();
-        if (ds.indexManager.hasFidIndex(false) || ds.isFidIndexed() && ds.indexManager.hasFidIndex(true)) {
+        if (ds.indexManager.hasFidIndex(false) || (ds.isFidIndexed() && ds.indexManager.hasFidIndex(true))) {
             writer = new IndexedShapefileFeatureWriter(ds.indexManager, reader, ds.getCharset(), ds.getTimeZone());
         } else {
             writer = new ShapefileFeatureWriter(delegate.shpFiles, reader, ds.getCharset(), ds.getTimeZone());

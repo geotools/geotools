@@ -317,7 +317,7 @@ public abstract class CoordinateVariable<T> {
     protected void init() {
         if (!coordinateAxis.isNumeric()
                 || !(coordinateAxis instanceof CoordinateAxis1D)
-                || coordinateAxis.hasMissing() && !AxisType.Time.equals(coordinateAxis.getAxisType())) {
+                || (coordinateAxis.hasMissing() && !AxisType.Time.equals(coordinateAxis.getAxisType()))) {
             // Not sure time variable can have actual NoData values in the array.
             // Let's exclude it from GeneralHelper case.
             // We may revisit it if we find some data with FillValues in the array.

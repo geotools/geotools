@@ -414,10 +414,10 @@ public class XPath extends XPathUtil {
         // case, as insufficient information at this point to evaluate xlink:href expressions and
         // remove duplicates, assume building multivalued xlink:href ClientProperty.
         if (leafAttribute == null
-                || descriptor.getMaxOccurs() > 1
+                || (descriptor.getMaxOccurs() > 1
                         && leafAttribute.getUserData().containsKey(Attributes.class)
                         && ((Map<Object, Object>) leafAttribute.getUserData().get(Attributes.class))
-                                .containsKey(AbstractMappingFeatureIterator.XLINK_HREF_NAME)) {
+                                .containsKey(AbstractMappingFeatureIterator.XLINK_HREF_NAME))) {
             AppSchemaAttributeBuilder builder = new AppSchemaAttributeBuilder(featureFactory);
             if (crs != null) {
                 builder.setCRS(crs);
@@ -435,7 +435,7 @@ public class XPath extends XPathUtil {
                     leafAttribute = builder.add(id, convertedValue, attributeName, targetNodeType);
                 }
             } else if (descriptor.getType().getName().equals(XSSchema.ANYTYPE_TYPE.getName())
-                    && (value == null || value instanceof Collection collection && collection.isEmpty())) {
+                    && (value == null || (value instanceof Collection collection && collection.isEmpty()))) {
                 // casting anyType as a complex attribute so we can set xlink:href
                 leafAttribute = builder.addComplexAnyTypeAttribute(convertedValue, descriptor, id);
             } else {

@@ -228,7 +228,7 @@ public final class ColorUtilities {
             max >>= 1;
         } while (max != 0);
         assert 1 << count >= mapSize : mapSize;
-        assert 1 << count - 1 < mapSize : mapSize;
+        assert 1 << (count - 1) < mapSize : mapSize;
         return count;
     }
 

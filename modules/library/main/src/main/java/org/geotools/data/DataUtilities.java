@@ -1669,7 +1669,7 @@ public class DataUtilities {
         for (int i = 0; i < featureType.getAttributeCount() && same; i++) {
             AttributeDescriptor type = featureType.getDescriptor(i);
             same = type.getLocalName().equals(properties[i])
-                    && (override != null && type instanceof GeometryDescriptor gd
+                    && ((override != null && type instanceof GeometryDescriptor gd)
                             ? assertEquals(override, gd.getCoordinateReferenceSystem())
                             : true);
         }
@@ -1709,7 +1709,7 @@ public class DataUtilities {
     }
 
     private static boolean assertEquals(Object o1, Object o2) {
-        return o1 == null && o2 == null ? true : o1 != null ? o1.equals(o2) : false;
+        return (o1 == null && o2 == null) ? true : o1 != null ? o1.equals(o2) : false;
     }
 
     /**
@@ -1964,7 +1964,7 @@ public class DataUtilities {
 
         int fidSplit = line.indexOf('=');
         int barSplit = line.indexOf('|');
-        if (fidSplit == -1 || barSplit != -1 && barSplit < fidSplit) {
+        if (fidSplit == -1 || (barSplit != -1 && barSplit < fidSplit)) {
             fid = null; // we need to generate a feature id
         } else {
             fid = line.substring(0, fidSplit);

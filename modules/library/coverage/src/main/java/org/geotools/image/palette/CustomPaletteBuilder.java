@@ -696,7 +696,7 @@ public final class CustomPaletteBuilder {
             int g = (int) green / colorCount;
             int b = (int) blue / colorCount;
 
-            int c = 0xff << 24 | (0xff & r) << 16 | (0xff & g) << 8 | 0xff & b;
+            int c = 0xff << 24 | (0xff & r) << 16 | (0xff & g) << 8 | (0xff & b);
 
             return c;
         }

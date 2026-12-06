@@ -1747,9 +1747,9 @@ public class StreamingRenderer implements GTRenderer {
             // default geometry is used. So, we no longer add EVERY geometry
             // column to the query!!
 
-            if (attName.getLocalPart().equalsIgnoreCase("grid") && !attributeNames.contains(attName.getLocalPart())
-                    || attName.getLocalPart().equalsIgnoreCase("params")
-                            && !attributeNames.contains(attName.getLocalPart())) {
+            if ((attName.getLocalPart().equalsIgnoreCase("grid") && !attributeNames.contains(attName.getLocalPart()))
+                    || (attName.getLocalPart().equalsIgnoreCase("params")
+                            && !attributeNames.contains(attName.getLocalPart()))) {
                 atts.add(filterFactory.property(attName));
                 if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("added attribute " + attName);
             }
@@ -1963,9 +1963,9 @@ public class StreamingRenderer implements GTRenderer {
     private boolean isFeatureTypeStyleActive(FeatureType ftype, FeatureTypeStyle fts) {
         // TODO: find a complex feature equivalent for this check
         return fts.featureTypeNames().isEmpty()
-                || ftype.getName().getLocalPart() != null
+                || (ftype.getName().getLocalPart() != null
                         && (fts.featureTypeNames().isEmpty()
-                                || fts.featureTypeNames().stream().anyMatch(tn -> FeatureTypes.matches(ftype, tn)));
+                                || fts.featureTypeNames().stream().anyMatch(tn -> FeatureTypes.matches(ftype, tn))));
     }
 
     /** Splits the rules into normal and else rules. With checkScale set, rules out of scale are left out. */
@@ -2260,9 +2260,9 @@ public class StreamingRenderer implements GTRenderer {
             } else {
                 // do they have the same transformation?
                 boolean differentTransformation = transformation != curr.transformation
-                        || transformation != null
+                        || (transformation != null
                                 && curr.transformation != null
-                                && !curr.transformation.equals(transformation);
+                                && !curr.transformation.equals(transformation));
 
                 // is sorting incompatible, that is, different from the one
                 // we are working against? "null" means not caring about sorting,

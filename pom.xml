@@ -1808,7 +1808,6 @@
                 -Xep:NonCanonicalType:OFF \
                 -Xep:NonOverridingEquals:OFF \
                 -Xep:NotJavadoc:OFF \
-                -Xep:OperatorPrecedence:OFF \
                 -Xep:ProtectedMembersInFinalClass:OFF \
                 -Xep:ReferenceEquality:OFF \
                 -Xep:SelfAssertion:OFF \

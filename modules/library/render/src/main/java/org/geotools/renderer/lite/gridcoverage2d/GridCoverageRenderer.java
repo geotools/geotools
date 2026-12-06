@@ -780,8 +780,8 @@ public final class GridCoverageRenderer {
                     symbolizedCoverages.add(symbolized);
                 }
             }
-        } else if (!coverages.isEmpty()
-                        && !CRS.isEquivalent(coverages.get(0).getCoordinateReferenceSystem2D(), destinationCRS)
+        } else if ((!coverages.isEmpty()
+                        && !CRS.isEquivalent(coverages.get(0).getCoordinateReferenceSystem2D(), destinationCRS))
                 || oversample) {
             // do the affine step to allow warp/affine merging, in order to best preserve rotations
             // in the warp in case of oversampling

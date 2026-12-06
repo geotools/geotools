@@ -1655,10 +1655,10 @@ public class GranuleDescriptor {
         iw.affine(finalRaster2Model, interpolation, request.getBackgroundValues());
         RenderedImage renderedImage = iw.getRenderedImage();
         Object roi = renderedImage.getProperty("ROI");
-        if (useFootprint
+        if ((useFootprint
                         && roi instanceof ROIGeometry geometry
-                        && geometry.getAsGeometry().isEmpty()
-                || roi instanceof ROI && ((ROI) roi).getBounds().isEmpty()) {
+                        && geometry.getAsGeometry().isEmpty())
+                || (roi instanceof ROI && ((ROI) roi).getBounds().isEmpty())) {
             // ImageN not only transforms the ROI, but may also apply clipping to the image
             // boundary.  this results in an empty ROI in some edge cases
             return null;

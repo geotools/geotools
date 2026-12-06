@@ -536,7 +536,7 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
     private void initCoordinateReferenceSystem() throws FileNotFoundException, IOException {
 
         // check to see if there is a projection file
-        if (source instanceof File || source instanceof URL rL && rL.getProtocol() == "file") {
+        if (source instanceof File || (source instanceof URL rL && rL.getProtocol() == "file")) {
             // getting name for the prj file
             final String sourceAsString;
 

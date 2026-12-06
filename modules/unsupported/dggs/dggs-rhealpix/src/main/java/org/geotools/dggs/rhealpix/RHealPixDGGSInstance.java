@@ -290,7 +290,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
 
     private boolean testDisjoint(PreparedPolygon reference, Geometry test) {
         boolean disjoint = reference.disjoint(test);
-        if (!disjoint) return disjoint;
+        if (!disjoint) return false;
 
         // check the potential representation at the other end of the dateline
         Geometry otherSide = flipDatelineSide(test);
@@ -300,7 +300,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
 
     private boolean testContains(PreparedPolygon reference, Geometry test) {
         boolean contains = reference.contains(test);
-        if (contains) return contains;
+        if (contains) return true;
 
         // check the potential representation at the other end of the dateline
         Geometry otherSide = flipDatelineSide(test);

@@ -694,7 +694,7 @@ public class SLDTransformer extends TransformerBase {
             }
             final boolean extended = colorMap.getExtendedColors();
             if (extended) {
-                atts.addAttribute("", "extended", "extended", "", "" + extended);
+                atts.addAttribute("", "extended", "extended", "", "true");
             }
 
             start("ColorMap", atts);

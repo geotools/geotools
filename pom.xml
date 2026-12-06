@@ -1760,7 +1760,6 @@
                 <arg>--should-stop=ifError=FLOW</arg>
                 <arg>-Xplugin:ErrorProne -XepExcludedPaths:\Q${project.build.directory}\E/generated-sources/.*  \
                 -Xep:AlmostJavadoc:OFF \
-                -Xep:AlreadyChecked:OFF \
                 -Xep:AssertionFailureIgnored:OFF \
                 -Xep:AssertThrowsMultipleStatements:OFF \
                 -Xep:BadImport:OFF \

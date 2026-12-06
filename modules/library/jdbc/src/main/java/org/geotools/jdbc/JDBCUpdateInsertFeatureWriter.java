@@ -53,7 +53,7 @@ public class JDBCUpdateInsertFeatureWriter extends JDBCUpdateFeatureWriter {
             return inserter.hasNext();
         }
 
-        return hasNext;
+        return true;
     }
 
     @Override

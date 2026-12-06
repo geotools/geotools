@@ -847,8 +847,6 @@ class FilterToSqlHelper {
             return property + "::numeric";
         } else if (BigDecimal.class.equals(target)) {
             return property + "::decimal";
-        } else if (Double.class.equals(target)) {
-            return property + "::float8";
         } else if (Time.class.isAssignableFrom(target)) {
             return property + "::time";
         } else if (Timestamp.class.isAssignableFrom(target)) {

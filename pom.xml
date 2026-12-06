@@ -1786,7 +1786,6 @@
                 -Xep:HidingField:OFF \
                 -Xep:ImmutableEnumChecker:OFF \
                 -Xep:InconsistentCapitalization:OFF \
-                -Xep:InconsistentHashCode:OFF \
                 -Xep:InlineMeSuggester:OFF \
                 -Xep:IntLongMath:OFF \
                 -Xep:InvalidBlockTag:OFF \

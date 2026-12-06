@@ -1778,7 +1778,6 @@
                 -Xep:InconsistentCapitalization:OFF \
                 -Xep:InlineMeSuggester:OFF \
                 -Xep:InvalidBlockTag:OFF \
-                -Xep:InvalidInlineTag:OFF \
                 -Xep:InvalidLink:OFF \
                 -Xep:JavaLangClash:OFF \
                 -Xep:JavaUtilDate:OFF \

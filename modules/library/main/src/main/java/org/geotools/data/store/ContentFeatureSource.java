@@ -739,7 +739,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      * <ul>
      *   <li>{@link Collection_AverageFunction}
      *   <li>{@link Collection_BoundsFunction}
-     *   <li>(@link Collection_CountFunction}
+     *   <li>{@link org.geotools.filter.function.Collection_CountFunction}
      *   <li>{@link Collection_MaxFunction}
      *   <li>{@link Collection_MedianFunction}
      *   <li>{@link Collection_MinFunction}

@@ -54,7 +54,7 @@ public final class ColorUtilities {
      * @param g the green component
      * @param b the blue component
      * @param a the alpha component
-     * @throws IllegalArgumentException if {@coder}, {@code g}, {@code b} or {@code a} are outside of the range 0 to
+     * @throws IllegalArgumentException if {@code r}, {@code g}, {@code b} or {@code a} are outside of the range 0 to
      *     255, inclusive.
      */
     public static int getIntFromColor(int r, int g, int b, int a) {

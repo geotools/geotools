@@ -221,7 +221,7 @@ class WindBarb {
         shortBarbs = (knots - pennants * 50 - longBarbs * 10) / 5;
     }
 
-    /** Build a {@Shape} WindBarb */
+    /** Build a {@link Shape} WindBarb */
     Shape build() {
         if (knots < 0) {
             return buildAbsentModule();
@@ -277,7 +277,7 @@ class WindBarb {
         return createTransformedShape;
     }
 
-    /** Build a {@Shape} WindBarb */
+    /** Build a {@link Shape} WindBarb */
     Shape buildAbsentModule() {
 
         // Base barb

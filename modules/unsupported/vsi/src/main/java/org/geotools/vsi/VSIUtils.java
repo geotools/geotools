@@ -69,7 +69,7 @@ public final class VSIUtils {
     /**
      * Get a filename from a source location
      *
-     * @return {@String} of the filename with extension
+     * @return {@link String} of the filename with extension
      */
     public static String getFileName(String input) {
         if (isVSILocation(input)) {

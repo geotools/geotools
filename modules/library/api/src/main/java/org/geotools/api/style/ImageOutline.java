@@ -32,14 +32,14 @@ public interface ImageOutline {
     /**
      * Returns the symbolizer of the image outline.
      *
-     * @return One of {@see PolygonSymbolizer},{@see LineSymbolizer}.
+     * @return One of {@link PolygonSymbolizer},{@link LineSymbolizer}.
      */
     Symbolizer getSymbolizer();
 
     /**
      * Sets the symbolizer of the image outline.
      *
-     * @param symbolizer The new symbolizer, one of {@see PolygonSymbolizer},{@see LineSymbolizer}.
+     * @param symbolizer The new symbolizer, one of {@link PolygonSymbolizer},{@link LineSymbolizer}.
      */
     void setSymbolizer(Symbolizer symbolizer);
 

@@ -59,7 +59,7 @@ import org.locationtech.jts.index.quadtree.Quadtree;
  * <p>For a bigger number of {@link IndexFile#getRecordCount() shapefile records}, the strategy is to store the bounds
  * in a temporary file (named {@code GeoTools_shp_qix_bounds_<random number>.tmp} under {@code java.io.tmpdir}), which
  * is memory mapped and deleted at {@link BoundsReader#close()}. This leverages the Operating System's native paging,
- * and due to the reduced size of the bounds file compared to the actual {@code.shp} and avoiding the parsing performed
+ * and due to the reduced size of the bounds file compared to the actual {@code .shp} and avoiding the parsing performed
  * by {@link ShapefileReader#nextRecord()}, results in dramatically less random I/O and computing.
  *
  * <p>Note, however, that if there's not enough temporary space in the file system where the {@code java.io.tmpdir}

@@ -866,7 +866,7 @@ public final class GeoTools {
      * <p>
      *
      * <ul>
-     *   <li>The {@linplain System#getProperties system properties} available. Some property keys are enumerated in the
+     *   <li>The {@linkplain System#getProperties system properties} available. Some property keys are enumerated in the
      *       {@link GeoTools} class.
      *   <li>Any hints added by call to the {@link Hints#putSystemDefault} or {@link #init} method.
      * </ul>

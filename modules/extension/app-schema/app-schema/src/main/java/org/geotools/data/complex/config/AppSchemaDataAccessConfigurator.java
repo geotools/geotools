@@ -102,7 +102,7 @@ import org.geotools.xsd.SchemaIndex;
 import org.xml.sax.helpers.NamespaceSupport;
 
 /**
- * Utility class to create a set of {@linkPlain org.geotools.data.complex.FeatureTypeMapping} objects from a complex
+ * Utility class to create a set of {@linkplain org.geotools.data.complex.FeatureTypeMapping} objects from a complex
  * datastore's configuration object ( {@link org.geotools.data.complex.config.AppSchemaDataAccessDTO}).
  *
  * @author Gabriel Roldan (Axios Engineering)

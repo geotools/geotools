@@ -366,7 +366,7 @@ public class SLDParser {
     }
 
     /**
-     * Use of DTD is not recommended, and is {@code false} by default. May be set to true {@cpde true} if required for
+     * Use of DTD is not recommended, and is {@code false} by default. May be set to true {@code true} if required for
      * XML using DOCTYPE.
      *
      * @return {@code false} to prevent support of DTD, or {@code true} if required.
@@ -378,7 +378,7 @@ public class SLDParser {
     /**
      * Use of DTD is not recommended, and is {@code false} by default.
      *
-     * @param supportDTD {@code false} to prevent support of DTD, {@cpde true} if required for XML using DOCTYPE.
+     * @param supportDTD {@code false} to prevent support of DTD, {@code true} if required for XML using DOCTYPE.
      */
     public void setSupportDTD(boolean supportDTD) {
         this.supportDTD = supportDTD;
@@ -386,7 +386,7 @@ public class SLDParser {
 
     /**
      * Use of expand entity references is not recommended, and is {@code false} by default. May be set to true
-     * {@cpde true} DOCTYPE is used to define injected entities.
+     * {@code true} DOCTYPE is used to define injected entities.
      *
      * @return {@code false} to prevent support of expanding entity references, or {@code true} if required.
      */

@@ -466,7 +466,6 @@ public class WMTSCapabilities extends Capabilities {
         return layer;
     }
 
-    /** @param type */
     private void setType(WMTSServiceType type) {
         this.type = type;
     }

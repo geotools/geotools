@@ -652,7 +652,6 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
         return super.highestRes;
     }
 
-    /** @return */
     double[][] getOverviewsResolution() {
         return super.overViewResolutions;
     }

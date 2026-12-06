@@ -43,15 +43,12 @@ import org.junit.Test;
 public class WMSLayerTest {
     private WebMapServer server;
 
-    /** @throws java.lang.Exception */
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {}
 
-    /** @throws java.lang.Exception */
     @AfterClass
     public static void tearDownAfterClass() throws Exception {}
 
-    /** @throws java.lang.Exception */
     @Before
     public void setUp() throws Exception {
         HTTPClient client = new MockHttpClient() {
@@ -77,7 +74,6 @@ public class WMSLayerTest {
         server = new WebMapServer(new URL("http://geoserver.org/geoserver/wms"), client);
     }
 
-    /** @throws java.lang.Exception */
     @After
     public void tearDown() throws Exception {}
 

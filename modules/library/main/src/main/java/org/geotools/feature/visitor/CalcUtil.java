@@ -270,9 +270,6 @@ public class CalcUtil {
     /**
      * Utility method for {@link FeatureAttributeVisitor} implementations that are simply returnin the same type as the
      * inputs
-     *
-     * @param inputTypes
-     * @return
      */
     public static Optional<List<Class>> reflectInputTypes(int expectedInputCount, List<Class> inputTypes) {
         if (inputTypes == null || inputTypes.size() != expectedInputCount)

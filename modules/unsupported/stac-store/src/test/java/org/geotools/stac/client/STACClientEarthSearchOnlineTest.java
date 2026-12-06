@@ -137,11 +137,7 @@ public class STACClientEarthSearchOnlineTest extends AbstractSTACClientOnlineTes
         assertNotNull(visual.get("href"));
     }
 
-    /**
-     * Hits a very specific instant, only one item in it
-     *
-     * @throws IOException
-     */
+    /** Hits a very specific instant, only one item in it */
     @Test
     public void testSearchItemGet() throws IOException {
         SearchQuery search = new SearchQuery();

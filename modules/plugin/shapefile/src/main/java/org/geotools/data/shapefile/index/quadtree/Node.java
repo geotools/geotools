@@ -57,7 +57,6 @@ public class Node {
         return this.numShapesId;
     }
 
-    /** @param node */
     public void addSubNode(Node node) {
         if (node == null) {
             throw new NullPointerException("Cannot add null to subnodes");
@@ -76,7 +75,6 @@ public class Node {
         return this.subNodes.remove(node);
     }
 
-    /** */
     public void clearSubNodes() {
         this.subNodes.clear();
     }

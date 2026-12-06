@@ -91,14 +91,7 @@ class TileURLBuilder {
         addStringPart(templateURL.length(), 0);
     }
 
-    /**
-     * Create a Url with the given set of MatrixSet, TileCol and TileRow
-     *
-     * @param tileCol
-     * @param tileRow
-     * @param tileMatrix
-     * @return
-     */
+    /** Create a Url with the given set of MatrixSet, TileCol and TileRow */
     String createURL(String tileMatrix, int tileCol, int tileRow) {
         final StringBuilder builder = new StringBuilder(urlLength);
         String encodedtileMatrix = URLEncoder.encode(tileMatrix, StandardCharsets.UTF_8);

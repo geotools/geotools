@@ -57,8 +57,6 @@ public class DefaultHTTPClientFactoryTest {
     /**
      * Tests if 1) hint for logging produces expected client and 2) client calls expected API of delegate, to pass on
      * headers. Also covers {@link DelegateHTTPClient}.
-     *
-     * @throws Exception
      */
     @Test
     public void testLoggingUsage() throws Exception {

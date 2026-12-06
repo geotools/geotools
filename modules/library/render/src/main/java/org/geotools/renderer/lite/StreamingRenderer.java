@@ -2678,7 +2678,6 @@ public class StreamingRenderer implements GTRenderer {
                 || !Collections.disjoint(filterAndSymbolizerProperties, txGeometries);
     }
 
-    /** */
     void processFeature(RenderableFeature rf, LiteFeatureTypeStyle fts, ProjectionHandler projectionHandler) {
         try {
             // init the renderable feature for this fts
@@ -3402,7 +3401,6 @@ public class StreamingRenderer implements GTRenderer {
             return shape;
         }
 
-        /** @throws org.geotools.api.referencing.operation.NoninvertibleTransformException */
         private Decimator getDecimator(MathTransform mathTransform) {
             // returns a decimator that does nothing if the currently set generalization
             // distance is zero (no generalization desired) or if the datastore has

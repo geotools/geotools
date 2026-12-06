@@ -257,8 +257,6 @@ public class PostGISDialect extends BasicSQLDialect {
     /**
      * Enables/disables usage of ST_SimplifyPreserveTopology, instead of ST_Simplify when simplification has to be
      * applied.
-     *
-     * @param topologyPreserved
      */
     public void setTopologyPreserved(boolean topologyPreserved) {
         this.topologyPreserved = topologyPreserved;

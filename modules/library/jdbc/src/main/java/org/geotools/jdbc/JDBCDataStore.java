@@ -622,7 +622,6 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * Returns the sqlType of the given attribute, if present. Falls back to sqlType of class. Considering the specific
      * attribute first, enables binding multiple sqlTypes to a single class.
      *
-     * @param binding
      * @param d optional descriptor
      * @return sqlType or Types.OTHER if no such mapping exists.
      */
@@ -791,7 +790,6 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         }
     }
 
-    /** */
     @Override
     public Object getGmlObject(GmlObjectId id, Hints hints) throws IOException {
         // geometry?

@@ -219,8 +219,6 @@ class SearchQueryBuilder {
      * Sets up a filter encoding language that's supported on both ends. If both text and JSON are supported, choose
      * based on the type of request, GET vsPOST.
      *
-     * @param sq
-     * @param conformance
      * @return True if a supported language was set up, otherwise not
      */
     private boolean setupFilterLanguage(SearchQuery sq, List<String> conformance) {

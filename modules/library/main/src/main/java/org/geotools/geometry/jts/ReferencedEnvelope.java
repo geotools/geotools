@@ -466,7 +466,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
     /**
      * Check if provided bounds are contained by this ReferencedEnvelope.
      *
-     * @param bounds
      * @return {@code true} if bounds are contained by this ReferencedEnvelope
      */
     public boolean contains(final ReferencedEnvelope bounds) {
@@ -477,7 +476,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
     /**
      * Check if provided bbox is contained by this ReferencedEnvelope.
      *
-     * @param bbox
      * @return {@code true} if bbox is contained by this ReferencedEnvelope
      * @since 2.4
      */
@@ -1013,11 +1011,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * Construct 2D WGS84 referenced envelope using rectangle conventions using width and height.
      *
      * <p>Migration method, previously {@code new Envelope2D(crs,x,y,w,h)}.
-     *
-     * @param x
-     * @param y
-     * @param width
-     * @param height
      */
     public static ReferencedEnvelope rect(double x, double y, double width, double height) {
         return new ReferencedEnvelope(x, x + width, y, y + height, DefaultGeographicCRS.WGS84);
@@ -1028,10 +1021,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      *
      * <p>Migration method, previously {@code new Envelope2D(crs,x,y,w,h)}.
      *
-     * @param x
-     * @param y
-     * @param width
-     * @param height
      * @return ReferencedEnvelope WGS84
      */
     public static ReferencedEnvelope rect(

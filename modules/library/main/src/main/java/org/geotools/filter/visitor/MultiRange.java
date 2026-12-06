@@ -30,7 +30,6 @@ import org.geotools.util.Range;
  * Represents the domain of a variable as a set of ranges
  *
  * @author Andrea Aime - GeoSolutions
- * @param <T>
  */
 public class MultiRange<T extends Comparable<? super T>> {
 

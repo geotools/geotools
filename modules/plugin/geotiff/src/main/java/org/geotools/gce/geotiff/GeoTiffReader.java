@@ -1043,7 +1043,6 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
         return crs;
     }
 
-    /** @throws IOException */
     static MathTransform parseWorldFile(Object source) throws IOException {
         MathTransform raster2Model = null;
 
@@ -1083,7 +1082,6 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
         return raster2Model;
     }
 
-    /** @throws IOException */
     static MapInfoFileReader parseMapInfoFile(Object source) throws IOException {
         if (source instanceof File sourceFile) {
             File file2Parse = getSibling(sourceFile, ".tab");

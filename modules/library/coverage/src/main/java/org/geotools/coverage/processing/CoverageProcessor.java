@@ -107,7 +107,6 @@ public class CoverageProcessor {
             super();
         }
 
-        /** @param hints */
         public CacheableCoverageProcessor(RenderingHints hints) {
             super(hints);
         }

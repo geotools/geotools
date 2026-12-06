@@ -297,9 +297,6 @@ public class CssTranslator {
      * Translates a CSS stylesheet into an equivalent GeoTools {@link StyledLayerDescriptor} object, creating a new
      * NamedLayer for each group of same named feature types. Isolated nameless rules do not produce a separate
      * NamedLayer in this mode.
-     *
-     * @param stylesheet
-     * @return
      */
     public StyledLayerDescriptor translateMultilayer(Stylesheet stylesheet) {
         Style style = translate(stylesheet);
@@ -342,12 +339,7 @@ public class CssTranslator {
         return sldBuilder.build();
     }
 
-    /**
-     * Returns the first type name found, or {@link #NO_TYPENAME} if none found.
-     *
-     * @param fts
-     * @return
-     */
+    /** Returns the first type name found, or {@link #NO_TYPENAME} if none found. */
     private String getFeatureTypeName(FeatureTypeStyle fts) {
         Set<Name> names = fts.featureTypeNames();
         if (names.isEmpty()) return NO_TYPENAME;

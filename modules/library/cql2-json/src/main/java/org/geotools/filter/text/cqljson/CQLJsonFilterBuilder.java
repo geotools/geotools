@@ -212,12 +212,7 @@ final class CQLJsonFilterBuilder {
         return minLon > maxLon && validLongitude(minLon) && validLongitude(maxLon);
     }
 
-    /**
-     * Check if the given value is a valid longitude value
-     *
-     * @param x
-     * @return
-     */
+    /** Check if the given value is a valid longitude value */
     static boolean validLongitude(double x) {
         return x >= -180 && x <= 180;
     }
@@ -310,134 +305,61 @@ final class CQLJsonFilterBuilder {
         }
     }
 
-    /**
-     * Convert to LIKE FIlter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to LIKE FIlter */
     public Filter convertLike(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression characterExpression = toCharacterExpression(args.get(0));
         String stringLiteral = toCompareString(args.get(1));
         return filterFactory.like(characterExpression, stringLiteral, WC_MULTI, WC_SINGLE, ESCAPE);
     }
 
-    /**
-     * Convert to EQUALS Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to EQUALS Filter */
     public Filter convertEquals(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.equals(expression1, expression2);
     }
 
-    /**
-     * Convert to EQUALS Filter
-     *
-     * @param expression1
-     * @param expression2
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to EQUALS Filter */
     public Filter convertEquals(Expression expression1, Expression expression2) {
         return filterFactory.equals(expression1, expression2);
     }
 
-    /**
-     * Convert to NOT EQUALS Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to NOT EQUALS Filter */
     public Filter convertNotEquals(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.notEqual(expression1, expression2);
     }
 
-    /**
-     * Convert to Greater Than Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to Greater Than Filter */
     public Filter convertGreaterThan(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.greater(expression1, expression2);
     }
 
-    /**
-     * Convert to Less Than Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to Less Than Filter */
     public Filter convertLessThan(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.less(expression1, expression2);
     }
 
-    /**
-     * Convert to Greater Than or Equals To Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to Greater Than or Equals To Filter */
     public Filter convertGreaterThanOrEq(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.greaterOrEqual(expression1, expression2);
     }
 
-    /**
-     * Convert to Less Than or Equals To Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to Less Than or Equals To Filter */
     public Filter convertLessThanOrEq(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.lessOrEqual(expression1, expression2);
     }
 
-    /**
-     * Convert to BETWEEN Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to BETWEEN Filter */
     public Filter convertBetween(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
@@ -445,30 +367,13 @@ final class CQLJsonFilterBuilder {
         return filterFactory.between(expression1, expression2, expression3);
     }
 
-    /**
-     * Converto IS NULL Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Converto IS NULL Filter */
     public Filter convertIsNull(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         return filterFactory.isNull(expression1);
     }
 
-    /**
-     * Convert to OR Filter
-     *
-     * @param cqlJsonCompiler
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to OR Filter */
     public Filter convertOr(CQLJsonCompiler cqlJsonCompiler, ArrayNode args)
             throws CQLException, IOException, ParseException {
         List<Filter> filters = new ArrayList<>();
@@ -478,29 +383,12 @@ final class CQLJsonFilterBuilder {
         return filterFactory.or(filters);
     }
 
-    /**
-     * Convert to OR Filter
-     *
-     * @param filters
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to OR Filter */
     public Filter convertOr(List<Filter> filters) {
         return filterFactory.or(filters);
     }
 
-    /**
-     * Convert to AND Filter
-     *
-     * @param cqlJsonCompiler
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to AND Filter */
     public Filter convertAnd(CQLJsonCompiler cqlJsonCompiler, ArrayNode args)
             throws CQLException, IOException, ParseException {
         List<Filter> filters = new ArrayList<>();
@@ -510,29 +398,12 @@ final class CQLJsonFilterBuilder {
         return filterFactory.and(filters);
     }
 
-    /**
-     * Convert to AND Filter
-     *
-     * @param filter1
-     * @param filter2
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to AND Filter */
     public Filter convertAnd(Filter filter1, Filter filter2) {
         return filterFactory.and(filter1, filter2);
     }
 
-    /**
-     * Convert to IN Literal Array Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to IN Literal Array Filter */
     public Filter convertIn(ArrayNode args) throws CQLException, IOException, ParseException {
         List<Filter> filters = new ArrayList<>();
         Expression expression1 = getExpression(args.get(0));
@@ -544,209 +415,94 @@ final class CQLJsonFilterBuilder {
         return convertOr(filters);
     }
 
-    /**
-     * Convert to CONTAINS Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to CONTAINS Geometry Filter */
     public Filter convertContains(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.contains(expression1, expression2);
     }
 
-    /**
-     * Convert to CROSSES Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to CROSSES Geometry Filter */
     public Filter convertCrosses(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.crosses(expression1, expression2);
     }
 
-    /**
-     * Convert to DISJOINT Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to DISJOINT Geometry Filter */
     public Filter convertDisjoint(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.disjoint(expression1, expression2);
     }
 
-    /**
-     * Convert to EQUALS Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to EQUALS Geometry Filter */
     public Filter convertSEquals(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.equal(expression1, expression2);
     }
 
-    /**
-     * Convert to INTERSECTS Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to INTERSECTS Geometry Filter */
     public Filter convertIntersects(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.intersects(expression1, expression2);
     }
 
-    /**
-     * Convert to Overlaps Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to Overlaps Geometry Filter */
     public Filter convertOverlaps(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.overlaps(expression1, expression2);
     }
 
-    /**
-     * Convert to Touches Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to Touches Geometry Filter */
     public Filter convertTouches(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.touches(expression1, expression2);
     }
 
-    /**
-     * Convert to WITHIN Geometry Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to WITHIN Geometry Filter */
     public Filter convertWithin(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.within(expression1, expression2);
     }
 
-    /**
-     * Convert to NOT Filter
-     *
-     * @param cqlJsonCompiler
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to NOT Filter */
     public Filter convertNot(CQLJsonCompiler cqlJsonCompiler, ArrayNode args)
             throws CQLException, IOException, ParseException {
         Filter filter = cqlJsonCompiler.convertToFilter(args.get(0));
         return filterFactory.not(filter);
     }
 
-    /**
-     * Convert to AFTER Temporal Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to AFTER Temporal Filter */
     public Filter convertAfter(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.after(expression1, expression2);
     }
 
-    /**
-     * Convert to AFTER Temporal Filter
-     *
-     * @param expression1
-     * @param expression2
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to AFTER Temporal Filter */
     public Filter convertAfter(Expression expression1, Expression expression2) {
         return filterFactory.after(expression1, expression2);
     }
 
-    /**
-     * Convert to BEFORE Temporal Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to BEFORE Temporal Filter */
     public Filter convertBefore(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.before(expression1, expression2);
     }
 
-    /**
-     * Convert to BEFORE Temporal Filter
-     *
-     * @param expression1
-     * @param expression2
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to BEFORE Temporal Filter */
     public Filter convertBefore(Expression expression1, Expression expression2) {
         return filterFactory.before(expression1, expression2);
     }
 
-    /**
-     * Convert to DISJOINT Temporal Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to DISJOINT Temporal Filter */
     public Filter convertTDisjoint(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
@@ -755,186 +511,74 @@ final class CQLJsonFilterBuilder {
         return convertAnd(before, after);
     }
 
-    /**
-     * Convert to DURING Temporal Filter
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** Convert to DURING Temporal Filter */
     public Filter convertDuring(ArrayNode args) throws CQLException, IOException, ParseException {
         Expression expression1 = getExpression(args.get(0));
         Expression expression2 = getExpression(args.get(1));
         return filterFactory.during(expression1, expression2);
     }
 
-    /**
-     * FINISHED BY Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** FINISHED BY Temporal Filter Not Supported */
     public Filter convertFinishedBy(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Finished by not supported by GeoTools filters");
     }
 
-    /**
-     * FINISHING Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** FINISHING Temporal Filter Not Supported */
     public Filter convertFinishing(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Finishing not supported by GeoTools filters");
     }
 
-    /**
-     * INTERSECTS Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** INTERSECTS Temporal Filter Not Supported */
     public Filter convertTIntersects(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("TIntersects not supported by GeoTools filters");
     }
 
-    /**
-     * MEETS Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** MEETS Temporal Filter Not Supported */
     public Filter convertMeets(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Meets not supported by GeoTools filters");
     }
 
-    /**
-     * MET BY Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** MET BY Temporal Filter Not Supported */
     public Filter convertMetBy(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Met by not supported by GeoTools filters");
     }
 
-    /**
-     * OVERLAPPED BY Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** OVERLAPPED BY Temporal Filter Not Supported */
     public Filter convertOverlappedBy(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Overlapped by not supported by GeoTools filters");
     }
 
-    /**
-     * OVERLAPS Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** OVERLAPS Temporal Filter Not Supported */
     public Filter convertTOverlaps(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Time Overlaps not supported by GeoTools filters");
     }
 
-    /**
-     * STARTED BY Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** STARTED BY Temporal Filter Not Supported */
     public Filter convertStartedBy(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Started by not supported by GeoTools filters");
     }
 
-    /**
-     * STARTS Temporal Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** STARTS Temporal Filter Not Supported */
     public Filter convertStarts(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Starts not supported by GeoTools filters");
     }
 
-    /**
-     * CONTAINED BY Array Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** CONTAINED BY Array Filter Not Supported */
     public Filter convertAContainedBy(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Array Contained By not supported by GeoTools filters");
     }
 
-    /**
-     * CONTAINING Array Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** CONTAINING Array Filter Not Supported */
     public Filter convertAContaining(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Array Containing not supported by GeoTools filters");
     }
 
-    /**
-     * EQUALS Array Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** EQUALS Array Filter Not Supported */
     public Filter convertArrayEquals(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Array Equals not supported by GeoTools filters");
     }
 
-    /**
-     * OVERLAPS Array Filter Not Supported
-     *
-     * @param args
-     * @return
-     * @throws CQLException
-     * @throws IOException
-     * @throws ParseException
-     */
+    /** OVERLAPS Array Filter Not Supported */
     public Filter convertAOverlaps(ArrayNode args) throws CQLException, IOException, ParseException {
         throw new CQLException("Array Overlaps not supported by GeoTools filters");
     }

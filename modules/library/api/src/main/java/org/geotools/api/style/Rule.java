@@ -62,7 +62,6 @@ public interface Rule {
     /** @param isElse if this rule should accept any features not already rendered */
     void setElseFilter(boolean isElse);
 
-    /** */
     GraphicLegend getLegend();
 
     /**
@@ -122,7 +121,6 @@ public interface Rule {
      */
     double getMaxScaleDenominator();
 
-    /** @param legend */
     void setLegend(GraphicLegend legend);
 
     /**

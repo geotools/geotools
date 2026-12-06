@@ -237,7 +237,6 @@ public class GeneralBounds extends AbstractBounds implements Cloneable, Serializ
      * initially undefined.
      *
      * @param rect The rectangle to copy.
-     * @param crs
      * @since 30
      */
     public GeneralBounds(final Rectangle2D rect, final CoordinateReferenceSystem crs) {

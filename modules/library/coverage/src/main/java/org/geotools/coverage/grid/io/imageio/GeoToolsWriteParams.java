@@ -292,12 +292,10 @@ public abstract class GeoToolsWriteParams extends ImageWriteParam {
         adaptee.setSourceSubsampling(sourceXSubsampling, sourceYSubsampling, subsamplingXOffset, subsamplingYOffset);
     }
 
-    /** */
     public GeoToolsWriteParams(final ImageWriteParam adaptee) {
         this.adaptee = adaptee;
     }
 
-    /** @param locale */
     public GeoToolsWriteParams(final ImageWriteParam adaptee, Locale locale) {
 
         super(locale);

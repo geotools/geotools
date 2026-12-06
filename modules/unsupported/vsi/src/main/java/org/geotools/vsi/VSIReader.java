@@ -36,7 +36,6 @@ public final class VSIReader extends BaseGDALGridCoverage2DReader implements Gri
      * Creates a new instance of a {@link GridCoverageReader}.
      *
      * @param input Source object for which we want to build an {@link VSIReader}.
-     * @throws IOException
      */
     public VSIReader(Object input) throws IOException {
         this(input, null);
@@ -47,7 +46,6 @@ public final class VSIReader extends BaseGDALGridCoverage2DReader implements Gri
      *
      * @param input Source object for which we want to build an {@link VSIReader}.
      * @param hints Hints to be used by this reader throughout its life.
-     * @throws IOException
      */
     public VSIReader(Object input, Hints hints) throws IOException {
         super(VSIDataset.fromObject(input).getFile(), hints, WORLD_FILE_EXT, new VRTImageReaderSpi());

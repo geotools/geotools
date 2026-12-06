@@ -1230,7 +1230,6 @@ public final class CRS {
      *     <code>
      *     {@linkplain #findMathTransform(CoordinateReferenceSystem, CoordinateReferenceSystem, String)}
      * findMathTransform}(sourceCRS, targetCRS, transformCode)</code>
-     * @throws FactoryException
      */
     public static Map<String, AbstractCoordinateOperation> getTransforms(
             CoordinateReferenceSystem sourceCRS, CoordinateReferenceSystem targetCRS) throws FactoryException {

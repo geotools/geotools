@@ -43,7 +43,6 @@ class MongoQueryCapabilities extends QueryCapabilities {
     /**
      * Check if the property name corresponds to one of the FeatureType attributes.
      *
-     * @param propertyName
      * @return true if a correspondence is found, false if not or the attribute is a Geometry.
      */
     private boolean supportsPropertySorting(PropertyName propertyName) {

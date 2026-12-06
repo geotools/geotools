@@ -341,7 +341,6 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
      * This method creates the GridCoverage2D from the underlying file.
      *
      * @return a GridCoverage
-     * @throws java.io.IOException
      */
     private GridCoverage2D createCoverage(
             GeneralBounds requestedEnvelope, Rectangle requestedDim, OverviewPolicy overviewPolicy) throws IOException {

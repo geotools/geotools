@@ -56,11 +56,7 @@ public abstract class AbstractHTTPClientFactory implements HTTPClientFactory {
         }
     }
 
-    /**
-     * Return the HTTPClient classes that this factory will create.
-     *
-     * @return
-     */
+    /** Return the HTTPClient classes that this factory will create. */
     protected abstract List<Class<?>> clientClasses();
 
     /**
@@ -91,13 +87,7 @@ public abstract class AbstractHTTPClientFactory implements HTTPClientFactory {
         }
     }
 
-    /**
-     * Wraps client with a LoggingHTTPClient if the HTTP_LOGGING hint is set.
-     *
-     * @param client
-     * @param hints
-     * @return
-     */
+    /** Wraps client with a LoggingHTTPClient if the HTTP_LOGGING hint is set. */
     protected HTTPClient applyLogging(HTTPClient client, Hints hints) {
         LOGGER.fine("Applying logging to HTTP Client.");
         final String hint = (String) hints.get(Hints.HTTP_LOGGING);

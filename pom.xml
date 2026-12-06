@@ -1769,7 +1769,6 @@
                 -Xep:DefaultCharset:OFF \
                 -Xep:DoNotCallSuggester:OFF \
                 -Xep:DoubleCheckedLocking:OFF \
-                -Xep:EmptyBlockTag:OFF \
                 -Xep:EmptyCatch:OFF \
                 -Xep:EnumOrdinal:OFF \
                 -Xep:EqualsGetClass:OFF \

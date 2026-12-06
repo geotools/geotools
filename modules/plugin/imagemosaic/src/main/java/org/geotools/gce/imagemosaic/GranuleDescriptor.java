@@ -759,7 +759,6 @@ public class GranuleDescriptor {
                 hints);
     }
 
-    /** */
     public GranuleDescriptor(
             final SimpleFeature feature,
             final ImageReaderSpi suggestedSPI,
@@ -1966,7 +1965,6 @@ public class GranuleDescriptor {
         return this.format.getReader(granuleUrl, hints);
     }
 
-    /** @return */
     public MultiLevelROI getRoiProvider() {
         return this.roiProvider;
     }

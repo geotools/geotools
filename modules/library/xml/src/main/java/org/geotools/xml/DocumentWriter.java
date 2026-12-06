@@ -238,7 +238,6 @@ public class DocumentWriter {
         }
     }
 
-    /** @throws IOException */
     public static void writeSchema(Schema schema, Writer w, Map<String, Object> hints) throws IOException {
         WriterContentHandler wch = new WriterContentHandler(schema, w, hints); // should deal with xmlns declarations
         Element[] elems = schema.getElements();

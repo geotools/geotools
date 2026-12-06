@@ -274,11 +274,7 @@ public final class ScriptTest {
         runScript("scripts/Sinusoidal.txt");
     }
 
-    /**
-     * Run "Homolosine.txt"
-     *
-     * @throws Exception
-     */
+    /** Run "Homolosine.txt" */
     @Test
     public void testHomolosine() throws Exception {
         runScript("scripts/Homolosine.txt");

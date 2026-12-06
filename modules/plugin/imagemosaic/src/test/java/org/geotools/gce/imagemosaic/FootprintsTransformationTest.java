@@ -161,11 +161,7 @@ public class FootprintsTransformationTest {
         }
     }
 
-    /**
-     * Same as above, but using dimensions instead of a CQL filter
-     *
-     * @throws Exception
-     */
+    /** Same as above, but using dimensions instead of a CQL filter */
     @Test
     public void testTimeElevation() throws Exception {
         final URL timeElevURL = setupWaterTemp("watertemp-time-elev");

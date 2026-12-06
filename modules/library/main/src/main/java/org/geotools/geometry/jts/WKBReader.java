@@ -577,8 +577,6 @@ public class WKBReader {
     /**
      * Reads a coordinate value with the specified dimensionality. Makes the X and Y ordinates precise according to the
      * precision model in use.
-     *
-     * @throws ParseException
      */
     private void readCoordinate() throws IOException, ParseException {
         for (int i = 0; i < inputDimension; i++) {

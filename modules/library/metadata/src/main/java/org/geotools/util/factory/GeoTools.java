@@ -1027,10 +1027,6 @@ public final class GeoTools {
     /**
      * Looks up an object from the JNDI {@link InitialContext}. By default, it only allows lookups with no scheme, or
      * inside the <code>java</code> scheme. One can set up a custom name validation routine using
-     *
-     * @param name
-     * @return
-     * @throws NamingException
      */
     public static Object jndiLookup(String name) throws NamingException {
         if (!jndiValidator.test(name)) return null;

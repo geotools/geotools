@@ -400,11 +400,7 @@ public class StyleBuilderTest {
         assertNotNull(b.reset().build());
     }
 
-    /**
-     * Testing if the ExternalGraphic within LegendGraphic is kept after a call to RuleBuilder.reset(Rule)
-     *
-     * @throws Exception
-     */
+    /** Testing if the ExternalGraphic within LegendGraphic is kept after a call to RuleBuilder.reset(Rule) */
     @Test
     public void testRuleBuilderWithLegendGraphicClone() throws Exception {
         org.geotools.styling.StyleBuilder builder = new org.geotools.styling.StyleBuilder();

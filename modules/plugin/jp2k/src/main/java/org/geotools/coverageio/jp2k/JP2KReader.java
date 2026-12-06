@@ -693,7 +693,6 @@ public final class JP2KReader extends AbstractGridCoverage2DReader implements Gr
         return super.highestRes;
     }
 
-    /** @return */
     double[][] getOverviewsResolution() {
         return super.overViewResolutions;
     }

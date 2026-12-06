@@ -960,8 +960,6 @@ public class ProjectionHandler {
 
     /**
      * Returns the valid area as a JTS geometry, if it's a complex area (otherwise use {@link #getValidAreaBounds()})
-     *
-     * @return
      */
     public Geometry getValidArea() {
         return validArea;

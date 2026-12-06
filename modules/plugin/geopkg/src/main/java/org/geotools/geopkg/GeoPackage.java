@@ -250,8 +250,6 @@ public class GeoPackage implements Closeable {
     /**
      * Builds a GeoPackage from the given store (that has supposedly been created by the
      * {@link GeoPkgDataStoreFactory)}. Used to get access to lower level methods and internals of the GeoPackage.
-     *
-     * @param dataStore
      */
     public GeoPackage(JDBCDataStore dataStore) {
         if (!(dataStore.getSQLDialect() instanceof GeoPkgDialect)) {

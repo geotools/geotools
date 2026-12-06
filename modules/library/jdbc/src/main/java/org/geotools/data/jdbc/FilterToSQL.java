@@ -971,9 +971,6 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     /**
      * Standard SQL requires character string literals to be wrapped into single quotes. Otherwise, they will be treated
      * as identifiers.
-     *
-     * @param enumValue
-     * @return
      */
     private String wrapCharacterStringLiteralInSingleQuotes(String enumValue) {
         if (enumValue != null && !NUMBER_PATTERN.matcher(enumValue).matches()) {

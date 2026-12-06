@@ -23,17 +23,9 @@ import org.geotools.dggs.DGGSInstance;
 /** DGGS specific extensions to {@link SimpleFeatureSource}, adding ability to native zone access */
 public interface DGGSFeatureSource<I> extends SimpleFeatureSource {
 
-    /**
-     * Returns the DGGS instance used by this feature source
-     *
-     * @return
-     */
+    /** Returns the DGGS instance used by this feature source */
     DGGSInstance<I> getDGGS();
 
-    /**
-     * Returns the attribute used to store zone identifiers
-     *
-     * @return
-     */
+    /** Returns the attribute used to store zone identifiers */
     AttributeDescriptor getZoneIdAttribute();
 }

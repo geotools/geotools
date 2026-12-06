@@ -70,11 +70,7 @@ public abstract class JDBCIAUOnlineTest extends JDBCTestSupport {
         }
     }
 
-    /**
-     * Override this method if the database for some reason cannot recognize and reuse a SRID for the same CRS
-     *
-     * @return
-     */
+    /** Override this method if the database for some reason cannot recognize and reuse a SRID for the same CRS */
     protected boolean canReuseSRID() {
         return true;
     }

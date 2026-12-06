@@ -1319,10 +1319,6 @@ public abstract class SQLDialect {
      * the result to the desired type. Implementations overriding this method might use
      * {@link #getResultTypes(FeatureVisitor, SimpleFeatureType)} to compute the expected result type of the aggregation
      * expressions.
-     *
-     * @param visitor
-     * @param featureType
-     * @return
      */
     public Function<Object, Object> getAggregateConverter(FeatureVisitor visitor, SimpleFeatureType featureType) {
         return Function.identity();

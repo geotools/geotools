@@ -216,11 +216,7 @@ public abstract class DirectEpsgFactory extends DirectAuthorityFactory
     private static OperationOrder OPERATION_ORDER =
             OperationOrder.valueOf(System.getProperty(ORDER_KEY, OperationOrder.AccuracyFirst.name()));
 
-    /**
-     * Allows to programmatically switch between the possible orders orders for coordinate operation priority
-     *
-     * @param order
-     */
+    /** Allows to programmatically switch between the possible orders orders for coordinate operation priority */
     public static void setOperationOrder(OperationOrder order) {
         OPERATION_ORDER = order;
     }
@@ -2959,7 +2955,6 @@ public abstract class DirectEpsgFactory extends DirectAuthorityFactory
      *     first. The PostgreSQL's behavior is better for what we want (put operations with unknow accuracy last).
      *     Unfortunatly, I don't know yet how to instruct Access to put null values last using standard SQL ("IIF" is
      *     not standard, and Access doesn't seem to understand "CASE ... THEN" clauses).
-     * @return
      */
     @SuppressWarnings("unchecked")
     @Override

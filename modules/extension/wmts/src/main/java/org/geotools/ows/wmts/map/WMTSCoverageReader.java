@@ -281,8 +281,6 @@ public class WMTSCoverageReader extends AbstractGridCoverage2DReader {
      *
      * @param envelope The referenced envelope.
      * @return The referenced envelope with EAST_NORTH axis order.
-     * @throws FactoryException
-     * @throws TransformException
      */
     private ReferencedEnvelope toEastNorthAxisOrder(ReferencedEnvelope envelope) throws FactoryException {
         CoordinateReferenceSystem crs = envelope.getCoordinateReferenceSystem();

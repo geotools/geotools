@@ -112,12 +112,7 @@ public class GeoJSONWriter implements AutoCloseable {
     private boolean singleFeature = false;
     private FastDateFormat dateFormatter = DEFAULT_DATE_FORMATTER;
 
-    /**
-     * Prepares a writer over the target output stream.
-     *
-     * @param outputStream
-     * @throws IOException
-     */
+    /** Prepares a writer over the target output stream. */
     public GeoJSONWriter(OutputStream outputStream) throws IOException {
         // force the output CRS to be long, lat as required by spec
         CRSAuthorityFactory cFactory = CRS.getAuthorityFactory(true);
@@ -138,7 +133,6 @@ public class GeoJSONWriter implements AutoCloseable {
         generator = factory.createGenerator(ObjectWriteContext.empty(), out);
     }
 
-    /** @throws IOException */
     private void initialise() throws IOException {
         if (!singleFeature) {
             generator.writeStartObject();
@@ -176,12 +170,7 @@ public class GeoJSONWriter implements AutoCloseable {
         generator.writeEndArray();
     }
 
-    /**
-     * Writes a single feature onto the output.
-     *
-     * @param currentFeature
-     * @throws IOException
-     */
+    /** Writes a single feature onto the output. */
     public void write(SimpleFeature currentFeature) throws IOException {
         if (!initalised) {
             initialise();
@@ -190,11 +179,6 @@ public class GeoJSONWriter implements AutoCloseable {
         writeFeature(currentFeature, generator);
     }
 
-    /**
-     * @param currentFeature
-     * @throws IOException
-     * @throws JacksonException
-     */
     private void writeFeature(SimpleFeature currentFeature, JsonGenerator g) throws IOException, JacksonException {
         Geometry defaultGeometry = (Geometry) currentFeature.getDefaultGeometry();
         if (isEncodeFeatureBounds() && notWritenBbox) {
@@ -418,11 +402,7 @@ public class GeoJSONWriter implements AutoCloseable {
         return encodeFeatureCollectionCRS;
     }
 
-    /**
-     * Returns the max number of decimals used for encoding
-     *
-     * @return
-     */
+    /** Returns the max number of decimals used for encoding */
     public int getMaxDecimals() {
         return maxDecimals;
     }
@@ -465,8 +445,6 @@ public class GeoJSONWriter implements AutoCloseable {
     /**
      * Turns on and off the single feature mode. In single feature mode the feature collection wrapper elements won't be
      * emitted. Defaults to false.
-     *
-     * @param singleFeature
      */
     public void setSingleFeature(boolean singleFeature) {
         this.singleFeature = singleFeature;

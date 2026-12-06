@@ -116,11 +116,7 @@ public class KartverketStedsnavnDataStoreOnlineTest extends AbstractWfsDataStore
         Assert.assertNotNull(crs);
     }
 
-    /**
-     * Check that we can call getSchema without SCHEMA_CACHE_LOCATION being set.
-     *
-     * @throws Exception
-     */
+    /** Check that we can call getSchema without SCHEMA_CACHE_LOCATION being set. */
     @Test
     public void testComplexSchemaWithoutCache() throws Exception {
         if (!isOnline()) {

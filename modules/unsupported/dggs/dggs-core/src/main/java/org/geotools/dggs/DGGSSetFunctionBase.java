@@ -64,11 +64,7 @@ public abstract class DGGSSetFunctionBase extends FunctionImpl implements DGGSSe
         }
     }
 
-    /**
-     * Reset the id cache in case the parameters are changing
-     *
-     * @param params
-     */
+    /** Reset the id cache in case the parameters are changing */
     @Override
     public void setParameters(List<Expression> params) {
         super.setParameters(params);
@@ -88,11 +84,7 @@ public abstract class DGGSSetFunctionBase extends FunctionImpl implements DGGSSe
         super.setParameters(parameters);
     }
 
-    /**
-     * Default implementation, assuming that the first parameter is a variable zoneId, and the others are
-     *
-     * @return
-     */
+    /** Default implementation, assuming that the first parameter is a variable zoneId, and the others are */
     @Override
     public boolean isStable() {
         return getParameters().stream().skip(1).allMatch(p -> p instanceof Literal);

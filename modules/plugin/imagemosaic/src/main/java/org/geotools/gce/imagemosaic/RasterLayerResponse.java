@@ -163,7 +163,6 @@ public class RasterLayerResponse {
 
     private static final class SimplifiedGridSampleDimension extends GridSampleDimension implements SampleDimension {
 
-        /** */
         private static final long serialVersionUID = 2227219522016820587L;
 
         private double nodata;
@@ -584,8 +583,6 @@ public class RasterLayerResponse {
     /**
      * This method creates the GridCoverage2D from the underlying file given a specified envelope, and a requested
      * dimension.
-     *
-     * @throws java.io.IOException
      */
     private void processRequest() throws IOException {
 

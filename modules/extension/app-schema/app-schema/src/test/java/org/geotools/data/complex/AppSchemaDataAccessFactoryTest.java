@@ -123,7 +123,6 @@ public class AppSchemaDataAccessFactoryTest extends AppSchemaTestSupport {
         }
     }
 
-    /** @throws IOException */
     @Test
     public void testCreateDataStore() throws IOException {
         DataAccess<FeatureType, Feature> ds = factory.createDataStore(params);
@@ -134,7 +133,6 @@ public class AppSchemaDataAccessFactoryTest extends AppSchemaTestSupport {
         ds.dispose();
     }
 
-    /** @throws IOException */
     @Test
     public void testFactoryLookup() throws IOException {
         DataAccess<FeatureType, Feature> ds = DataAccessFinder.getDataStore(params);
@@ -244,8 +242,6 @@ public class AppSchemaDataAccessFactoryTest extends AppSchemaTestSupport {
     /**
      * Test that a mapping file with include can be loaded twice without throwing a duplicate mapping error (meaning
      * that the registry must dispose of it properly)
-     *
-     * @throws IOException
      */
     @Test
     public void testCreateFeatureChainedTwice() throws IOException {

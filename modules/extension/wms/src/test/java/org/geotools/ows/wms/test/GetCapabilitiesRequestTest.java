@@ -62,7 +62,6 @@ public class GetCapabilitiesRequestTest {
     }
 
     protected static class Request extends AbstractGetCapabilitiesRequest {
-        /** @param serverURL */
         public Request(URL serverURL) {
             super(serverURL);
 

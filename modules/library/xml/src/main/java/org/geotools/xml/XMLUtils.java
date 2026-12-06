@@ -229,8 +229,6 @@ public class XMLUtils {
      * Creates a new instance of a SAXParser using GeoTools configuration.
      *
      * @return SAXParser setup with library configuration
-     * @throws ParserConfigurationException
-     * @throws SAXException
      */
     public static SAXParser newSAXParser() throws ParserConfigurationException, SAXException {
         return toSAXParserFactory(null, null).newSAXParser();
@@ -241,8 +239,6 @@ public class XMLUtils {
      *
      * @return SAXParser
      * @param factory SAXParserFactory factory, or {@code null}
-     * @throws ParserConfigurationException
-     * @throws SAXException
      */
     public static SAXParser newSAXParser(SAXParserFactory factory) throws ParserConfigurationException, SAXException {
         return toSAXParserFactory(factory, null).newSAXParser();
@@ -254,8 +250,6 @@ public class XMLUtils {
      * @return SAXParser
      * @param factory SAXParserFactory factory, or {@code null}
      * @param hints Factory configuration
-     * @throws ParserConfigurationException
-     * @throws SAXException
      */
     public static SAXParser newSAXParser(SAXParserFactory factory, Hints hints)
             throws ParserConfigurationException, SAXException {
@@ -396,11 +390,7 @@ public class XMLUtils {
         return newTransformerFactory(hints).newTransformer(); // NOPMD
     }
 
-    /**
-     * Creates a new Transformer as an alternative to direct use of {@link TransformerFactory#newTransformer()}.
-     *
-     * @param factory
-     */
+    /** Creates a new Transformer as an alternative to direct use of {@link TransformerFactory#newTransformer()}. */
     public static Transformer newTransformer(TransformerFactory factory) throws TransformerConfigurationException {
         if (factory == null) {
             throw new NullPointerException("TransformerFactory required");
@@ -516,7 +506,6 @@ public class XMLUtils {
      * Alternative to direct use of {@code Source}, allowing GeoTools library configuration to be applied when traversal
      * is required.
      *
-     * @param source
      * @return Source with any XML streaming subject to GeoTools configuration including
      *     {@link GeoTools#getEntityResolver(Hints)}.
      */
@@ -1565,8 +1554,6 @@ public class XMLUtils {
          * @param systemID The system identifier of the external entity being referenced.
          * @param baseURI Absolute base URI associated with systemId.
          * @param namespace The namespace of the entity to resolve.
-         * @return
-         * @throws XMLStreamException
          */
         @Override
         public Object resolveEntity(String publicID, String systemID, String baseURI, String namespace)
@@ -1736,7 +1723,6 @@ public class XMLUtils {
          * @param systemId The system identifier of the external entity being referenced.
          * @param baseURI Absolute base URI associated with systemId.
          * @return Returns {@code null} to for default handling, or throws an exception if access not granted
-         * @throws XMLStreamException
          */
         @Override
         public LSInput resolveResource(

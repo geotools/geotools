@@ -338,8 +338,6 @@ class RasterLayerResponse {
     /**
      * This method creates the GridCoverage2D from the underlying file given a specified envelope, and a requested
      * dimension.
-     *
-     * @throws java.io.IOException
      */
     private synchronized void processRequest() throws IOException {
 

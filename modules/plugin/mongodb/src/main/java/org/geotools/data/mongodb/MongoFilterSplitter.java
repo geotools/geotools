@@ -95,8 +95,6 @@ public class MongoFilterSplitter extends PostPreProcessFilterSplittingVisitor {
     /**
      * Checking for presence of spatial index, because DWithin with point will be delegated to $near operator, which
      * requires geospatial index. Otherwise, will delegate to memory.
-     *
-     * @param filter
      */
     private void processPoint(BinarySpatialOperator filter) {
         if (mongoCollectionMeta != null

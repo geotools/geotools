@@ -50,7 +50,7 @@ import org.locationtech.jts.geom.Point;
 public class DirectLayerLabelsTest {
 
     private long timout = 3000;
-    /** @throws java.lang.Exception */
+
     @Before
     public void setUp() throws Exception {
         // System.setProperty(TestData.INTERACTIVE_TEST_KEY, "true");

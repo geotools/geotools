@@ -687,8 +687,6 @@ public abstract class AbstractGetFeatureParserTest {
     /**
      * Tests parsing of a typical WFS 2.0.0/GML 3.2 GetFeature response containing a "wfs:boundedyBy" element nested
      * into "wfs:FeatureCollection".
-     *
-     * @throws Exception
      */
     @Test
     public void testParseWfs200Gml32() throws Exception {

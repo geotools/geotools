@@ -101,11 +101,7 @@ public class XPathTest extends AppSchemaTestSupport {
         assertFalse(Types.canHaveTextContent(restrictedType));
     }
 
-    /**
-     * Test that complex elements that can hold text content are correctly detected.
-     *
-     * @throws Exception
-     */
+    /** Test that complex elements that can hold text content are correctly detected. */
     @Test
     public void testXPathSetXlink() throws Exception {
         TypeBuilder typeBuilder = new TypeBuilder(CommonFactoryFinder.getFeatureTypeFactory(null));

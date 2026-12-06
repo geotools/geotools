@@ -181,10 +181,6 @@ public class WMTSTileService extends TileService {
     /**
      * Creates a WMTSTileService based on the templateURL for loading images. Using extent given by layer and
      * tileMatrixSet.
-     *
-     * @param templateURL
-     * @param layer
-     * @param tileMatrixSet
      */
     public WMTSTileService(String templateURL, WMTSLayer layer, TileMatrixSet tileMatrixSet) {
         this(templateURL, layer, tileMatrixSet, HTTPClientFinder.createClient());
@@ -695,7 +691,6 @@ public class WMTSTileService extends TileService {
         return request.getFinalURL();
     }
 
-    /** */
     public TileMatrix getTileMatrix(int zoomLevel) {
         if (matrixSet == null) {
             throw new RuntimeException("TileMatrix is not set in WMTSService");
@@ -732,11 +727,7 @@ public class WMTSTileService extends TileService {
         return new WMTSZoomLevel(zoom, this);
     }
 
-    /**
-     * A place to put any Header that should be sent in http calls.
-     *
-     * @return
-     */
+    /** A place to put any Header that should be sent in http calls. */
     public Map<String, Object> getExtrainfo() {
         return extrainfo;
     }

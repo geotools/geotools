@@ -108,9 +108,6 @@ class ReprojectingSubmosaicProducer extends BaseSubmosaicProducer {
      * and setting the conditions for a connection pool deadlock). This is really a workaround for FeatureSource and
      * GranuleCatalog not exposing a way to use Transactions on read-only operations (a shared transaction would make
      * the code use the same connection in the two operations).
-     *
-     * @param query
-     * @throws IOException
      */
     @Override
     public void init(Query query) throws Exception {

@@ -132,7 +132,6 @@ public class Polyconic {
          * Constructor.
          *
          * @param parameters the parameters that define this projection
-         * @throws ParameterNotFoundException
          */
         protected Ellipsoidal(ParameterValueGroup parameters) throws ParameterNotFoundException {
             super(parameters);

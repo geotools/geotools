@@ -30,11 +30,7 @@ public class GranuleTracker {
         count.incrementAndGet();
     }
 
-    /**
-     * Get the number of unique granules
-     *
-     * @return
-     */
+    /** Get the number of unique granules */
     public int getCount() {
         return count.get();
     }

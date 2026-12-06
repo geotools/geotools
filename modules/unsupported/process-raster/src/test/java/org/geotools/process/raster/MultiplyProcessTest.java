@@ -26,7 +26,6 @@ public class MultiplyProcessTest {
         covFactory = CoverageFactoryFinder.getGridCoverageFactory(GeoTools.getDefaultHints());
     }
 
-    /** @throws Exception */
     @Test
     public void testMultiply() throws Exception {
 

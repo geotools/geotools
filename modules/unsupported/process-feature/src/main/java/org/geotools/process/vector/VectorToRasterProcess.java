@@ -142,7 +142,6 @@ public class VectorToRasterProcess implements VectorProcess {
      * @param covName a name for the output raster
      * @param monitor an optional {@code ProgressListener} (may be {@code null}
      * @return a new grid coverage
-     * @throws org.geotools.process.raster.VectorToRasterException
      */
     public static GridCoverage2D process(
             SimpleFeatureCollection features,
@@ -206,7 +205,6 @@ public class VectorToRasterProcess implements VectorProcess {
      * This method is called by {@linkplain #execute} to rasterize an individual feature.
      *
      * @param feature the feature to be rasterized
-     * @throws java.lang.Exception
      */
     protected void processFeature(SimpleFeature feature, Object attribute) throws Exception {
 
@@ -410,11 +408,7 @@ public class VectorToRasterProcess implements VectorProcess {
         gridGeom = new GridGeometry2D(new GridEnvelope2D(0, 0, gridDim.width, gridDim.height), extent);
     }
 
-    /**
-     * Sets the output coverage bounds and checks whether features need to be transformed into the output CRS.
-     *
-     * @throws org.geotools.process.raster.VectorToRasterException
-     */
+    /** Sets the output coverage bounds and checks whether features need to be transformed into the output CRS. */
     private void setBounds(SimpleFeatureCollection features, Bounds bounds) throws TransformException {
 
         ReferencedEnvelope featureBounds = features.getBounds();

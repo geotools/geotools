@@ -230,7 +230,6 @@ class WindBarb {
         }
     }
 
-    /** @return */
     private Shape buildStandardBarb() {
         int positionOnPath = -windBarbDefinition.vectorLength;
 

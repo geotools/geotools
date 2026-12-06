@@ -643,9 +643,7 @@ public class Utils {
      *       bound to use an existing store
      * </ul>
      *
-     * @param location
      * @return A list of coverage names, or an empty list if the conditions above to not apply
-     * @throws IOException
      */
     private static List<String> getNamesFromIndexer(String location) {
         try {
@@ -1314,7 +1312,6 @@ public class Utils {
         return message;
     }
 
-    /** */
     public static String checkDirectory(String testingDirectory, boolean writable) throws IllegalArgumentException {
 
         File inDir = new File(testingDirectory);
@@ -1403,7 +1400,6 @@ public class Utils {
 
     public static final RATGeometries DEFAULT_RAT_GEOMETRIES = RATGeometries.OFF;
 
-    /** */
     public static Map<String, Serializable> createDataStoreParamsFromPropertiesFile(final URL datastoreProperties)
             throws IOException {
         // read the properties file

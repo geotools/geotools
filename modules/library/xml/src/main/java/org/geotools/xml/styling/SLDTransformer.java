@@ -261,7 +261,6 @@ public class SLDTransformer extends TransformerBase {
             return false;
         }
 
-        /** @param exportDefaultValues */
         public void setExportDefaultValues(boolean exportDefaultValues) {
             this.exportDefaultValues = exportDefaultValues;
         }

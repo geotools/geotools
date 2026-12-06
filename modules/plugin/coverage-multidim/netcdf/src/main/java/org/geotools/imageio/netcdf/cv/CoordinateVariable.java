@@ -45,7 +45,6 @@ import ucar.nc2.dataset.CoordinateAxis2D;
 /**
  * @author Simone Giannecchini GeoSolutions SAS
  * @author Niels Charlier
- * @param <T>
  */
 public abstract class CoordinateVariable<T> {
 
@@ -297,7 +296,6 @@ public abstract class CoordinateVariable<T> {
 
     private AxisHelper<T> axisHelper;
 
-    /** */
     public CoordinateVariable(Class<T> binding, CoordinateAxis coordinateAxis) {
         Utilities.ensureNonNull("coordinateAxis", coordinateAxis);
         Utilities.ensureNonNull("binding", binding);

@@ -127,8 +127,6 @@ public class GeoPkgDialect extends PreparedStatementSQLDialect {
      * Whether to return only tables listed as features in gpkg_contents, or give access to all other tables (careful,
      * enabling this and then writing might cause the GeoPackage not to conform to spec any longer, use at your
      * discretion)
-     *
-     * @param contentsOnly
      */
     public void setContentsOnly(boolean contentsOnly) {
         this.contentsOnly = contentsOnly;
@@ -209,7 +207,6 @@ public class GeoPkgDialect extends PreparedStatementSQLDialect {
         }
     }
 
-    /** */
     private Geometry geometry(Class geometryType, byte[] bytes, GeometryFactory factory, Hints hints)
             throws IOException {
         GeoPkgGeomReader geoPkgGeomReader = new GeoPkgGeomReader(bytes);

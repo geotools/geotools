@@ -28,7 +28,6 @@ import org.xml.sax.helpers.AttributesImpl;
  *
  * @author Justin Deoliveira, OpenGeo
  * @author Andrea Aime - GeoSolutions
- * @param <T>
  */
 public abstract class GeometryEncoder<T extends Geometry> extends ObjectEncoder<T> {
 

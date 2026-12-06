@@ -544,10 +544,6 @@ public abstract class AbstractFilterToMongo implements FilterVisitor, Expression
     /**
      * DWITHIN filter is delegated to Mongo's $near operator for point geometry, otherwise it is delegated to
      * $geoIntersects. To properly compute the buffer the azimuthal equidistant projection is being used.
-     *
-     * @param filter
-     * @param extraData
-     * @return
      */
     @Override
     public Object visit(DWithin filter, Object extraData) {

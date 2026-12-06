@@ -1815,7 +1815,6 @@
                 -Xep:ProtectedMembersInFinalClass:OFF \
                 -Xep:ReferenceEquality:OFF \
                 -Xep:SelfAssertion:OFF \
-                -Xep:ShortCircuitBoolean:OFF \
                 -Xep:StaticAssignmentInConstructor:OFF \
                 -Xep:StringCaseLocaleUsage:OFF \
                 -Xep:StringSplitter:OFF \

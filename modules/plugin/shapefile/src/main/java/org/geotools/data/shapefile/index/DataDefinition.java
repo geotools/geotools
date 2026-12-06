@@ -144,7 +144,7 @@ public class DataDefinition {
             int ret = this.len;
 
             if (this.clazz.equals(String.class)) {
-                ret = (int) charset.newEncoder().maxBytesPerChar() * this.len;
+                ret = ((int) charset.newEncoder().maxBytesPerChar()) * this.len;
             }
 
             return ret;

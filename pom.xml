@@ -1780,7 +1780,6 @@
                 -Xep:FallThrough:OFF \
                 -Xep:Finalize:OFF \
                 -Xep:Finally:OFF \
-                -Xep:FloatCast:OFF \
                 -Xep:FloatingPointLiteralPrecision:OFF \
                 -Xep:FutureReturnValueIgnored:OFF \
                 -Xep:HidingField:OFF \

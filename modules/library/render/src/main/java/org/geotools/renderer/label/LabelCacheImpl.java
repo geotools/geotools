@@ -1164,7 +1164,7 @@ public class LabelCacheImpl implements LabelCache {
         if (labelDistance > 0 && labelDistance < lineStringLength / 2) {
             // one label in the middle, plus all the labels we can fit before/after on the two half
             // lines
-            final int positionCount = (int) (lineStringLength / 2 / labelDistance) * 2 + 1;
+            final int positionCount = ((int) (lineStringLength / 2 / labelDistance)) * 2 + 1;
             labelPositions = new double[positionCount];
             labelPositions[0] = lineStringLength / 2;
             double offset = labelDistance;

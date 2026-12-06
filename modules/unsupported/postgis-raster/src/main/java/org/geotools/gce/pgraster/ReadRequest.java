@@ -17,8 +17,8 @@
 package org.geotools.gce.pgraster;
 
 import java.awt.Color;
-import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.geom.Point2D;
 import java.util.List;
 import org.eclipse.imagen.Interpolation;
 import org.geotools.api.parameter.GeneralParameterValue;
@@ -45,7 +45,7 @@ class ReadRequest {
     Rectangle region;
 
     /** Resolution (unit/pixel) of the request */
-    Point.Double resolution;
+    Point2D.Double resolution;
 
     /** List of timestamps requested */
     List<?> times;

@@ -33,7 +33,7 @@ import org.geotools.util.logging.Logging;
 public class RHealPixDGGSFactory implements DGGSFactory {
 
     static final Logger LOGGER = Logging.getLogger(RHealPixDGGSFactory.class);
-    private static final JEPWebRuntime.Initializer INITIALIZER = interpreter -> {
+    private static final JEPRuntime.Initializer INITIALIZER = interpreter -> {
         interpreter.exec("from rhealpixdggs import dggs, ellipsoids");
         interpreter.exec("from rhealpixdggs.ellipsoids import Ellipsoid");
         interpreter.exec("from rhealpixdggs.dggs import RHEALPixDGGS, Cell");

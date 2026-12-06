@@ -4147,7 +4147,7 @@ public class ImageWorker {
                 float sHeight = paramBlock.getFloatParameter(3);
 
                 Rectangle2D.Float sourceBounds = new Rectangle2D.Float(sx, sy, sWidth, sHeight);
-                Rectangle2D.Float bounds = new Rectangle.Float(x, y, width, height);
+                Rectangle2D.Float bounds = new Rectangle2D.Float(x, y, width, height);
                 Rectangle2D intersection = bounds.createIntersection(sourceBounds);
 
                 x = (float) intersection.getMinX();

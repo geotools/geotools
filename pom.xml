@@ -1804,7 +1804,6 @@
                 -Xep:NarrowCalculation:OFF \
                 -Xep:NarrowingCompoundAssignment:OFF \
                 -Xep:NonApiType:OFF \
-                -Xep:NonCanonicalType:OFF \
                 -Xep:NonOverridingEquals:OFF \
                 -Xep:NotJavadoc:OFF \
                 -Xep:ProtectedMembersInFinalClass:OFF \

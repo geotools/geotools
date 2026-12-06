@@ -183,7 +183,7 @@ public abstract class AbstractStationsTest {
 
     protected static XPath buildXPath() {
         XPath xpath = XPathFactory.newInstance().newXPath();
-        xpath.setNamespaceContext(new DefaultGeometryTest.SimpleNamespaceContext());
+        xpath.setNamespaceContext(new SimpleNamespaceContext());
         return xpath;
     }
 

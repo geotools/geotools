@@ -326,15 +326,15 @@ public class FeatureTypeMapping {
         // could have been generated from an xpath of the form
         // @attName or propA/propB@attName
         if (candidates.isEmpty() && !propertyName.isEmpty()) {
-            XPath.Step clientPropertyStep = propertyName.get(propertyName.size() - 1);
+            Step clientPropertyStep = propertyName.get(propertyName.size() - 1);
             if (clientPropertyStep.isXmlAttribute()) {
                 Name clientPropertyName = Types.toTypeName(clientPropertyStep.getName());
-                XPath.StepList parentPath;
+                StepList parentPath;
 
                 if (propertyName.size() == 1) {
                     parentPath = XPath.rootElementSteps(this.target, this.namespaces);
                 } else {
-                    parentPath = new XPath.StepList(propertyName);
+                    parentPath = new StepList(propertyName);
                     parentPath.remove(parentPath.size() - 1);
                 }
 

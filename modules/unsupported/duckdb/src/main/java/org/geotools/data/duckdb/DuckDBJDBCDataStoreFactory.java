@@ -21,13 +21,12 @@ import java.io.IOException;
 import java.util.Map;
 import org.geotools.jdbc.CompositePrimaryKeyFinder;
 import org.geotools.jdbc.JDBCDataStore;
-import org.geotools.jdbc.JDBCDataStoreFactory;
 import org.geotools.jdbc.SQLDialect;
 
 class DuckDBJDBCDataStoreFactory extends AbstractDuckDBDataStoreFactory {
 
     /** Parameter for memory only database */
-    static final JDBCDataStoreFactory.Param IN_MEMORY = new ParamBuilder("memory")
+    static final Param IN_MEMORY = new ParamBuilder("memory")
             .type(Boolean.class)
             .title("Use in-memory DuckDB database")
             .description("Use in-memory DuckDB database. Required if 'database' is not provided.")
@@ -36,7 +35,7 @@ class DuckDBJDBCDataStoreFactory extends AbstractDuckDBDataStoreFactory {
             .build();
 
     /** Parameter for DuckDB database file */
-    static final JDBCDataStoreFactory.Param DB_PATH = new ParamBuilder("database")
+    static final Param DB_PATH = new ParamBuilder("database")
             .type(String.class)
             .description("Path to DuckDB database file. Required if it's not an in-memory database.")
             .required(false)

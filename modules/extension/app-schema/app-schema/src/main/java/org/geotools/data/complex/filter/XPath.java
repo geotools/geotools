@@ -208,7 +208,7 @@ public class XPath extends XPathUtil {
         Iterator<Step> stepsIterator = steps.iterator();
 
         while (stepsIterator.hasNext()) {
-            final XPath.Step currStep = stepsIterator.next();
+            final Step currStep = stepsIterator.next();
             AttributeDescriptor currStepDescriptor = null;
             final boolean isLastStep = !stepsIterator.hasNext();
             final QName stepName = currStep.getName();

@@ -1145,7 +1145,7 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
 
             assertEquals(
                     "big decimal", bigDecimal.doubleValue(), ((Number) f.getAttribute("b")).doubleValue(), 0.00001);
-            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue(), 0.00001);
+            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue());
         }
         s.dispose();
     }
@@ -1183,7 +1183,7 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
 
             assertEquals(
                     "big decimal", bigDecimal.doubleValue(), ((Number) f.getAttribute("b")).doubleValue(), 0.00001);
-            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue(), 0.00001);
+            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue());
         }
         s.dispose();
     }
@@ -1219,7 +1219,7 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
 
             assertEquals(
                     "big decimal", bigDecimal.doubleValue(), ((Number) f.getAttribute("b")).doubleValue(), 0.00001);
-            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue(), 0.00001);
+            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue());
         }
         s.dispose();
     }

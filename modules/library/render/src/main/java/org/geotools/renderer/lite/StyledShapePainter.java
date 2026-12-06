@@ -635,8 +635,8 @@ public class StyledShapePainter {
         AffineTransform markAT = new AffineTransform();
         if (ROUND_ICON_COORDS && rotation == 0) {
             // this results in sharper images to be painted
-            long tx = Math.round(x + dx);
-            long ty = Math.round(y + dy);
+            double tx = Math.round(x + dx);
+            double ty = Math.round(y + dy);
             markAT.translate(tx, ty);
         } else {
             markAT.translate(x, y);

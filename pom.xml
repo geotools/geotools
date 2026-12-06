@@ -1794,7 +1794,6 @@
                 -Xep:JdkObsolete:OFF \
                 -Xep:JUnitAmbiguousTestClass:OFF \
                 -Xep:LockOnNonEnclosingClassLiteral:OFF \
-                -Xep:LongDoubleConversion:OFF \
                 -Xep:MissingFail:OFF \
                 -Xep:MissingSummary:OFF \
                 -Xep:MixedMutabilityReturnType:OFF \

@@ -258,8 +258,7 @@ class MBtilesCache {
             // The upper left corner of the tile (as displayed by default) is the origin of the
             // coordinate system.
             // The X axis is positive to the right, and the Y axis is positive downward.
-            long numberOfTiles = Math.round(Math.pow(2, tile.getZoomLevel())); // number of tile columns/rows for chosen
-            // zoom level
+            long numberOfTiles = 1L << tile.getZoomLevel(); // number of tile columns/rows for chosen zoom level
             double resX = WORLD_ENVELOPE.getSpan(0) / numberOfTiles; // points per tile
             double resY = WORLD_ENVELOPE.getSpan(1) / numberOfTiles; // points per tile
             double offsetX = WORLD_ENVELOPE.getMinimum(0);

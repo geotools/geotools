@@ -1776,7 +1776,6 @@
                 -Xep:EmptyCatch:OFF \
                 -Xep:EnumOrdinal:OFF \
                 -Xep:EqualsGetClass:OFF \
-                -Xep:EqualsUnsafeCast:OFF \
                 -Xep:ExtendingJUnitAssert:OFF \
                 -Xep:FallThrough:OFF \
                 -Xep:Finalize:OFF \

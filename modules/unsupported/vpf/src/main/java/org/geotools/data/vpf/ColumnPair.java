@@ -57,20 +57,9 @@ class ColumnPair {
      */
     @Override
     public boolean equals(Object arg0) {
-        boolean result = false;
-
-        if (arg0 == this) {
-            result = true;
-        } else {
-            ColumnPair columnPair = (ColumnPair) arg0;
-
-            if (columnPair != null
-                    && columnPair.column1.equals(this.column1)
-                    && columnPair.column2.equals(this.column2)) {
-                result = true;
-            }
-        }
-
-        return result;
+        return arg0 == this
+                || (arg0 instanceof ColumnPair columnPair
+                        && columnPair.column1.equals(this.column1)
+                        && columnPair.column2.equals(this.column2));
     }
 }

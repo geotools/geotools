@@ -136,17 +136,14 @@ public class DB2SQLDialect extends SQLDialect {
         return db2DialectInfo;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.jdbc.SQLDialect#createCRS(int, java.sql.Connection)
+    /**
+     * First, look up the wkt def for the srid, if not found return null If we have a wkt def from db2, try to decode
+     * with CRS.parseWKT, on success return the crs
      *
-     * First, look up the wkt def for the srid, if not found return null
-     * If we have a wkt def from db2, try to decode with CRS.parseWKT, on success return
-     * the crs
+     * <p>If we cannot parse the WKT def, use the organization and organization coordsys id to parse with CRS.decode(),
+     * on success return the crs
      *
-     * If we cannot parse the WKT def, use the organization and organization coordsys id to parse
-     * with CRS.decode(), on success return the crs
-     *
-     * Otherwise, its time to give up and return null
+     * <p>Otherwise, its time to give up and return null
      */
     @Override
     public CoordinateReferenceSystem createCRS(int srid, Connection cx) throws SQLException {

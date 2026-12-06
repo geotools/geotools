@@ -28,11 +28,11 @@ import org.locationtech.jts.geom.Polygon;
 
 // import org.geotools.feature.*;
 
-/*
-* Utilities for gml and xml;
-* @author Chris Holmes, TOPP
-
-*/
+/**
+ * Utilities for gml and xml;
+ *
+ * @author Chris Holmes, TOPP
+ */
 final class GMLUtils {
     /** The logger for the filter module. */
     private static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(GMLUtils.class);

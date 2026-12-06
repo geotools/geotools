@@ -68,9 +68,6 @@ public class GetCapabilitiesRequestTest {
             // TODO Auto-generated constructor stub
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.data.wms.request.AbstractGetCapabilitiesRequest#initVersion()
-         */
         @Override
         protected void initVersion() {
             setProperty(processKey("VERSION"), "1.1.1");

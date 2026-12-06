@@ -45,10 +45,6 @@ public class DB2SQLDialectPrepared extends PreparedStatementSQLDialect {
         delegate = new DB2SQLDialect(dataStore, info);
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.jdbc.SQLDialect#createCRS(int, java.sql.Connection)
-     *
-     */
     @Override
     public CoordinateReferenceSystem createCRS(int srid, Connection cx) throws SQLException {
         return delegate.createCRS(srid, cx);

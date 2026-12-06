@@ -1759,7 +1759,6 @@
                 <arg>-XDcompilePolicy=simple</arg>
                 <arg>--should-stop=ifError=FLOW</arg>
                 <arg>-Xplugin:ErrorProne -XepExcludedPaths:\Q${project.build.directory}\E/generated-sources/.*  \
-                -Xep:AlmostJavadoc:OFF \
                 -Xep:AssertionFailureIgnored:OFF \
                 -Xep:ClassInitializationDeadlock:OFF \
                 -Xep:CollectionUndefinedEquality:OFF \

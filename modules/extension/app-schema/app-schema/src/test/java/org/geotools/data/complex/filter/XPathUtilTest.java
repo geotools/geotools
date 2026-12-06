@@ -163,12 +163,6 @@ public class XPathUtilTest {
         AttributeDescriptor descriptor =
                 new AttributeDescriptorImpl(complexType, name, 0, Integer.MAX_VALUE, true, null);
 
-        try {
-            XPathUtil.rootElementSteps(descriptor, namespaces);
-        } catch (NullPointerException e) {
-            fail("failed null");
-        }
-
         assertEquals(1, XPathUtil.rootElementSteps(descriptor, namespaces).size());
         XPathUtil.Step step = XPathUtil.rootElementSteps(descriptor, namespaces).get(0);
         QName rootQName = new QName(name.getNamespaceURI(), name.getLocalPart(), "");
@@ -180,12 +174,6 @@ public class XPathUtilTest {
 
         String prefix = "wq";
         namespaces.declarePrefix(prefix, name.getNamespaceURI());
-
-        try {
-            XPathUtil.rootElementSteps(descriptor, namespaces);
-        } catch (NullPointerException e) {
-            fail("failed null");
-        }
 
         assertEquals(1, XPathUtil.rootElementSteps(descriptor, namespaces).size());
         step = XPathUtil.rootElementSteps(descriptor, namespaces).get(0);

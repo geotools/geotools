@@ -217,7 +217,7 @@ public class ECQLIDPredicateTest {
 
     /** Keyword ID is deprecated but still accepted by the parser. */
     @Test
-    public void propertyNameIdIsBeingDelimited() {
+    public void propertyNameIdIsBeingDelimited() throws CQLException {
 
         try {
             ECQL.toFilter("id = 'river.3'");
@@ -246,13 +246,9 @@ public class ECQLIDPredicateTest {
     }
 
     /** Parse ecql, format ecql, and compare result to input. */
-    private static void assertToFilterToECQLEquals(final String ecqlPredicate) {
+    private static void assertToFilterToECQLEquals(final String ecqlPredicate) throws CQLException {
 
-        try {
-            final Filter filter = ECQL.toFilter(ecqlPredicate);
-            Assert.assertEquals(ecqlPredicate, ECQL.toCQL(filter));
-        } catch (CQLException e) {
-            Assert.fail();
-        }
+        final Filter filter = ECQL.toFilter(ecqlPredicate);
+        Assert.assertEquals(ecqlPredicate, ECQL.toCQL(filter));
     }
 }

@@ -21,7 +21,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import java.awt.AWTEvent;
 import java.awt.Dialog;
@@ -35,7 +34,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.logging.Formatter;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -155,11 +153,7 @@ public class JTextReporterTest extends GraphicsTestBase<DialogFixture, Dialog, D
     @Test
     public void connectionObjectIsReturned() throws Exception {
         Connection conn = null;
-        try {
-            conn = showDialog(TITLE).get(DISPLAY_TIMEOUT, TimeUnit.MILLISECONDS);
-        } catch (TimeoutException ex) {
-            fail("connection object not returned");
-        }
+        conn = showDialog(TITLE).get(DISPLAY_TIMEOUT, TimeUnit.MILLISECONDS);
 
         assertNotNull(conn);
     }

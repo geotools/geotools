@@ -22,7 +22,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -38,7 +37,6 @@ import java.nio.charset.UnsupportedCharsetException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -1308,22 +1306,15 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
                         fromShape = fromShape.getGeometryN(0);
                     }
                 }
-                try {
-                    // check if the original is valid as we're going to fix unclosed rings
-                    // as we read them out of the shapefile
-                    if (geom.isValid()) {
-                        Coordinate[] c1 = geom.getCoordinates();
-                        Coordinate[] c2 = fromShape.getCoordinates();
-                        for (int cc = 0, ccc = c1.length; cc < ccc; cc++) {
-                            if (d3) assertTrue(c1[cc].equals3D(c2[cc]));
-                            else assertTrue(c1[cc].equals2D(c2[cc]));
-                        }
+                // check if the original is valid as we're going to fix unclosed rings
+                // as we read them out of the shapefile
+                if (geom.isValid()) {
+                    Coordinate[] c1 = geom.getCoordinates();
+                    Coordinate[] c2 = fromShape.getCoordinates();
+                    for (int cc = 0, ccc = c1.length; cc < ccc; cc++) {
+                        if (d3) assertTrue(c1[cc] + " vs " + c2[cc], c1[cc].equals3D(c2[cc]));
+                        else assertTrue(c1[cc] + " vs " + c2[cc], c1[cc].equals2D(c2[cc]));
                     }
-                } catch (Throwable t) {
-                    fail("Bogus : "
-                            + Arrays.asList(geom.getCoordinates())
-                            + " : "
-                            + Arrays.asList(fromShape.getCoordinates()));
                 }
             }
         }

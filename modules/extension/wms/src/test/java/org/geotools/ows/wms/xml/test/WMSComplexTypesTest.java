@@ -48,11 +48,8 @@ public class WMSComplexTypesTest {
         hints.put(DocumentFactory.ENABLE_DTD, Boolean.TRUE);
         Object object = null;
 
-        try {
-            object = DocumentFactory.getInstance(getCapsURL.openStream(), hints, Level.WARNING);
-        } catch (NullPointerException e) {
-            Assert.fail("Parsing document with invalid xlink URL should not cause NPE");
-        }
+        // parsing a document with an invalid xlink URL should not cause a NullPointerException
+        object = DocumentFactory.getInstance(getCapsURL.openStream(), hints, Level.WARNING);
 
         Assert.assertTrue("Capabilities failed to parse", object instanceof WMSCapabilities);
 
@@ -158,11 +155,8 @@ public class WMSComplexTypesTest {
         hints.put(DocumentHandler.DEFAULT_NAMESPACE_HINT_KEY, WMSSchema.getInstance());
         Object object = null;
 
-        try {
-            object = DocumentFactory.getInstance(getCapsURL.openStream(), hints, Level.WARNING);
-        } catch (NullPointerException e) {
-            Assert.fail("Parsing document with empty xlink URL should not cause NPE");
-        }
+        // parsing a document with an empty xlink URL should not cause a NullPointerException
+        object = DocumentFactory.getInstance(getCapsURL.openStream(), hints, Level.WARNING);
 
         Assert.assertTrue("Capabilities failed to parse", object instanceof WMSCapabilities);
 
@@ -227,11 +221,8 @@ public class WMSComplexTypesTest {
         hints.put(DocumentHandler.DEFAULT_NAMESPACE_HINT_KEY, WMSSchema.getInstance());
         Object object = null;
 
-        try {
-            object = DocumentFactory.getInstance(getCapsURL.openStream(), hints, Level.WARNING);
-        } catch (NullPointerException e) {
-            Assert.fail("Parsing document with empty xlink URL should not cause NPE");
-        }
+        // parsing a document with an empty xlink URL should not cause a NullPointerException
+        object = DocumentFactory.getInstance(getCapsURL.openStream(), hints, Level.WARNING);
 
         Assert.assertTrue("Capabilities failed to parse", object instanceof WMSCapabilities);
         WMSCapabilities capabilities = (WMSCapabilities) object;

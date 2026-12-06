@@ -1,9 +1,7 @@
 package com.bedatadriven.jackson.datatype.jts;
 
 import java.io.IOException;
-import java.util.ServiceConfigurationError;
 import org.easymock.EasyMock;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -28,11 +26,8 @@ public class JtsModuleTest {
      */
     @Test
     public void serviceLoaderTest() {
-        try {
-            com.fasterxml.jackson.databind.ObjectMapper.findModules();
-        } catch (ServiceConfigurationError e) {
-            Assert.fail("JtsModule should not be registered as com.fasterxml.jackson.databind.Module");
-        }
+        // fails with ServiceConfigurationError if JtsModule is registered as a com.fasterxml.jackson.databind.Module
+        com.fasterxml.jackson.databind.ObjectMapper.findModules();
     }
 
     @Test(expected = DatabindException.class)

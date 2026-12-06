@@ -174,7 +174,6 @@ public enum ReadType {
      *
      * @param hints {@link Hints} to control the read process
      * @return a {@link RenderedImage} instance that matches the provided request parameters as close as possible.
-     * @throws IOException in case something bad occurs during the decoding process.
      */
     public abstract RenderedImage read(
             final ImageReadParam readParameters,

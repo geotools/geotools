@@ -16,7 +16,6 @@
  */
 package org.geotools.coverage.grid.io;
 
-import java.io.IOException;
 import org.geotools.util.factory.OptionalFactory;
 
 /**
@@ -38,11 +37,6 @@ import org.geotools.util.factory.OptionalFactory;
  * @author Simone Giannecchini, GeoSolutions
  */
 public interface GridFormatFactorySpi extends OptionalFactory {
-    /**
-     * Construct a live grid format.
-     *
-     * @throws IOException (Warning: the rest of the javadoc comment was wrong) if there were any problems creating or
-     *     connecting the datasource.
-     */
+    /** Construct a live grid format. */
     AbstractGridFormat createFormat();
 }

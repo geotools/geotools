@@ -461,7 +461,7 @@ class RasterLayerRequest {
     /**
      * Return a crop region from a specified envelope, leveraging on the grid to world transformation.
      *
-     * @throws TransformException in case a problem occurs when going back to raster space.
+     * @throws DataSourceException in case a problem occurs when going back to raster space.
      */
     private void computeCropRasterArea() throws DataSourceException {
 

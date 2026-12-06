@@ -20,7 +20,6 @@ import static org.geotools.data.shapefile.files.ShpFileType.DBF;
 import static org.geotools.data.shapefile.files.ShpFileType.SHP;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.FilterInputStream;
 import java.io.FilterOutputStream;
@@ -112,7 +111,6 @@ public class ShpFiles {
      * Searches for all the files and adds then to the map of files.
      *
      * @param file any one of the shapefile files
-     * @throws FileNotFoundException if the shapefile associated with file is not found
      */
     public ShpFiles(File file) throws MalformedURLException {
         this(file, DEFAULT_SKIP_SCAN);

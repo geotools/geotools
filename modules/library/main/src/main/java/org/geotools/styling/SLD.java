@@ -1863,7 +1863,6 @@ public class SLD {
      * @param type the feature type to create the style for
      * @param color single color to use for all components of the Style
      * @return a new Style instance
-     * @throws java.io.IOException if the data store cannot be accessed
      */
     public static Style createSimpleStyle(FeatureType type, Color color) {
         GeometryDescriptor desc = type.getGeometryDescriptor();

@@ -21,7 +21,6 @@ import java.awt.geom.AffineTransform;
 import java.text.MessageFormat;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.geotools.api.data.DataSourceException;
 import org.geotools.api.geometry.Bounds;
 import org.geotools.api.referencing.FactoryException;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
@@ -95,8 +94,6 @@ public class ReadResolutionCalculator {
      * fail.
      *
      * <p>In case the requested envelope is not in the same {@link CoordinateReferenceSystem} of the coverage we
-     *
-     * @throws DataSourceException in case something bad happens during reprojections and/or intersections.
      */
     public double[] computeRequestedResolution(ReferencedEnvelope readBounds) {
         try {

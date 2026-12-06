@@ -3847,20 +3847,20 @@ public class GMLComplexTypes {
         }
 
         private boolean isMatch(ElementValue[] value, SimpleFeatureType ft, int i, int k) {
-            AttributeDescriptor AttributeDescriptor = ft.getDescriptor(k);
+            AttributeDescriptor descriptor = ft.getDescriptor(k);
             String typeName = ft.getTypeName();
 
-            if (!AttributeDescriptor.getLocalName().equals(typeName)) return false;
+            if (!descriptor.getLocalName().equals(typeName)) return false;
 
             Class<?> instanceClass = value[i].getValue().getClass();
 
-            if (AttributeDescriptor instanceof ChoiceAttributeType choiceAT) {
+            if (descriptor instanceof ChoiceAttributeType choiceAT) {
                 Class<?>[] choices = choiceAT.getChoices();
                 for (Class<?> choice : choices) {
                     if (choice.isAssignableFrom(instanceClass)) return true;
                 }
             }
-            return AttributeDescriptor.getType().getBinding().isAssignableFrom(instanceClass);
+            return descriptor.getType().getBinding().isAssignableFrom(instanceClass);
         }
 
         private int searchByName(ElementValue[] value, SimpleFeatureType ft, int i, int j) {

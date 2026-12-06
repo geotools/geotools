@@ -1813,7 +1813,6 @@
                 -Xep:UnsynchronizedOverridesSynchronized:OFF \
                 -Xep:UnusedMethod:OFF \
                 -Xep:UnusedVariable:OFF \
-                -Xep:VariableNameSameAsType:OFF \
                 ${errorProneFlags}</arg>
                 <arg>-Xlint:${lint}</arg>
                 <arg>-Werror</arg>

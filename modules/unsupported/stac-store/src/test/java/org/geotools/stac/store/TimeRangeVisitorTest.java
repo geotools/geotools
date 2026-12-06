@@ -34,7 +34,7 @@ import org.junit.Test;
 public class TimeRangeVisitorTest {
 
     static final FilterFactory FF = CommonFactoryFinder.getFilterFactory();
-    static final BBOX BBOX = FF.bbox("", 12, 50, 12.001, 50.001, "EPSG:4326");
+    static final BBOX BBOX_FILTER = FF.bbox("", 12, 50, 12.001, 50.001, "EPSG:4326");
     private static final String JULY_22_2022 = "2022-07-22T10:05:59.024Z";
     private static final String JULY_23_2022 = "2022-07-23T10:05:59.024Z";
     private static final String JULY_24_2022 = "2022-07-24T10:05:59.024Z";
@@ -74,7 +74,7 @@ public class TimeRangeVisitorTest {
 
     @Test
     public void bbox() throws Exception {
-        DateRange range = (DateRange) BBOX.accept(visitor, null);
+        DateRange range = (DateRange) BBOX_FILTER.accept(visitor, null);
         assertEquals(TimeRangeVisitor.INFINITY, range);
         assertFalse(visitor.isExact());
     }

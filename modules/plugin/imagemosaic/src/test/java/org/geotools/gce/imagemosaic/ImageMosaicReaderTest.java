@@ -2104,8 +2104,8 @@ public class ImageMosaicReaderTest {
         // read and check we actually got a coverage in the requested area
         GridCoverage2D coverage = reader.read(new GeneralParameterValue[] {ggp, bgp});
         assertNotNull(coverage);
-        final ReferencedEnvelope ReferencedEnvelope = coverage.getEnvelope2D();
-        assertTrue(ReferencedEnvelope.contains((BoundingBox) env));
+        final ReferencedEnvelope coverageEnvelope = coverage.getEnvelope2D();
+        assertTrue(coverageEnvelope.contains((BoundingBox) env));
 
         // and that the color is the expected one given the background values provided
         int[] pixel = new int[4];

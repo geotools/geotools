@@ -39,8 +39,8 @@ public abstract class JDBCDateOnlineTest extends JDBCTestSupport {
         TimeZone originalTimeZone = TimeZone.getDefault();
         TimeZone[] zones = {
             TimeZone.getTimeZone("Etc/GMT+12"),
-            TimeZone.getTimeZone("PST"),
-            TimeZone.getTimeZone("EST"),
+            TimeZone.getTimeZone("America/Los_Angeles"),
+            TimeZone.getTimeZone("Etc/GMT+5"),
             TimeZone.getTimeZone("GMT"),
             TimeZone.getTimeZone("CET"),
             TimeZone.getTimeZone("Etc/GMT-12"),

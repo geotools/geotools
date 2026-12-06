@@ -155,7 +155,7 @@ public class GeoPkgDatetimeTest {
     public void testMax_Timezone() throws IOException {
         TimeZone originalTZ = TimeZone.getDefault();
         try {
-            TimeZone.setDefault(TimeZone.getTimeZone("EST")); // UTC-5
+            TimeZone.setDefault(TimeZone.getTimeZone("Etc/GMT+5")); // UTC-5
             testMax();
             testMax_timestamp();
             TimeZone.setDefault(TimeZone.getTimeZone("GMT")); // UTC

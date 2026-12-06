@@ -1820,7 +1820,6 @@
                 -Xep:SynchronizeOnNonFinalField:OFF \
                 -Xep:ThreadLocalUsage:OFF \
                 -Xep:ThreadPriorityCheck:OFF \
-                -Xep:ThreeLetterTimeZoneID:OFF \
                 -Xep:TypeParameterUnusedInFormals:OFF \
                 -Xep:UndefinedEquals:OFF \
                 -Xep:UnnecessaryAssignment:OFF \

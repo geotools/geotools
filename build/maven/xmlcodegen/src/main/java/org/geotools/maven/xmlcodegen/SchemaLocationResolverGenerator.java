@@ -40,7 +40,6 @@ import org.geotools.xsd.Schemas;
 public class SchemaLocationResolverGenerator extends AbstractGenerator {
     public void generate(XSDSchema schema)  {
         List<File> includes = new ArrayList<>();
-        List<String> namespaces = new ArrayList<>();
 
         File file = null;
         try {
@@ -52,7 +51,6 @@ public class SchemaLocationResolverGenerator extends AbstractGenerator {
         
         if ( file != null ) {
         	includes.add(file);
-        	namespaces.add(schema.getTargetNamespace());
         }
         else {
         	logger.log( Level.SEVERE, "Could not find: " + schema.getSchemaLocation() + " to copy." );
@@ -72,11 +70,6 @@ public class SchemaLocationResolverGenerator extends AbstractGenerator {
 
             if (file != null) {
                 includes.add(file);
-                if (include.getSchema() != null) {
-                    namespaces.add(include.getSchema().getTargetNamespace());
-                } else {
-                    namespaces.add(schema.getTargetNamespace());
-                }
             } else {
                 logger.log(Level.SEVERE, "Could not find: " + include.getSchemaLocation() + " to copy.");
             }

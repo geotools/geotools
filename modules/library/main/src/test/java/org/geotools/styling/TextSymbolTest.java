@@ -22,7 +22,6 @@ import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.feature.simple.SimpleFeatureType;
 import org.geotools.api.style.FeatureTypeStyle;
 import org.geotools.api.style.Mark;
-import org.geotools.data.collection.ListFeatureCollection;
 import org.geotools.feature.NameImpl;
 import org.geotools.feature.simple.SimpleFeatureBuilder;
 import org.geotools.feature.simple.SimpleFeatureTypeBuilder;
@@ -63,7 +62,6 @@ public class TextSymbolTest {
         ftb.add("symbol", String.class);
         ftb.setName("test");
         SimpleFeatureType pointType = ftb.buildFeatureType();
-        ListFeatureCollection data = new ListFeatureCollection(pointType);
 
         // FlatFeatureFactory pointFac = feaTypeFactory.(pointType);
         Point point;
@@ -82,7 +80,6 @@ public class TextSymbolTest {
                         pointType,
                         new Object[] {point, Double.valueOf(size), Double.valueOf(rotation), symbol[i]},
                         null);
-                data.add(pointFeature);
             }
 
             size += 2;

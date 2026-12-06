@@ -162,6 +162,7 @@ public class SimpleFeatureStoreExamples {
                     null);
             store.removeFeatures(filter);
             transaction.commit();
+            System.out.println("removed fids:" + removed);
         } catch (Exception eek) {
             transaction.rollback();
         }

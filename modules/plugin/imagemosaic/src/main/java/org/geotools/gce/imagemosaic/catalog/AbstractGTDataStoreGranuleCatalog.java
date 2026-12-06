@@ -20,7 +20,6 @@ import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.MalformedURLException;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
@@ -39,7 +38,6 @@ import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.feature.simple.SimpleFeatureType;
 import org.geotools.api.feature.type.FeatureType;
 import org.geotools.api.filter.FilterFactory;
-import org.geotools.api.filter.identity.FeatureId;
 import org.geotools.api.geometry.BoundingBox;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.coverage.grid.io.footprint.MultiLevelROI;
@@ -370,11 +368,9 @@ abstract class AbstractGTDataStoreGranuleCatalog extends GranuleCatalog {
                 new ListFeatureCollection(getTileIndexStore().getSchema(typeName));
 
         // add them all
-        Set<FeatureId> fids = new HashSet<>();
         for (SimpleFeature f : granules) {
             // Add the feature to the feature collection
             featureCollection.add(f);
-            fids.add(ff.featureId(f.getID()));
         }
         // granules are built in the mosaic CRS, the index may be in a different one
         store.addFeatures(getReprojection(typeName).toIndex(featureCollection));

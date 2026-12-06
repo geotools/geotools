@@ -1791,7 +1791,6 @@
                 -Xep:MissingFail:OFF \
                 -Xep:MissingSummary:OFF \
                 -Xep:MixedMutabilityReturnType:OFF \
-                -Xep:ModifiedButNotUsed:OFF \
                 -Xep:MutablePublicArray:OFF \
                 -Xep:NarrowCalculation:OFF \
                 -Xep:NonApiType:OFF \

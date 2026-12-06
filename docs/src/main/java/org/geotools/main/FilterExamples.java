@@ -316,6 +316,7 @@ public class FilterExamples {
                 }
             }
         }
+        System.out.println("Found " + found.size() + " features");
     }
 
     // polygonInteraction end

@@ -245,9 +245,9 @@ public final class ColorUtilities {
      * {@code color} for convenience. Reference: http://www.brucelindbloom.com/index.html?ColorDifferenceCalc.html
      */
     public static float[] XYZtoLAB(final float[] color) {
-        color[0] /= 0.9642; // Other refeference: 0.95047;
-        color[1] /= 1.0000; //                    1.00000;
-        color[2] /= 0.8249; //                    1.08883;
+        color[0] = (float) (color[0] / 0.9642); // Other refeference: 0.95047;
+        color[1] = (float) (color[1] / 1.0000); //                    1.00000;
+        color[2] = (float) (color[2] / 0.8249); //                    1.08883;
         for (int i = 0; i < 3; i++) {
             final float c = color[i];
             color[i] = (float) (c > 216 / 24389f ? Math.pow(c, 1.0 / 3) : (24389 / 27.0 * c + 16) / 116);

@@ -781,7 +781,7 @@ public class LabelCacheImpl implements LabelCache {
         // repetition distance, if any
         int labelDistance = labelItem.getRepeat();
         if (labelDistance > 0 && labelItem.isFollowLineEnabled()) {
-            labelDistance += textBounds.getWidth();
+            labelDistance += (int) textBounds.getWidth();
         }
         // min distance, if any
         LabelIndex groupLabels = new LabelIndex(displayArea, labelIndexMargin(labelItem));

@@ -95,7 +95,7 @@ public class HeatmapSurface {
         // check if point falls outside grid - skip it if so
         if (gi < 0 || gi > grid.length || gj < 0 || gj > grid[0].length) return;
 
-        grid[gi][gj] += value;
+        grid[gi][gj] = (float) (grid[gi][gj] + value);
         // System.out.println("data[" + gi + ", " + gj + "] <- " + value);
     }
 

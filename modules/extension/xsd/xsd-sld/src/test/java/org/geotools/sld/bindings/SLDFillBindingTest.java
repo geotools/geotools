@@ -44,13 +44,6 @@ public class SLDFillBindingTest extends SLDTestSupport {
     }
 
     public int integer(String hex) {
-        int integer = 0;
-
-        for (int i = 0; i < hex.length(); i++) {
-            int k = Integer.parseInt(hex.charAt(hex.length() - i - 1) + "");
-            integer += k * Math.pow(16, i);
-        }
-
-        return integer;
+        return Integer.parseInt(hex, 16);
     }
 }

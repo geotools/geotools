@@ -1797,7 +1797,6 @@
                 -Xep:ModifiedButNotUsed:OFF \
                 -Xep:MutablePublicArray:OFF \
                 -Xep:NarrowCalculation:OFF \
-                -Xep:NarrowingCompoundAssignment:OFF \
                 -Xep:NonApiType:OFF \
                 -Xep:NonOverridingEquals:OFF \
                 -Xep:ReferenceEquality:OFF \

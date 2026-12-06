@@ -344,9 +344,9 @@ class WindBarb {
 
             // draw pennant
             path.moveTo(0, positionOnPath);
-            positionOnPath += windBarbDefinition.basePennantLength / 2.0;
+            positionOnPath = (int) (positionOnPath + windBarbDefinition.basePennantLength / 2.0);
             path.lineTo(windBarbDefinition.longBarbLength, positionOnPath); // first edge
-            positionOnPath += windBarbDefinition.basePennantLength / 2.0;
+            positionOnPath = (int) (positionOnPath + windBarbDefinition.basePennantLength / 2.0);
             path.lineTo(0, positionOnPath); // second edge
             path.closePath();
 

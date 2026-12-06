@@ -152,8 +152,7 @@ public class JTextReporterTest extends GraphicsTestBase<DialogFixture, Dialog, D
 
     @Test
     public void connectionObjectIsReturned() throws Exception {
-        Connection conn = null;
-        conn = showDialog(TITLE).get(DISPLAY_TIMEOUT, TimeUnit.MILLISECONDS);
+        Connection conn = showDialog(TITLE).get(DISPLAY_TIMEOUT, TimeUnit.MILLISECONDS);
 
         assertNotNull(conn);
     }

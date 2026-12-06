@@ -832,7 +832,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
         List<Category> catArray = new ArrayList<>();
         Category noDataCategory = null;
         Category dataCategory = null;
-        Category[] categories = null;
         if (noData != null) {
             NumberRange<Double> noDataRange =
                     NumberRange.create(noData.doubleValue(), true, noData.doubleValue(), true);
@@ -844,7 +843,7 @@ public class VariableAdapter extends CoverageSourceDescriptor {
             dataCategory = new Category("RANGE", (Color) null, validRange);
             catArray.add(dataCategory);
         }
-        categories = new Category[catArray.size()];
+        Category[] categories = new Category[catArray.size()];
         categories = catArray.toArray(categories);
 
         // range type

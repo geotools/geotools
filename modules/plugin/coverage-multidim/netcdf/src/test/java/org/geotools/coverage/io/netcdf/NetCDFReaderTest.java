@@ -1007,8 +1007,6 @@ public class NetCDFReaderTest extends NetCDFBaseTest {
 
         assertNotNull(format);
         try {
-            String[] names = reader.getGridCoverageNames();
-            names = new String[] {names[0]};
             GridCoverage2D gc = reader.read();
             Object noData = CoverageUtilities.getNoDataProperty(gc);
             assertNotNull(noData);
@@ -1141,8 +1139,6 @@ public class NetCDFReaderTest extends NetCDFBaseTest {
         assertNotNull(format);
         GridCoverage2D gc = null;
         try {
-            String[] names = reader.getGridCoverageNames();
-            names = new String[] {names[0]};
             gc = reader.read();
         } catch (Throwable t) {
             throw new RuntimeException(t);

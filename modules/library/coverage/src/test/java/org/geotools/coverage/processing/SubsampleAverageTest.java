@@ -89,8 +89,6 @@ public final class SubsampleAverageTest extends GridProcessingTestBase {
         RenderedImage scaledImage = scaled.getRenderedImage();
         assertEquals(w / 2.0, scaledImage.getWidth(), EPS);
         assertEquals(h / 2.0, scaledImage.getHeight(), EPS);
-        w = scaledImage.getWidth();
-        h = scaledImage.getHeight();
         /*
          * Check that the final envelope is close enough to the initial envelope.
          * In a perfect world they should be the same exact thing but in practice
@@ -115,7 +113,6 @@ public final class SubsampleAverageTest extends GridProcessingTestBase {
          */
         scaled = (GridCoverage2D) Operations.DEFAULT.subsampleAverage(scaled, 0.3333, 0.3333);
         assertEnvelopeEquals(scaled, coverage);
-        scaledImage = scaled.getRenderedImage();
         /*
          * I had to comment this out since sometimes this evaluation fails
          * unexpectedly. I think it is a ImageN issue because here below I am using

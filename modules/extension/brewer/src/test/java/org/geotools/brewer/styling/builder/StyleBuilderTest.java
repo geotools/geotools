@@ -254,8 +254,6 @@ public class StyleBuilderTest {
         ExtentBuilder b = new ExtentBuilder<>();
         assertNull(b.unset().build());
         assertNotNull(b.reset().build());
-
-        b = new ExtentBuilder<>(this);
     }
 
     @Test
@@ -326,8 +324,6 @@ public class StyleBuilderTest {
         LayerFeatureConstraintsBuilder b = new LayerFeatureConstraintsBuilder<>();
         assertNull(b.unset().build());
         assertNotNull(b.reset().build());
-
-        b = new LayerFeatureConstraintsBuilder<>(this);
     }
 
     @Test

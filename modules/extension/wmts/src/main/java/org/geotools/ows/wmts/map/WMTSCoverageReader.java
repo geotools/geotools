@@ -210,9 +210,8 @@ public class WMTSCoverageReader extends AbstractGridCoverage2DReader {
             time = requestedTime;
         }
 
-        Bounds requestedEnvelope = null;
         WMTSReadParameters readParameters = new WMTSReadParameters(parameters, getOriginalEnvelope());
-        requestedEnvelope = readParameters.getRequestedEnvelope();
+        Bounds requestedEnvelope = readParameters.getRequestedEnvelope();
 
         return getMap(reference(requestedEnvelope), time, readParameters);
     }

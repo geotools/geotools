@@ -207,7 +207,6 @@ public class ImageMosaicConfigHandler {
 
         Hints hints = configuration.getHints();
         String ancillaryFile = null;
-        String datastoreFile = null;
 
         if (indexer != null) {
             // Overwrite default indexer only when indexer is available
@@ -217,9 +216,6 @@ public class ImageMosaicConfigHandler {
                 ancillaryFile = auxiliaryFileParam;
             }
             String datastoreFileParam = IndexerUtils.getParameter(Utils.Prop.AUXILIARY_DATASTORE_FILE, indexer);
-            if (datastoreFileParam != null) {
-                datastoreFile = datastoreFileParam;
-            }
             if (datastoreFileParam != null || auxiliaryFileParam != null) {
                 setReader(hints, false);
             }
@@ -236,11 +232,7 @@ public class ImageMosaicConfigHandler {
         initializeCoverageNameHandler(indexer);
 
         updateConfigurationHints(
-                configuration,
-                hints,
-                ancillaryFile,
-                datastoreFile,
-                IndexerUtils.getParam(params, Prop.ROOT_MOSAIC_DIR));
+                configuration, hints, ancillaryFile, IndexerUtils.getParam(params, Prop.ROOT_MOSAIC_DIR));
 
         // check config
         configuration.check();
@@ -570,7 +562,6 @@ public class ImageMosaicConfigHandler {
      * @param inputReader the reader source of granules
      * @param mosaicReader the reader where to store source granules
      * @param configuration the configuration
-     * @param envelope envelope of the granule being added
      * @param transaction transaction in progress
      * @param propertiesCollectors list of properties collectors to use
      */
@@ -580,7 +571,6 @@ public class ImageMosaicConfigHandler {
             final GridCoverage2DReader inputReader,
             final ImageMosaicReader mosaicReader,
             final CatalogBuilderConfiguration configuration,
-            final GeneralBounds envelope,
             final DefaultTransaction transaction,
             final List<PropertiesCollector> propertiesCollectors)
             throws IOException, GranuleHandlingException {
@@ -847,7 +837,7 @@ public class ImageMosaicConfigHandler {
         }
     }
 
-    private Hints updateRepositoryHints(CatalogBuilderConfiguration configuration, Hints hints) {
+    private Hints updateRepositoryHints(Hints hints) {
         ImageMosaicReader reader = getImageMosaicReader(hints);
         if (reader != null) {
             Hints readerHints = reader.getHints();
@@ -862,7 +852,6 @@ public class ImageMosaicConfigHandler {
             final CatalogBuilderConfiguration configuration,
             Hints hints,
             final String ancillaryFile,
-            final String datastoreFile,
             final String rootMosaicDir) {
         final boolean isAbsolutePath = Boolean.parseBoolean(configuration.getParameter(Prop.ABSOLUTE_PATH));
         hints = updateHints(ancillaryFile, configuration, hints, Utils.AUXILIARY_FILES_PATH);
@@ -871,7 +860,7 @@ public class ImageMosaicConfigHandler {
         if (!isAbsolutePath) {
             hints.put(Utils.PARENT_DIR, rootMosaicDir);
         }
-        hints = updateRepositoryHints(configuration, hints);
+        hints = updateRepositoryHints(hints);
         setReader(hints, true);
     }
 
@@ -1313,7 +1302,6 @@ public class ImageMosaicConfigHandler {
         // the builder
         final MosaicBeanBuilder configBuilder = new MosaicBeanBuilder();
 
-        final GeneralBounds envelope = coverageReader.getOriginalEnvelope(inputCoverageName);
         final CoordinateReferenceSystem actualCRS = coverageReader.getCoordinateReferenceSystem(inputCoverageName);
 
         SampleModel sm = null;
@@ -1496,7 +1484,6 @@ public class ImageMosaicConfigHandler {
                     coverageReader,
                     getParentReader(),
                     catalogConfig,
-                    envelope,
                     transaction,
                     getPropertiesCollectors());
         }

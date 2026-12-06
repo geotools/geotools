@@ -66,8 +66,8 @@ public class DuckDBGuardedModeTest {
         try {
             String typeName = "existing";
             assertFeatureSourceIsReadOnly(store, typeName);
-            assertReadOnlyFeatureWriters(typeName, () -> updateExistingFeature(store, typeName, "changed"));
-            assertReadOnlyFeatureWriters(typeName, () -> appendFeature(store, typeName, 2, "blocked"));
+            assertReadOnlyFeatureWriters(() -> updateExistingFeature(store, typeName, "changed"));
+            assertReadOnlyFeatureWriters(() -> appendFeature(store, typeName, 2, "blocked"));
         } finally {
             store.dispose();
         }
@@ -218,7 +218,7 @@ public class DuckDBGuardedModeTest {
         }
     }
 
-    private void assertReadOnlyFeatureWriters(String typeName, ThrowingRunnable runnable) throws Exception {
+    private void assertReadOnlyFeatureWriters(ThrowingRunnable runnable) throws Exception {
         assertExpectedException(runnable, IOException.class, "read-only");
     }
 

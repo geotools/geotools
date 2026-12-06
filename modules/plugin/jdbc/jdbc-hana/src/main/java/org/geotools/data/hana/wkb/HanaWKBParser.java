@@ -159,7 +159,7 @@ public class HanaWKBParser {
         int numPoints = data.getInt();
         Point[] points = new Point[numPoints];
         for (int i = 0; i < numPoints; ++i) {
-            points[i] = (Point) parseSubGeometry(GeometryType.MULTIPOINT);
+            points[i] = (Point) parseSubGeometry();
         }
         return factory.createMultiPoint(points);
     }
@@ -168,7 +168,7 @@ public class HanaWKBParser {
         int numLineStrings = data.getInt();
         LineString[] lineStrings = new LineString[numLineStrings];
         for (int i = 0; i < numLineStrings; ++i) {
-            lineStrings[i] = (LineString) parseSubGeometry(GeometryType.MULTILINESTRING);
+            lineStrings[i] = (LineString) parseSubGeometry();
         }
         return factory.createMultiLineString(lineStrings);
     }
@@ -177,7 +177,7 @@ public class HanaWKBParser {
         int numPolygons = data.getInt();
         Polygon[] polygons = new Polygon[numPolygons];
         for (int i = 0; i < numPolygons; ++i) {
-            polygons[i] = (Polygon) parseSubGeometry(GeometryType.MULTIPOLYGON);
+            polygons[i] = (Polygon) parseSubGeometry();
         }
         return factory.createMultiPolygon(polygons);
     }
@@ -186,12 +186,12 @@ public class HanaWKBParser {
         int numGeometries = data.getInt();
         Geometry[] geometries = new Geometry[numGeometries];
         for (int i = 0; i < numGeometries; ++i) {
-            geometries[i] = parseSubGeometry(GeometryType.GEOMETRYCOLLECTION);
+            geometries[i] = parseSubGeometry();
         }
         return factory.createGeometryCollection(geometries);
     }
 
-    private Geometry parseSubGeometry(GeometryType parentType) throws HanaWKBParserException {
+    private Geometry parseSubGeometry() throws HanaWKBParserException {
         readAndSetByteOrder();
         int typeCode = data.getInt();
         GeometryType type = getGeometryType(typeCode);

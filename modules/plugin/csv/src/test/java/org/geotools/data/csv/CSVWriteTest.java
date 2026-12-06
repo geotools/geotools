@@ -420,14 +420,6 @@ public class CSVWriteTest {
         params.put(CSVDataStoreFactory.LnGFIELDP.key, "LON");
         DataStore store = DataStoreFinder.getDataStore(params);
 
-        final SimpleFeatureType type = store.getSchema("locations");
-
-        // 45.52, -122.681944, Portland, 800, 2014
-        GeometryFactory gf = JTSFactoryFinder.getGeometryFactory();
-        Point portland = gf.createPoint(new Coordinate(45.52, -122.681944));
-        SimpleFeature f =
-                SimpleFeatureBuilder.build(type, new Object[] {portland, "Portland", 800, 2014}, "locations.1");
-
         File file2 = File.createTempFile("CSVTest", ".csv");
         Map<String, Serializable> params2 = new HashMap<>();
         params2.put("file", file2);

@@ -3579,11 +3579,9 @@ public class ImageWorker {
         ColorModel cm = image.getColorModel();
         final boolean hasAlpha = cm.hasAlpha();
         forceComponentColorModel(false, true, true);
-        cm = image.getColorModel();
 
         // rescale to 8 bit
         rescaleToBytes();
-        cm = image.getColorModel();
 
         // remove transparent band
         final int numBands = image.getSampleModel().getNumBands();

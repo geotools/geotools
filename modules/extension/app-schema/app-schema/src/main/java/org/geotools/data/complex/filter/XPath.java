@@ -386,7 +386,7 @@ public class XPath extends XPathUtil {
 
         Object convertedValue = null;
         Map<Object, Object> simpleContentProperties = null;
-        if (isFeatureChainedSimpleContent(descriptor, value)) {
+        if (isFeatureChainedSimpleContent(value)) {
             List<Property> nestedPropList = getSimpleContentList(value);
             if (!nestedPropList.isEmpty()) {
                 Property nestedProp = nestedPropList.iterator().next();
@@ -681,11 +681,10 @@ public class XPath extends XPathUtil {
      * Determine whether or not the value is a feature with target descriptor that is of the given attribute descriptor.
      * If it is, then it is a feature chained feature with only simple content.
      *
-     * @param descriptor The attribute descriptor
      * @param value value to check
      * @return true if the value is a {@link Collection} containing a feature with the descriptor.
      */
-    private boolean isFeatureChainedSimpleContent(AttributeDescriptor descriptor, Object value) {
+    private boolean isFeatureChainedSimpleContent(Object value) {
         boolean isFeatureChainedSimpleContent = false;
         if (value instanceof Collection<?> collection && !isEmpty(value)) {
             Object f = collection.iterator().next();

@@ -205,7 +205,7 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
         // Check source
         //
         if (source instanceof ImageMosaicDescriptor descriptor) {
-            initReaderFromDescriptor(descriptor, uHints);
+            initReaderFromDescriptor(descriptor);
         } else {
             try {
 
@@ -222,7 +222,7 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
     }
 
     /** Init this {@link ImageMosaicReader} using the provided {@link ImageMosaicDescriptor} as source. */
-    private void initReaderFromDescriptor(final ImageMosaicDescriptor source, final Hints uHints) throws IOException {
+    private void initReaderFromDescriptor(final ImageMosaicDescriptor source) throws IOException {
         Utilities.ensureNonNull("source", source);
         final MosaicConfigurationBean configuration = source.getConfiguration();
         if (configuration == null) {

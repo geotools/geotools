@@ -247,18 +247,17 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
     private boolean overlaps(Polygon polygon, Envelope envelope, boolean testAcrossDateline) {
         // use a specialized rectangle intersection, should be faster
         RectangleIntersects tester = new RectangleIntersects(JTS.toGeometry(envelope));
-        return testRelation(polygon, envelope, p -> tester.intersects(p), testAcrossDateline);
+        return testRelation(polygon, p -> tester.intersects(p), testAcrossDateline);
     }
 
     private boolean contained(Polygon polygon, Envelope envelope, boolean testAcrossDateline) {
         // use a specialized rectangle operation, should be faster
         RectangleContains tester = new RectangleContains(JTS.toGeometry(envelope));
-        return testRelation(polygon, envelope, p -> tester.contains(p), testAcrossDateline);
+        return testRelation(polygon, p -> tester.contains(p), testAcrossDateline);
     }
 
     /** Won't quite work with every type of relation, but does with contains/intersects */
-    private boolean testRelation(
-            Polygon polygon, Envelope envelope, Function<Polygon, Boolean> relation, boolean testAcrossDateline) {
+    private boolean testRelation(Polygon polygon, Function<Polygon, Boolean> relation, boolean testAcrossDateline) {
         if (relation.apply(polygon)) {
             return true;
         } else if (!testAcrossDateline) {

@@ -105,6 +105,7 @@ public class ShapefileQuadTreeReadWriteTest extends TestCaseSupport {
         Map<String, Serializable> params = new HashMap<>();
         params.put(ShapefileDataStoreFactory.URLP.key, url);
         params.put(ShapefileDataStoreFactory.CREATE_SPATIAL_INDEX.key, Boolean.TRUE);
+        params.put(ShapefileDataStoreFactory.MEMORY_MAPPED.key, memoryMapped);
         DataStore createDataStore = fac.createDataStore(params);
         return createDataStore;
     }

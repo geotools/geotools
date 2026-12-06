@@ -274,7 +274,7 @@ public class HeatmapProcess implements VectorProcess {
 
         int radiusPixels = argRadiusPixels > 0 ? argRadiusPixels : 0;
         // input parameters are required, so should be non-null
-        double queryBuffer = radiusPixels / pixelSize(argOutputEnv, argOutputWidth, argOutputHeight);
+        double queryBuffer = radiusPixels / pixelSize(argOutputEnv, argOutputWidth);
         /*
          * if (argQueryBuffer != null) { queryBuffer = argQueryBuffer; }
          */
@@ -293,7 +293,7 @@ public class HeatmapProcess implements VectorProcess {
         return targetQuery;
     }
 
-    private double pixelSize(ReferencedEnvelope outputEnv, int outputWidth, int outputHeight) {
+    private double pixelSize(ReferencedEnvelope outputEnv, int outputWidth) {
         // error-proofing
         if (outputEnv.getWidth() <= 0) return 0;
         // assume view is isotropic

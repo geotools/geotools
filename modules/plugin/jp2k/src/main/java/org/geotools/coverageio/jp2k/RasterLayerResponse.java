@@ -190,7 +190,6 @@ class RasterLayerResponse {
             inputTransparentColor = request.getInputTransparentColor();
             doInputTransparency = inputTransparentColor != null;
             // execute them all
-            boolean firstGranule = true;
 
             for (Future<RenderedImage> future : tasks) {
                 final RenderedImage loadedImage;
@@ -209,17 +208,6 @@ class RasterLayerResponse {
                                             + request.toString());
                         continue;
                     }
-                    if (firstGranule) {
-                        //
-                        // We check here if the images have an alpha channel or some
-                        // other sort of transparency. In case we have transparency
-                        // I also save the index of the transparent channel.
-                        //
-                        final ColorModel cm = loadedImage.getColorModel();
-                        alphaIn = cm.hasAlpha();
-                        firstGranule = false;
-                    }
-
                 } catch (InterruptedException | ExecutionException e) {
                     if (LOGGER.isLoggable(Level.SEVERE))
                         LOGGER.log(Level.SEVERE, "Unable to load the raster for granule " + granuleIndex, e);
@@ -233,8 +221,8 @@ class RasterLayerResponse {
 
                 if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("Loading image number " + granuleIndex);
 
-                final RenderedImage raster = processGranuleRaster(
-                        loadedImage, granuleIndex, alphaIn, doInputTransparency, inputTransparentColor);
+                final RenderedImage raster =
+                        processGranuleRaster(loadedImage, granuleIndex, doInputTransparency, inputTransparentColor);
 
                 theImage = raster;
 
@@ -285,8 +273,6 @@ class RasterLayerResponse {
     private int imageChoice = 0;
 
     private ImageReadParam baseReadParameters = new ImageReadParam();
-
-    private boolean alphaIn = false;
 
     private String location;
 
@@ -452,7 +438,6 @@ class RasterLayerResponse {
     private RenderedImage processGranuleRaster(
             RenderedImage granule,
             final int granuleIndex,
-            final boolean alphaIn,
             final boolean doTransparentColor,
             final Color transparentColor) {
 

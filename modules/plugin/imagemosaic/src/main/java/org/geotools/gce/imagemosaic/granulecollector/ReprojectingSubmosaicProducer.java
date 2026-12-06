@@ -62,7 +62,6 @@ import org.geotools.image.util.ImageUtilities;
 import org.geotools.referencing.CRS;
 import org.geotools.referencing.operation.matrix.XAffineTransform;
 import org.geotools.referencing.operation.transform.AffineTransform2D;
-import org.geotools.util.factory.Hints;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
 
@@ -97,8 +96,7 @@ class ReprojectingSubmosaicProducer extends BaseSubmosaicProducer {
         this.targetCRS = response.getMosaicBBox().getCoordinateReferenceSystem();
         this.dryRun = dryRun;
 
-        Hints hints = rasterManager.getHints();
-        this.renderingHints = createRenderingHints(hints, request);
+        this.renderingHints = createRenderingHints(request);
         this.operations = new Operations(renderingHints);
     }
 
@@ -123,7 +121,7 @@ class ReprojectingSubmosaicProducer extends BaseSubmosaicProducer {
         return true;
     }
 
-    private static RenderingHints createRenderingHints(Hints hints, RasterLayerRequest request) {
+    private static RenderingHints createRenderingHints(RasterLayerRequest request) {
         RenderingHints renderHints = new RenderingHints(null);
         if (request.getInterpolation() != null) {
             renderHints.put(ImageN.KEY_INTERPOLATION, request.getInterpolation());

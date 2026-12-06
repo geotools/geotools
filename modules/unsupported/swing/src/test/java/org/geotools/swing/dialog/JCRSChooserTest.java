@@ -305,10 +305,6 @@ public class JCRSChooserTest extends GraphicsTestBase<DialogFixture, Dialog, Dia
      * @return the CRS
      */
     private CoordinateReferenceSystem retrieveCRS(Future<CoordinateReferenceSystem> future) throws Exception {
-
-        CoordinateReferenceSystem crs = null;
-        crs = future.get(RETURN_TIMEOUT, TimeUnit.MILLISECONDS);
-
-        return crs;
+        return future.get(RETURN_TIMEOUT, TimeUnit.MILLISECONDS);
     }
 }

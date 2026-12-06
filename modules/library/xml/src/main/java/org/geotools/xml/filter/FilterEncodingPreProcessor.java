@@ -593,7 +593,6 @@ public class FilterEncodingPreProcessor implements FilterVisitor {
     }
 
     private static class Data {
-        public static final Data NONE = new Data(Filter.EXCLUDE);
         public static final Data ALL = new Data(Filter.INCLUDE);
         final Set fids = new HashSet<>();
         org.geotools.api.filter.Filter filter;

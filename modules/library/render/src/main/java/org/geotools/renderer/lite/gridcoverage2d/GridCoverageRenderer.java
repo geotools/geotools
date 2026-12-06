@@ -688,7 +688,7 @@ public final class GridCoverageRenderer {
         // symbolizer channel definition
         RasterSymbolizer finalSymbolizer = symbolizer;
         if (symbolizer != null && isBandsSelectionApplicable(reader, symbolizer)) {
-            readParams = applyBandsSelectionParameter(reader, readParams, symbolizer);
+            readParams = applyBandsSelectionParameter(readParams, symbolizer);
             finalSymbolizer = setupSymbolizerForBandsSelection(symbolizer);
         }
 
@@ -1083,7 +1083,7 @@ public final class GridCoverageRenderer {
     }
 
     private GeneralParameterValue[] applyBandsSelectionParameter(
-            GridCoverageReader reader, GeneralParameterValue[] readParams, RasterSymbolizer symbolizer) {
+            GeneralParameterValue[] readParams, RasterSymbolizer symbolizer) {
         int[] bandIndices = ChannelSelectionUpdateStyleVisitor.getBandIndicesFromSelectionChannels(symbolizer);
         Parameter<int[]> bandIndicesParam = (Parameter<int[]>) AbstractGridFormat.BANDS.createValue();
         bandIndicesParam.setValue(bandIndices);

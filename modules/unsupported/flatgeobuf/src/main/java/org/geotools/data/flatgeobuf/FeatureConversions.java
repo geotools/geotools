@@ -212,7 +212,7 @@ public class FeatureConversions {
         }
     }
 
-    private static String readString(ByteBuffer bb, String name) {
+    private static String readString(ByteBuffer bb) {
         int length = bb.getInt();
         byte[] stringBytes = new byte[length];
         bb.get(stringBytes, 0, length);
@@ -262,8 +262,8 @@ public class FeatureConversions {
                     case ColumnType.Int -> fb.set(name, bb.getInt());
                     case ColumnType.Long -> fb.set(name, bb.getLong());
                     case ColumnType.Double -> fb.set(name, bb.getDouble());
-                    case ColumnType.DateTime -> fb.set(name, readString(bb, name));
-                    case ColumnType.String -> fb.set(name, readString(bb, name));
+                    case ColumnType.DateTime -> fb.set(name, readString(bb));
+                    case ColumnType.String -> fb.set(name, readString(bb));
                     default -> throw new RuntimeException("Unknown type");
                 }
             }

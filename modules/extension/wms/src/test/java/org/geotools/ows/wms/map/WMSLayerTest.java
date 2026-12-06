@@ -86,7 +86,7 @@ public class WMSLayerTest {
         assertNotNull(l);
         List<StyleImpl> styles = wmsLayers[0].getStyles();
         assertEquals(4, styles.size());
-        l = new WMSLayer(server, wmsLayers[0], styles.get(1).getName());
+        new WMSLayer(server, wmsLayers[0], styles.get(1).getName());
 
         WMSLayer l2 = new WMSLayer(server, wmsLayers[0], styles.get(3).getName());
         assertNotNull(l2);

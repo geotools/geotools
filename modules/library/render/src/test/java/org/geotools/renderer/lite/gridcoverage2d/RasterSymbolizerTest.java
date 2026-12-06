@@ -179,12 +179,10 @@ public class RasterSymbolizerTest {
                         null,
                         null);
 
-        // the RasterSymbolizer Helper
-        SubchainStyleVisitorCoverageProcessingAdapter rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
-        rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
+        SubchainStyleVisitorCoverageProcessingAdapter rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
 
         final RasterSymbolizer rsb_1 = sldBuilder.createRasterSymbolizer();
         final ChannelSelection chSel = new ChannelSelectionImpl();
@@ -259,12 +257,10 @@ public class RasterSymbolizerTest {
                                 new File(TestData.url(this, "hs.tif").toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
 
-        // the RasterSymbolizer Helper
-        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
-        rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
+        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
 
         final RasterSymbolizer rsb_2 = sldBuilder.createRasterSymbolizer();
         final ChannelSelection chSel_2 = new ChannelSelectionImpl();
@@ -341,12 +337,10 @@ public class RasterSymbolizerTest {
                         null,
                         null);
 
-        // the RasterSymbolizer Helper
-        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
-        rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
+        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
 
         final RasterSymbolizer rsb_3 = sldBuilder.createRasterSymbolizer();
         final ChannelSelection chSel_3 = new ChannelSelectionImpl();
@@ -979,9 +973,6 @@ public class RasterSymbolizerTest {
                         new GridSampleDimension[] {new GridSampleDimension("test1BandByte_SLD")},
                         null,
                         null);
-        ImageWorker worker = new ImageWorker(gc.getRenderedImage());
-        double[] min = worker.getMinimums();
-        double[] max = worker.getMaximums();
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1009,9 +1000,9 @@ public class RasterSymbolizerTest {
         GridCoverage2D output = (GridCoverage2D) rsh_StyleBuilder.getOutput();
         assertEquals(
                 DataBuffer.TYPE_BYTE, output.getRenderedImage().getSampleModel().getDataType()); // not preserved
-        worker = new ImageWorker(output.getRenderedImage());
-        min = worker.getMinimums();
-        max = worker.getMaximums();
+        ImageWorker worker = new ImageWorker(output.getRenderedImage());
+        double[] min = worker.getMinimums();
+        double[] max = worker.getMaximums();
         // Clip to Minimum Maximum does a Clamp by forcing
         // values outside the specified range to be clamped
         // to the range bounds
@@ -1041,9 +1032,6 @@ public class RasterSymbolizerTest {
                         new GridSampleDimension[] {new GridSampleDimension("dem")},
                         null,
                         null);
-        ImageWorker worker = new ImageWorker(gc.getRenderedImage());
-        double[] min = worker.getMinimums();
-        double[] max = worker.getMaximums();
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1075,9 +1063,9 @@ public class RasterSymbolizerTest {
         // back
         // the dynamic to 8 Bits
 
-        worker = new ImageWorker(output.getRenderedImage());
-        min = worker.getMinimums();
-        max = worker.getMaximums();
+        ImageWorker worker = new ImageWorker(output.getRenderedImage());
+        double[] min = worker.getMinimums();
+        double[] max = worker.getMaximums();
         // Clip to Minimum Maximum does a Clamp by forcing
         // values outside the specified range to be clamped
         // to the range bounds
@@ -1107,9 +1095,6 @@ public class RasterSymbolizerTest {
                         new GridSampleDimension[] {new GridSampleDimension("dem")},
                         null,
                         null);
-        ImageWorker worker = new ImageWorker(gc.getRenderedImage());
-        double[] min = worker.getMinimums();
-        double[] max = worker.getMaximums();
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1140,9 +1125,9 @@ public class RasterSymbolizerTest {
         // at the end the rastersymb does a rescale to byte for simplicity that tries to bring
         // back
         // the dynamic to 8 Bits
-        worker = new ImageWorker(output.getRenderedImage());
-        min = worker.getMinimums();
-        max = worker.getMaximums();
+        ImageWorker worker = new ImageWorker(output.getRenderedImage());
+        double[] min = worker.getMinimums();
+        double[] max = worker.getMaximums();
 
         assertEquals(0, min[0], DELTA); // the RasterSymbolizerHelper introduce a stretch to
         // BYTE
@@ -1207,8 +1192,6 @@ public class RasterSymbolizerTest {
                                 new File(TestData.url(this, "small_1band_Float32.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1293,8 +1276,6 @@ public class RasterSymbolizerTest {
                                 new File(TestData.url(this, "small_1band_Float32.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1396,8 +1377,6 @@ public class RasterSymbolizerTest {
                                 new File(TestData.url(this, "small_4bands_UInt16.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1497,8 +1476,6 @@ public class RasterSymbolizerTest {
                         null,
                         null,
                         properties);
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1583,8 +1560,6 @@ public class RasterSymbolizerTest {
                                 new File(TestData.url(this, "small_3bands_Byte.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1708,8 +1683,6 @@ public class RasterSymbolizerTest {
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
 
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1805,8 +1778,6 @@ public class RasterSymbolizerTest {
                                 new File(TestData.url(this, "small_1band_Byte.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper

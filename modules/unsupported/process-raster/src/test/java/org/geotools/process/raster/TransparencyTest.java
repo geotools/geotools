@@ -119,9 +119,6 @@ public class TransparencyTest {
             RenderedImage ri = coverage.getRenderedImage();
             ImageWorker worker = new ImageWorker(ri);
             double noData = (double) worker.getNoData().getMin();
-            // Ensure the top left area is fully transparent
-            worker = worker.crop(0, 0, 39, 19).retainLastBand();
-            // assertEquals(noData, worker.getMean()[0], 1E-6);
             Raster raster = ri.getData();
             for (int i = 0; i < 26; i++) {
                 assertEquals(raster.getPixel(i, 77, new int[1])[0], noData, 1E-6);
@@ -174,8 +171,6 @@ public class TransparencyTest {
             RenderedImage ri = coverage.getRenderedImage();
             ImageWorker worker = new ImageWorker(ri);
             double noData = (double) worker.getNoData().getMin();
-            // Ensure the top left area is fully transparent
-            worker = worker.crop(0, 0, 39, 19).retainLastBand();
 
             Raster raster = ri.getData();
             // this stripes has two line to be filled

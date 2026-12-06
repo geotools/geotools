@@ -89,6 +89,7 @@ public class DirectedLineGraphGeneratorTest {
 
             return 0;
         };
+        built.visitEdges(visitor);
     }
 
     /**

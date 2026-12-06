@@ -40,7 +40,6 @@ import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.api.referencing.operation.TransformException;
 import org.geotools.coverage.GridSampleDimension;
 import org.geotools.coverage.grid.GridCoverage2D;
-import org.geotools.coverage.processing.CoverageProcessor;
 import org.geotools.coverage.processing.operation.GridCoverage2DRIA;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.data.simple.SimpleFeatureIterator;
@@ -69,8 +68,6 @@ import org.locationtech.jts.geom.Geometry;
         title = "Raster Zonal Statistics",
         description = "Computes statistics for the distribution of a certain quantity in a set of polygonal zones.")
 public class RasterZonalStatistics implements RasterProcess {
-
-    private static final CoverageProcessor PROCESSOR = CoverageProcessor.getInstance();
 
     @DescribeResult(
             name = "statistics",

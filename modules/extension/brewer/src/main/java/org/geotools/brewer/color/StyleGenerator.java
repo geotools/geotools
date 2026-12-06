@@ -161,7 +161,7 @@ public class StyleGenerator {
             for (int i = 0; i < explicit.getSize(); i++) {
                 Set value = explicit.getValues(i);
                 Rule rule = createRuleExplicit(
-                        explicit, expression, value, geometryAttrType, i, elseMode, colors, opacity, defaultStroke);
+                        expression, value, geometryAttrType, i, elseMode, colors, opacity, defaultStroke);
                 fts.rules().add(rule);
             }
         } else {
@@ -313,7 +313,6 @@ public class StyleGenerator {
     }
 
     private static Rule createRuleExplicit(
-            ExplicitClassifier explicit,
             Expression expression,
             Set value,
             GeometryDescriptor geometryAttrType,

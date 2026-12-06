@@ -3769,7 +3769,7 @@ public class GMLComplexTypes {
                         featureTypeMappings.get(element.getType().getNamespace() + "#" + element.getName());
 
             if (ft == null) {
-                ft = loadFeatureType(element, value, attrs);
+                ft = loadFeatureType(element);
             }
 
             Object[] values = new Object[ft.getAttributeCount()];
@@ -3924,8 +3924,7 @@ public class GMLComplexTypes {
         /*
          * Creates a FT from the information provided
          */
-        private SimpleFeatureType loadFeatureType(Element element, ElementValue[] value, Attributes attrs)
-                throws SAXException {
+        private SimpleFeatureType loadFeatureType(Element element) throws SAXException {
 
             SimpleFeatureType ft = createFeatureType(element);
             featureTypeMappings.put(element.getType().getNamespace() + "#" + element.getName(), ft);

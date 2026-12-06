@@ -22,6 +22,7 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -690,7 +691,8 @@ public class GridCoverageRendererTest {
 
         RasterSymbolizer rasterSymbolizer = new StyleBuilder().createRasterSymbolizer();
 
-        RenderedImage image = renderer.renderImage(
+        // rendering an area outside the valid one must complete without an exception
+        renderer.renderImage(
                 worldReader,
                 null,
                 rasterSymbolizer,
@@ -698,12 +700,6 @@ public class GridCoverageRendererTest {
                 Color.RED,
                 256,
                 256);
-        assertNull(image);
-    }
-
-    private void assertNull(RenderedImage image) {
-        // TODO Auto-generated method stub
-
     }
 
     @Test

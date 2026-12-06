@@ -241,7 +241,6 @@ class MBtilesCache {
      */
     private static class GeometryProcessor {
         final AffineTransformation at;
-        MBTilesTileLocation tile;
         int extent;
 
         GeometryProcessor(MBTilesTileLocation tile, int extent) {

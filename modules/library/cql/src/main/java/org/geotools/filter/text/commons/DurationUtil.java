@@ -164,9 +164,7 @@ final class DurationUtil {
     public static Date addDurationToDate(final Date date, final String duration) throws NumberFormatException {
         final int positive = 1;
 
-        Date computedDate = null;
-
-        computedDate = computeDateFromDurationDate(date, duration, positive);
+        Date computedDate = computeDateFromDurationDate(date, duration, positive);
 
         computedDate = computeDateFromDurationTime(computedDate, duration, positive);
 
@@ -274,9 +272,7 @@ final class DurationUtil {
     public static Date subtractDurationToDate(Date date, String duration) {
         final int negative = -1;
 
-        Date computedDate = null;
-
-        computedDate = computeDateFromDurationDate(date, duration, negative);
+        Date computedDate = computeDateFromDurationDate(date, duration, negative);
 
         computedDate = computeDateFromDurationTime(computedDate, duration, negative);
 

@@ -563,7 +563,7 @@ public class GeoJSONReader implements AutoCloseable {
     private String getOrGenerateId(JsonNode node) {
         switch (idStrategy) {
             case AUTO:
-                return autogenerateId(node);
+                return autogenerateId();
             case PREFIX:
                 return prefixId(node);
             case PROVIDED:
@@ -595,7 +595,7 @@ public class GeoJSONReader implements AutoCloseable {
         }
     }
 
-    private String autogenerateId(JsonNode node) {
+    private String autogenerateId() {
         return baseName + "." + nextID++;
     }
 

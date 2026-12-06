@@ -665,8 +665,8 @@ public class LabelCacheImpl implements LabelCache {
                 // paint (not laying out a symbol with conflict resolution, with an empty label)
                 if (!DISABLE_LETTER_LEVEL_CONFLICT
                         && !painter.getLabel().getLabel().trim().isEmpty())
-                    painted = paintLineLabelsWithLetterConflict(painter, tempTransform, displayArea, glyphs);
-                else painted = paintLineLabels(painter, tempTransform, displayArea, glyphs);
+                    painted = paintLineLabelsWithLetterConflict(painter, displayArea, glyphs);
+                else painted = paintLineLabels(painter, displayArea, glyphs);
                 if (painted) {
                     paintedLineLabels++;
                 }
@@ -676,7 +676,7 @@ public class LabelCacheImpl implements LabelCache {
                     paintPolygonLabel(painter, tempTransform, displayArea, glyphs);
                 } else {
                     // labelling the polygon border(s)
-                    paintPolygonBorder(painter, tempTransform, displayArea, glyphs);
+                    paintPolygonBorder(painter, displayArea, glyphs);
                 }
         } catch (Exception e) {
             if (LOGGER.isLoggable(Level.FINE)) {
@@ -760,8 +760,7 @@ public class LabelCacheImpl implements LabelCache {
     // We compute the Bounding box for each letters instead of the whole label
     // then we check each letters for collisions
     private boolean paintLineLabelsWithLetterConflict(
-            LabelPainter painter, AffineTransform originalTransform, Rectangle displayArea, LabelIndex paintedBounds)
-            throws Exception {
+            LabelPainter painter, Rectangle displayArea, LabelIndex paintedBounds) throws Exception {
         final LabelCacheItem labelItem = painter.getLabel();
         List<LineString> lines = getLineSetRepresentativeLocation(
                 labelItem.getGeoms(), displayArea, labelItem.removeGroupOverlaps(), labelItem.isPartialsEnabled());
@@ -965,8 +964,7 @@ public class LabelCacheImpl implements LabelCache {
         }
     }
 
-    private boolean paintLineLabels(
-            LabelPainter painter, AffineTransform originalTransform, Rectangle displayArea, LabelIndex paintedBounds)
+    private boolean paintLineLabels(LabelPainter painter, Rectangle displayArea, LabelIndex paintedBounds)
             throws Exception {
         final LabelCacheItem labelItem = painter.getLabel();
         List<LineString> lines = getLineSetRepresentativeLocation(
@@ -1558,8 +1556,7 @@ public class LabelCacheImpl implements LabelCache {
     }
 
     /** Splits the polygon into its component lines and labels those, one by one */
-    private boolean paintPolygonBorder(
-            LabelPainter painter, AffineTransform tempTransform, Rectangle displayArea, LabelIndex glyphs)
+    private boolean paintPolygonBorder(LabelPainter painter, Rectangle displayArea, LabelIndex glyphs)
             throws Exception {
         // turn the polygon in its component lines
         Geometry geometry = painter.getLabel().getGeometry();
@@ -1585,9 +1582,9 @@ public class LabelCacheImpl implements LabelCache {
             itemCopy.geoms.add(ls);
             painter.setLabel(itemCopy);
             if (!DISABLE_LETTER_LEVEL_CONFLICT) {
-                painted |= paintLineLabelsWithLetterConflict(painter, tempTransform, displayArea, glyphs);
+                painted |= paintLineLabelsWithLetterConflict(painter, displayArea, glyphs);
             } else {
-                painted |= paintLineLabels(painter, tempTransform, displayArea, glyphs);
+                painted |= paintLineLabels(painter, displayArea, glyphs);
             }
         }
 

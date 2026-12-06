@@ -756,7 +756,7 @@ public class XMLUtils {
         } catch (SAXNotRecognizedException | SAXNotSupportedException e) {
             LOGGER.warning("Parser does not support ACCESS_EXTERNAL_SCHEMA: " + e.getMessage());
         }
-        factory.setResourceResolver(new GTLSResourceResolver(entityResolver, factory.getResourceResolver(), hints));
+        factory.setResourceResolver(new GTLSResourceResolver(entityResolver, factory.getResourceResolver()));
         return factory;
     }
 
@@ -1710,7 +1710,7 @@ public class XMLUtils {
         private final EntityResolver entityResolver;
         private final LSResourceResolver lsResolver;
 
-        public GTLSResourceResolver(EntityResolver entityResolver, LSResourceResolver lsResolver, Hints hints) {
+        public GTLSResourceResolver(EntityResolver entityResolver, LSResourceResolver lsResolver) {
             this.entityResolver = entityResolver;
             this.lsResolver = lsResolver;
         }

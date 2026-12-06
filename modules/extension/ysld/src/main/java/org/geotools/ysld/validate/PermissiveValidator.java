@@ -42,7 +42,7 @@ public class PermissiveValidator extends StatefulValidator {
 
     State state = State.NEW;
 
-    private void start(Event evt, YsldValidateContext context) {
+    private void start() {
         if (state == State.NEW) {
             state = State.STARTED;
         }
@@ -65,7 +65,7 @@ public class PermissiveValidator extends StatefulValidator {
 
     @Override
     public void mapping(MappingStartEvent evt, YsldValidateContext context) {
-        start(evt, context);
+        start();
     }
 
     @Override
@@ -78,7 +78,7 @@ public class PermissiveValidator extends StatefulValidator {
 
     @Override
     public void sequence(SequenceStartEvent evt, YsldValidateContext context) {
-        start(evt, context);
+        start();
     }
 
     @Override

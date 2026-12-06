@@ -215,17 +215,12 @@ public abstract class AbstractGetFeatureParserTest {
      * {@code wfs:FeatureCollection} document; {@code assertor} is a visitor provided by the actual unit test calling
      * this method, every feature fetched is passed to the visitor who contains the specific assertions.
      *
-     * @param featureName the name of the features (not the feature type) expected
      * @param assertor a FeatureVisitor to assert the contents or structure of the features
      * @param expectedFeatureCount the number of features there should be on the feature collection, an assertion is
      *     made at the end of the method.
      */
     private void testParseGetFeatures(
-            final QName featureName,
-            final SimpleFeatureType queryFeatureType,
-            final GetParser<SimpleFeature> parser,
-            final FeatureVisitor assertor,
-            final int expectedFeatureCount)
+            final GetParser<SimpleFeature> parser, final FeatureVisitor assertor, final int expectedFeatureCount)
             throws Exception {
 
         int featureCount = 0;
@@ -313,7 +308,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     /**
@@ -344,7 +339,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -430,7 +425,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -482,7 +477,7 @@ public abstract class AbstractGetFeatureParserTest {
         int nof = parser.getNumberOfFeatures();
         assertEquals(-1, nof);
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -503,7 +498,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -522,7 +517,7 @@ public abstract class AbstractGetFeatureParserTest {
         int nof = parser.getNumberOfFeatures();
         assertEquals(-1, nof);
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -545,7 +540,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     /** Verifies correctness on parsing a sample CubeWerx WFS 1.1.0 GetFeature response. */
@@ -567,7 +562,7 @@ public abstract class AbstractGetFeatureParserTest {
                 getParser(featureName, schemaLocation, featureType, CUBEWERX_GOVUNITCE.DATA, null);
         int nof = parser.getNumberOfFeatures();
         assertEquals(-1, nof);
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -596,7 +591,7 @@ public abstract class AbstractGetFeatureParserTest {
             new Coordinate(-160.224406, 21.86724603)
         }));
         assertor.setExpectedGeometries(geometries);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -629,7 +624,7 @@ public abstract class AbstractGetFeatureParserTest {
             new Coordinate(-160.224406, 21.86724603)
         }));
         assertor.setExpectedGeometries(geometries);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -662,7 +657,7 @@ public abstract class AbstractGetFeatureParserTest {
             new Coordinate(21.86724603, -160.224406)
         }));
         assertor.setExpectedGeometries(geometries);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -680,7 +675,7 @@ public abstract class AbstractGetFeatureParserTest {
         assertEquals(-1, nof);
 
         FeatureVisitor assertor = new FeatureAssertor(featureType);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 2);
+        testParseGetFeatures(parser, assertor, 2);
     }
 
     /**
@@ -731,7 +726,7 @@ public abstract class AbstractGetFeatureParserTest {
         assertEquals(-1, nof);
 
         FeatureVisitor assertor = new FeatureAssertor(featureType);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -747,6 +742,6 @@ public abstract class AbstractGetFeatureParserTest {
 
         GetParser<SimpleFeature> parser = getParser(featureName, schemaLocation, featureType, ARCGIS_CURVE.DATA, null);
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 }

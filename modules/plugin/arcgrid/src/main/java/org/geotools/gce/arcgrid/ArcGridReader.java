@@ -126,7 +126,7 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
             //
             // Source management
             //
-            checkSource(input, hints);
+            checkSource(input);
 
             //
             // CRS
@@ -186,10 +186,9 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
      * Checks the input provided to this {@link ArcGridReader} and sets all the other objects and flags accordingly.
      *
      * @param input provided to this {@link ArcGridReader}.
-     * @param hints Hints to be used by this reader throughout his life.
      */
     @SuppressWarnings("PMD.CloseResource")
-    private void checkSource(Object input, final Hints hints)
+    private void checkSource(Object input)
             throws UnsupportedEncodingException, DataSourceException, IOException, FileNotFoundException {
 
         closeMe = true;

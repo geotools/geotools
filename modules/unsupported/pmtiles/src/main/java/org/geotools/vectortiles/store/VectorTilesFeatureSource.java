@@ -183,7 +183,7 @@ public class VectorTilesFeatureSource extends ContentFeatureSource {
      * @return {@code true}
      * @see ContentFeatureSource#canFilter
      * @see #preFilter(Query)
-     * @see #postFilter(Query)
+     * @see #postFilter()
      */
     @Override
     protected boolean canFilter(Query query) {
@@ -350,7 +350,7 @@ public class VectorTilesFeatureSource extends ContentFeatureSource {
         }
 
         return new VectorTilesFeatureReader(targetSchema, vectorTileFeatures)
-                .filter(postFilter(query))
+                .filter(postFilter())
                 .offset(offset(query))
                 .limit(limit(query));
     }
@@ -520,7 +520,7 @@ public class VectorTilesFeatureSource extends ContentFeatureSource {
         return detector.foundFunction();
     }
 
-    private Filter postFilter(Query query) {
+    private Filter postFilter() {
         return Filter.INCLUDE; // query.getFilter();
     }
 

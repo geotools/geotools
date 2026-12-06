@@ -220,7 +220,6 @@ public class BindingGeneratorMojo extends AbstractGeneratorMojo {
 		if ( bindingConstructorArguments != null ) {
             for (BindingConstructorArgument bindingConstructorArgument :
                     bindingConstructorArguments) {
-                String name = bindingConstructorArgument.getName();
                 String type = bindingConstructorArgument.getType();
 
                 try {

@@ -681,9 +681,8 @@ final class Resampler2D extends GridCoverage2D {
                  */
                 // -------- End of ImageN bug workaround --------
                 final MathTransform2D transform = (MathTransform2D) allSteps2D;
-                final CharSequence name = sourceCoverage.getName();
                 operation = "Warp";
-                warp = createWarp(name, sourceBB, targetBB, transform, mtFactory, hints);
+                warp = createWarp(sourceBB, targetBB, transform, mtFactory, hints);
                 // store the transormation in the properties, as we might want to retrieve and chain
                 // it with affine transforms down the chain
                 imageProperties.put("MathTransform", transform);
@@ -941,7 +940,6 @@ final class Resampler2D extends GridCoverage2D {
      * {@link ArrayIndexOutOfBoundsException} which occurs sometime in
      * {@code MlibWarpPolynomialOpImage.computeTile(...)}.
      *
-     * @param name The coverage name, for information purpose.
      * @param sourceBB Bounding box of source image, or {@code null}.
      * @param targetBB Bounding box of target image, or {@code null}.
      * @param allSteps2D Transform from target to source CRS.
@@ -951,7 +949,6 @@ final class Resampler2D extends GridCoverage2D {
      * @throws TransformException if the warp can't be created.
      */
     private static Warp createWarp(
-            final CharSequence name,
             final Rectangle sourceBB,
             final Rectangle targetBB,
             final MathTransform2D allSteps2D,

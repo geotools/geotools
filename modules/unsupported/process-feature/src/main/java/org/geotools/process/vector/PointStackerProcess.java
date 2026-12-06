@@ -206,8 +206,7 @@ public class PointStackerProcess implements VectorProcess {
         double cellSizeSrc = cellSize * outputEnv.getWidth() / outputWidth;
 
         // create cluster points, based on cellSize and width and height of the viewd area.
-        Collection<StackedPoint> stackedPts = stackPoints(
-                data, crsTransform, cellSizeSrc, weightClusterPosition, outputEnv.getMinX(), outputEnv.getMinY());
+        Collection<StackedPoint> stackedPts = stackPoints(data, crsTransform, cellSizeSrc, weightClusterPosition);
 
         SimpleFeatureType schema = createType(srcCRS, normalize, data.getSchema());
         ListFeatureCollection result = new ListFeatureCollection(schema);
@@ -299,12 +298,7 @@ public class PointStackerProcess implements VectorProcess {
      * geometries, the centroid is used.
      */
     private Collection<StackedPoint> stackPoints(
-            SimpleFeatureCollection data,
-            MathTransform crsTransform,
-            double cellSize,
-            boolean weightClusterPosition,
-            double minX,
-            double minY)
+            SimpleFeatureCollection data, MathTransform crsTransform, double cellSize, boolean weightClusterPosition)
             throws TransformException {
 
         Map<Coordinate, StackedPoint> stackedPts = new HashMap<>();

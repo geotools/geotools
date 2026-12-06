@@ -55,25 +55,13 @@ public class DefaultGlyphFactory implements GlyphFactory {
         Class<?> binding = schema.getBinding();
         if (isPolygon(binding)) {
             return polygon(rule);
-        } else if (isLine(binding)) {
-            return line(rule);
-        } else if (isPoint(binding)) {
-            return point(rule);
         } else {
-            return geometry(rule);
+            return line(rule);
         }
     }
 
     private boolean isPolygon(Class<?> type) {
         return type == Polygon.class || type == MultiPolygon.class;
-    }
-
-    private boolean isPoint(Class<?> type) {
-        return true;
-    }
-
-    private boolean isLine(Class<?> type) {
-        return true;
     }
 
     @Override

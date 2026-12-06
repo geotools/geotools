@@ -515,7 +515,6 @@ public final class ResampleTest extends GridProcessingTestBase {
         final GridCoverage2D newGrid =
                 (GridCoverage2D) Operations.DEFAULT.resample(grid, grid.getCoordinateReferenceSystem(), geometry, null);
         assertEquals(correctedTransform, getAffineTransform(newGrid));
-        image = newGrid.getRenderedImage();
         expected.preConcatenate(at.createInverse());
         final Point point = new Point(transX, transY);
         assertSame(point, expected.transform(point, point)); // Round toward neareast integer

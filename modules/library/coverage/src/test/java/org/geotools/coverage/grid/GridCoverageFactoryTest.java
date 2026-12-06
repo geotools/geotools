@@ -60,9 +60,8 @@ public final class GridCoverageFactoryTest {
         CoordinateReferenceSystem crs = CRS.decode("EPSG:4326");
         env.setCoordinateReferenceSystem(crs);
 
-        GridCoverage2D coverage = null;
         // the javadocs say that 'bands' is nullable
-        coverage = new GridCoverageFactory().create(name, raster, env, null);
+        GridCoverage2D coverage = new GridCoverageFactory().create(name, raster, env, null);
 
         // And check that the GridCoverage actually contains data that matches what we put into it.
         int[] dest = new int[1];

@@ -70,14 +70,6 @@ public class DijkstraShortestPathFinderWithTurnCostsTest {
         DijkstraShortestPathFinder pf = new DijkstraShortestPathFinder(graph, source, costFunction(), tcostFunction());
 
         pf.calculate();
-
-        Iterator it1 = graph.getNodes().iterator();
-
-        while (it1.hasNext()) {
-            Node d = (Node) it1.next();
-
-            pf.getCost(d);
-        }
     }
 
     protected DijkstraIterator.EdgeWeighter costFunction() {

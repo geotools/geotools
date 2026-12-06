@@ -178,7 +178,7 @@ public class UserLayerTest {
         final SLDParser parser = new SLDParser(sf);
         parser.setInput(is);
         final StyledLayerDescriptor sld2 = parser.parseSLD();
-        xml = sldTransformer.transform(sld2);
+        sldTransformer.transform(sld2);
 
         // check both SLDs ----------------------------------------------------
         final StyledLayer[] layers = sld2.getStyledLayers();

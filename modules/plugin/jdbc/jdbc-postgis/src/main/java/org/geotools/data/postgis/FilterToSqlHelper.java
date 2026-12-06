@@ -364,7 +364,7 @@ class FilterToSqlHelper {
         if (!DISABLE_CURVE_ACCURATE_INTERSECTION
                 && (filter instanceof Intersects || filter instanceof BBOX || filter instanceof Disjoint)
                 && (mayHaveCurves(e1) || mayHaveCurves(e2))) {
-            writeCurveIntersection(filter, e1, e2, swapped, extraData);
+            writeCurveIntersection(filter, e1, e2, extraData);
             return;
         }
 
@@ -400,8 +400,7 @@ class FilterToSqlHelper {
         out.write(closingParenthesis);
     }
 
-    private void writeCurveIntersection(
-            BinarySpatialOperator filter, Expression e1, Expression e2, boolean swapped, Object extraData)
+    private void writeCurveIntersection(BinarySpatialOperator filter, Expression e1, Expression e2, Object extraData)
             throws IOException {
 
         out.write("ST_Distance(");

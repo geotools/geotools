@@ -29,7 +29,6 @@ import javax.xml.transform.stream.StreamResult;
 
 import org.eclipse.xsd.XSDNamedComponent;
 import org.eclipse.xsd.XSDSchema;
-import org.eclipse.xsd.XSDTypeDefinition;
 import org.geotools.xml.XMLUtils;
 import org.geotools.xsd.Schemas;
 
@@ -67,9 +66,6 @@ public class BindingTestClass
     XSDNamedComponent named = (XSDNamedComponent)arguments[0];
     
     XSDSchema schema = named.getSchema();
-    XSDTypeDefinition type = null;
-   
-    String ns = schema.getTargetNamespace();
     String prefix = Schemas.getTargetPrefix( schema );
 
     stringBuffer.append(TEXT_1);

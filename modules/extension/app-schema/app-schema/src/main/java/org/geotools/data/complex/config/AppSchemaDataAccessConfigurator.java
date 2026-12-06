@@ -374,8 +374,8 @@ public class AppSchemaDataAccessConfigurator {
 
                 boolean useJoining = isJoining() && isDatabaseBackend;
 
-                List<AttributeMapping> attMappings = getAttributeMappings(
-                        target, dto.getAttributeMappings(), dto.getItemXpath(), crs, isDatabaseBackend, useJoining);
+                List<AttributeMapping> attMappings =
+                        getAttributeMappings(target, dto.getAttributeMappings(), dto.getItemXpath(), crs, useJoining);
 
                 // if an external index (e.g. Solr) is used in the mappings, get its data store
                 FeatureSource<SimpleFeatureType, SimpleFeature> indexFeatureSource =
@@ -509,7 +509,6 @@ public class AppSchemaDataAccessConfigurator {
             final List attDtos,
             String itemXpath,
             CoordinateReferenceSystem crs,
-            boolean isJDBC,
             boolean useJoining)
             throws IOException {
         List<AttributeMapping> attMappings = new LinkedList<>();

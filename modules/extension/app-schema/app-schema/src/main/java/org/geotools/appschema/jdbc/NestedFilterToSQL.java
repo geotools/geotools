@@ -283,12 +283,12 @@ public class NestedFilterToSQL extends FilterToSQL {
         if (stepIdx == 0) {
             // Correlated predicates must reference the outer table identifier, not a schema-qualified name.
             // The root query uses table name as reference (without an explicit alias).
-            encodeAliasedColumnName(store, parentTableColumn, parentTableName, sql, null);
+            encodeAliasedColumnName(store, parentTableColumn, parentTableName, sql);
         } else {
-            encodeAliasedColumnName(store, parentTableColumn, parentTableAlias, sql, null);
+            encodeAliasedColumnName(store, parentTableColumn, parentTableAlias, sql);
         }
         sql.append(" = ");
-        encodeAliasedColumnName(store, nestedTableColumn, nestedTableAlias, sql, null);
+        encodeAliasedColumnName(store, nestedTableColumn, nestedTableAlias, sql);
     }
 
     private StringBuffer encodeSelectKeyFrom(FeatureChainLink lastMappingStep) throws SQLException {
@@ -312,7 +312,7 @@ public class NestedFilterToSQL extends FilterToSQL {
         for (PrimaryKeyColumn col : key.getColumns()) {
             colName = col.getName();
             sqlKeys.append(",");
-            encodeAliasedColumnName(store, colName, lastMappingStep.getAlias(), sqlKeys, null);
+            encodeAliasedColumnName(store, colName, lastMappingStep.getAlias(), sqlKeys);
         }
         if (sqlKeys.length() <= 0) {
             sql.append("*");
@@ -403,8 +403,8 @@ public class NestedFilterToSQL extends FilterToSQL {
         }
     }
 
-    private void encodeAliasedColumnName(
-            JDBCDataStore store, String colName, String typeName, StringBuffer sql, Hints hints) throws SQLException {
+    private void encodeAliasedColumnName(JDBCDataStore store, String colName, String typeName, StringBuffer sql)
+            throws SQLException {
         store.dialect.encodeTableName(typeName, sql);
         sql.append(".");
         store.dialect.encodeColumnName(null, colName, sql);

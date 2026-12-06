@@ -338,16 +338,14 @@ public class FeatureTypeMapping {
                 }
 
                 candidates = getAttributeMappingsIgnoreIndex(parentPath);
-                expressions = getClientPropertyExpressions(candidates, clientPropertyName, parentPath);
+                expressions = getClientPropertyExpressions(candidates, clientPropertyName);
                 if (expressions.isEmpty()) {
                     // this might be a wrapper mapping for another complex mapping
                     // look for the client properties there
                     FeatureTypeMapping inputMapping = getUnderlyingComplexMapping();
                     if (inputMapping != null) {
                         return getClientPropertyExpressions(
-                                inputMapping.getAttributeMappingsIgnoreIndex(parentPath),
-                                clientPropertyName,
-                                parentPath);
+                                inputMapping.getAttributeMappingsIgnoreIndex(parentPath), clientPropertyName);
                     }
                 }
             }
@@ -356,7 +354,7 @@ public class FeatureTypeMapping {
     }
 
     private List<Expression> getClientPropertyExpressions(
-            final List<AttributeMapping> attributeMappings, final Name clientPropertyName, StepList parentPath) {
+            final List<AttributeMapping> attributeMappings, final Name clientPropertyName) {
         List<Expression> clientPropertyExpressions = new ArrayList<>(attributeMappings.size());
 
         AttributeMapping attMapping;

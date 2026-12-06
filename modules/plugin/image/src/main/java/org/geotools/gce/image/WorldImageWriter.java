@@ -161,12 +161,9 @@ public final class WorldImageWriter extends AbstractGridCoverageWriter implement
             final int index = path.lastIndexOf(".");
             final String baseFile = index >= 0 ? path.substring(0, index) : path;
 
-            // envelope and image
-            final RenderedImage image = gc.getRenderedImage();
-
             // world file
             try {
-                createWorldFile(coverage, image, baseFile, extension);
+                createWorldFile(coverage, baseFile, extension);
             } catch (TransformException e) {
                 final IOException ex = new IOException();
                 ex.initCause(e);
@@ -198,12 +195,10 @@ public final class WorldImageWriter extends AbstractGridCoverageWriter implement
      * depending on the format (see WorldImageFormat). The projection is in the world file.
      *
      * @param gc Envelope of this image.
-     * @param image Image to be used.
      * @param baseFile Basename and path for this image.
      * @throws IOException In case we cannot create the world file.
      */
-    private static void createWorldFile(
-            final GridCoverage gc, final RenderedImage image, final String baseFile, final String extension)
+    private static void createWorldFile(final GridCoverage gc, final String baseFile, final String extension)
             throws IOException, TransformException {
         // /////////////////////////////////////////////////////////////////////
         //

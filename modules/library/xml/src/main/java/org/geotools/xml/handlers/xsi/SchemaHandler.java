@@ -1173,8 +1173,7 @@ public class SchemaHandler extends XSIElementHandler {
     /** convinience method for package */
     protected Type lookUpType(String qname) throws SAXException {
         if (qname == null) return null;
-        Type t = null;
-        t = lookUpComplexType(qname);
+        Type t = lookUpComplexType(qname);
         t = t == null ? lookUpSimpleType(qname) : t;
         return t;
     }

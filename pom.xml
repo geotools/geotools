@@ -1806,7 +1806,6 @@
                 -Xep:NonApiType:OFF \
                 -Xep:NonOverridingEquals:OFF \
                 -Xep:NotJavadoc:OFF \
-                -Xep:ProtectedMembersInFinalClass:OFF \
                 -Xep:ReferenceEquality:OFF \
                 -Xep:SelfAssertion:OFF \
                 -Xep:StaticAssignmentInConstructor:OFF \

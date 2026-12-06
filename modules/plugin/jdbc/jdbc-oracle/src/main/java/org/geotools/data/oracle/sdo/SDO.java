@@ -487,7 +487,7 @@ public final class SDO {
      * @param geom Geometry being represented
      * @return Descriptionof Ordinates representation
      */
-    protected static int elemInfoEType(Geometry geom) {
+    static int elemInfoEType(Geometry geom) {
         switch (TT(geom)) {
             case TT.UNKNOWN:
                 return ETYPE.CUSTOM;

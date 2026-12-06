@@ -35,8 +35,7 @@ import org.geotools.util.factory.FactoryRegistry;
  */
 final class GeoPkgExtensionFactoryFinder {
     /** The logger for the filter module. */
-    protected static final Logger LOGGER =
-            org.geotools.util.logging.Logging.getLogger(GeoPkgExtensionFactoryFinder.class);
+    static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(GeoPkgExtensionFactoryFinder.class);
 
     /** The service registry for this manager. Will be initialized only when first needed. */
     private static volatile FactoryRegistry registry;

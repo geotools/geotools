@@ -37,7 +37,7 @@ public final class GrassBinaryImageMetadataFormat extends IIOMetadataFormatImpl 
     private static IIOMetadataFormat instance = null;
 
     /** Default constructor. */
-    protected GrassBinaryImageMetadataFormat() {
+    GrassBinaryImageMetadataFormat() {
         super(GrassBinaryImageMetadata.nativeMetadataFormatName, IIOMetadataFormatImpl.CHILD_POLICY_ALL);
 
         // root -> EnvelopeDescriptor

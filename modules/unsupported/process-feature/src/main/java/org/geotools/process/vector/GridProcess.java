@@ -108,7 +108,7 @@ public class GridProcess implements VectorProcess {
          * @param crs coordinate reference system (may be {@code null})
          * @return the feature TYPE
          */
-        protected static SimpleFeatureType createType(CoordinateReferenceSystem crs) {
+        static SimpleFeatureType createType(CoordinateReferenceSystem crs) {
             SimpleFeatureTypeBuilder tb = new SimpleFeatureTypeBuilder();
             tb.setName("grid");
             tb.add("cell", Polygon.class, crs);

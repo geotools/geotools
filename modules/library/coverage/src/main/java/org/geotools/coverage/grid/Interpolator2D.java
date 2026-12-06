@@ -58,7 +58,7 @@ public final class Interpolator2D extends GridCoverage2D {
      *     Because the {@linkplain GridCoverage2D#image image} contained in the source is the same one than in this
      *     {@link Calculator2D}, there is few cost in keeping it.
      */
-    protected final GridCoverage2D source;
+    final GridCoverage2D source;
 
     /** For cross-version compatibility. */
     @Serial

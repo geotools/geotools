@@ -140,7 +140,7 @@ public class RestElasticClientTest {
                 "{\"status_s\": {\"mappings\": " + "{\"properties\": {\"status_s\": {\"type\": \"keyword\"}}}}}";
         InputStream inputStream = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
         when(mockEntity.getContent()).thenReturn(inputStream);
-        when(mockRestClient.performRequest((argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint())))))
+        when(mockRestClient.performRequest(argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint()))))
                 .thenReturn(mockResponse);
 
         List<String> names = client.getTypes("status_s");
@@ -154,7 +154,7 @@ public class RestElasticClientTest {
         InputStream inputStream = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
         when(mockEntity.getContent()).thenReturn(inputStream);
         mockVersion("6.0.0");
-        when(mockRestClient.performRequest((argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint())))))
+        when(mockRestClient.performRequest(argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint()))))
                 .thenReturn(mockResponse);
 
         List<String> names = client.getTypes("status_s");
@@ -168,7 +168,7 @@ public class RestElasticClientTest {
                 "{\"status_s\": {\"mappings\":" + "{\"properties\": {\"status_s\": {\"type\": \"keyword\"}}}}}";
         InputStream inputStream = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
         when(mockEntity.getContent()).thenReturn(inputStream);
-        when(mockRestClient.performRequest((argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint())))))
+        when(mockRestClient.performRequest(argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint()))))
                 .thenReturn(mockResponse);
 
         Map<String, Map<String, String>> expected = ImmutableMap.of("status_s", ImmutableMap.of("type", "keyword"));
@@ -182,7 +182,7 @@ public class RestElasticClientTest {
         InputStream inputStream = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
         when(mockEntity.getContent()).thenReturn(inputStream);
         mockVersion("6.0.0");
-        when(mockRestClient.performRequest((argThat((req) -> "/status_s/_mapping/active".equals(req.getEndpoint())))))
+        when(mockRestClient.performRequest(argThat((req) -> "/status_s/_mapping/active".equals(req.getEndpoint()))))
                 .thenReturn(mockResponse);
 
         Map<String, Map<String, String>> expected = ImmutableMap.of("status_s", ImmutableMap.of("type", "keyword"));
@@ -195,7 +195,7 @@ public class RestElasticClientTest {
                 "{\"status_s3\": {\"mappings\": " + "{\"properties\": {\"status_s\": {\"type\": \"keyword\"}}}}}}";
         InputStream inputStream = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
         when(mockEntity.getContent()).thenReturn(inputStream);
-        when(mockRestClient.performRequest((argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint())))))
+        when(mockRestClient.performRequest(argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint()))))
                 .thenReturn(mockResponse);
         when(mockRestClient.performRequest(new Request("GET", "/_alias/status_s")))
                 .thenThrow(IOException.class);
@@ -209,7 +209,7 @@ public class RestElasticClientTest {
         String content = "{}";
         InputStream inputStream = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
         when(mockEntity.getContent()).thenReturn(inputStream);
-        when(mockRestClient.performRequest((argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint())))))
+        when(mockRestClient.performRequest(argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint()))))
                 .thenReturn(mockResponse);
         when(mockRestClient.performRequest(new Request("GET", "/_alias/status_s")))
                 .thenThrow(IOException.class);
@@ -223,7 +223,7 @@ public class RestElasticClientTest {
                 "{\"status_s\": {\"mappings\":" + "{\"properties\": {\"status_s\": {\"type\": \"keyword\"}}}}}";
         InputStream inputStream = new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8));
         when(mockEntity.getContent()).thenReturn(inputStream);
-        when(mockRestClient.performRequest((argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint())))))
+        when(mockRestClient.performRequest(argThat((req) -> "/status_s/_mapping".equals(req.getEndpoint()))))
                 .thenReturn(mockResponse);
         Map<String, Map<String, String>> expected = ImmutableMap.of("status_s", ImmutableMap.of("type", "keyword"));
         assertEquals(expected, client.getMapping("status_s", "active"));

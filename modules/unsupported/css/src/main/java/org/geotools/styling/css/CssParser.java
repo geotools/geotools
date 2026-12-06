@@ -130,7 +130,7 @@ public class CssParser extends BaseParser<Object> {
                 OneOrMore(CssRule()),
                 WhiteSpaceOrIgnoredComment(),
                 EOI,
-                push(new Stylesheet(popAll(CssRule.class), popAll((Directive.class)))));
+                push(new Stylesheet(popAll(CssRule.class), popAll(Directive.class))));
     }
 
     Rule Directive() {

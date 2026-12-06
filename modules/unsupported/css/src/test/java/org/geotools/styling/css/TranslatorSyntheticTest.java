@@ -1409,7 +1409,7 @@ public class TranslatorSyntheticTest extends CssBaseTest {
         assertEquals(0, ls.getOptions().size());
         // but in the feature type style
         FeatureTypeStyle fts = style.featureTypeStyles().get(0);
-        assertEquals("cat A, name D", fts.getOptions().get((FeatureTypeStyle.SORT_BY)));
+        assertEquals("cat A, name D", fts.getOptions().get(FeatureTypeStyle.SORT_BY));
         assertEquals("theGroup", fts.getOptions().get(FeatureTypeStyle.SORT_BY_GROUP));
     }
 

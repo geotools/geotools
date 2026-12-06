@@ -88,7 +88,7 @@ public class S3ChunkEntryFactory implements CacheEntryFactory, CacheLoader {
     private S3Object initStream(long offset, String bucket, String key, int blockSize, AmazonS3 s3Client) {
         try {
             S3Object object =
-                    s3Client.getObject((new GetObjectRequest(bucket, key)).withRange(offset, offset + blockSize));
+                    s3Client.getObject(new GetObjectRequest(bucket, key).withRange(offset, offset + blockSize));
 
             return object;
         } catch (Exception e) {

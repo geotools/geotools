@@ -94,9 +94,9 @@ public final class NetCDFDimensionIndexes {
     /** Creates a temporal lookup from a time coordinate variable. */
     public static TimeAxisLookup forTime(CoordinateVariable<Date> cv) throws IOException {
         if (cv.isRegular()) {
-            long start = (cv.getMinimum()).getTime();
+            long start = cv.getMinimum().getTime();
             int size = (int) cv.getSize();
-            long step = computeRegularLongStep(start, (cv.getMaximum()).getTime(), size);
+            long step = computeRegularLongStep(start, cv.getMaximum().getTime(), size);
             if (step != Long.MIN_VALUE) {
                 return new RegularTimeAxisLookup(size, start, step);
             }

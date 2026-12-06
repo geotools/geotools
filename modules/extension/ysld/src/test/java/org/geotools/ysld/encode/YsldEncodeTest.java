@@ -1690,7 +1690,7 @@ public class YsldEncodeTest {
     @Test
     public void testEncodeColorMapEntry() throws IOException {
         StyledLayerDescriptor style = new YsldParser(new ByteArrayInputStream(
-                        ("""
+                        """
                                 name:  Test
                                 title: Test Style title
                                 abstract: Styling of Test layer
@@ -1703,7 +1703,7 @@ public class YsldEncodeTest {
                                           color-map:
                                             type: values
                                             entries:
-                                            - ['#e20374', 1.0, 1, Lorem Ipsum (magenta = covered)]""")
+                                            - ['#e20374', 1.0, 1, Lorem Ipsum (magenta = covered)]"""
                                 .getBytes(StandardCharsets.UTF_8)))
                 .parse();
 

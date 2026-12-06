@@ -185,8 +185,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
             return new RHealPixZoneIterator<>(
                     this,
                     zone -> {
-                        return zone.getResolution() < targetResolution
-                                && (overlaps(zone.getBoundary(), envelope, true));
+                        return zone.getResolution() < targetResolution && overlaps(zone.getBoundary(), envelope, true);
                     },
                     zone -> {
                         return zone.getResolution() == targetResolution
@@ -380,7 +379,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
                     @SuppressWarnings("unchecked")
                     List<String> neighbors = (List<String>)
                             interpreter.getValue("list(Cell(dggs, id).neighbors(False).values())", List.class).stream()
-                                    .map(o -> String.valueOf((o)))
+                                    .map(o -> String.valueOf(o))
                                     .collect(Collectors.toList());
                     // compute the zones that we haven't hit yet
                     List<String> newZones = new ArrayList<>(neighbors);

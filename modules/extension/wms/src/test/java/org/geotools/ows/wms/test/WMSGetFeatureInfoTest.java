@@ -45,7 +45,7 @@ public class WMSGetFeatureInfoTest {
                 if (url.getQuery().contains("GetCapabilities")) {
                     return new MockHttpResponse(brunar130, "text/xml");
                 } else if (url.getQuery().contains("GetFeatureInfo")) {
-                    Map<String, String> params = WMSTestUtils.parseParams((url.getQuery()));
+                    Map<String, String> params = WMSTestUtils.parseParams(url.getQuery());
 
                     // Expected position request
                     if (!Double.valueOf(params.get("I")).equals(107.0)

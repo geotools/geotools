@@ -1821,7 +1821,6 @@
                 -Xep:TypeParameterUnusedInFormals:OFF \
                 -Xep:UndefinedEquals:OFF \
                 -Xep:UnnecessaryAssignment:OFF \
-                -Xep:UnnecessaryParentheses:OFF \
                 -Xep:UnnecessaryStringBuilder:OFF \
                 -Xep:UnrecognisedJavadocTag:OFF \
                 -Xep:UnsynchronizedOverridesSynchronized:OFF \

@@ -1830,7 +1830,6 @@
                 -Xep:UnrecognisedJavadocTag:OFF \
                 -Xep:UnsynchronizedOverridesSynchronized:OFF \
                 -Xep:UnusedMethod:OFF \
-                -Xep:UnusedNestedClass:OFF \
                 -Xep:UnusedVariable:OFF \
                 -Xep:VariableNameSameAsType:OFF \
                 ${errorProneFlags}</arg>

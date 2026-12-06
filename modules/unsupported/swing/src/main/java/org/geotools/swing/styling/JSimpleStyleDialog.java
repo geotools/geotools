@@ -106,11 +106,6 @@ public class JSimpleStyleDialog extends JDialog {
 
     private Geometries geomType;
 
-    private static enum SourceType {
-        DATA_STORE,
-        MAP_LAYER
-    }
-
     private Color lineColor;
     private Color fillColor;
     private float lineWidth;

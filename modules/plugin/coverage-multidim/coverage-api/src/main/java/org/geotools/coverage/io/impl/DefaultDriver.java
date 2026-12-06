@@ -16,7 +16,7 @@
  */
 package org.geotools.coverage.io.impl;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.Collections;
@@ -41,7 +41,7 @@ public class DefaultDriver implements Driver {
 
     private InternationalString title;
 
-    private Map<Key, ?> implementationHints;
+    private Map<RenderingHints.Key, ?> implementationHints;
 
     private Map<String, Parameter<?>> connectParameterInfo;
 
@@ -83,7 +83,7 @@ public class DefaultDriver implements Driver {
      * services.
      */
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return this.implementationHints;
     }
 

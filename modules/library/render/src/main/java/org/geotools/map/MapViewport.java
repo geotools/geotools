@@ -28,7 +28,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.geometry.jts.ReferencedEnvelope;
-import org.geotools.map.MapBoundsEvent.Type;
 import org.geotools.referencing.CRS;
 import org.geotools.util.logging.Logging;
 
@@ -289,7 +288,7 @@ public class MapViewport {
                 ReferencedEnvelope old = bounds;
                 copyBounds(requestedBounds);
                 setTransforms(true);
-                fireMapBoundsListenerMapBoundsChanged(Type.BOUNDS, old, bounds);
+                fireMapBoundsListenerMapBoundsChanged(MapBoundsEvent.Type.BOUNDS, old, bounds);
             }
         } finally {
             lock.writeLock().unlock();
@@ -403,7 +402,7 @@ public class MapViewport {
 
     /** Notifies MapBoundsListeners about a change to the bounds or crs. */
     protected void fireMapBoundsListenerMapBoundsChanged(
-            Type type, ReferencedEnvelope oldBounds, ReferencedEnvelope newBounds) {
+            MapBoundsEvent.Type type, ReferencedEnvelope oldBounds, ReferencedEnvelope newBounds) {
 
         if (boundsListeners == null) {
             return;

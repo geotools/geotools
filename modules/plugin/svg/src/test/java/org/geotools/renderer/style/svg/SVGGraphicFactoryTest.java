@@ -21,7 +21,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -102,7 +102,7 @@ public class SVGGraphicFactoryTest {
     @Test
     public void testLocalURLXEE() throws Exception {
         // disable references to entity stored on local file
-        HashMap<Key, Object> hints = new HashMap<>();
+        HashMap<RenderingHints.Key, Object> hints = new HashMap<>();
         hints.put(Hints.ENTITY_RESOLVER, PreventLocalEntityResolver.INSTANCE);
         SVGGraphicFactory svg = new SVGGraphicFactory(hints);
         try {

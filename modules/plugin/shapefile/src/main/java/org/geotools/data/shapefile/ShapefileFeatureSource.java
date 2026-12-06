@@ -83,7 +83,6 @@ import org.geotools.filter.visitor.ExtractBoundsFilterVisitor;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.util.Classes;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.geotools.util.logging.Logging;
 import org.locationtech.jts.geom.CoordinateSequenceFactory;
 import org.locationtech.jts.geom.Envelope;
@@ -191,7 +190,7 @@ class ShapefileFeatureSource extends ContentFeatureSource {
     public ShapefileFeatureSource(ContentEntry entry, ShpFiles shpFiles) {
         super(entry, Query.ALL);
         this.shpFiles = shpFiles;
-        HashSet<Key> hints = new HashSet<>();
+        HashSet<Hints.Key> hints = new HashSet<>();
         hints.add(Hints.FEATURE_DETACHED);
         hints.add(Hints.JTS_GEOMETRY_FACTORY);
         hints.add(Hints.JTS_COORDINATE_SEQUENCE_FACTORY);

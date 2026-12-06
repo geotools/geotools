@@ -1762,7 +1762,6 @@
                 -Xep:AlmostJavadoc:OFF \
                 -Xep:AssertionFailureIgnored:OFF \
                 -Xep:AssertThrowsMultipleStatements:OFF \
-                -Xep:BadImport:OFF \
                 -Xep:BadInstanceof:OFF \
                 -Xep:CatchFail:OFF \
                 -Xep:ClassInitializationDeadlock:OFF \

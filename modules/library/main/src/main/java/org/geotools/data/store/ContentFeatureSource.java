@@ -79,7 +79,6 @@ import org.geotools.filter.function.Collection_SumFunction;
 import org.geotools.filter.function.Collection_UniqueFunction;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 
 /**
  * Abstract implementation of FeatureSource.
@@ -123,7 +122,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
     protected FeatureLock lock = FeatureLock.TRANSACTION;
 
     /** Hints */
-    protected Set<Key> hints;
+    protected Set<Hints.Key> hints;
 
     /** The query defining the feature source */
     protected Query query;
@@ -1093,7 +1092,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      *
      * @param hints The set of hints supported by the feature source.
      */
-    protected void addHints(Set<Key> hints) {}
+    protected void addHints(Set<Hints.Key> hints) {}
 
     /** Convenience method for joining a query with the definining query of the feature source. */
     protected Query joinQuery(Query query) {

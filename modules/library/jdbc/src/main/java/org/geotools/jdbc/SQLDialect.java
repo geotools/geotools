@@ -38,7 +38,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.geotools.api.data.Join.Type;
+import org.geotools.api.data.Join;
 import org.geotools.api.data.Query;
 import org.geotools.api.feature.FeatureVisitor;
 import org.geotools.api.feature.simple.SimpleFeatureType;
@@ -794,7 +794,7 @@ public abstract class SQLDialect {
     }
 
     /** Encodes the syntax for a join between two tables. */
-    public void encodeJoin(Type joinType, StringBuffer sql) {
+    public void encodeJoin(Join.Type joinType, StringBuffer sql) {
         switch (joinType) {
             case INNER:
                 sql.append("INNER");

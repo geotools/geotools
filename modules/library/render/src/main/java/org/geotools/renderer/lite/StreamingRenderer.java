@@ -27,7 +27,6 @@ import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
-import java.awt.RenderingHints.Key;
 import java.awt.Shape;
 import java.awt.font.GlyphVector;
 import java.awt.geom.AffineTransform;
@@ -2614,7 +2613,7 @@ public class StreamingRenderer implements GTRenderer {
         // check if the features are detached, we can thus modify the geometries in place
         Layer layer = lfts.get(0).layer;
 
-        final Set<Key> hints = layer.getFeatureSource().getSupportedHints();
+        final Set<RenderingHints.Key> hints = layer.getFeatureSource().getSupportedHints();
         if (!hints.contains(Hints.FEATURE_DETACHED)) return true;
 
         // check if there is any conflicting geometry transformation.

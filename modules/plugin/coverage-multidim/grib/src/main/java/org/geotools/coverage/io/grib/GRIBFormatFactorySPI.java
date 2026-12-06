@@ -16,7 +16,7 @@
  */
 package org.geotools.coverage.io.grib;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.util.Collections;
 import java.util.Map;
 import org.geotools.coverage.grid.io.AbstractGridFormat;
@@ -30,7 +30,7 @@ public class GRIBFormatFactorySPI implements GridFormatFactorySpi {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

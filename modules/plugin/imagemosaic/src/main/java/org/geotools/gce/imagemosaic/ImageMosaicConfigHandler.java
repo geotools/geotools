@@ -112,7 +112,6 @@ import org.geotools.util.SuppressFBWarnings;
 import org.geotools.util.URLs;
 import org.geotools.util.Utilities;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.locationtech.jts.geom.Polygon;
 
 /**
@@ -876,7 +875,7 @@ public class ImageMosaicConfigHandler {
         setReader(hints, true);
     }
 
-    private Hints updateHints(String filePath, CatalogBuilderConfiguration configuration, Hints hints, Key key) {
+    private Hints updateHints(String filePath, CatalogBuilderConfiguration configuration, Hints hints, Hints.Key key) {
         if (filePath != null) {
             if (hints != null) {
                 hints.put(key, filePath);

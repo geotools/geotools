@@ -16,7 +16,7 @@
  */
 package org.geotools.data.shapefile;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.IOException;
@@ -210,7 +210,7 @@ public class ShapefileDataStoreFactory implements FileDataStoreFactorySpi {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

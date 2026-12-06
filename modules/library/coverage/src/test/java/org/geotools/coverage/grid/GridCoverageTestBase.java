@@ -17,7 +17,6 @@
 package org.geotools.coverage.grid;
 
 import static java.awt.Color.decode;
-import static org.geotools.util.NumberRange.create;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
 
@@ -46,6 +45,7 @@ import org.geotools.geometry.GeneralBounds;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.crs.DefaultGeographicCRS;
 import org.geotools.test.TestData;
+import org.geotools.util.NumberRange;
 import si.uom.SI;
 
 /**
@@ -206,13 +206,13 @@ public class GridCoverageTestBase extends CoverageTestBase {
                     path = "QL95209.png";
                     crs = DefaultGeographicCRS.WGS84;
                     categories = new Category[] {
-                        new Category("Coast line", decode("#000000"), create(0, 0)),
-                        new Category("Cloud", decode("#C3C3C3"), create(1, 9)),
-                        new Category("Unused", decode("#822382"), create(10, 29)),
-                        new Category("Sea Surface Temperature", (Color) null, create(30, 219)),
-                        new Category("Unused", decode("#A0505C"), create(220, 239)),
-                        new Category("Land", decode("#D2C8A0"), create(240, 254)),
-                        new Category("No data", decode("#FFFFFF"), create(255, 255)),
+                        new Category("Coast line", decode("#000000"), NumberRange.create(0, 0)),
+                        new Category("Cloud", decode("#C3C3C3"), NumberRange.create(1, 9)),
+                        new Category("Unused", decode("#822382"), NumberRange.create(10, 29)),
+                        new Category("Sea Surface Temperature", (Color) null, NumberRange.create(30, 219)),
+                        new Category("Unused", decode("#A0505C"), NumberRange.create(220, 239)),
+                        new Category("Land", decode("#D2C8A0"), NumberRange.create(240, 254)),
+                        new Category("No data", decode("#FFFFFF"), NumberRange.create(255, 255)),
                     };
                     bounds = new Rectangle2D.Double(35, -41, 45, 46);
                     bands = new GridSampleDimension[] {new GridSampleDimension("Measure", categories, SI.CELSIUS)};
@@ -234,9 +234,9 @@ public class GridCoverageTestBase extends CoverageTestBase {
                     path = "CHL01195.png";
                     crs = DefaultGeographicCRS.WGS84;
                     categories = new Category[] {
-                        new Category("Land", decode("#000000"), create(255, 255)),
-                        new Category("No data", decode("#FFFFFF"), create(0, 0)),
-                        new Category("Chl-a", null, create(1, 254), true)
+                        new Category("Land", decode("#000000"), NumberRange.create(255, 255)),
+                        new Category("No data", decode("#FFFFFF"), NumberRange.create(0, 0)),
+                        new Category("Chl-a", null, NumberRange.create(1, 254), true)
                     };
                     bounds = new Rectangle2D.Double(-7, 34, 19, 11);
 

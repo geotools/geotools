@@ -16,7 +16,7 @@
  */
 package org.geotools.data.duckdb;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;
@@ -141,7 +141,7 @@ public class ForwardingFeatureSource implements SimpleFeatureSource {
     }
 
     @Override
-    public Set<Key> getSupportedHints() {
+    public Set<RenderingHints.Key> getSupportedHints() {
         return delegate.getSupportedHints();
     }
 

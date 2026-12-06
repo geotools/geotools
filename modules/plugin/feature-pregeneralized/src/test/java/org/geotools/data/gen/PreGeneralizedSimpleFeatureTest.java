@@ -32,7 +32,6 @@ import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.data.simple.SimpleFeatureIterator;
 import org.geotools.feature.NameImpl;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -60,7 +59,7 @@ public class PreGeneralizedSimpleFeatureTest {
         Assert.assertTrue(testHint(Hints.GEOMETRY_SIMPLIFICATION));
     }
 
-    private boolean testHint(Key hintKey) {
+    private boolean testHint(Hints.Key hintKey) {
         String baseName = "streams";
         String typeName = "GenStreams";
         try {

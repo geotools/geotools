@@ -16,7 +16,7 @@
  */
 package org.geotools.data.wfs.impl;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.File;
 import java.io.IOException;
 import java.net.Authenticator;
@@ -632,7 +632,7 @@ public class WFSDataAccessFactory implements DataAccessFactory {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

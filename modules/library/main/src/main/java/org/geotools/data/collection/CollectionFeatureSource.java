@@ -16,7 +16,7 @@
  */
 package org.geotools.data.collection;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -72,7 +72,7 @@ public class CollectionFeatureSource implements SimpleFeatureSource {
 
     private QueryCapabilities capabilities;
 
-    private Set<Key> hints;
+    private Set<RenderingHints.Key> hints;
 
     public CollectionFeatureSource(SimpleFeatureCollection collection) {
         this.collection = collection;
@@ -153,9 +153,9 @@ public class CollectionFeatureSource implements SimpleFeatureSource {
     }
 
     @Override
-    public synchronized Set<Key> getSupportedHints() {
+    public synchronized Set<RenderingHints.Key> getSupportedHints() {
         if (hints == null) {
-            Set<Key> supports = new HashSet<>();
+            Set<RenderingHints.Key> supports = new HashSet<>();
             // supports.add( Hints.FEATURE_DETACHED );
             hints = Collections.unmodifiableSet(supports);
         }

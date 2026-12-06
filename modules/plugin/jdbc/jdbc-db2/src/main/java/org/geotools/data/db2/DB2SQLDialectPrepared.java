@@ -32,7 +32,6 @@ import org.geotools.jdbc.JDBCDataStore;
 import org.geotools.jdbc.PreparedFilterToSQL;
 import org.geotools.jdbc.PreparedStatementSQLDialect;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -224,7 +223,7 @@ public class DB2SQLDialectPrepared extends PreparedStatementSQLDialect {
     }
 
     @Override
-    protected void addSupportedHints(Set<Key> hints) {
+    protected void addSupportedHints(Set<Hints.Key> hints) {
         delegate.addSupportedHints(hints);
     }
 

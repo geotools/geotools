@@ -38,7 +38,6 @@ import org.geotools.jdbc.JDBCDataStore;
 import org.geotools.jdbc.SQLDialect;
 import org.geotools.referencing.CRS;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
@@ -758,7 +757,7 @@ public class DB2SQLDialect extends SQLDialect {
     }
 
     @Override
-    protected void addSupportedHints(Set<Key> hints) {
+    protected void addSupportedHints(Set<Hints.Key> hints) {
 
         if (isGeomGeneralizationSupported()) {
             LOGGER.info("GEOMETRY_GENERALIZATION support: YES");

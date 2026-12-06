@@ -83,7 +83,6 @@ import org.geotools.renderer.crs.ProjectionHandlerFinder;
 import org.geotools.renderer.crs.WrappingProjectionHandler;
 import org.geotools.styling.SelectedChannelTypeImpl;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.locationtech.jts.geom.Envelope;
 
 /**
@@ -161,7 +160,7 @@ public final class GridCoverageRenderer {
     public static final String PARENT_COVERAGE_PROPERTY = "ParentCoverage";
 
     /** Hint's KEY specifying a custom padding */
-    public static final Key PADDING = new Key(Integer.class);
+    public static final Hints.Key PADDING = new Hints.Key(Integer.class);
 
     public static final String KEY_COMPOSITING = "Compositing";
 

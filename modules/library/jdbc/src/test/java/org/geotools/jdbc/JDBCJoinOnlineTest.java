@@ -27,7 +27,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import org.geotools.api.data.Join;
-import org.geotools.api.data.Join.Type;
 import org.geotools.api.data.Query;
 import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.feature.simple.SimpleFeatureType;
@@ -541,7 +540,7 @@ public abstract class JDBCJoinOnlineTest extends JDBCTestSupport {
                 .add(new Join(
                                 tname("ft1"),
                                 ff.equal(ff.property(aname("name")), ff.property(aname("stringProperty")), true))
-                        .type(Type.OUTER));
+                        .type(Join.Type.OUTER));
 
         SimpleFeatureCollection features =
                 dataStore.getFeatureSource(tname("ftjoin")).getFeatures(q);

@@ -16,7 +16,7 @@
  */
 package org.geotools.process.impl;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -123,7 +123,7 @@ public abstract class SingleProcessFactory implements ProcessFactory {
 
     /** The default implementation returns an empty map. */
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

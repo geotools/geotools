@@ -16,7 +16,6 @@
  */
 package org.geotools.data.hana.metadata;
 
-import org.geotools.data.hana.metadata.Srs.Type;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -47,7 +46,7 @@ public class MetadataDdlTest {
                 "+proj=longlat +datum=WGS84 +no_defs",
                 "meter",
                 "degree",
-                Type.GEOGRAPHIC,
+                Srs.Type.GEOGRAPHIC,
                 6378137.0,
                 null,
                 298.257223563,
@@ -64,7 +63,7 @@ public class MetadataDdlTest {
                 "+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs",
                 "meter",
                 null,
-                Type.PROJECTED,
+                Srs.Type.PROJECTED,
                 6378137.0,
                 null,
                 298.257223563,

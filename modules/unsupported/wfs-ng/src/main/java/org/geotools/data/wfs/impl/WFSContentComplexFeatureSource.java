@@ -16,7 +16,7 @@
  */
 package org.geotools.data.wfs.impl;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -231,7 +231,7 @@ public class WFSContentComplexFeatureSource implements FeatureSource<FeatureType
     }
 
     @Override
-    public Set<Key> getSupportedHints() {
+    public Set<RenderingHints.Key> getSupportedHints() {
         return Collections.emptySet();
     }
 }

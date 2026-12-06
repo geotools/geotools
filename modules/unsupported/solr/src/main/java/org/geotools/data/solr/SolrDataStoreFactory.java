@@ -23,7 +23,6 @@ import java.util.Arrays;
 import java.util.Map;
 import org.geotools.api.data.DataStore;
 import org.geotools.api.data.DataStoreFactorySpi;
-import org.geotools.data.solr.SolrLayerMapper.Type;
 import org.geotools.factory.CommonFactoryFinder;
 import org.geotools.util.KVP;
 
@@ -46,7 +45,7 @@ public class SolrDataStoreFactory implements DataStoreFactorySpi {
             "Controls how documents in the solr index are mapped to layers"
                     + Arrays.toString(SolrLayerMapper.Type.values()),
             false,
-            Type.FIELD.name(),
+            SolrLayerMapper.Type.FIELD.name(),
             new KVP(Param.LEVEL, "user", Param.DEPRECATED, true));
 
     /** SOLR field that holds the layers names, used by {@link SolrLayerMapper.Type#FIELD}. */

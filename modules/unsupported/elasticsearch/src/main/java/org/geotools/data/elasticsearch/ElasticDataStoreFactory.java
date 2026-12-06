@@ -16,7 +16,7 @@
  */
 package org.geotools.data.elasticsearch;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.io.Serializable;
 import java.io.UncheckedIOException;
@@ -227,7 +227,7 @@ public class ElasticDataStoreFactory implements DataStoreFactorySpi {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return null;
     }
 

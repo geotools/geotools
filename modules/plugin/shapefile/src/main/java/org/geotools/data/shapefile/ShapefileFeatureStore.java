@@ -35,7 +35,7 @@ import org.geotools.data.store.ContentEntry;
 import org.geotools.data.store.ContentFeatureStore;
 import org.geotools.data.store.ContentState;
 import org.geotools.geometry.jts.ReferencedEnvelope;
-import org.geotools.util.factory.Hints.Key;
+import org.geotools.util.factory.Hints;
 
 /**
  * FeatureStore for the Shapefile store, based on the {@link ContentFeatureStore} framework
@@ -50,7 +50,7 @@ class ShapefileFeatureStore extends ContentFeatureStore {
     public ShapefileFeatureStore(ContentEntry entry, ShpFiles files) {
         super(entry, Query.ALL);
         this.delegate = new ShapefileFeatureSource(entry, files);
-        this.hints = (Set<Key>) (Set<?>) delegate.getSupportedHints();
+        this.hints = (Set<Hints.Key>) (Set<?>) delegate.getSupportedHints();
     }
 
     @Override

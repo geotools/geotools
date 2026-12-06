@@ -17,7 +17,7 @@
 
 package org.geotools.appschema.resolver.data;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.Collections;
@@ -124,7 +124,7 @@ public class SampleDataAccessFactory implements DataAccessFactory {
      * @see org.geotools.util.factory.Factory#getImplementationHints()
      */
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 }

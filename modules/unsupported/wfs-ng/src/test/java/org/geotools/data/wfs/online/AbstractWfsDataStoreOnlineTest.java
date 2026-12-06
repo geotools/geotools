@@ -399,7 +399,7 @@ public abstract class AbstractWfsDataStoreOnlineTest extends OnlineTestSupport {
                         bounds.getMaxX(),
                         srsName);
 
-        /** This one does not implement the deprecated geotools filter interfaces */
+        /* This one does not implement the deprecated geotools filter interfaces */
         final BBOX strictBBox = new BBOX() {
 
             @Override

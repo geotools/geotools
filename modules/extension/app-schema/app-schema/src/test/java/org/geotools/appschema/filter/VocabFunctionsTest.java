@@ -67,13 +67,13 @@ public class VocabFunctionsTest extends AppSchemaTestSupport {
 
     @Before
     public void setUp() throws Exception {
-        /** Set up filter factory */
+        /* Set up filter factory */
         NamespaceSupport namespaces = new NamespaceSupport();
         namespaces.declarePrefix("ex", "http://example.com");
         namespaces.declarePrefix("gml", "http://www.opengis.net/gml");
         ff = new FilterFactoryImplNamespaceAware(namespaces);
 
-        /** Load data access */
+        /* Load data access */
         final Name EXAMPLE_TYPE = Types.typeName("http://example.com", "FirstParentFeature");
         final String schemaBase = "/test-data/";
         Map<String, Serializable> dsParams = new HashMap<>();

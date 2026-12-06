@@ -74,7 +74,7 @@ public final class DataSourceFinder {
                     return fac.createDataSource(params);
                 }
             } catch (Throwable t) {
-                /** The logger for the filter module. */
+                /* The logger for the filter module. */
                 LOGGER.log(Level.WARNING, "Could not acquire " + fac.getDescription() + ":" + t, t);
                 // Protect against DataStores that don't carefully
                 // code canProcess
@@ -104,7 +104,7 @@ public final class DataSourceFinder {
                     return uw;
                 }
             } catch (Throwable t) {
-                /** The logger for the filter module. */
+                /* The logger for the filter module. */
                 LOGGER.log(Level.WARNING, "Could not test  " + uw + " for unwrapping abilities agaist " + conn, t);
                 // Protect against DataStores that don't carefully
                 // code canProcess
@@ -134,7 +134,7 @@ public final class DataSourceFinder {
                     return uw;
                 }
             } catch (Throwable t) {
-                /** The logger for the filter module. */
+                /* The logger for the filter module. */
                 LOGGER.log(Level.WARNING, "Could not test  " + uw + " for unwrapping abilities agaist " + st, t);
                 // Protect against DataStores that don't carefully
                 // code canProcess

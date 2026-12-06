@@ -159,7 +159,7 @@ final class Resampler2D extends GridCoverage2D {
             sampleDimensions = null;
         }
 
-        /**
+        /*
          * Build up transformation info properties: this can be used by the client to decide whether it wants to
          * actually do the resample (which might take hours with WarpAdapter on very large grids) or not
          */

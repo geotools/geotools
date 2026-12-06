@@ -87,7 +87,7 @@ class ContrastEnhancementNode extends StyleVisitorCoverageProcessingNodeAdapter
      */
     private static final Set<String> SUPPORTED_HE_ALGORITHMS;
 
-    /**
+    /*
      * This are the different types f histogram equalization that we support for the moment. MOre should be added soon.
      */
     static {

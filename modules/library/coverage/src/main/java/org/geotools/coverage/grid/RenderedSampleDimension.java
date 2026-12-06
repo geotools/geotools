@@ -260,31 +260,31 @@ final class RenderedSampleDimension extends GridSampleDimension {
         return getColorModel(band, numBands);
     }
 
-    /** Returns the minimum value occurring in this sample dimension. */
+    /* Returns the minimum value occurring in this sample dimension. */
     //  public double getMinimumValue()
     //  {return getHistogram().getLowValue(band);}
 
-    /** Returns the maximum value occurring in this sample dimension. */
+    /* Returns the maximum value occurring in this sample dimension. */
     //  public double getMaximumValue()
     //  {return getHistogram().getHighValue(band);}
 
-    /** Determine the mode grid value in this sample dimension. */
+    /* Determine the mode grid value in this sample dimension. */
     //  public double getModeValue()
     //  {throw new UnsupportedOperationException("Not implemented");}
 
-    /** Determine the median grid value in this sample dimension. */
+    /* Determine the median grid value in this sample dimension. */
     //  public double getMedianValue()
     //  {throw new UnsupportedOperationException("Not implemented");}
 
-    /** Determine the mean grid value in this sample dimension. */
+    /* Determine the mean grid value in this sample dimension. */
     //  public double getMeanValue()
     //  {return getHistogram().getMean()[band];}
 
-    /** Determine the standard deviation from the mean of the grid values in a sample dimension. */
+    /* Determine the standard deviation from the mean of the grid values in a sample dimension. */
     //  public double getStandardDeviation()
     //  {return getHistogram().getStandardDeviation()[band];}
 
-    /** Gets the histogram for the underlying grid coverage. */
+    /* Gets the histogram for the underlying grid coverage. */
     //  private Histogram getHistogram()
     //  {throw new UnsupportedOperationException("Not implemented");}
 }

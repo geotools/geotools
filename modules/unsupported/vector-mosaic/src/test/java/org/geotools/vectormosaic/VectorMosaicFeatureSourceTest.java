@@ -127,7 +127,7 @@ public class VectorMosaicFeatureSourceTest extends VectorMosaicTest {
     }
 
     @Test
-    /** Test that the cached feature type is used when available */
+    /* Test that the cached feature type is used when available */
     public void testCacheFeatureType() throws Exception {
         VectorMosaicFeatureSource featureSource =
                 (VectorMosaicFeatureSource) MOSAIC_STORE.getFeatureSource(MOSAIC_TYPE_NAME);

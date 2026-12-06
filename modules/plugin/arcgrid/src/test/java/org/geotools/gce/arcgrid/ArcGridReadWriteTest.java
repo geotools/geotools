@@ -81,7 +81,7 @@ public class ArcGridReadWriteTest extends ArcGridBaseTestCase {
         final GeneralBounds e1 = (GeneralBounds) gc1.getEnvelope();
         final GeneralBounds e2 = (GeneralBounds) gc2.getEnvelope();
 
-        /** Checking Envelopes */
+        /* Checking Envelopes */
         if (e1.getLowerCorner().getOrdinate(0) != e2.getLowerCorner().getOrdinate(0)
                 || e1.getLowerCorner().getOrdinate(1) != e2.getLowerCorner().getOrdinate(1)
                 || e1.getUpperCorner().getOrdinate(0) != e2.getUpperCorner().getOrdinate(0)
@@ -89,7 +89,7 @@ public class ArcGridReadWriteTest extends ArcGridBaseTestCase {
             throw new Exception("GridCoverage Envelopes are not equal" + e1.toString() + e2.toString());
         }
 
-        /** Checking CRS */
+        /* Checking CRS */
         if (e1.getCoordinateReferenceSystem()
                         .toWKT()
                         .compareToIgnoreCase(e2.getCoordinateReferenceSystem().toWKT())
@@ -99,7 +99,7 @@ public class ArcGridReadWriteTest extends ArcGridBaseTestCase {
                     + e2.getCoordinateReferenceSystem().toWKT());
         }
 
-        /** Checking values */
+        /* Checking values */
         final Double noData1 = Double.valueOf(ArcGridWriter.getCandidateNoData(gc1));
         final Double noData2 = Double.valueOf(ArcGridWriter.getCandidateNoData(gc2));
         final int minTileX1 = gc1.getRenderedImage().getMinTileX();
@@ -178,11 +178,11 @@ public class ArcGridReadWriteTest extends ArcGridBaseTestCase {
     public void writeEsriUnCompressed(File rf, File wf) throws Exception {
 
         final Hints hints = new Hints(Hints.DEFAULT_COORDINATE_REFERENCE_SYSTEM, DefaultGeographicCRS.WGS84);
-        /** Step 1: Reading the coverage */
+        /* Step 1: Reading the coverage */
         GridCoverageReader reader = new ArcGridReader(rf, hints);
         final GridCoverage2D gc1 = (GridCoverage2D) reader.read();
 
-        /** Step 2: Write grid coverage out to temp file */
+        /* Step 2: Write grid coverage out to temp file */
         final GridCoverageWriter writer = new ArcGridWriter(wf);
 
         // setting write parameters
@@ -200,14 +200,14 @@ public class ArcGridReadWriteTest extends ArcGridBaseTestCase {
         writer.write(gc1, gpv);
         writer.dispose();
 
-        /** Step 3: Read the just written coverage */
+        /* Step 3: Read the just written coverage */
         GridCoverageReader reader2 = new ArcGridReader(wf, hints);
         final GridCoverage2D gc2 = (GridCoverage2D) reader2.read();
 
-        /** Step 4: Check if the 2 coverage are equals */
+        /* Step 4: Check if the 2 coverage are equals */
         compare(gc1, gc2);
 
-        /** Step 5: Show the new coverage */
+        /* Step 5: Show the new coverage */
         if (TestData.isInteractiveTest()) {
             gc1.show();
             gc2.show();

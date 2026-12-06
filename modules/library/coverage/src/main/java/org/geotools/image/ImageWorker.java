@@ -198,7 +198,7 @@ public class ImageWorker {
     /** The logger to use for this class. */
     private static final Logger LOGGER = Logging.getLogger(ImageWorker.class);
 
-    /** Registration of the JAI-EXT operations */
+    /* Registration of the JAI-EXT operations */
     static {
         USE_JAI_SCALE2 = Boolean.getBoolean(USE_JAI_SCALE2_KEY);
         SCALE_OP_NAME = USE_JAI_SCALE2 ? SCALE2_NAME : SCALE_NAME;
@@ -383,7 +383,7 @@ public class ImageWorker {
     /** The image property name reporting the Mean stats. */
     private static final String MEAN = "mean";
 
-    /** Register manually the GTCrop operation, in web containers ImageN registration may fails */
+    /* Register manually the GTCrop operation, in web containers ImageN registration may fails */
     static {
         if (WARP_REDUCTION_ENABLED) {
             GTWarpPropertyGenerator.register(false);

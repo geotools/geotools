@@ -321,7 +321,7 @@ public class DefaultPeriodDuration extends DefaultDuration implements PeriodDura
     }
 
     @Override
-    /** Returns a duration value String in format 8601. the pattern is PnYnMnDTnHnMnS. */
+    /* Returns a duration value String in format 8601. the pattern is PnYnMnDTnHnMnS. */
     public String toString() {
         StringBuilder s = new StringBuilder();
         s.append(DESIGNATOR);

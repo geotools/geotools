@@ -51,7 +51,7 @@ final class DurationUtil {
      */
     private static int[] extractDurationDate(final String duration) {
         // initializes duration date container
-        /** Y,M,D */
+        /* Y,M,D */
         int[] durationDate = new int[3];
 
         for (int i = 0; i < durationDate.length; i++) {

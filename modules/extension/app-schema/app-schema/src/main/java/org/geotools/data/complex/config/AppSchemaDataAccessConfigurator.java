@@ -514,7 +514,7 @@ public class AppSchemaDataAccessConfigurator {
             throws IOException {
         List<AttributeMapping> attMappings = new LinkedList<>();
 
-        /** Label and parent label are specific for web service backend */
+        /* Label and parent label are specific for web service backend */
         for (Object dto : attDtos) {
 
             org.geotools.data.complex.config.AttributeMapping attDto =
@@ -648,7 +648,7 @@ public class AppSchemaDataAccessConfigurator {
                 attMapping.setEncodeIfEmpty(true);
             }
 
-            /** Label and parent label are specific for web service backend */
+            /* Label and parent label are specific for web service backend */
             if (attDto.getLabel() != null) {
                 attMapping.setLabel(attDto.getLabel());
             }

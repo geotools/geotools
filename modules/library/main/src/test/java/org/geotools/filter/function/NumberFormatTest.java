@@ -24,7 +24,7 @@ public class NumberFormatTest {
     }
 
     @Test
-    /** Test that we honour the locale of the machine if (it is set) */
+    /* Test that we honour the locale of the machine if (it is set) */
     public void testFormatLocaleFrenchDouble() {
         Locale originalFormat = Locale.getDefault(Locale.Category.FORMAT);
         Locale originalDisplay = Locale.getDefault(Locale.Category.DISPLAY);

@@ -841,7 +841,7 @@ public final class CRS2GeoTiffMetadataAdapter {
             return;
         }
 
-        /** user defined datum */
+        /* user defined datum */
         // set the datum as user defined
         metadata.addGeoShortParam(GeoTiffGCSCodes.GeogGeodeticDatumGeoKey, GeoTiffConstants.GTUserDefinedGeoKey);
 

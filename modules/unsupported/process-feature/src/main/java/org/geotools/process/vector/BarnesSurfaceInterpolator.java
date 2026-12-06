@@ -235,11 +235,11 @@ public class BarnesSurfaceInterpolator {
         estimateGrid(grid, trans);
 
         if (passCount > 1) {
-            /** First refinement pass requires observation points to be estimated as well */
+            /* First refinement pass requires observation points to be estimated as well */
             estimatedObs = computeEstimatedObservations();
             refineGrid(grid, trans);
 
-            /** For subsequent refinement passes, refine observations then recompute */
+            /* For subsequent refinement passes, refine observations then recompute */
             for (int i = 3; i <= passCount; i++) {
                 refineEstimatedObservations(estimatedObs);
                 refineGrid(grid, trans);
@@ -346,17 +346,17 @@ public class BarnesSurfaceInterpolator {
         double sumWgtVal = 0;
         double sumWgt = 0;
         int dataCount = 0;
-        /** Skip observation if unusable due to too great a distance */
+        /* Skip observation if unusable due to too great a distance */
         for (Coordinate inputOb : inputObs) {
             double wgt = weight(p, inputOb, lengthScale);
-            /** Skip observation if unusable due to too great a distance */
+            /* Skip observation if unusable due to too great a distance */
             if (Double.isNaN(wgt)) continue;
 
             sumWgtVal += wgt * inputOb.getZ();
             sumWgt += wgt;
             dataCount++;
         }
-        /** If grid point is not supported, return NO_DATA */
+        /* If grid point is not supported, return NO_DATA */
         if (dataCount < minObservationCount) return INTERNAL_NO_DATA;
         return sumWgtVal / sumWgt;
     }
@@ -377,14 +377,14 @@ public class BarnesSurfaceInterpolator {
         int dataCount = 0;
         for (int i = 0; i < inputObs.length; i++) {
             double wgt = weight(p, inputObs[i], lengthScale, convergenceFactor);
-            /** Check if observation is unusable (e.g. due to too great a distance) */
+            /* Check if observation is unusable (e.g. due to too great a distance) */
             if (Double.isNaN(wgt)) continue;
 
             sumWgtVal += wgt * (inputObs[i].getZ() - estimatedObs[i]);
             sumWgt += wgt;
             dataCount++;
         }
-        /** If grid point is not supported, return NO_DATA */
+        /* If grid point is not supported, return NO_DATA */
         if (dataCount < minObservationCount) return INTERNAL_NO_DATA;
         return sumWgtVal / sumWgt;
     }
@@ -406,7 +406,7 @@ public class BarnesSurfaceInterpolator {
     }
 
     private double weight(double dist, double lengthScale, double convergenceFactor) {
-        /**
+        /*
          * MD - using an effective radius is problematic.
          *
          * <p>The effective radius grows as a log function of the cutoff weight, so even for very small cutoff weight

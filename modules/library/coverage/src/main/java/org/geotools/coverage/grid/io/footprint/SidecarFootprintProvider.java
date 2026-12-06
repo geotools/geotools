@@ -62,7 +62,7 @@ public class SidecarFootprintProvider implements FootprintGeometryProvider {
     /** The footprints data directory (when specified) */
     private static final String FOOTPRINTS_DATA_DIR;
 
-    /** Static initialization, FOOTPRINTS_DATA_DIR if set as JAVA argument */
+    /* Static initialization, FOOTPRINTS_DATA_DIR if set as JAVA argument */
     static {
         final Object prefixDir = System.getProperty(FOOTPRINTS_DATA_DIR_KEY);
         String footprintsDir = null;

@@ -74,7 +74,7 @@ public class WMTSConfigurationTest extends XmlTestSupport {
     }
 
     @Test
-    /** Test GEOT-6004 GetCapabilities fails for ows:Profile */
+    /* Test GEOT-6004 GetCapabilities fails for ows:Profile */
     public void testGEOT6004() throws IOException, SAXException, ParserConfigurationException {
         Parser p = new Parser(new WMTSConfiguration(), NullEntityResolver.INSTANCE);
         // p.setValidating(false);

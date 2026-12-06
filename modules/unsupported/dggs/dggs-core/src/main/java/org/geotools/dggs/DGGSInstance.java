@@ -287,7 +287,7 @@ public interface DGGSInstance<I> extends AutoCloseable {
     }
 
     @SuppressWarnings("unchecked")
-    /** Returns a {@link Zone} given its raw id object, converting to the proper type as needed */
+    /* Returns a {@link Zone} given its raw id object, converting to the proper type as needed */
     default Zone getZoneFromRawId(Object rawId) {
         if (rawId == null) {
             return null;

@@ -300,7 +300,7 @@ public class MySQLDialect extends SQLDialect {
         byte[] wkb = rs.getBytes(column);
 
         try {
-            /**
+            /*
              * As of MySQL 5.7.6, if the argument is a point or a vertical or horizontal line segment, ST_Envelope()
              * returns the point or the line segment as its MBR rather than returning an invalid polygon therefore we
              * must override behavior and check for a geometry and not a polygon

@@ -94,7 +94,7 @@ public class GeometryFunctionsTest extends AppSchemaTestSupport {
     }
 
     @Test
-    /** Test toDirectPosition function */
+    /* Test toDirectPosition function */
     public void testToDirectPosition() throws Exception {
         // 2 points with SRS
         Function function = ff.function(
@@ -153,7 +153,7 @@ public class GeometryFunctionsTest extends AppSchemaTestSupport {
     }
 
     @Test
-    /** Test toPoint function */
+    /* Test toPoint function */
     public void testToPoint() throws NoSuchAuthorityCodeException, FactoryException {
         // 2 points with SRS name and gml:id
         Function function = ff.function(
@@ -208,7 +208,7 @@ public class GeometryFunctionsTest extends AppSchemaTestSupport {
     }
 
     @Test
-    /** Test toEnvelope function */
+    /* Test toEnvelope function */
     public void testToEnvelope() {
         // Option 1 (1D Envelope) : <OCQL>ToEnvelope(minx,maxx)</OCQL>
         Function function = ff.function("toEnvelope", pointOne, pointTwo);
@@ -252,7 +252,7 @@ public class GeometryFunctionsTest extends AppSchemaTestSupport {
     }
 
     @Test
-    /** Test ToLineString with EPSG SRS. */
+    /* Test ToLineString with EPSG SRS. */
     public void testToLineStringEPSG() {
         Function function = ff.function("toLineString", ff.literal("EPSG:9902"), pointOne, pointTwo);
         Object value = function.evaluate(feature);
@@ -272,7 +272,7 @@ public class GeometryFunctionsTest extends AppSchemaTestSupport {
     }
 
     @Test
-    /** Test ToLineString with non EPSG SRS. */
+    /* Test ToLineString with non EPSG SRS. */
     public void testToLineStringCustomSRS() {
         String customSRS = "#borehole.GA.1";
         Function function = ff.function("toLineString", ff.literal(customSRS), pointOne, pointTwo);
@@ -293,7 +293,7 @@ public class GeometryFunctionsTest extends AppSchemaTestSupport {
     }
 
     @Test
-    /** Test ToLineString with null parameters. */
+    /* Test ToLineString with null parameters. */
     public void testToLineStringNullParams() {
         Function function = ff.function("toLineString", null, null);
         try {
@@ -307,7 +307,7 @@ public class GeometryFunctionsTest extends AppSchemaTestSupport {
     }
 
     @Test
-    /** Test ToLineString with invalid parameters. */
+    /* Test ToLineString with invalid parameters. */
     public void testToLineStringInvalidParams() {
         Function function =
                 ff.function("toLineString", ff.literal("#GA.borehole.100"), Literal.NIL, ff.literal("something"));

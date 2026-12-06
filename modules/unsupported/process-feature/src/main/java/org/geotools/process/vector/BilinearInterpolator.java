@@ -142,10 +142,10 @@ public class BilinearInterpolator {
         if (v01 == noDataValue) count++;
         if (v11 == noDataValue) count++;
 
-        /** Cells with >= 2 noData ==> noData */
+        /* Cells with >= 2 noData ==> noData */
         if (count > 1) return noDataValue;
 
-        /**
+        /*
          * Now only one cell has noData value. Compute interpolation over cell, with vertex layout normalized to put
          * noData in NE. This is done by flipping the cell across the X or Y axis, or both (and transforming the point
          * offsets likewise)

@@ -2144,7 +2144,7 @@ public class GridCoverageRendererTest {
 
     @Test
     public void testOnEquivalentCRSs() throws Exception {
-        /**
+        /*
          * The test is checking that the rendering machinery is not applying the reprojection's extra steps when the
          * requested map's CRS and the reader CRS are the same. There might be the case of a ProjectedCRS which has the
          * baseCRS as lon/lat axis whilst the requested CRS is the same ProjectedCRS with same projection axis but with

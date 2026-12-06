@@ -93,7 +93,7 @@ public class FeaturePropertyAccessorTest {
         // feature properties
         Collection<Property> properties = new ArrayList<>(fType.getDescriptors().size());
 
-        /** Build the feature properties */
+        /* Build the feature properties */
         // eg:simpleAttribute
         AttributeDescriptor simpleAttributeDesc = (AttributeDescriptor) fType.getDescriptor(SIMPLE_ATTRIBUTE);
         AttributeImpl simpleAttribute = new AttributeImpl("simple value", simpleAttributeDesc, null);
@@ -141,7 +141,7 @@ public class FeaturePropertyAccessorTest {
 
         Feature feature = new FeatureImpl(properties, fType, new FeatureIdImpl("test1"));
 
-        /** Test evaluating complex feature */
+        /* Test evaluating complex feature */
         // test evaluating simple property
         AttributeExpressionImpl ex = new AttributeExpressionImpl(
                 "eg:simpleAttribute", new Hints(FeaturePropertyAccessorFactory.NAMESPACE_CONTEXT, NAMESPACES));

@@ -118,7 +118,7 @@ public class CoverageProcessor {
         }
     }
 
-    /** Augments the amount of memory allocated for the ImageN tile cache. */
+    /* Augments the amount of memory allocated for the ImageN tile cache. */
     static {
         final long targetCapacity = 0x4000000; // 64 Mo.
         final long maxMemory = Runtime.getRuntime().maxMemory();

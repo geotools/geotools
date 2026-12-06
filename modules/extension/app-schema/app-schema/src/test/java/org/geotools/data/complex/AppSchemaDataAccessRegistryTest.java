@@ -107,14 +107,14 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
     @Test
     public void testRegisterAndUnregisterDataAccess() throws Exception {
         loadDataAccesses();
-        /** Check that data access are registered */
+        /* Check that data access are registered */
         this.checkRegisteredDataAccess(mfDataAccess, MAPPED_FEATURE, false);
         this.checkRegisteredDataAccess(guDataAccess, GEOLOGIC_UNIT, false);
         this.checkRegisteredDataAccess(cpDataAccess, COMPOSITION_PART, true);
         this.checkRegisteredDataAccess(cgiDataAccess, CGI_TERM_VALUE, true);
         this.checkRegisteredDataAccess(ccDataAccess, CONTROLLED_CONCEPT, true);
 
-        /** Now unregister, and see if they're successful */
+        /* Now unregister, and see if they're successful */
         unregister(mfDataAccess, MAPPED_FEATURE);
         unregister(guDataAccess, GEOLOGIC_UNIT);
         unregister(cpDataAccess, COMPOSITION_PART);
@@ -142,7 +142,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
 
     /** Load all data accesses */
     public static void loadDataAccesses() throws Exception {
-        /** Load Mapped Feature data access */
+        /* Load Mapped Feature data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = AppSchemaDataAccessRegistryTest.class.getResource(schemaBase + "MappedFeaturePropertyfile.xml");
         assertNotNull(url);
@@ -151,22 +151,22 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
         mfDataAccess = (AppSchemaDataAccess) DataAccessFinder.getDataStore(dsParams);
         assertNotNull(mfDataAccess);
 
-        /** Load Geological Unit data access */
+        /* Load Geological Unit data access */
         url = AppSchemaDataAccessRegistryTest.class.getResource(schemaBase + "GeologicUnit.xml");
         assertNotNull(url);
         dsParams.put("url", url.toExternalForm());
         guDataAccess = (AppSchemaDataAccess) DataAccessFinder.getDataStore(dsParams);
         assertNotNull(guDataAccess);
 
-        /** Find Compositional Part data access */
+        /* Find Compositional Part data access */
         cpDataAccess = (AppSchemaDataAccess) DataAccessRegistry.getDataAccess(COMPOSITION_PART);
         assertNotNull(cpDataAccess);
 
-        /** Find CGI Term Value data access */
+        /* Find CGI Term Value data access */
         cgiDataAccess = (AppSchemaDataAccess) DataAccessRegistry.getDataAccess(CGI_TERM_VALUE);
         assertNotNull(cgiDataAccess);
 
-        /** Find ControlledConcept data access */
+        /* Find ControlledConcept data access */
         ccDataAccess = (AppSchemaDataAccess) DataAccessRegistry.getDataAccess(CONTROLLED_CONCEPT);
         assertNotNull(ccDataAccess);
     }
@@ -174,7 +174,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
     /** Create mock app-schema data access config. */
     @BeforeClass
     public static void oneTimeSetUp() {
-        /** Create mock AppSchemaDataAccessDto to test mappingName */
+        /* Create mock AppSchemaDataAccessDto to test mappingName */
         final String TARGET_ELEMENT_NAME = "gsml:MappedFeature";
         final String MAPPING_NAME = "MAPPING_NAME_ONE";
         final String SOURCE_ID = "MappedFeature";
@@ -194,7 +194,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
         config.setTargetSchemasUris(List.of("http://www.geosciml.org/geosciml/2.0/xsd/geosciml.xsd"));
         config.setCatalog("mappedPolygons.oasis.xml");
 
-        /** Create mock TypeMapping objects to be set inside config in the test cases */
+        /* Create mock TypeMapping objects to be set inside config in the test cases */
         dtoMappingName = new TypeMapping();
         dtoMappingName.setMappingName(MAPPING_NAME);
         dtoMappingName.setSourceDataStore(SOURCE_ID);
@@ -271,7 +271,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
     @Test
     public void testDuplicateKey() throws IOException {
         boolean threwException = false;
-        /** Test duplicate mappingName */
+        /* Test duplicate mappingName */
         Set<TypeMapping> mappings = new HashSet<>();
         TypeMapping duplicate = new TypeMapping();
         duplicate.setMappingName(dtoMappingName.getMappingName());
@@ -291,7 +291,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
         }
         assertTrue(threwException);
         threwException = false;
-        /** Test when targetElement duplicates a mappingName */
+        /* Test when targetElement duplicates a mappingName */
         duplicate = new TypeMapping();
         duplicate.setMappingName(dtoNoMappingName.getTargetElementName());
         duplicate.setSourceDataStore(dtoNoMappingName.getSourceDataStore());
@@ -313,7 +313,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
         }
         assertTrue(threwException);
         threwException = false;
-        /** Test duplicate targetElement, when both don't have mappingName */
+        /* Test duplicate targetElement, when both don't have mappingName */
         duplicate = new TypeMapping();
         duplicate.setSourceDataStore(dtoNoMappingName.getSourceDataStore());
         duplicate.setSourceTypeName(dtoNoMappingName.getSourceTypeName());
@@ -337,7 +337,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
     /** Success scenarios for keeping uniqueness of FeatureTypeMapping key (mappingName or targetElement). */
     @Test
     public void testUniqueKey() throws IOException {
-        /** When mappingName are present in both mappings, and they're unique */
+        /* When mappingName are present in both mappings, and they're unique */
         Set<TypeMapping> mappings = new HashSet<>();
         TypeMapping duplicate = new TypeMapping();
         duplicate.setMappingName(dtoMappingName.getTargetElementName());
@@ -350,7 +350,7 @@ public class AppSchemaDataAccessRegistryTest extends AppSchemaTestSupport {
         AppSchemaDataAccess da = new AppSchemaDataAccess(AppSchemaDataAccessConfigurator.buildMappings(config));
         assertNotNull(da);
         da.dispose();
-        /** When mappingName is present in one mapping, and it's different from the targetElement of the other. */
+        /* When mappingName is present in one mapping, and it's different from the targetElement of the other. */
         mappings.clear();
         mappings.add(dtoMappingName);
         mappings.add(dtoNoMappingName);

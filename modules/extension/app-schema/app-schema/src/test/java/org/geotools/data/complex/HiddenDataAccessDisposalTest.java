@@ -44,7 +44,7 @@ public class HiddenDataAccessDisposalTest extends AbstractHiddenDataAccessDispos
     /** Load all the data accesses. */
     @Before
     public void loadDataAccesses() throws Exception {
-        /** Load mapped feature data access */
+        /* Load mapped feature data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = getClass().getResource(schemaBase + "MappedFeaturePropertyfile.xml");
         assertNotNull(url);
@@ -56,7 +56,7 @@ public class HiddenDataAccessDisposalTest extends AbstractHiddenDataAccessDispos
         assertNotNull(mfDataAccess.getSchema(MAPPED_FEATURE));
         assertFalse(mfDataAccess.hidden);
 
-        /** Load geologic unit data access */
+        /* Load geologic unit data access */
         loadGeologicUnit();
 
         // 2 accessible data accesses + 3 hidden data accesses = 5

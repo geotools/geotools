@@ -65,7 +65,7 @@ public class STACClient implements Closeable {
     private static final Map<String, String> ACCEPTS_JSON = singletonMap("Accepts", JSON_MIME);
     static ObjectMapper OBJECT_MAPPER;
 
-    /** Initialize an ObjectMapper that's tolerant, won't generate missing fields, and can parse GeoJSON geometries */
+    /* Initialize an ObjectMapper that's tolerant, won't generate missing fields, and can parse GeoJSON geometries */
     static {
         OBJECT_MAPPER = JsonMapper.builder()
                 .addModule(new JtsModule())

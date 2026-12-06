@@ -286,7 +286,7 @@ public final class WorldImageWriter extends AbstractGridCoverageWriter implement
             image = worker.getRenderedImage();
         }
 
-        /**
+        /*
          * For the moment we do not work with DirectColorModel but instead we switch to component color model which is
          * really easier to handle even if it much more memory expensive. Once we are in component color model is really
          * easy to go to Gif and similar.
@@ -296,12 +296,12 @@ public final class WorldImageWriter extends AbstractGridCoverageWriter implement
             image = worker.getRenderedImage();
         }
 
-        /** ADJUSTMENTS FOR VARIOUS FILE FORMATS */
+        /* ADJUSTMENTS FOR VARIOUS FILE FORMATS */
 
         // ------------------------GIF-----------------------------------
         if (extension.compareToIgnoreCase("gif") == 0) {
 
-            /**
+            /*
              * IndexColorModel with more than 8 bits for sample might be a problem because GIF allows only 8 bits based
              * palette therefore I prefere switching to component color model in order to handle this properly. NOTE.
              * The only transfert types avalaible for IndexColorModel are byte and ushort.
@@ -312,7 +312,7 @@ public final class WorldImageWriter extends AbstractGridCoverageWriter implement
                 image = worker.getRenderedImage();
             }
 
-            /**
+            /*
              * component color model is not well digested by the gif encoder we need to go to indecolor model somehow.
              * This code for the moment remove transparency, but I am confident I will find a way to add that.
              */
@@ -320,7 +320,7 @@ public final class WorldImageWriter extends AbstractGridCoverageWriter implement
                 worker.forceIndexColorModelForGIF(true);
                 image = worker.getRenderedImage();
             } else
-            /**
+            /*
              * IndexColorModel with full transparency support is not suitable for gif images we need to go to bitmask
              * loosing some informations. we have only one full transparent color.
              */
@@ -348,7 +348,7 @@ public final class WorldImageWriter extends AbstractGridCoverageWriter implement
         // }
         // }
 
-        /** write using ImageN encoders */
+        /* write using ImageN encoders */
         ImageTypeSpecifier specifier = ImageTypeSpecifier.createFromRenderedImage(image);
         Iterator<ImageWriter> writers = ImageIO.getImageWriters(specifier, extension);
         if (!writers.hasNext()) {

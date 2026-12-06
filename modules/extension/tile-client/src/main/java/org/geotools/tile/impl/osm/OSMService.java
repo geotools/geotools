@@ -79,7 +79,7 @@ public class OSMService extends WebMercatorTileService {
         lat = TileFactory.normalizeDegreeValue(lat, 90);
         lon = TileFactory.normalizeDegreeValue(lon, 180);
 
-        /**
+        /*
          * Because the latitude is only valid in 85.0511 °N to 85.0511 °S
          * (http://wiki.openstreetmap.org/wiki/Tilenames#X_and_Y), we have to correct if necessary.
          */

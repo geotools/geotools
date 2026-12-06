@@ -93,7 +93,7 @@ public class DialogUtilsTest extends GraphicsTestBase {
             protected JFrame executeInEDT() throws Throwable {
                 JFrame frame = new JFrame();
 
-                /**
+                /*
                  * mbedward: I tried overriding the label's paintComponent method to disable text anti-aliasing in order
                  * to make searching for the red and blue dots easier, but the rendering hint did not seem to affect
                  * HTML rendering. So instead, the findColorInRange method is used to allow for the fuzz of colour

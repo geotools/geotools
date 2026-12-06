@@ -126,7 +126,7 @@ public class PolymorphicChainingTest extends AppSchemaTestSupport {
 
     /** Load all the data accesses. */
     private static void loadDataAccesses() throws Exception {
-        /** Load mapped feature data access */
+        /* Load mapped feature data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = PolymorphicChainingTest.class.getResource(schemaBase + "artifact_mapping.xml");
         assertNotNull(url);

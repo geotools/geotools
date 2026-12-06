@@ -1802,7 +1802,6 @@
                 -Xep:NarrowingCompoundAssignment:OFF \
                 -Xep:NonApiType:OFF \
                 -Xep:NonOverridingEquals:OFF \
-                -Xep:NotJavadoc:OFF \
                 -Xep:ReferenceEquality:OFF \
                 -Xep:SelfAssertion:OFF \
                 -Xep:StaticAssignmentInConstructor:OFF \

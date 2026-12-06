@@ -48,7 +48,7 @@ public interface HandlerFactory {
      */
     ElementHandler createElementHandler(XSDElementDeclaration element, Handler parent, ParserHandler parser);
 
-    /**
+    /*
      * Creates a handler for a particular element in a document.
      *
      * @param attribute The schema component which represents the declaration of the attribute.

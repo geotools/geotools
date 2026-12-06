@@ -16,6 +16,12 @@
  */
 package org.geotools.gce.imagemosaic;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import java.awt.Rectangle;
 import java.awt.geom.AffineTransform;
 import org.geotools.api.geometry.BoundingBox;
@@ -31,11 +37,10 @@ import org.geotools.referencing.CRS;
 import org.geotools.referencing.crs.DefaultGeographicCRS;
 import org.geotools.referencing.operation.builder.GridToEnvelopeMapper;
 import org.geotools.referencing.operation.matrix.XAffineTransform;
-import org.junit.Assert;
 import org.junit.Test;
 
 /** @author Simone Giannecchini, GeoSolutions */
-public class SpatialRequestHelperTest extends Assert {
+public class SpatialRequestHelperTest {
 
     /**
      * Requesting the same area at a much smaller resolution.

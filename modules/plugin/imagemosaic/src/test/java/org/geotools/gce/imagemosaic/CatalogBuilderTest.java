@@ -16,6 +16,10 @@
  */
 package org.geotools.gce.imagemosaic;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.io.File;
@@ -40,7 +44,6 @@ import org.geotools.gce.imagemosaic.catalog.GranuleCatalog;
 import org.geotools.gce.imagemosaic.catalogbuilder.CatalogBuilderConfiguration;
 import org.geotools.geometry.GeneralBounds;
 import org.geotools.test.TestData;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -50,7 +53,7 @@ import org.junit.Test;
  *
  * @author Simone Giannecchini, GeoSolutions SAS
  */
-public class CatalogBuilderTest extends Assert {
+public class CatalogBuilderTest {
 
     /** Used to avoid errors if building on a system where hostname is not defined */
     private boolean hostnameDefined;
@@ -174,7 +177,7 @@ public class CatalogBuilderTest extends Assert {
 
         // Test the output coverage
         GridCoverage2D coverage = reader.read(new GeneralParameterValue[] {gg, defferedRead, tileSize});
-        Assert.assertNotNull(coverage);
+        assertNotNull(coverage);
         PlanarImage.wrapRenderedImage(coverage.getRenderedImage()).getTiles();
 
         // caching should be false by default
@@ -248,7 +251,7 @@ public class CatalogBuilderTest extends Assert {
 
         // Test the output coverage
         coverage = reader.read(new GeneralParameterValue[] {gg, defferedRead, tileSize});
-        Assert.assertNotNull(coverage);
+        assertNotNull(coverage);
         PlanarImage.wrapRenderedImage(coverage.getRenderedImage()).getTiles();
 
         // dispose

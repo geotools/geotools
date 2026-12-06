@@ -16,13 +16,17 @@
  */
 package org.geotools.gce.imagemosaic;
 
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.URL;
 import java.util.logging.Logger;
 import org.geotools.test.TestData;
-import org.junit.Assert;
 import org.junit.Test;
 
 /**
@@ -31,7 +35,7 @@ import org.junit.Test;
  * @author Simone Giannecchini, GeoSolutions SAS
  * @author Stefan Alfons Krueger (alfonx), Wikisquare.de : Support for jar:file:foo.jar/bar.properties like URLs
  */
-public class PathTypeTest extends Assert {
+public class PathTypeTest {
 
     private static final Logger LOGGER = Logger.getLogger(PathTypeTest.class.toString());
 

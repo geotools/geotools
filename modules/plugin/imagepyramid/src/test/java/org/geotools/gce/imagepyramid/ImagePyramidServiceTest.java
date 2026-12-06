@@ -16,17 +16,18 @@
  */
 package org.geotools.gce.imagepyramid;
 
+import static org.junit.Assert.assertTrue;
+
 import java.util.Iterator;
 import org.geotools.coverage.grid.io.GridFormatFactorySpi;
 import org.geotools.coverage.grid.io.GridFormatFinder;
-import org.junit.Assert;
 import org.junit.Test;
 
 /**
  * @author Simone Giannecchini
  * @since 2.3
  */
-public class ImagePyramidServiceTest extends Assert {
+public class ImagePyramidServiceTest {
 
     @Test
     public void testIsAvailable() {

@@ -16,6 +16,12 @@
  */
 package org.geotools.data.util;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+
 import java.util.Set;
 import org.eclipse.imagen.Interpolation;
 import org.eclipse.imagen.InterpolationBicubic;
@@ -24,7 +30,6 @@ import org.eclipse.imagen.InterpolationBilinear;
 import org.eclipse.imagen.InterpolationNearest;
 import org.geotools.util.ConverterFactory;
 import org.geotools.util.Converters;
-import org.junit.Assert;
 import org.junit.Test;
 
 /**
@@ -32,7 +37,7 @@ import org.junit.Test;
  *
  * @author Simone Giannecchini, GeoSolutions
  */
-public class InterpolationConverterFactoryTest extends Assert {
+public class InterpolationConverterFactoryTest {
 
     /** INTERPOLATION_CLASS */
     private static final Class<Interpolation> INTERPOLATION_CLASS = Interpolation.class;

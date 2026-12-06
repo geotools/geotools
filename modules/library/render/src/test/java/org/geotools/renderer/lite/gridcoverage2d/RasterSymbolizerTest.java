@@ -16,6 +16,10 @@
  */
 package org.geotools.renderer.lite.gridcoverage2d;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageio.utilities.ImageIOUtilities;
 import java.awt.Color;
 import java.awt.Rectangle;
@@ -83,11 +87,10 @@ import org.geotools.test.TestData;
 import org.geotools.util.factory.FactoryRegistryException;
 import org.geotools.util.factory.GeoTools;
 import org.geotools.xml.styling.SLDParser;
-import org.junit.Assert;
 import org.junit.Test;
 
 /** @author Simone Giannecchini, GeoSolutions. */
-public class RasterSymbolizerTest extends org.junit.Assert {
+public class RasterSymbolizerTest {
 
     private static final StyleFactory sf = CommonFactoryFinder.getStyleFactory(GeoTools.getDefaultHints());
 
@@ -1824,7 +1827,7 @@ public class RasterSymbolizerTest extends org.junit.Assert {
         // visit the RasterSymbolizer
         rsh.visit(rsb_1);
         final RenderedImage im = rsh.getOutput().getRenderedImage();
-        Assert.assertEquals(0, im.getSampleModel().getDataType());
+        assertEquals(0, im.getSampleModel().getDataType());
 
         testRasterSymbolizerHelper(rsh);
 
@@ -2030,7 +2033,7 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                 (IndexColorModel) rsh.getOutput().getRenderedImage().getColorModel();
         testRasterSymbolizerHelper(rsh);
         // check that the two color models are equals!
-        Assert.assertEquals(icm1, icm2);
+        assertEquals(icm1, icm2);
     }
 
     @org.junit.Test
@@ -2249,8 +2252,8 @@ public class RasterSymbolizerTest extends org.junit.Assert {
         rsh.visit(rs);
 
         final RenderedImage ri = rsh.getOutput().getRenderedImage();
-        Assert.assertTrue(ri.getColorModel() instanceof ComponentColorModel);
-        Assert.assertEquals(3, ri.getColorModel().getNumComponents());
+        assertTrue(ri.getColorModel() instanceof ComponentColorModel);
+        assertEquals(3, ri.getColorModel().getNumComponents());
         testRasterSymbolizerHelper(rsh);
     }
 
@@ -2288,10 +2291,10 @@ public class RasterSymbolizerTest extends org.junit.Assert {
 
         // test
         final RenderedImage ri = rsh.getOutput().getRenderedImage();
-        Assert.assertTrue(ri.getColorModel() instanceof IndexColorModel);
+        assertTrue(ri.getColorModel() instanceof IndexColorModel);
         final IndexColorModel icm = (IndexColorModel) ri.getColorModel();
         final int mapSize = icm.getMapSize();
-        Assert.assertEquals(3, mapSize);
+        assertEquals(3, mapSize);
 
         // get colors
         final int[] rgb = new int[mapSize];

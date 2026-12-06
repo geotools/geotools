@@ -16,6 +16,13 @@
  */
 package org.geotools.coverage.io.driver;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
 import java.io.IOException;
 import java.io.Serializable;
 import java.net.URL;
@@ -37,10 +44,9 @@ import org.geotools.coverage.io.TestCoverageSourceDescriptor;
 import org.geotools.coverage.io.impl.DefaultFileDriver;
 import org.geotools.referencing.CRS;
 import org.geotools.util.SimpleInternationalString;
-import org.junit.Assert;
 import org.junit.Test;
 
-public class DriverTest extends Assert {
+public class DriverTest {
 
     private static final TestDriver driver = new TestDriver();
 

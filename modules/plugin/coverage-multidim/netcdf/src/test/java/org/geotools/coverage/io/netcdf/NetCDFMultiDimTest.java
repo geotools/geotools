@@ -515,6 +515,7 @@ public class NetCDFMultiDimTest {
         FileUtils.writeStringToFile(tempFile, content, StandardCharsets.UTF_8);
         test2DTime_DiffSize(tempFile);
     }
+
     @Test
     public void test2DTime_Aggregation_DiffSize() throws Exception {
         File dir = TestData.file(this, "twodimtime");

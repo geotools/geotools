@@ -16,6 +16,10 @@
  */
 package org.geotools.gce.imagemosaic;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageioimpl.plugins.tiff.TIFFImageReaderSpi;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
@@ -50,7 +54,6 @@ import org.geotools.referencing.wkt.Parser;
 import org.geotools.test.TestData;
 import org.geotools.util.URLs;
 import org.geotools.util.factory.Hints;
-import org.junit.Assert;
 import org.junit.Test;
 
 /**
@@ -59,7 +62,7 @@ import org.junit.Test;
  * @author Daniele Romagnoli, GeoSolutions SAS
  * @author Stefan Alfons Krueger (alfonx), Wikisquare.de : Support for jar:file:foo.jar/bar.properties URLs
  */
-public class GranuleTest extends Assert {
+public class GranuleTest {
 
     private static final double DELTA = 10E-6;
 

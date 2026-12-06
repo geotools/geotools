@@ -16,6 +16,12 @@
  */
 package org.geotools.coverage.io.netcdf;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageio.core.CoreCommonImageMetadata;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -50,7 +56,6 @@ import org.geotools.imageio.netcdf.NetCDFImageReaderSpi;
 import org.geotools.imageio.netcdf.utilities.NetCDFUtilities;
 import org.geotools.test.TestData;
 import org.junit.After;
-import org.junit.Assert;
 import org.junit.Test;
 import ucar.nc2.Variable;
 import ucar.nc2.dataset.NetcdfDataset;
@@ -668,8 +673,8 @@ public final class NetCDFBasicTest extends NetCDFBaseTest {
         final AbstractGridFormat format =
                 GridFormatFinder.findFormat(inputFile.toURI().toURL(), null);
         final NetCDFReader reader = new NetCDFReader(inputFile, null);
-        Assert.assertNotNull(format);
-        Assert.assertNotNull(reader);
+        assertNotNull(format);
+        assertNotNull(reader);
         try {
             // Selection of all the Coverage names
             String[] names = reader.getGridCoverageNames();
@@ -711,8 +716,8 @@ public final class NetCDFBasicTest extends NetCDFBaseTest {
         final AbstractGridFormat format =
                 GridFormatFinder.findFormat(inputFile.toURI().toURL(), null);
         final NetCDFReader reader = new NetCDFReader(inputFile, null);
-        Assert.assertNotNull(format);
-        Assert.assertNotNull(reader);
+        assertNotNull(format);
+        assertNotNull(reader);
         try {
             // Selection of all the Coverage names
             String[] names = reader.getGridCoverageNames();

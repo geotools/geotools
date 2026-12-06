@@ -192,7 +192,7 @@ public abstract class RendererBaseTest {
     /**
      * responsible for actually rendering.
      *
-     * @param obj Rendering implementation being tested, usually GTRenderer
+     * @param renderer Rendering implementation being tested, usually GTRenderer
      * @param g graphics used
      * @param rect image area
      * @param bounds world area

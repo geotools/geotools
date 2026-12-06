@@ -84,7 +84,7 @@ final class TestUtils {
      * provided {@link ParameterValue}.
      *
      * @param reader to use for creating a {@link GridCoverage2D}.
-     * @param value that control the actions to take for creating a {@link GridCoverage2D}.
+     * @param values that control the actions to take for creating a {@link GridCoverage2D}.
      * @param title to print out as the head of the frame in case we visualize it.
      */
     static void checkCoverage(final ImageMosaicReader reader, GeneralParameterValue[] values, String title)

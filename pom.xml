@@ -1780,7 +1780,6 @@
                 -Xep:InvalidBlockTag:OFF \
                 -Xep:InvalidInlineTag:OFF \
                 -Xep:InvalidLink:OFF \
-                -Xep:InvalidParam:OFF \
                 -Xep:InvalidThrows:OFF \
                 -Xep:JavaLangClash:OFF \
                 -Xep:JavaUtilDate:OFF \

@@ -157,7 +157,7 @@ public abstract class WFSTestSupport extends XMLTestSupport {
      * Convenience method which parses the content of the xml resource pointed by the provided UEL into a dom and sets
      * the built document which is to be parsed.
      *
-     * @param xml An URL for the xml resource to build the document from
+     * @param resource An URL for the xml resource to build the document from
      */
     protected void buildDocument(URL resource) throws Exception {
         DocumentBuilderFactory docFactory = XMLUtils.newDocumentBuilderFactory();

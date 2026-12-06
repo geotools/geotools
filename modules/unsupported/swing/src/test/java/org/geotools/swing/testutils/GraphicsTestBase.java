@@ -66,7 +66,7 @@ public abstract class GraphicsTestBase<S, C extends Window, D extends WindowDriv
      * Waits up to {@linkplain #DISPLAY_TIMEOUT} milliseconds for a given dialog class to be displayed. If the waiting
      * time is exceeded an assertion error is thrown.
      *
-     * @param dialogClass dialog class
+     * @param componentClass dialog class
      */
     protected void assertComponentDisplayed(Class<? extends Component> componentClass) {
         Pause.pause(

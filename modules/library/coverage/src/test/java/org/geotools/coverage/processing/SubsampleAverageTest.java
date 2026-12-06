@@ -68,7 +68,6 @@ public final class SubsampleAverageTest extends GridProcessingTestBase {
      * Applies a subsample operation on the given coverage.
      *
      * @param coverage The coverage on which to apply the operation.
-     * @param photographic {@code true} if the operation should be applied on the photographic view.
      */
     private void subsampleAverage(final GridCoverage2D coverage) {
         /*

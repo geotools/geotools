@@ -234,7 +234,6 @@ public class GridCoverageRendererTest {
     /**
      * Returns a {@link GridCoverage} which may be used as a "real world" example.
      *
-     * @param number The example number. Numbers are numeroted from 0 to {@link #getNumExamples()} exclusive.
      * @return The "real world" grid coverage.
      * @throws IOException if an I/O operation was needed and failed.
      */

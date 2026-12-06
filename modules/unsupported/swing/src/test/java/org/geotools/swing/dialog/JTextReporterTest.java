@@ -412,7 +412,7 @@ public class JTextReporterTest extends GraphicsTestBase<DialogFixture, Dialog, D
     /**
      * Launches the dialog in a new thread.
      *
-     * @param dialog title
+     * @param title dialog title
      * @return the Future for the dialog task
      */
     private Future<JTextReporter.Connection> showDialog(String title) throws Exception {
@@ -422,8 +422,8 @@ public class JTextReporterTest extends GraphicsTestBase<DialogFixture, Dialog, D
     /**
      * Launches the dialog in a new thread.
      *
-     * @param dialog title
-     * @param initial text to be displayed
+     * @param title dialog title
+     * @param initialText initial text to be displayed
      * @return the Future for the dialog task
      */
     private Future<JTextReporter.Connection> showDialog(final String title, final String initialText) throws Exception {

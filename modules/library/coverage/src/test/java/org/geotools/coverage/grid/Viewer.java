@@ -209,7 +209,7 @@ public class Viewer extends JPanel {
      * Format a unsigned byte to the specified output stream. The number will be right-justified in a cell of 3 spaces
      * width.
      *
-     * @param The writer where to print the number.
+     * @param out The writer where to print the number.
      * @param value The number to format.
      */
     private static void format(final PrintWriter out, final byte value) {
@@ -219,7 +219,7 @@ public class Viewer extends JPanel {
     /**
      * Format an integer to the specified output stream. The number will be right-justified in a cell of 3 spaces width.
      *
-     * @param The writer where to print the number.
+     * @param out The writer where to print the number.
      * @param value The number to format.
      */
     private static void format(final PrintWriter out, final int value) {

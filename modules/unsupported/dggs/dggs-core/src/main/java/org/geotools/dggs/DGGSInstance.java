@@ -127,8 +127,8 @@ public interface DGGSInstance<I> extends AutoCloseable {
     Iterator<Zone> parents(I id);
 
     /**
-     * Counts all the parents of a given zone, at all resolution levels. The default implementation just uses {@link *
-     * #parents(String)}, subclasses can provide a better optimized implementation
+     * Counts all the parents of a given zone, at all resolution levels. The default implementation just uses
+     * {@link #parents(String)}, subclasses can provide a better optimized implementation
      */
     default long countParents(I id) {
         long count = 0;

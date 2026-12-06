@@ -65,7 +65,7 @@ public interface CoverageSource {
          * <code>false</code> we can request additional bounding boxes in case the area covered by the mentioned
          * coverage is poorly approximated by a single coverage, like it could happen for a mosaic which has some holes.
          *
-         * @see {@link BoundingBox}
+         * @see BoundingBox
          */
         public abstract Set<? extends BoundingBox> getSpatialElements(
                 final boolean overall, final ProgressListener listener) throws IOException;

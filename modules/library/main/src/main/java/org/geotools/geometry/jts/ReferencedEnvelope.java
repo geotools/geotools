@@ -921,7 +921,7 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * @param bounds The opgenis Envelope object
      * @return ReferencedEnvelope, ReferencedEnvelope3D if it is 3d,<br>
      *     results in a null/an empty envelope, if input envelope was a null/an empty envelope
-     * @see {@link #reference(Bounds)}
+     * @see #reference(Bounds)
      */
     public static ReferencedEnvelope create(Bounds bounds) {
         if (bounds == null) {
@@ -946,7 +946,7 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * @param crs CRS
      * @return ReferencedEnvelope, ReferencedEnvelope3D if crs is 3d,<br>
      *     results in a null/an empty envelope, if input envelope was a null/an empty envelope.
-     * @see {@link #reference(Bounds)}
+     * @see #reference(Bounds)
      */
     public static ReferencedEnvelope create(Bounds env, CoordinateReferenceSystem crs) {
 

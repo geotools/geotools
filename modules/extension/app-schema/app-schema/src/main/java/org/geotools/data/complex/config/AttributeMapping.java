@@ -54,8 +54,8 @@ public class AttributeMapping implements Serializable {
     private String sourceExpression;
 
     /**
-     * Expression whose evaluation result in numeric value to indicate row number to extract
-     * {@link this#sourceExpression} from denormalised database rows.
+     * Expression whose evaluation result in numeric value to indicate row number to extract {@link #sourceExpression}
+     * from denormalised database rows.
      *
      * <p>At this stage, the expression must be a valid integer, or LAST would work to get the last dynamic result.
      */
@@ -155,7 +155,7 @@ public class AttributeMapping implements Serializable {
 
     /**
      * Returns the expression whose evaluation result in numeric value to indicate row number to extract
-     * {@link this#sourceExpression} from denormalised database rows.
+     * {@link #sourceExpression} from denormalised database rows.
      *
      * <p>At this stage, the expression must be a valid integer, or LAST would work to get the last dynamic result.
      *

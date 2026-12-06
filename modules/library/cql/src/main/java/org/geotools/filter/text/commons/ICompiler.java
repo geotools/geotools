@@ -64,7 +64,7 @@ public interface ICompiler {
 
     /**
      * Compiles the source string to produce a {@link List} of {@link Filter}. The result must be retrieved with
-     * {@link #getFilterList()()}.
+     * {@link #getFilterList()}.
      */
     public void compileFilterList() throws CQLException;
 

@@ -248,8 +248,8 @@ public class MapPaneKeyHandler extends KeyAdapter {
 
     /**
      * Scrolls the map pane image. We use {@linkplain MapPane#moveImage(int, int)} rather than
-     * {@linkplain MapPane#setDisplayArea(<any>)} in this method because it gives much smoother scrolling when the key
-     * is held down.
+     * {@linkplain MapPane#setDisplayArea} in this method because it gives much smoother scrolling when the key is held
+     * down.
      *
      * @param action scroll direction
      */

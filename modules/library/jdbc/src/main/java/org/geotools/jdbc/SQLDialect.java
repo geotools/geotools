@@ -256,18 +256,16 @@ public abstract class SQLDialect {
 
     /**
      * Determines the class mapping for a particular column of a table.
-     * <p>
-     * Implementing this method is optional. It is used to allow database to
-     * perform custom type mappings based on various column metadata. It is called
-     * before the mappings registered in {@link #registerSqlTypeToClassMappings(Map)}
-     * and {@link #registerSqlTypeNameToClassMappings(Map) are used to determine
-     * the mapping. Subclasses should implement as needed, this default implementation
-     * returns <code>null</code>.
-     * </p>
-     * <p>
-     * The <tt>columnMetaData</tt> argument is provided from
-     * {@link DatabaseMetaData#getColumns(String, String, String, String)}.
-     * </p>
+     *
+     * <p>Implementing this method is optional. It is used to allow database to perform custom type mappings based on
+     * various column metadata. It is called before the mappings registered in
+     * {@link #registerSqlTypeToClassMappings(Map)} and {@link #registerSqlTypeNameToClassMappings(Map)} are used to
+     * determine the mapping. Subclasses should implement as needed, this default implementation returns <code>null
+     * </code>.
+     *
+     * <p>The <tt>columnMetaData</tt> argument is provided from {@link DatabaseMetaData#getColumns(String, String,
+     * String, String)}.
+     *
      * @param columnMetaData The column metadata
      * @param cx The connection used to retrieve the metadata
      * @return The class mapped to the to column, or <code>null</code>.
@@ -761,7 +759,7 @@ public abstract class SQLDialect {
      * <p>See {@link #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory)} for a more in depth
      * description.
      *
-     * @see {@link #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory)}.
+     * @see #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory)
      */
     public Geometry decodeGeometryValue(
             GeometryDescriptor descriptor,

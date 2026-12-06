@@ -44,22 +44,25 @@ public final class ObjectCaches {
     private ObjectCaches() {}
 
     /**
-     * A pair of Codes for {@link ObjectCache) to work with.
-     * Please be advised that this is a data object:
+     * A pair of Codes for {@link ObjectCache} to work with. Please be advised that this is a data object:
      *
      * <ul>
-     *   <li>equals - is dependent on both source and target being equal.</li>
-     *   <li>hashcode - is dependent on the hashCode of source and target.</li>
+     *   <li>equals - is dependent on both source and target being equal.
+     *   <li>hashcode - is dependent on the hashCode of source and target.
      * </ul>
      *
      * A Pair is considered ordered:
      *
-     * <blockquote><pre>
+     * <blockquote>
+     *
+     * <pre>
      * Pair pair1 = new Pair("a","b");
      * Pair pair2 = new Pair("b","a");
      *
      * System.out.println( pair1.equals( pair2 ) ); // prints false
-     * </pre></blockquote>
+     * </pre>
+     *
+     * </blockquote>
      *
      * {@link #createFromCoordinateReferenceSystemCodes}.
      */

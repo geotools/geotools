@@ -777,9 +777,10 @@ public class Hints extends RenderingHints {
      *   <li>{@code "weak"} for holding values through {@linkplain java.lang.ref.WeakReference weak references}. This
      *       option does not actually cache the objects since the garbage collector cleans weak references aggressively,
      *       but it allows sharing the instances already created and still in use.
-     *   <li>{@code "fixed") for holding a fixed number of values specified by {@link #CACHE_LIMIT}. <li>{@code "all"}
-     *       for holding values through strong references.</li> <li>{@code "none"} for disabling the cache.</li>
-     *       <li>{@code "soft"} for holding the value through {@linkplain java.lang.ref.SoftReference soft references}.
+     *   <li>{@code "fixed"} for holding a fixed number of values specified by {@link #CACHE_LIMIT}.
+     *   <li>{@code "all"} for holding values through strong references.
+     *   <li>{@code "none"} for disabling the cache.
+     *   <li>{@code "soft"} for holding the value through {@linkplain java.lang.ref.SoftReference soft references}.
      * </ul>
      *
      * @since 2.5

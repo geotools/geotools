@@ -61,13 +61,14 @@ public class Envelope2DArchived extends Rectangle2D.Double implements BoundingBo
 
     /**
      * Constructs an initially empty envelope with no CRS.
-     * <p>
-     * Unlike a normal Envelope2DArchived we set the width and height to -1 so we can tell
-     * the difference between:
+     *
+     * <p>Unlike a normal Envelope2DArchived we set the width and height to -1 so we can tell the difference between:
+     *
      * <ul>
-     * <li>{@link Envelope2DArchived#isEmpty() width or height is negative inclosing no area
-     * <li>{@link #isNull() envelope as constructed, not yet filled in by user
+     *   <li>{@link Envelope2DArchived#isEmpty()} width or height is negative inclosing no area
+     *   <li>{@link #isNull()} envelope as constructed, not yet filled in by user
      * </ul>
+     *
      * @since 2.5
      */
     public Envelope2DArchived() {

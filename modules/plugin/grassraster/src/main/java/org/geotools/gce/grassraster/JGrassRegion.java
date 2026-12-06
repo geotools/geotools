@@ -49,7 +49,7 @@ import org.locationtech.jts.geom.Envelope;
  *
  * @author Andrea Antonello - www.hydrologis.com
  * @since 3.0
- * @see {@link JGrassMapEnvironment}
+ * @see JGrassMapEnvironment
  */
 public class JGrassRegion {
 

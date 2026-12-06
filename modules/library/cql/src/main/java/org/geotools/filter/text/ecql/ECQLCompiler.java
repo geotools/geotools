@@ -142,7 +142,7 @@ public class ECQLCompiler extends ECQLParser implements org.geotools.filter.text
     }
 
     /**
-     * Returns the list of Filters built as the result of calling {@link #FilterListCompilationUnit()()}
+     * Returns the list of Filters built as the result of calling {@link #FilterListCompilationUnit()}
      *
      * @return List<Filter>
      * @throws CQLException if a ClassCastException occurs while casting a built item to a Filter.

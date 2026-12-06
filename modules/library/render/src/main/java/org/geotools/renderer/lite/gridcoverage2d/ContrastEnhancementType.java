@@ -58,7 +58,7 @@ import org.geotools.util.factory.Hints;
  * <p>This class contains implementations from previously defined algorithm, as well as new ones.
  *
  * <p>Define a new Type for a newly defined Method-Algorithm and implements the
- * {@link ContrastEnhancementType#process(ImageWorker, Hints, Map))} method.
+ * {@link ContrastEnhancementType#process(ImageWorker, Hints, Map)} method.
  *
  * @author Daniele Romagnoli, GeoSolutions SAS
  */

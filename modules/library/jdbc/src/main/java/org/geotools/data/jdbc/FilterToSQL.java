@@ -419,7 +419,7 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     // BEGIN IMPLEMENTING org.geotools.api.filter.FilterVisitor METHODS
 
     /**
-     * @see {@link FilterVisitor#visit(ExcludeFilter, Object)}
+     * @see FilterVisitor#visit(ExcludeFilter, Object)
      *     <p>Writes the SQL for the IncludeFilter by writing "FALSE".
      * @param filter the filter to be visited
      */
@@ -434,7 +434,7 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     }
 
     /**
-     * @see {@link FilterVisitor#visit(IncludeFilter, Object)}
+     * @see FilterVisitor#visit(IncludeFilter, Object)
      *     <p>Writes the SQL for the IncludeFilter by writing "TRUE".
      * @param filter the filter to be visited
      */

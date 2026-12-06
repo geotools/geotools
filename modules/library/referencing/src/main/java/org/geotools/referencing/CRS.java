@@ -1689,7 +1689,7 @@ public final class CRS {
      * Determines the axis ordering of a specified crs object.
      *
      * @param crs The coordinate reference system.
-     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder@NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
+     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder#NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
      * @see AxisOrder
      * @since 2.7
      */
@@ -1706,7 +1706,7 @@ public final class CRS {
      *
      * @param crs The coordinate reference system.
      * @param useBaseGeoCRS Controls whether the base geo crs is used for projected crs.
-     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder@NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
+     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder#NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
      */
     public static AxisOrder getAxisOrder(CoordinateReferenceSystem crs, boolean useBaseGeoCRS) {
         CoordinateSystem cs = null;

@@ -46,17 +46,18 @@ import org.geotools.util.NumberRange;
 import org.geotools.util.factory.GeoTools;
 
 /**
- * Helper class for the creation of {@link GridCoverage2D} instances. The only purpose of this
- * builder is to make {@code GridCoverage2D} construction a little bit easier for some common
- * cases. This class provides default values for each property which make it convenient for simple
- * cases and testing purpose, but is not generic. Users wanting more control and flexibility should
- * use {@link GridCoverageFactory} directly.
- * <p>
- * Usage example:
+ * Helper class for the creation of {@link GridCoverage2D} instances. The only purpose of this builder is to make
+ * {@code GridCoverage2D} construction a little bit easier for some common cases. This class provides default values for
+ * each property which make it convenient for simple cases and testing purpose, but is not generic. Users wanting more
+ * control and flexibility should use {@link GridCoverageFactory} directly.
  *
- * <blockquote><pre>
+ * <p>Usage example:
+ *
+ * <blockquote>
+ *
+ * <pre>
  * GridCoverageBuilder builder = new GridCoverageBuilder();
- * builder.{@linkplain #setCoordinateReferenceSystem(String) setCoordinateReferenceSystem("EPSG:4326");
+ * builder.{@linkplain #setCoordinateReferenceSystem(String) setCoordinateReferenceSystem}("EPSG:4326");
  * builder.{@linkplain #setEnvelope(double...) setEnvelope}(-60, 40, -50, 50);
  *
  * // Will use sample value in the range 0 inclusive to 20000 exclusive.
@@ -69,20 +70,19 @@ import org.geotools.util.factory.GeoTools;
  *
  * // Gets the image, draw anything we want in it.
  * builder.{@linkplain #setImageSize(int,int) setImageSize}(500,500);
- * BufferedImage image = builder.{@linkpalin #getBufferedImage getBufferedImage}();
+ * BufferedImage image = builder.{@linkplain #getBufferedImage getBufferedImage}();
  * Graphics2D gr = image.createGraphics();
  * gr.draw(...);
  * gr.dispose();
  *
  * // Gets the coverage.
  * GridCoverage2D coverage = builder.{@linkplain #getGridCoverage2D getGridCoverage2D}();
- * </pre></blockquote>
+ * </pre>
+ *
+ * </blockquote>
  *
  * @since 2.5
  * @author Martin Desruisseaux
- *
- *
- *
  * @version $Id$
  */
 public class GridCoverageBuilder {

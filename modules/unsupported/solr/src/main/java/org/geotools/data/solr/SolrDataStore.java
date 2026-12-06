@@ -139,8 +139,8 @@ public class SolrDataStore extends ContentDataStore {
      * MultiValued SOLR field is mapped as String type
      *
      * @param layerName the type to use to query the SOLR field {@link SolrDataStore#field}
-     * @see {@link SolrUtils#decodeSolrFieldType}
-     * @see {@link ExtendedFieldSchemaInfo#ExtendedFieldSchemaInfo}
+     * @see SolrUtils#decodeSolrFieldType
+     * @see ExtendedFieldSchemaInfo#ExtendedFieldSchemaInfo
      */
     public ArrayList<SolrAttribute> getSolrAttributes(String layerName) {
         if (solrAttributes.isEmpty()) {
@@ -298,7 +298,7 @@ public class SolrDataStore extends ContentDataStore {
      *
      * @param featureType the feature type to query
      * @param q the OGC query to translate in SOLR request
-     * @see {@link Hints#VIRTUAL_TABLE_PARAMETERS}
+     * @see Hints#VIRTUAL_TABLE_PARAMETERS
      */
     protected SolrQuery select(SimpleFeatureType featureType, Query q) {
         SolrQuery query = new SolrQuery();
@@ -385,7 +385,7 @@ public class SolrDataStore extends ContentDataStore {
      *
      * @param featureType the feature type to query
      * @param q the OGC query to translate in SOLR request
-     * @see {@link Hints#VIRTUAL_TABLE_PARAMETERS}
+     * @see Hints#VIRTUAL_TABLE_PARAMETERS
      */
     protected SolrQuery count(SimpleFeatureType featureType, Query q) {
         SolrQuery query = new SolrQuery();

@@ -334,7 +334,7 @@ public class SimpleFeatureTypeBuilder {
      * Specifies a number of attribute type bindings.
      *
      * @param schema The schema containing the attribute types.
-     * @see {@link #addBinding(AttributeType)}.
+     * @see #addBinding(AttributeType)
      */
     public void addBindings(Schema schema) {
         for (AttributeType type : schema.values()) {
@@ -346,7 +346,7 @@ public class SimpleFeatureTypeBuilder {
      * Specifies a number of attribute type bindings clearing out all existing bindings.
      *
      * @param schema The schema contianing attribute types.
-     * @see {@link #addBinding(AttributeType)}.
+     * @see #addBinding(AttributeType)
      */
     public void setBindings(Schema schema) {
         bindings().clear();

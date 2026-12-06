@@ -110,7 +110,7 @@ public interface Factory {
      * return hints;
      * </code></pre>
      *
-     * @return The map of hints, or an {@linkplain java.util.Collections.emptyMap() empty map} if none.
+     * @return The map of hints, or an {@linkplain java.util.Collections#emptyMap() empty map} if none.
      */
     default Map<java.awt.RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();

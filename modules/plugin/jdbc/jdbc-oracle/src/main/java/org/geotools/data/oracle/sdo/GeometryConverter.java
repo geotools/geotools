@@ -225,21 +225,20 @@ public class GeometryConverter {
     /**
      * Convenience method for OracleArray construction.
      *
-     * <p>Forced to burn memory here - only way to actually place {@code NULL} numbers in the
-     * ordinate stream.
+     * <p>Forced to burn memory here - only way to actually place {@code NULL} numbers in the ordinate stream.
      *
      * <ul>
      *   <li>JTS: records lack of data as {@code Double.NaN}
      *   <li>SDO: records lack of data as {@code NULL}
      * </ul>
      *
-     * <p>The alternative is to construct the array from a array of doubles, which does not record
-     * {@code NULL} NUMBERs.
+     * <p>The alternative is to construct the array from a array of doubles, which does not record {@code NULL} NUMBERs.
      *
      * <p>The results is an "MDSYS.SDO_ORDINATE_ARRAY"
-     * <pre> {@code
+     *
+     * <pre>{@code
      * list     = c1(1,2,0), c2(3,4,Double.NaN)
-     * measures = {{5,6},{7,8}
+     * measures = {{5,6},{7,8}}
      *
      * toORDINATE( list, measures, 2 )
      * = (1,2,5,7, 3,4,6,8)
@@ -249,8 +248,7 @@ public class GeometryConverter {
      *
      * toORDINATE( list, null, 2 )
      * = (1,2, 3,4)
-     * }
-     * </pre>
+     * }</pre>
      *
      * @param list CoordinateList to be represented
      * @param measures Per Coordinate Measures, {@code null} if not required

@@ -60,8 +60,8 @@ import org.w3c.dom.Node;
  *
  * @author Andrea Antonello (www.hydrologis.com)
  * @since 3.0
- * @see {@link JGrassRegion}
- * @see {@link JGrassMapEnvironment}
+ * @see JGrassRegion
+ * @see JGrassMapEnvironment
  */
 public final class GrassBinaryImageMetadata extends IIOMetadata {
 

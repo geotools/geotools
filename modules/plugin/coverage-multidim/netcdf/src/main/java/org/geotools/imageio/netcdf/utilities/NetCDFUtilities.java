@@ -841,12 +841,10 @@ public class NetCDFUtilities {
     /**
      * Returns a {@code NetcdfDataset} given an input object
      *
-     *                the input object (usually a {@code File}, a
-     *                {@code String} or a {@code FileImageInputStreamExt).
+     * @param input the input object (usually a {@code File}, a {@code String} or a {@code FileImageInputStreamExt}).
      * @return {@code NetcdfDataset} in case of success.
-     *                 if some error occur while opening the dataset.
-     * @throws {@link IllegalArgumentException}
-     *                 in case the specified input is a directory
+     * @throws IOException if some error occur while opening the dataset.
+     * @throws IllegalArgumentException in case the specified input is a directory
      */
     public static NetcdfDataset getDataset(Object input) throws IOException {
         NetcdfDataset dataset = null;

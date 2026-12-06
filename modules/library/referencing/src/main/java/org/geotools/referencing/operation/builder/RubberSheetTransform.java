@@ -47,7 +47,7 @@ class RubberSheetTransform extends AbstractMathTransform implements MathTransfor
 
     /**
      * The HashMap where the keys are the original {@link Polygon} and values are
-     * {@link #org.geotools.api.referencing.operation.MathTransform}.
+     * {@link org.geotools.api.referencing.operation.MathTransform}.
      */
     private Map<TINTriangle, Object> trianglesToKeysMap;
 

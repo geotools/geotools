@@ -97,7 +97,7 @@ public abstract class AbstractMetadata {
      * metadata interface}.
      *
      * <p>The map supports the {@link Map#put put} operations if the underlying metadata object contains
-     * {@link #set*(...)} methods.
+     * {@code set*(...)} methods.
      *
      * @return A view of this metadata object as a map.
      */

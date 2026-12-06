@@ -167,7 +167,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      * <p>This transaction is used to derive the state for the feature source. A <code>null</code> value for a
      * transaction represents the auto commit transaction: {@link Transaction#AUTO_COMMIT}.
      *
-     * @see {@link #getState()}.
+     * @see #getState()
      */
     public Transaction getTransaction() {
         return transaction;
@@ -189,7 +189,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      *
      * <p>This value is derived from current transaction of the feature source.
      *
-     * @see {@link #setTransaction(Transaction)}.
+     * @see #setTransaction(Transaction)
      */
     public ContentState getState() {
         return entry.getState(transaction);
@@ -816,31 +816,32 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
 
     /**
      * Subclass method for returning a native reader from the datastore.
-     * <p>
-     * It is important to note that if the native reader intends to handle any
-     * of the following natively:
-     * <ul>
-     *   <li>reprojection</li>
-     *   <li>filtering</li>
-     *   <li>max feature limiting</li>
-     *   <li>sorting</li>
-     *   <li>locking</li>
-     *   <li>transactions</li>
-     * </ul>
-     * Then it <b>*must*</b> set the corresponding flags to <code>true</code>:
-     * <ul>
-     *   <li>{@link #canReproject()} - handles {@link Query#getCoordinateSystemReproject()} internally.
-     *       Example would be PostGIS using Proj to handle reproejction internally</li>
-     *   <li>{@link #canFilter(Query)} - handles {@link Query#getFilter() internally.</li>
-     *   <li>{@link #canLimit(Query)} - handles {@link Query#getMaxFeatures()} and {@link Query#getStartIndex()} internally.</li>
-     *   <li>{@link #canSort(Query)} - handles {@link Query#getSortBy()} natively.</li>
-     *   <li>{@link #canRetype(Query)} - handles {@link Query#getProperties()} natively. Example would
-     *   be only parsing the properties the user asks for from an XML file</li>
-     *   <li>{@link #canLock()} - handles read-locks natively</li>
-     *   <li>{@link #canTransact()} - handles transactions natively</li>
-     * </ul>
-     * </p>
      *
+     * <p>It is important to note that if the native reader intends to handle any of the following natively:
+     *
+     * <ul>
+     *   <li>reprojection
+     *   <li>filtering
+     *   <li>max feature limiting
+     *   <li>sorting
+     *   <li>locking
+     *   <li>transactions
+     * </ul>
+     *
+     * Then it <b>*must*</b> set the corresponding flags to <code>true</code>:
+     *
+     * <ul>
+     *   <li>{@link #canReproject()} - handles {@link Query#getCoordinateSystemReproject()} internally. Example would be
+     *       PostGIS using Proj to handle reproejction internally
+     *   <li>{@link #canFilter(Query)} - handles {@link Query#getFilter()} internally.
+     *   <li>{@link #canLimit(Query)} - handles {@link Query#getMaxFeatures()} and {@link Query#getStartIndex()}
+     *       internally.
+     *   <li>{@link #canSort(Query)} - handles {@link Query#getSortBy()} natively.
+     *   <li>{@link #canRetype(Query)} - handles {@link Query#getProperties()} natively. Example would be only parsing
+     *       the properties the user asks for from an XML file
+     *   <li>{@link #canLock()} - handles read-locks natively
+     *   <li>{@link #canTransact()} - handles transactions natively
+     * </ul>
      */
     protected abstract FeatureReader<SimpleFeatureType, SimpleFeature> getReaderInternal(Query query)
             throws IOException;

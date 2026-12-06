@@ -118,7 +118,7 @@ public final class NIOUtilities {
     /**
      * Allocates and returns a {@link ByteBuffer}. The buffer capacity will generally be greater than of two that can
      * contain the specified limit, the buffer limit will be set at the specified value. The buffers are pooled, so
-     * remember to call {@link #clean(ByteBuffer, false)} to return the buffer to the pool.
+     * remember to call {@link #clean(ByteBuffer, boolean) clean(ByteBuffer, false)} to return the buffer to the pool.
      */
     public static ByteBuffer allocate(int size) {
         // look for a free cached buffer that has still not been garbage collected

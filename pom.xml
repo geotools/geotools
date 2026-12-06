@@ -1801,7 +1801,6 @@
                 -Xep:TypeParameterUnusedInFormals:OFF \
                 -Xep:UndefinedEquals:OFF \
                 -Xep:UnnecessaryStringBuilder:OFF \
-                -Xep:UnrecognisedJavadocTag:OFF \
                 -Xep:UnsynchronizedOverridesSynchronized:OFF \
                 -Xep:UnusedMethod:OFF \
                 -Xep:UnusedVariable:OFF \

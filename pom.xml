@@ -1765,7 +1765,6 @@
                 -Xep:CatchFail:OFF \
                 -Xep:ClassInitializationDeadlock:OFF \
                 -Xep:CollectionUndefinedEquality:OFF \
-                -Xep:DateFormatConstant:OFF \
                 -Xep:DefaultCharset:OFF \
                 -Xep:DoNotCallSuggester:OFF \
                 -Xep:DoubleCheckedLocking:OFF \

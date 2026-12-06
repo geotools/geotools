@@ -97,7 +97,7 @@ public class ElasticTestSupport {
 
     static final String TYPE_NAME = "active";
 
-    static final DateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-dd-MM HH:mm:ss");
+    final DateFormat dateFormat = new SimpleDateFormat("yyyy-dd-MM HH:mm:ss");
 
     static final int SOURCE_SRID = 4326;
 
@@ -274,7 +274,7 @@ public class ElasticTestSupport {
     }
 
     protected void init() throws Exception {
-        DATE_FORMAT.setTimeZone(TimeZone.getTimeZone("UTC"));
+        dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         init("active");
     }
 
@@ -313,7 +313,7 @@ public class ElasticTestSupport {
     }
 
     private Date date(String date) throws ParseException {
-        return DATE_FORMAT.parse(date);
+        return dateFormat.parse(date);
     }
 
     private Instant instant(String d) throws ParseException {

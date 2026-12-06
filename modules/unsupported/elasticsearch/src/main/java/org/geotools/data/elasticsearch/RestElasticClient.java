@@ -18,7 +18,6 @@ package org.geotools.data.elasticsearch;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -58,8 +57,6 @@ public class RestElasticClient implements ElasticClient {
 
     private static final Logger LOGGER = Logging.getLogger(RestElasticClient.class);
 
-    private static final DateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
-
     private final RestClient client;
 
     private final RestClient proxyClient;
@@ -81,7 +78,7 @@ public class RestElasticClient implements ElasticClient {
         this.proxyClient = proxyClient;
         this.responseBufferLimit = responseBufferLimit;
         this.mapper = JsonMapper.builder()
-                .defaultDateFormat(DATE_FORMAT)
+                .defaultDateFormat(new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss"))
                 .disable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
                 .build();
         this.enableRunAs = enableRunAs;

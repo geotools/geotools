@@ -899,7 +899,7 @@ public class NetCDFReaderTest extends NetCDFBaseTest {
                 assertEquals(3, keys.size());
 
                 // Check time
-                final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.sss'Z'");
+                final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
                 sdf.setTimeZone(TimeZone.getTimeZone("GMT+0"));
                 Date start = sdf.parse("2012-04-01T00:00:00.000Z");
                 Date end = sdf.parse("2012-04-01T01:00:00.000Z");

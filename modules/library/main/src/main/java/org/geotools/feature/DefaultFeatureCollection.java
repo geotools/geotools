@@ -251,9 +251,7 @@ public class DefaultFeatureCollection implements SimpleFeatureCollection, Collec
         // The contract of Set doesn't say we have to cast here, but I think its
         // useful for client sanity to get a ClassCastException and not just a
         // false.
-        if (!(o instanceof SimpleFeature)) return false;
-
-        SimpleFeature feature = (SimpleFeature) o;
+        if (!(o instanceof SimpleFeature feature)) return false;
         final String ID = feature.getID();
 
         return contents.containsKey(ID); // || contents.containsValue( feature );
@@ -342,13 +340,12 @@ public class DefaultFeatureCollection implements SimpleFeatureCollection, Collec
      * (or equivalently, if this collection changed as a result of the call).
      *
      * @param o element to be removed from this collection, if present.
-     * @return <tt>true</tt> if this collection changed as a result of the call
+     * @return {@code true} if this collection changed as a result of the call
      */
     @Override
     public boolean remove(Object o) {
-        if (!(o instanceof SimpleFeature)) return false;
+        if (!(o instanceof SimpleFeature f)) return false;
 
-        SimpleFeature f = (SimpleFeature) o;
         boolean changed = contents.values().remove(f);
         return changed;
     }
@@ -358,7 +355,7 @@ public class DefaultFeatureCollection implements SimpleFeatureCollection, Collec
      * After this call returns, this collection will contain no elements in common with the specified collection.
      *
      * @param collection elements to be removed from this collection.
-     * @return <tt>true</tt> if this collection changed as a result of the call
+     * @return {@code true} if this collection changed as a result of the call
      * @see #remove(Object)
      * @see #contains(Object)
      */

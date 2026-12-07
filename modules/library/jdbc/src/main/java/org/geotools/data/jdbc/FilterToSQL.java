@@ -1043,7 +1043,7 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
 
     private void encodeInComparison(Function in, Literal bool, Object extraData) {
         boolean negated = "!=".equals(extraData);
-        if (bool.evaluate(null, Boolean.class) == Boolean.FALSE) {
+        if (Boolean.FALSE.equals(bool.evaluate(null, Boolean.class))) {
             negated = !negated;
         }
 

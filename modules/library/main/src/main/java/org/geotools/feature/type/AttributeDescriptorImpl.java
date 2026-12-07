@@ -51,11 +51,9 @@ public class AttributeDescriptorImpl extends PropertyDescriptorImpl implements A
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof AttributeDescriptorImpl)) return false;
+        if (!(o instanceof AttributeDescriptorImpl d)) return false;
 
-        AttributeDescriptorImpl d = (AttributeDescriptorImpl) o;
-
-        return super.equals(o) && Utilities.deepEquals(defaultValue, d.defaultValue);
+        return super.equals(d) && Utilities.deepEquals(defaultValue, d.defaultValue);
     }
 
     @Override

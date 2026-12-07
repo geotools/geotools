@@ -363,11 +363,11 @@ public class SimpleFeatureIO {
         byte[] buffer;
         int position;
 
-        public ByteArrayOutStream(byte[] buffer) {
+        ByteArrayOutStream(byte[] buffer) {
             setBuffer(buffer);
         }
 
-        public void setBuffer(byte[] buffer) {
+        void setBuffer(byte[] buffer) {
             this.buffer = buffer;
             this.position = 0;
         }
@@ -391,11 +391,11 @@ public class SimpleFeatureIO {
             this.buffer = Arrays.copyOf(buffer, newCapacity);
         }
 
-        public int getPosition() {
+        int getPosition() {
             return position;
         }
 
-        public byte[] getBuffer() {
+        byte[] getBuffer() {
             return buffer;
         }
     }

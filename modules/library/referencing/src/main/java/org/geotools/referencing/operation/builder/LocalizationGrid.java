@@ -610,20 +610,11 @@ public class LocalizationGrid implements Serializable {
         if (transforms[degree] == null) {
             final MathTransform2D tr;
             switch (degree) {
-                case 0: {
-                    // NOTE: 'grid' is not cloned. This GridLocalization's grid will need to be
+                case 0 -> // NOTE: 'grid' is not cloned. This GridLocalization's grid will need to be
                     // cloned if a "set" method is invoked after the math transform creation.
                     tr = new LocalizationGridTransform2D(width, height, grid, getAffineTransform());
-                    break;
-                }
-                case 1: {
-                    tr = (MathTransform2D) ProjectiveTransform.create(getAffineTransform());
-                    break;
-                }
-                default: {
-                    tr = fitWarps(degree);
-                    break;
-                }
+                case 1 -> tr = (MathTransform2D) ProjectiveTransform.create(getAffineTransform());
+                default -> tr = fitWarps(degree);
             }
             transforms[degree] = tr;
         }

@@ -218,13 +218,36 @@ public class Parser extends MathTransformParser {
             final String keyword = element1.keyword.trim().toUpperCase(symbols.locale);
             CoordinateReferenceSystem r = null;
             try {
-                if ("GEOGCS".equals(keyword)) return r = parseGeoGCS(element);
-                if ("PROJCS".equals(keyword)) return r = parseProjCS(element);
-                if ("GEOCCS".equals(keyword)) return r = parseGeoCCS(element);
-                if ("VERT_CS".equals(keyword)) return r = parseVertCS(element);
-                if ("LOCAL_CS".equals(keyword)) return r = parseLocalCS(element);
-                if ("COMPD_CS".equals(keyword)) return r = parseCompdCS(element);
-                if ("FITTED_CS".equals(keyword)) return r = parseFittedCS(element);
+                switch (keyword) {
+                    case "GEOGCS" -> {
+                        r = parseGeoGCS(element);
+                        return r;
+                    }
+                    case "PROJCS" -> {
+                        r = parseProjCS(element);
+                        return r;
+                    }
+                    case "GEOCCS" -> {
+                        r = parseGeoCCS(element);
+                        return r;
+                    }
+                    case "VERT_CS" -> {
+                        r = parseVertCS(element);
+                        return r;
+                    }
+                    case "LOCAL_CS" -> {
+                        r = parseLocalCS(element);
+                        return r;
+                    }
+                    case "COMPD_CS" -> {
+                        r = parseCompdCS(element);
+                        return r;
+                    }
+                    case "FITTED_CS" -> {
+                        r = parseFittedCS(element);
+                        return r;
+                    }
+                }
             } finally {
                 // Work around for simulating post-conditions in Java.
                 assert isValid(r, keyword) : element;
@@ -249,13 +272,36 @@ public class Parser extends MathTransformParser {
             final String keyword = element1.keyword.trim().toUpperCase(symbols.locale);
             Object r = null;
             try {
-                if ("AXIS".equals(keyword)) return r = parseAxis(element, SI.METRE, true);
-                if ("PRIMEM".equals(keyword)) return r = parsePrimem(element, NonSI.DEGREE_ANGLE);
-                if ("TOWGS84".equals(keyword)) return r = parseToWGS84(element);
-                if ("SPHEROID".equals(keyword)) return r = parseSpheroid(element);
-                if ("VERT_DATUM".equals(keyword)) return r = parseVertDatum(element);
-                if ("LOCAL_DATUM".equals(keyword)) return r = parseLocalDatum(element);
-                if ("DATUM".equals(keyword)) return r = parseDatum(element, DefaultPrimeMeridian.GREENWICH);
+                switch (keyword) {
+                    case "AXIS" -> {
+                        r = parseAxis(element, SI.METRE, true);
+                        return r;
+                    }
+                    case "PRIMEM" -> {
+                        r = parsePrimem(element, NonSI.DEGREE_ANGLE);
+                        return r;
+                    }
+                    case "TOWGS84" -> {
+                        r = parseToWGS84(element);
+                        return r;
+                    }
+                    case "SPHEROID" -> {
+                        r = parseSpheroid(element);
+                        return r;
+                    }
+                    case "VERT_DATUM" -> {
+                        r = parseVertDatum(element);
+                        return r;
+                    }
+                    case "LOCAL_DATUM" -> {
+                        r = parseLocalDatum(element);
+                        return r;
+                    }
+                    case "DATUM" -> {
+                        r = parseDatum(element, DefaultPrimeMeridian.GREENWICH);
+                        return r;
+                    }
+                }
                 r = parseMathTransform(element, false);
                 if (r != null) {
                     return r;

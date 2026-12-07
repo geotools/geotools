@@ -39,8 +39,8 @@ public class ReferencingFactoryFinderTest {
     @Test
     public void testGetCoordinateOperationFactoriesLenient() {
         final Hints hints = GeoTools.getDefaultHints();
-        hints.put(Hints.LENIENT_DATUM_SHIFT, Boolean.TRUE);
-        hints.put(Hints.CREATE_FACTORIES_WITH_HINTS, Boolean.TRUE);
+        hints.put(Hints.LENIENT_DATUM_SHIFT, true);
+        hints.put(Hints.CREATE_FACTORIES_WITH_HINTS, true);
         Set<CoordinateOperationFactory> factories = ReferencingFactoryFinder.getCoordinateOperationFactories(hints);
         assertNotNull(factories);
         assertFalse(factories.isEmpty());
@@ -49,7 +49,7 @@ public class ReferencingFactoryFinderTest {
     @Test
     public void testGetCoordinateOperationFactoryLenient() {
         final Hints hints = GeoTools.getDefaultHints();
-        hints.put(Hints.LENIENT_DATUM_SHIFT, Boolean.TRUE);
+        hints.put(Hints.LENIENT_DATUM_SHIFT, true);
         CoordinateOperationFactory factory = ReferencingFactoryFinder.getCoordinateOperationFactory(hints);
         assertNotNull(factory);
     }

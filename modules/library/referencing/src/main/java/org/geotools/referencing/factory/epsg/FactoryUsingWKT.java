@@ -165,13 +165,9 @@ public class FactoryUsingWKT extends DeferredAuthorityFactory implements CRSAuth
         if (authority == null) {
             final Citation[] authorities = getAuthorities();
             switch (authorities.length) {
-                case 0:
-                    authority = Citations.EPSG;
-                    break;
-                case 1:
-                    authority = authorities[0];
-                    break;
-                default: {
+                case 0 -> authority = Citations.EPSG;
+                case 1 -> authority = authorities[0];
+                default -> {
                     final CitationImpl c = new CitationImpl(authorities[0]);
                     final Collection<Identifier> identifiers = c.getIdentifiers();
                     for (int i = 1; i < authorities.length; i++) {
@@ -179,7 +175,6 @@ public class FactoryUsingWKT extends DeferredAuthorityFactory implements CRSAuth
                     }
                     c.freeze();
                     authority = c;
-                    break;
                 }
             }
         }

@@ -133,20 +133,13 @@ public final class ReferencingFactoryFinder extends FactoryFinder {
             for (int i = 0; ; i++) {
                 final Set<? extends AuthorityFactory> factories;
                 switch (i) {
-                    case 0:
-                        factories = getCRSAuthorityFactories(hints);
-                        break;
-                    case 1:
-                        factories = getCSAuthorityFactories(hints);
-                        break;
-                    case 2:
-                        factories = getDatumAuthorityFactories(hints);
-                        break;
-                    case 3:
-                        factories = getCoordinateOperationAuthorityFactories(hints);
-                        break;
-                    default:
+                    case 0 -> factories = getCRSAuthorityFactories(hints);
+                    case 1 -> factories = getCSAuthorityFactories(hints);
+                    case 2 -> factories = getDatumAuthorityFactories(hints);
+                    case 3 -> factories = getCoordinateOperationAuthorityFactories(hints);
+                    default -> {
                         break loop;
+                    }
                 }
                 for (final AuthorityFactory factory : factories) {
                     final Citation authority = factory.getAuthority();
@@ -528,7 +521,7 @@ public final class ReferencingFactoryFinder extends FactoryFinder {
         private final String vendor;
 
         /** Constructs a filter for the given vendor. */
-        public VendorFilter(final String vendor) {
+        VendorFilter(final String vendor) {
             this.vendor = vendor;
         }
 
@@ -548,7 +541,7 @@ public final class ReferencingFactoryFinder extends FactoryFinder {
      *
      * <blockquote>
      *
-     * <code>FactoryFinder.setAuthorityOrdering("EPSG", "ESRI");</code>
+     * {@code FactoryFinder.setAuthorityOrdering("EPSG", "ESRI");}
      *
      * </blockquote>
      *
@@ -585,7 +578,7 @@ public final class ReferencingFactoryFinder extends FactoryFinder {
         private final String authority;
 
         /** Constructs a filter for the given authority. */
-        public AuthorityFilter(final String authority) {
+        AuthorityFilter(final String authority) {
             this.authority = authority;
         }
 

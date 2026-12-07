@@ -79,51 +79,47 @@ final class Properties extends AbstractMap<String, Object> {
      * this index.
      */
     private Object get(final int key) {
-        switch (key) {
-            case 0:
-                return info.getName();
-            case 1:
-                return info.getIdentifiers().toArray(AbstractIdentifiedObject.EMPTY_IDENTIFIER_ARRAY);
-            case 2:
-                return info.getAlias().toArray(AbstractIdentifiedObject.EMPTY_ALIAS_ARRAY);
-            case 3:
-                return info.getRemarks();
-            case 4: {
+        return switch (key) {
+            case 0 -> info.getName();
+            case 1 -> info.getIdentifiers().toArray(AbstractIdentifiedObject.EMPTY_IDENTIFIER_ARRAY);
+            case 2 -> info.getAlias().toArray(AbstractIdentifiedObject.EMPTY_ALIAS_ARRAY);
+            case 3 -> info.getRemarks();
+            case 4 -> {
                 if (info instanceof ReferenceSystem system) {
-                    return system.getScope();
+                    yield system.getScope();
                 } else if (info instanceof Datum datum) {
-                    return datum.getScope();
+                    yield datum.getScope();
                 } else if (info instanceof CoordinateOperation operation) {
-                    return operation.getScope();
+                    yield operation.getScope();
                 }
-                break;
+                yield null;
             }
-            case 5: {
+            case 5 -> {
                 if (info instanceof ReferenceSystem system) {
-                    return system.getDomainOfValidity();
+                    yield system.getDomainOfValidity();
                 } else if (info instanceof Datum datum) {
-                    return datum.getDomainOfValidity();
+                    yield datum.getDomainOfValidity();
                 } else if (info instanceof CoordinateOperation operation) {
-                    return operation.getDomainOfValidity();
+                    yield operation.getDomainOfValidity();
                 }
-                break;
+                yield null;
             }
-            case 6: {
+            case 6 -> {
                 if (info instanceof CoordinateOperation operation) {
-                    return operation.getOperationVersion();
+                    yield operation.getOperationVersion();
                 }
-                break;
+                yield null;
             }
-            case 7: {
+            case 7 -> {
                 if (info instanceof CoordinateOperation operation) {
-                    return operation
+                    yield operation
                             .getCoordinateOperationAccuracy()
                             .toArray(AbstractCoordinateOperation.EMPTY_ACCURACY_ARRAY);
                 }
-                break;
+                yield null;
             }
-        }
-        return null;
+            default -> null;
+        };
     }
 
     /**

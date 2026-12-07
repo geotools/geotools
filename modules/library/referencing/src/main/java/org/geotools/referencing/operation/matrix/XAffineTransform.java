@@ -567,17 +567,25 @@ public class XAffineTransform extends AffineTransform {
      * @since 2.3.1
      */
     public static void round(final AffineTransform tr, final double tolerance) {
-        double r;
-        final double m00, m01, m10, m11;
-        if (Math.abs((m00 = Math.rint(r = tr.getScaleX())) - r) <= tolerance
-                && Math.abs((m01 = Math.rint(r = tr.getShearX())) - r) <= tolerance
-                && Math.abs((m11 = Math.rint(r = tr.getScaleY())) - r) <= tolerance
-                && Math.abs((m10 = Math.rint(r = tr.getShearY())) - r) <= tolerance) {
+        final double scaleX = tr.getScaleX();
+        final double shearX = tr.getShearX();
+        final double scaleY = tr.getScaleY();
+        final double shearY = tr.getShearY();
+        final double m00 = Math.rint(scaleX);
+        final double m01 = Math.rint(shearX);
+        final double m11 = Math.rint(scaleY);
+        final double m10 = Math.rint(shearY);
+        if (Math.abs(m00 - scaleX) <= tolerance
+                && Math.abs(m01 - shearX) <= tolerance
+                && Math.abs(m11 - scaleY) <= tolerance
+                && Math.abs(m10 - shearY) <= tolerance) {
             if ((m00 != 0 || m01 != 0) && (m10 != 0 || m11 != 0)) {
-                double m02 = Math.rint(r = tr.getTranslateX());
-                if (!(Math.abs(m02 - r) <= tolerance)) m02 = r;
-                double m12 = Math.rint(r = tr.getTranslateY());
-                if (!(Math.abs(m12 - r) <= tolerance)) m12 = r;
+                final double translateX = tr.getTranslateX();
+                double m02 = Math.rint(translateX);
+                if (!(Math.abs(m02 - translateX) <= tolerance)) m02 = translateX;
+                final double translateY = tr.getTranslateY();
+                double m12 = Math.rint(translateY);
+                if (!(Math.abs(m12 - translateY) <= tolerance)) m12 = translateY;
                 tr.setTransform(m00, m10, m01, m11, m02, m12);
             }
         }

@@ -306,9 +306,9 @@ abstract class AuthorityFactoryProxy {
      */
     private static class CRS extends AuthorityFactoryProxy {
         /** The authority factory on which to delegates. */
-        protected final CRSAuthorityFactory factory;
+        final CRSAuthorityFactory factory;
 
-        protected CRS(final CRSAuthorityFactory factory) {
+        CRS(final CRSAuthorityFactory factory) {
             this.factory = factory;
         }
 

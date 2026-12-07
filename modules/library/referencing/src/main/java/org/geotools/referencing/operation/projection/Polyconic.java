@@ -150,7 +150,8 @@ public class Polyconic {
                 y = -ml0;
             } else {
                 sp = sin(phi);
-                ms = abs(cp = cos(phi)) > EPSILON ? msfn(sp, cp) / sp : 0.;
+                cp = cos(phi);
+                ms = abs(cp) > EPSILON ? msfn(sp, cp) / sp : 0.;
                 lam *= sp;
                 x = ms * sin(lam);
                 y = mlfn(phi, sp, cp) - ml0 + ms * (1. - cos(lam));
@@ -227,7 +228,8 @@ public class Polyconic {
         @Override
         protected Point2D inverseTransformNormalized(double x, double y, Point2D ptDst) throws ProjectionException {
             double lam, phi;
-            if (abs(y = latitudeOfOrigin + y) <= EPSILON) {
+            y = latitudeOfOrigin + y;
+            if (abs(y) <= EPSILON) {
                 lam = x;
                 phi = 0.;
             } else {

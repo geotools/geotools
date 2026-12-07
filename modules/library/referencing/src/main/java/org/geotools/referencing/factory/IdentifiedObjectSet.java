@@ -348,7 +348,7 @@ public class IdentifiedObjectSet extends AbstractSet implements Serializable {
         private IdentifiedObject element;
 
         /** Creates a new instance of this iterator. */
-        public Iter(final Iterator iterator) {
+        Iter(final Iterator iterator) {
             this.iterator = iterator;
             toNext();
         }

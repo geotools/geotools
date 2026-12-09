@@ -42,7 +42,10 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.text.MessageFormat;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Deque;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -731,39 +734,69 @@ public final class ImageUtilities {
     }
 
     /**
-     * Dispose an image with all its ancestors.
+     * Dispose an image with all its ancestors, and the images downstream of it.
+     *
+     * <p>Sinks are followed only downstream of the image being disposed: once the dispose moves up to a source it does
+     * not go back down to the other sinks of that source, which belong to other chains and may still be in use. The
+     * shared source itself is disposed, so those chains may have to compute its tiles again (for example a footprint
+     * ROI image cached and shared among requests).
+     *
+     * <p>Every image is disposed once.
      *
      * @param pi the {@link PlanarImage} to dispose.
      */
+    @SuppressWarnings("PMD.ForLoopCanBeForeach") // the downstream list grows while it is walked
     public static void disposePlanarImageChain(PlanarImage pi) {
         Utilities.ensureNonNull("PlanarImage", pi);
-        disposePlanarImageChain(pi, new HashSet<>());
-    }
+        // images are marked as visited when found, before being expanded, so none is disposed twice
+        Set<PlanarImage> visited = new HashSet<>();
 
-    @SuppressWarnings("PMD.CloseResource") // iis.close() is being called explicitly
-    private static void disposePlanarImageChain(PlanarImage pi, Set<PlanarImage> visited) {
-        List<?> sinks = pi.getSinks();
-        // check all the sinks (the image might be in the middle of a chain)
-        if (sinks != null) {
-            for (Object sink : sinks) {
-                if (sink instanceof PlanarImage image1 && !visited.contains(sink))
-                    disposePlanarImageChain(image1, visited);
-                else if (sink instanceof BufferedImage image) {
-                    image.flush();
+        // the image and everything downstream of it, following the sinks (the image might be in
+        // the middle of a chain)
+        List<PlanarImage> downstream = new ArrayList<>();
+        visited.add(pi);
+        downstream.add(pi);
+        for (int i = 0; i < downstream.size(); i++) {
+            List<?> sinks = downstream.get(i).getSinks();
+            if (sinks != null) {
+                for (Object sink : sinks) {
+                    if (sink instanceof PlanarImage image) {
+                        if (visited.add(image)) {
+                            downstream.add(image);
+                        }
+                    } else if (sink instanceof BufferedImage image) {
+                        image.flush();
+                    }
                 }
             }
         }
+
+        // dispose them starting from the farthest downstream, then go up the sources without
+        // following sinks anymore
+        Deque<PlanarImage> upstream = new ArrayDeque<>();
+        for (int i = downstream.size() - 1; i >= 0; i--) {
+            disposeAndCollectSources(downstream.get(i), visited, upstream);
+        }
+        while (!upstream.isEmpty()) {
+            disposeAndCollectSources(upstream.poll(), visited, upstream);
+        }
+    }
+
+    /** Disposes a single image of a chain and queues its sources not visited yet */
+    @SuppressWarnings("PMD.CloseResource") // iis.close() is being called explicitly
+    private static void disposeAndCollectSources(PlanarImage pi, Set<PlanarImage> visited, Deque<PlanarImage> queue) {
         // dispose the image itself
         disposeSinglePlanarImage(pi);
-        visited.add(pi);
 
         // check the image sources
         List<?> sources = pi.getSources();
         if (sources != null) {
             for (Object child : sources) {
-                if (child instanceof PlanarImage image1 && !visited.contains(child))
-                    disposePlanarImageChain(image1, visited);
-                else if (child instanceof BufferedImage image) {
+                if (child instanceof PlanarImage image) {
+                    if (visited.add(image)) {
+                        queue.add(image);
+                    }
+                } else if (child instanceof BufferedImage image) {
                     image.flush();
                 }
             }
@@ -1187,10 +1220,11 @@ public final class ImageUtilities {
 
     /** Disposes the specified image, without recursing back in the sources */
     public static void disposeSinglePlanarImage(PlanarImage planarImage) {
-        // Looking for an ROI image and disposing it too
+        // Looking for an ROI image and disposing it too. On a RenderedOp only look at an already
+        // computed ROI, getProperty could compute it (and rasterize it) just to dispose it
         Object roi = null;
         try {
-            roi = planarImage.getProperty("ROI");
+            roi = planarImage instanceof RenderedOp op ? op.getStoredProperty("ROI") : planarImage.getProperty("ROI");
         } catch (NullPointerException npe) {
             // for some reason, chained cleanup may have already cleaned (and null) some images
             // let's ignore it

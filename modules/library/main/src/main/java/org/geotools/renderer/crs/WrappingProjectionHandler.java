@@ -205,23 +205,24 @@ public class WrappingProjectionHandler extends ProjectionHandler {
                     renderingEnvelope.getMaxX() + geometryWidth,
                     renderingEnvelope.getMedian(0) + maxWraps * targetHalfCircle * 2);
         }
-        while (curr > lowLimit) {
-            curr -= targetHalfCircle * 2;
-        }
-
         // clone and offset as necessary
         geomType = accumulate(geoms, geometry, geomType, renderingEnvelope);
-        while (curr <= highLimit) {
-            double offset = curr - base;
-            if (Math.abs(offset) >= targetHalfCircle) {
-                // we make a copy and offset it
-                Geometry offseted = geometry.copy();
-                offseted.apply(new OffsetOrdinateFilter(northEast ? 1 : 0, offset));
-                offseted.geometryChanged();
-                geomType = accumulate(geoms, offseted, geomType, renderingEnvelope);
-            }
+        final double period = targetHalfCircle * 2;
+        // infinite limits, or limits so large that adding a period does not change them, get no copies
+        if (lowLimit - period != lowLimit && highLimit + period != highLimit) {
+            curr = startPosition(curr, lowLimit, period);
+            while (curr <= highLimit) {
+                double offset = curr - base;
+                if (Math.abs(offset) >= targetHalfCircle) {
+                    // we make a copy and offset it
+                    Geometry offsetCopy = geometry.copy();
+                    offsetCopy.apply(new OffsetOrdinateFilter(northEast ? 1 : 0, offset));
+                    offsetCopy.geometryChanged();
+                    geomType = accumulate(geoms, offsetCopy, geomType, renderingEnvelope);
+                }
 
-            curr += targetHalfCircle * 2;
+                curr += period;
+            }
         }
 
         // if we could not find any geom type we stumbled int an empty geom collection
@@ -265,6 +266,24 @@ public class WrappingProjectionHandler extends ProjectionHandler {
         // preflipped width will be very close to twice the source half circle
         // but only applies if it doesn't touch both datelines
         return width > sourceHalfCircle * DATELINE_PROXIMITY_TOLERANCE && width < sourceHalfCircle * 2;
+    }
+
+    /**
+     * Returns the position the copies start from: {@code position} moved by whole periods to at or before
+     * {@code lowLimit}, and less than {@code 2 * maxWraps + 1} periods before it.
+     */
+    private double startPosition(double position, double lowLimit, double period) {
+        // When the data is more than 2 * maxWraps periods (the widest window) from lowLimit, jump next
+        // to it with one multiplication. Otherwise step one period at a time: a multiplication rounds
+        // differently and would move the seams between raster copies of normal requests.
+        double periods = Math.ceil((position - lowLimit) / period);
+        if (Math.abs(periods) > 2.0 * maxWraps) {
+            position -= periods * period;
+        }
+        while (position > lowLimit) {
+            position -= period;
+        }
+        return position;
     }
 
     /**

@@ -16,7 +16,11 @@
  */
 package org.geotools.geopkg;
 
+import static org.geotools.data.jdbc.ds.LeakFreeStartBasicDataSourceTest.scheduledEvictors;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
@@ -35,10 +39,14 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import org.geotools.api.data.DataStore;
 import org.geotools.feature.simple.SimpleFeatureTypeBuilder;
+import org.geotools.jdbc.JDBCDataStore;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import org.locationtech.jts.geom.Point;
+import org.sqlite.SQLiteConnection;
+import org.sqlite.SQLiteErrorCode;
+import org.sqlite.SQLiteException;
 
 public class GeoPkgDataStoreFactoryTest {
 
@@ -122,6 +130,82 @@ public class GeoPkgDataStoreFactoryTest {
     public void testImmutableParameterInfo() {
         assertTrue(Arrays.asList(new GeoPkgDataStoreFactory().getParametersInfo())
                 .contains(GeoPkgDataStoreFactory.IMMUTABLE));
+    }
+
+    /** The store hands a returned connection out again, so it opens the file once for many requests. */
+    @Test
+    @SuppressWarnings("PMD.CloseResource") // the store pool owns the connection
+    public void testConnectionReused() throws Exception {
+        JDBCDataStore store = openGeoPackage();
+        try {
+            SQLiteConnection first = borrowAndReturn(store);
+            SQLiteConnection second = borrowAndReturn(store);
+            assertSame(first, second);
+        } finally {
+            store.dispose();
+        }
+    }
+
+    /** An idle pooled connection stays open until the store is disposed. */
+    @Test
+    @SuppressWarnings("PMD.CloseResource") // the store pool owns the connection
+    public void testDispose() throws Exception {
+        JDBCDataStore store = openGeoPackage();
+        SQLiteConnection pooled;
+        try {
+            pooled = borrowAndReturn(store);
+            assertFalse(pooled.isClosed());
+        } finally {
+            store.dispose();
+        }
+        assertTrue(pooled.isClosed());
+    }
+
+    /** The store schedules an idle connection evictor once it opens a connection, and stops it on dispose. */
+    @Test
+    public void testIdleEvictor() throws Exception {
+        int evictorsBefore = scheduledEvictors();
+        JDBCDataStore store = openGeoPackage();
+        try {
+            borrowAndReturn(store);
+            assertEquals(evictorsBefore + 1, scheduledEvictors());
+        } finally {
+            store.dispose();
+        }
+        assertEquals(evictorsBefore, scheduledEvictors());
+    }
+
+    /** A file that cannot be opened fails the request and leaves no idle connection evictor scheduled. */
+    @Test
+    public void testFailedOpen() throws Exception {
+        int evictorsBefore = scheduledEvictors();
+        JDBCDataStore store = openStore(new File(tmp.getRoot(), "missing/test.gpkg"));
+        try {
+            SQLException e = assertThrows(SQLException.class, () -> borrowAndReturn(store));
+            SQLiteException cause = (SQLiteException) e.getCause();
+            assertEquals(SQLiteErrorCode.SQLITE_CANTOPEN, cause.getResultCode());
+            assertEquals(evictorsBefore, scheduledEvictors());
+        } finally {
+            store.dispose();
+        }
+    }
+
+    private JDBCDataStore openGeoPackage() throws IOException {
+        createGeoPackage(dbName, null, "foo");
+        return openStore(new File(tmp.getRoot(), dbName));
+    }
+
+    private static JDBCDataStore openStore(File database) throws IOException {
+        Map<String, Serializable> map = new HashMap<>();
+        map.put(GeoPkgDataStoreFactory.DBTYPE.key, "geopkg");
+        map.put(GeoPkgDataStoreFactory.DATABASE.key, database);
+        return new GeoPkgDataStoreFactory().createDataStore(map);
+    }
+
+    private static SQLiteConnection borrowAndReturn(JDBCDataStore store) throws SQLException {
+        try (Connection cx = store.getDataSource().getConnection()) {
+            return cx.unwrap(SQLiteConnection.class);
+        }
     }
 
     private void createGeoPackage(String geoPackageName, Integer connectTimeout, String tableName) throws IOException {

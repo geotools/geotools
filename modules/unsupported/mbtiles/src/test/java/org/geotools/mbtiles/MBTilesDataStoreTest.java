@@ -16,19 +16,27 @@
  */
 package org.geotools.mbtiles;
 
+import static org.geotools.data.jdbc.ds.LeakFreeStartBasicDataSourceTest.scheduledEvictors;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.arrayContaining;
 import static org.hamcrest.Matchers.closeTo;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
 import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
+import org.apache.commons.dbcp.BasicDataSource;
 import org.geotools.api.data.DataSourceException;
 import org.geotools.api.data.DataStore;
 import org.geotools.api.data.DataStoreFinder;
@@ -50,6 +58,7 @@ import org.junit.Test;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.io.ParseException;
 import org.locationtech.jts.io.WKTReader;
+import org.sqlite.SQLiteConnection;
 
 public class MBTilesDataStoreTest {
 
@@ -137,5 +146,91 @@ public class MBTilesDataStoreTest {
         assertThat(schema.getName(), equalTo(qualifiedName));
         SimpleFeatureType schemaFromQualified = store.getSchema(qualifiedName);
         assertThat(schema, equalTo(schemaFromQualified));
+    }
+
+    /** The store hands a returned connection out again, so it opens the file once for many requests. */
+    @Test
+    @SuppressWarnings("PMD.CloseResource") // the store pool owns the connection
+    public void testFactoryConnectionReused() throws Exception {
+        MBTilesDataStore store = openStore("datatypes.mbtiles");
+        try {
+            SQLiteConnection first = borrowAndReturn(store);
+            SQLiteConnection second = borrowAndReturn(store);
+            assertSame(first, second);
+        } finally {
+            store.dispose();
+        }
+    }
+
+    /** An idle pooled connection stays open until the store is disposed. */
+    @Test
+    @SuppressWarnings("PMD.CloseResource") // the store pool owns the connection
+    public void testDispose() throws Exception {
+        MBTilesDataStore store = openStore("datatypes.mbtiles");
+        SQLiteConnection pooled;
+        try {
+            pooled = borrowAndReturn(store);
+            assertFalse(pooled.isClosed());
+        } finally {
+            store.dispose();
+        }
+        assertTrue(pooled.isClosed());
+    }
+
+    /** The store schedules an idle connection evictor once it opens a connection, and stops it on dispose. */
+    @Test
+    public void testIdleEvictor() throws Exception {
+        int evictorsBefore = scheduledEvictors();
+        MBTilesDataStore store = openStore("datatypes.mbtiles");
+        try {
+            borrowAndReturn(store);
+            assertEquals(evictorsBefore + 1, scheduledEvictors());
+        } finally {
+            store.dispose();
+        }
+        assertEquals(evictorsBefore, scheduledEvictors());
+    }
+
+    /** A data source passed by the caller stays open after the store is disposed. */
+    @Test
+    public void testCallerDataSource() throws Exception {
+        File file = URLs.urlToFile(getClass().getResource("datatypes.mbtiles"));
+        BasicDataSource ds = new BasicDataSource();
+        ds.setDriverClassName("org.sqlite.JDBC");
+        ds.setUrl("jdbc:sqlite:" + file.getAbsolutePath());
+        try {
+            Map<String, Object> params = new HashMap<>();
+            params.put(MBTilesDataStoreFactory.DBTYPE.key, "mbtiles");
+            params.put(JDBCDataStoreFactory.DATASOURCE.key, ds);
+            DataStore store = new MBTilesDataStoreFactory().createDataStore(params);
+            store.dispose();
+
+            assertFalse(ds.isClosed());
+        } finally {
+            ds.close();
+        }
+    }
+
+    /** A raster MBTiles is refused, and the pool the factory opened for it is closed. */
+    @Test
+    public void testFactoryRasterTiles() throws Exception {
+        int evictorsBefore = scheduledEvictors();
+        DataSourceException e = assertThrows(DataSourceException.class, () -> openStore("mosaic/world_lakes.mbtiles"));
+        assertThat(e.getMessage(), containsString("Expected 'PBF' as the format"));
+        assertEquals(evictorsBefore, scheduledEvictors());
+    }
+
+    private MBTilesDataStore openStore(String resource) throws IOException {
+        File file = URLs.urlToFile(getClass().getResource(resource));
+        Map<String, Serializable> params = new HashMap<>();
+        params.put(MBTilesDataStoreFactory.DBTYPE.key, "mbtiles");
+        params.put(MBTilesDataStoreFactory.DATABASE.key, file);
+        return (MBTilesDataStore) new MBTilesDataStoreFactory().createDataStore(params);
+    }
+
+    private static SQLiteConnection borrowAndReturn(MBTilesDataStore store) throws SQLException {
+        try (Connection cx = store.mbtiles.connPool.getConnection()) {
+            return cx.unwrap(SQLiteConnection.class);
+        }
     }
 }

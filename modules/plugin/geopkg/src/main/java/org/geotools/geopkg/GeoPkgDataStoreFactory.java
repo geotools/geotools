@@ -25,12 +25,13 @@ import java.util.Map;
 import javax.sql.DataSource;
 import org.apache.commons.dbcp.BasicDataSource;
 import org.geotools.api.data.Parameter;
+import org.geotools.data.jdbc.datasource.DBCPDataSource;
+import org.geotools.data.jdbc.datasource.LeakFreeStartBasicDataSource;
 import org.geotools.geopkg.geom.GeoPkgGeomWriter;
 import org.geotools.jdbc.JDBCDataStore;
 import org.geotools.jdbc.JDBCDataStoreFactory;
 import org.geotools.jdbc.SQLDialect;
 import org.sqlite.SQLiteConfig;
-import org.sqlite.javax.SQLiteConnectionPoolDataSource;
 
 /**
  * The GeoPackage DataStore Factory.
@@ -65,6 +66,11 @@ public class GeoPkgDataStoreFactory extends JDBCDataStoreFactory {
     GeoPkgGeomWriter.Configuration writerConfig;
 
     private static int sqlLiteConnectTimeout = 60000;
+
+    private static final long IDLE_TIMEOUT_MS = 60_000;
+
+    /** Each idle connection keeps up to about 2 MB of SQLite page cache, so idle connections are capped. */
+    private static final int MAX_IDLE = 32;
 
     public GeoPkgDataStoreFactory() {
         this.writerConfig = new GeoPkgGeomWriter.Configuration();
@@ -186,14 +192,14 @@ public class GeoPkgDataStoreFactory extends JDBCDataStoreFactory {
     }
 
     /**
-     * This is left for public API compatibility but it's not as efficient as using the GeoPackage internal pool
+     * Creates a DBCP pool with the SQLite settings from the connection parameters.
      *
      * @param params Map of connection parameter.
      */
     @Override
     public BasicDataSource createDataSource(Map<String, ?> params) throws IOException {
         // create a datasource
-        BasicDataSource dataSource = new BasicDataSource();
+        BasicDataSource dataSource = new LeakFreeStartBasicDataSource();
 
         // driver
         dataSource.setDriverClassName(getDriverClassName());
@@ -211,14 +217,16 @@ public class GeoPkgDataStoreFactory extends JDBCDataStoreFactory {
 
     @Override
     protected DataSource createDataSource(Map<String, ?> params, SQLDialect dialect) throws IOException {
-        SQLiteConfig config = setupSQLiteConfig(params);
-
-        // use native "pool", which is actually not pooling anything (that's fast and
-        // has less scalability overhead)
-        SQLiteConnectionPoolDataSource ds = new SQLiteConnectionPoolDataSource(config);
-        ds.setUrl(getJDBCUrl(params));
-
-        return ds;
+        // Reusing connections saves the file open and the schema parse, which are slow on network shares.
+        // Idle connections close 60 to 90 seconds after their last use, so an unused store releases its file.
+        BasicDataSource ds = createDataSource(params);
+        ds.setMinIdle(0);
+        ds.setMaxActive(-1); // no limit, threads never wait for a connection
+        ds.setMaxIdle(MAX_IDLE);
+        ds.setMinEvictableIdleTimeMillis(IDLE_TIMEOUT_MS);
+        ds.setTimeBetweenEvictionRunsMillis(IDLE_TIMEOUT_MS / 2);
+        ds.setNumTestsPerEvictionRun(-1); // check all idle connections on each run
+        return new DBCPDataSource(ds);
     }
 
     private static SQLiteConfig setupSQLiteConfig(Map<String, ?> params) throws IOException {

@@ -42,7 +42,6 @@ import org.geotools.api.data.DataStore;
 import org.geotools.api.data.FeatureReader;
 import org.geotools.api.data.FeatureSource;
 import org.geotools.api.data.Query;
-import org.geotools.api.data.QueryCapabilities;
 import org.geotools.api.data.Repository;
 import org.geotools.api.data.SimpleFeatureReader;
 import org.geotools.api.data.SimpleFeatureSource;
@@ -246,6 +245,8 @@ public class VectorMosaicFeatureSource extends ContentFeatureSource {
         SortBy[] sortBy = query.getSortBy();
         List<SortBy> indexSort = getIndexSortPrefix(query);
         boolean groupSort = isSorted(query) && !isNaturalOrder(sortBy) && indexSort.size() < sortBy.length;
+        // The capabilities report this sort as supported. A wrapping feature source sorts in memory any sort its
+        // delegate reports as unsupported, so this check would never run.
         if (isSorted(query) && !isIndexedSort(query) && getStore().isRejectFullScanSort()) {
             // NATURAL_ORDER and REVERSE_ORDER have no property name: they sort on the feature identifier
             PropertyName firstKey = sortBy[0].getPropertyName();
@@ -304,26 +305,6 @@ public class VectorMosaicFeatureSource extends ContentFeatureSource {
      */
     private boolean isIndexedSort(Query query) {
         return isNaturalOrder(query.getSortBy()) || !getIndexSortPrefix(query).isEmpty();
-    }
-
-    /** With rejectFullScanSort set, the capabilities report only the sorts the mosaic does itself */
-    @Override
-    public QueryCapabilities getQueryCapabilities() {
-        QueryCapabilities capabilities = super.getQueryCapabilities();
-        if (!getStore().isRejectFullScanSort()) {
-            return capabilities;
-        }
-        return new ContentQueryCapabilities() {
-            @Override
-            public boolean supportsSorting(SortBy... sortAttributes) {
-                if (sortAttributes == null || sortAttributes.length == 0) {
-                    return true;
-                }
-                Query query = new Query();
-                query.setSortBy(sortAttributes);
-                return isIndexedSort(query) && capabilities.supportsSorting(sortAttributes);
-            }
-        };
     }
 
     private static boolean isSorted(Query query) {

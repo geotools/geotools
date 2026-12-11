@@ -287,9 +287,9 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
         super(MAXIMUM_PRIORITY - 20);
         // The following hints have no effect on this class behaviour,
         // but tell to the user what this factory do about axis order.
-        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.FALSE);
+        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, false);
 
         //
         // We need to obtain our DataSource
@@ -319,9 +319,9 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
         this.dataSource = dataSource;
         // The following hints have no effect on this class behaviour,
         // but tell to the user what this factory do about axis order.
-        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.FALSE);
+        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, false);
         hints.put(Hints.EPSG_DATA_SOURCE, dataSource);
     }
     /**
@@ -334,9 +334,9 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
         super(MAXIMUM_PRIORITY - 20, userHints);
         // The following hints have no effect on this class behaviour,
         // but tell to the user what this factory do about axis order.
-        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.FALSE);
+        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, false);
         this.connection = connection;
         ensureNonNull("connection", connection);
     }
@@ -693,8 +693,11 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
             final String version = edition != null ? edition.toString() : null;
             properties.put(IdentifiedObject.IDENTIFIERS_KEY, new NamedIdentifier(authority, code.trim(), version));
         }
-        if (remarks != null && (remarks = remarks.trim()).length() != 0) {
-            properties.put(IdentifiedObject.REMARKS_KEY, remarks);
+        if (remarks != null) {
+            remarks = remarks.trim();
+            if (!remarks.isEmpty()) {
+                properties.put(IdentifiedObject.REMARKS_KEY, remarks);
+            }
         }
         /*
          * Search for alias.
@@ -749,12 +752,18 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
             final String name, final String code, String area, String scope, String remarks)
             throws SQLException, FactoryException {
         final Map<String, Object> properties = generateProperties(name, code, remarks);
-        if (area != null && (area = area.trim()).length() != 0) {
-            final Extent extent = generateExtent(area);
-            properties.put(Datum.DOMAIN_OF_VALIDITY_KEY, extent);
+        if (area != null) {
+            area = area.trim();
+            if (!area.isEmpty()) {
+                final Extent extent = generateExtent(area);
+                properties.put(Datum.DOMAIN_OF_VALIDITY_KEY, extent);
+            }
         }
-        if (scope != null && (scope = scope.trim()).length() != 0) {
-            properties.put(Datum.SCOPE_KEY, scope);
+        if (scope != null) {
+            scope = scope.trim();
+            if (!scope.isEmpty()) {
+                properties.put(Datum.SCOPE_KEY, scope);
+            }
         }
         return properties;
     }
@@ -859,28 +868,37 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
         }
         if (index >= 0) {
             switch (index) {
-                case 0:
+                case 0 -> {
                     return createCoordinateReferenceSystem(code);
-                case 1:
+                }
+                case 1 -> {
                     return createCoordinateSystem(code);
-                case 2:
+                }
+                case 2 -> {
                     return createCoordinateSystemAxis(code);
-                case 3:
+                }
+                case 3 -> {
                     return createDatum(code);
-                case 4:
+                }
+                case 4 -> {
                     return createEllipsoid(code);
-                case 5:
+                }
+                case 5 -> {
                     return createPrimeMeridian(code);
-                case 6:
+                }
+                case 6 -> {
                     return createCoordinateOperation(code);
-                case 7:
+                }
+                case 7 -> {
                     return generateOperationMethod(code);
-                case 8:
+                }
+                case 8 -> {
                     return generateParameterDescriptor(code);
-                case 9:
-                    break; // Can't cast Unit to IdentifiedObject
-                default:
-                    throw new AssertionError(index); // Should not happen
+                }
+                case 9 -> {
+                    // Can't cast Unit to IdentifiedObject
+                }
+                default -> throw new AssertionError(index); // Should not happen
             }
         }
         return super.createObject(code);
@@ -1594,66 +1612,54 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
                             generateProperties(name, epsg, remarks); // Must be after axis
                     final CSFactory factory = factories.getCSFactory();
                     CoordinateSystem cs = null;
-                    if (type.equals("ellipsoidal")) {
-                        switch (dimension) {
-                            case 2:
-                                cs = factory.createEllipsoidalCS(properties, axis[0], axis[1]);
-                                break;
-                            case 3:
-                                cs = factory.createEllipsoidalCS(properties, axis[0], axis[1], axis[2]);
-                                break;
-                        }
-                    } else if (type.equals("cartesian")) {
-                        switch (dimension) {
-                            case 2:
-                                cs = factory.createCartesianCS(properties, axis[0], axis[1]);
-                                break;
-                            case 3:
-                                cs = factory.createCartesianCS(properties, axis[0], axis[1], axis[2]);
-                                break;
-                        }
-                    } else if (type.equals("spherical")) {
-                        switch (dimension) {
-                            case 3:
+                    switch (type) {
+                        case "ellipsoidal" ->
+                            cs = switch (dimension) {
+                                case 2 -> factory.createEllipsoidalCS(properties, axis[0], axis[1]);
+                                case 3 -> factory.createEllipsoidalCS(properties, axis[0], axis[1], axis[2]);
+                                default -> cs;
+                            };
+                        case "cartesian" ->
+                            cs = switch (dimension) {
+                                case 2 -> factory.createCartesianCS(properties, axis[0], axis[1]);
+                                case 3 -> factory.createCartesianCS(properties, axis[0], axis[1], axis[2]);
+                                default -> cs;
+                            };
+                        case "spherical" -> {
+                            if (dimension == 3) {
                                 cs = factory.createSphericalCS(properties, axis[0], axis[1], axis[2]);
-                                break;
+                            }
                         }
-                    } else if (type.equals("vertical") || type.equals("gravity-related")) {
-                        switch (dimension) {
-                            case 1:
+                        case "vertical", "gravity-related" -> {
+                            if (dimension == 1) {
                                 cs = factory.createVerticalCS(properties, axis[0]);
-                                break;
+                            }
                         }
-                    } else if (type.equals("linear")) {
-                        switch (dimension) {
-                            case 1:
+                        case "linear" -> {
+                            if (dimension == 1) {
                                 cs = factory.createLinearCS(properties, axis[0]);
-                                break;
+                            }
                         }
-                    } else if (type.equals("polar")) {
-                        switch (dimension) {
-                            case 2:
+                        case "polar" -> {
+                            if (dimension == 2) {
                                 cs = factory.createPolarCS(properties, axis[0], axis[1]);
-                                break;
+                            }
                         }
-                    } else if (type.equals("cylindrical")) {
-                        switch (dimension) {
-                            case 3:
+                        case "cylindrical" -> {
+                            if (dimension == 3) {
                                 cs = factory.createCylindricalCS(properties, axis[0], axis[1], axis[2]);
-                                break;
+                            }
                         }
-                    } else if (type.equals("affine")) {
-                        switch (dimension) {
-                            case 2:
-                                cs = factory.createAffineCS(properties, axis[0], axis[1]);
-                                break;
-                            case 3:
-                                cs = factory.createAffineCS(properties, axis[0], axis[1], axis[2]);
-                                break;
+                        case "affine" ->
+                            cs = switch (dimension) {
+                                case 2 -> factory.createAffineCS(properties, axis[0], axis[1]);
+                                case 3 -> factory.createAffineCS(properties, axis[0], axis[1], axis[2]);
+                                default -> cs;
+                            };
+                        default -> {
+                            result.close();
+                            throw new FactoryException(MessageFormat.format(ErrorKeys.UNKNOW_TYPE_$1, type));
                         }
-                    } else {
-                        result.close();
-                        throw new FactoryException(MessageFormat.format(ErrorKeys.UNKNOW_TYPE_$1, type));
                     }
                     if (cs == null) {
                         result.close();
@@ -2389,8 +2395,11 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
                      *       overwrite the properties map.
                      */
                     final Map<String, Object> properties = generateProperties(name, epsg, area, scope, remarks);
-                    if (version != null && (version = version.trim()).length() != 0) {
-                        properties.put(CoordinateOperation.OPERATION_VERSION_KEY, version);
+                    if (version != null) {
+                        version = version.trim();
+                        if (!version.isEmpty()) {
+                            properties.put(CoordinateOperation.OPERATION_VERSION_KEY, version);
+                        }
                     }
                     if (!Double.isNaN(accuracy)) {
                         final QuantitativeResultImpl accuracyResult =
@@ -2923,43 +2932,26 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
      * @return The unit, or {@code null} if the code is unrecognized.
      */
     private static Unit<?> getUnit(final int code) {
-        switch (code) {
-            case 9001:
-                return METRE;
-            case 9002:
-                return FOOT;
-            case 9030:
-                return NAUTICAL_MILE;
-            case 9036:
-                return KILOMETER;
-            case 9101:
-                return RADIAN;
-            case 9122: // Fall through
-            case 9102:
-                return DEGREE_ANGLE;
-            case 9103:
-                return MINUTE_ANGLE;
-            case 9104:
-                return SECOND_ANGLE;
-            case 9105:
-                return GRADE;
-            case 9107:
-                return DEGREE_MINUTE_SECOND;
-            case 9108:
-                return DEGREE_MINUTE_SECOND;
-            case 9109:
-                return MICRORADIAN;
-            case 9110:
-                return SEXAGESIMAL_DMS;
+        return switch (code) {
+            case 9001 -> METRE;
+            case 9002 -> FOOT;
+            case 9030 -> NAUTICAL_MILE;
+            case 9036 -> KILOMETER;
+            case 9101 -> RADIAN; // Fall through
+            case 9122, 9102 -> DEGREE_ANGLE;
+            case 9103 -> MINUTE_ANGLE;
+            case 9104 -> SECOND_ANGLE;
+            case 9105 -> GRADE;
+            case 9107 -> DEGREE_MINUTE_SECOND;
+            case 9108 -> DEGREE_MINUTE_SECOND;
+            case 9109 -> MICRORADIAN;
+            case 9110 -> SEXAGESIMAL_DMS;
             // TODO case 9111: return NonSI.SEXAGESIMAL_DM;
-            case 9203: // Fall through
-            case 9201:
-                return ONE;
-            case 9202:
-                return PPM;
-            default:
-                return null;
-        }
+            // Fall through
+            case 9203, 9201 -> ONE;
+            case 9202 -> PPM;
+            default -> null;
+        };
     }
 
     /**
@@ -2985,29 +2977,14 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
             value = Units.getConverterToAny(unit, target).convert(value);
         }
         switch (code) {
-            case 8605:
-                parameters.dx = value;
-                break;
-            case 8606:
-                parameters.dy = value;
-                break;
-            case 8607:
-                parameters.dz = value;
-                break;
-            case 8608:
-                parameters.ex = value;
-                break;
-            case 8609:
-                parameters.ey = value;
-                break;
-            case 8610:
-                parameters.ez = value;
-                break;
-            case 8611:
-                parameters.ppm = value;
-                break;
-            default:
-                throw new FactoryException(MessageFormat.format(ErrorKeys.UNEXPECTED_PARAMETER_$1, code));
+            case 8605 -> parameters.dx = value;
+            case 8606 -> parameters.dy = value;
+            case 8607 -> parameters.dz = value;
+            case 8608 -> parameters.ex = value;
+            case 8609 -> parameters.ey = value;
+            case 8610 -> parameters.ez = value;
+            case 8611 -> parameters.ppm = value;
+            default -> throw new FactoryException(MessageFormat.format(ErrorKeys.UNEXPECTED_PARAMETER_$1, code));
         }
     }
 

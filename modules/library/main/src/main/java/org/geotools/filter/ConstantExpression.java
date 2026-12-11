@@ -82,11 +82,10 @@ public class ConstantExpression implements Literal, Cloneable {
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof Literal)) {
+        if (!(obj instanceof Literal other)) {
             return false;
         }
 
-        Literal other = (Literal) obj;
         Object otherLiteral = other.getValue();
 
         if (value == null) {

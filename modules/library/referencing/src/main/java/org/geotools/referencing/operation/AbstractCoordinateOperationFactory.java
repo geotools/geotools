@@ -631,7 +631,7 @@ public abstract class AbstractCoordinateOperationFactory extends ReferencingFact
         private final int count;
 
         /** Constructs an identifier derived from the specified one. */
-        public TemporaryIdentifier(final ReferenceIdentifier parent) {
+        TemporaryIdentifier(final ReferenceIdentifier parent) {
             this(parent, (parent instanceof TemporaryIdentifier ti ? ti.count : 0) + 1);
         }
 
@@ -643,7 +643,7 @@ public abstract class AbstractCoordinateOperationFactory extends ReferencingFact
         }
 
         /** Returns the parent identifier for the specified identifier, if any. */
-        public static ReferenceIdentifier unwrap(ReferenceIdentifier identifier) {
+        static ReferenceIdentifier unwrap(ReferenceIdentifier identifier) {
             while (identifier instanceof TemporaryIdentifier) {
                 identifier = ((TemporaryIdentifier) identifier).parent;
             }

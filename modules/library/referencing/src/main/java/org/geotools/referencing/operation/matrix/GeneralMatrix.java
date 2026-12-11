@@ -411,7 +411,8 @@ public class GeneralMatrix implements XMatrix, Serializable {
         final int numCol = getNumCol();
         final double[][] rows = new double[getNumRow()][];
         for (int j = 0; j < rows.length; j++) {
-            getRow(j, rows[j] = new double[numCol]);
+            rows[j] = new double[numCol];
+            getRow(j, rows[j]);
         }
         return rows;
     }
@@ -738,7 +739,8 @@ public class GeneralMatrix implements XMatrix, Serializable {
         int numData = 0;
         String line;
         while ((line = in.readLine()) != null) {
-            if ((line = line.trim()).length() == 0) {
+            line = line.trim();
+            if (line.length() == 0) {
                 if (numRow == 0) {
                     continue;
                 } else {

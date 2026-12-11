@@ -135,7 +135,8 @@ public class DOMParserTest extends FilterTestSupport {
         FilterTestSupport.LOGGER.fine("parsed filter is " + test);
     }
 
-    public void Xtest3b() throws Exception {
+    @Test
+    public void test3b() throws Exception {
         Filter test = parseDocument("test3b.xml");
         FilterTestSupport.LOGGER.fine("parsed filter is " + test);
     }

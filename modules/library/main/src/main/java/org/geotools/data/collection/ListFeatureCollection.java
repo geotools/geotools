@@ -33,6 +33,7 @@ import org.geotools.data.simple.SimpleFeatureIterator;
 import org.geotools.feature.FeatureIterator;
 import org.geotools.feature.collection.AbstractFeatureCollection;
 import org.geotools.geometry.jts.ReferencedEnvelope;
+import org.geotools.util.factory.Hints;
 
 /**
  * FeatureCollection implementation wrapping around a java.util.List.
@@ -166,7 +167,7 @@ public class ListFeatureCollection extends AbstractFeatureCollection implements 
     private static class ListFeatureIterator implements SimpleFeatureIterator {
         private Iterator<SimpleFeature> iter;
 
-        public ListFeatureIterator(List<SimpleFeature> features) {
+        ListFeatureIterator(List<SimpleFeature> features) {
             iter = features.iterator();
         }
 

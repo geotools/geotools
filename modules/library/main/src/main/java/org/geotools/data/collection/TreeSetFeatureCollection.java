@@ -248,9 +248,7 @@ public class TreeSetFeatureCollection implements SimpleFeatureCollection {
         // The contract of Set doesn't say we have to cast here, but I think its
         // useful for client sanity to get a ClassCastException and not just a
         // false.
-        if (!(o instanceof SimpleFeature)) return false;
-
-        SimpleFeature feature = (SimpleFeature) o;
+        if (!(o instanceof SimpleFeature feature)) return false;
         final String ID = feature.getID();
 
         return contents.containsKey(ID); // || contents.containsValue( feature );
@@ -338,9 +336,8 @@ public class TreeSetFeatureCollection implements SimpleFeatureCollection {
      * @return <tt>true</tt> if this collection changed as a result of the call
      */
     public boolean remove(Object o) {
-        if (!(o instanceof SimpleFeature)) return false;
+        if (!(o instanceof SimpleFeature f)) return false;
 
-        SimpleFeature f = (SimpleFeature) o;
         boolean changed = contents.values().remove(f);
 
         //        if (changed) {

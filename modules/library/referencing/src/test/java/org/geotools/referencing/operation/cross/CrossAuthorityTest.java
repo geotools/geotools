@@ -177,13 +177,13 @@ public class CrossAuthorityTest {
     }
 
     List<MathTransform> unpackTransform(ConcatenatedTransform concat, List<MathTransform> transforms) {
-        if (concat.transform1 instanceof ConcatenatedTransform) {
-            unpackTransform((ConcatenatedTransform) concat.transform1, transforms);
+        if (concat.transform1 instanceof ConcatenatedTransform concatenatedTransform1) {
+            unpackTransform(concatenatedTransform1, transforms);
         } else {
             transforms.add(concat.transform1);
         }
-        if (concat.transform2 instanceof ConcatenatedTransform) {
-            unpackTransform((ConcatenatedTransform) concat.transform2, transforms);
+        if (concat.transform2 instanceof ConcatenatedTransform concatenatedTransform2) {
+            unpackTransform(concatenatedTransform2, transforms);
         } else {
             transforms.add(concat.transform2);
         }

@@ -107,7 +107,7 @@ public class GeometryTypeConverterFactory implements ConverterFactory {
          *
          * @param <T>
          */
-        public <T> List<T> convertAll(GeometryCollection gc, Class<T> target) throws Exception {
+        <T> List<T> convertAll(GeometryCollection gc, Class<T> target) throws Exception {
             List<T> result = new ArrayList<>();
             for (int count = 0; count < gc.getNumGeometries(); count++) {
                 T geo = convert(gc.getGeometryN(count), target);

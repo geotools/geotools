@@ -41,6 +41,7 @@ import org.geotools.referencing.NamedIdentifier;
 import org.geotools.referencing.operation.MathTransformProvider;
 import org.geotools.referencing.operation.matrix.Matrix2;
 import org.geotools.referencing.operation.transform.AbstractMathTransform;
+import org.geotools.referencing.operation.transform.WarpTransform2D;
 import org.geotools.util.Utilities;
 import org.geotools.util.logging.Logging;
 
@@ -423,8 +424,10 @@ final class LocalizationGridTransform2D extends AbstractMathTransform implements
             final int y0 = previousY;
             global.inverseTransform(source, target);
             double x, y;
-            double bestX = x = target.x;
-            double bestY = y = target.y;
+            x = target.x;
+            y = target.y;
+            double bestX = x;
+            double bestY = y;
             double minSq = Double.POSITIVE_INFINITY;
             for (int iter = 1 - MAX_ITER; iter < MAX_ITER; iter++) {
                 previousX = (int) x;
@@ -546,7 +549,7 @@ final class LocalizationGridTransform2D extends AbstractMathTransform implements
         private static final long serialVersionUID = 4876426825123740986L;
 
         /** Default constructor. */
-        public Inverse() {
+        Inverse() {
             LocalizationGridTransform2D.this.super();
         }
 
@@ -694,7 +697,7 @@ final class LocalizationGridTransform2D extends AbstractMathTransform implements
                 new ParameterDescriptor[] {});
 
         /** Create a provider for warp transforms. */
-        public Provider() {
+        Provider() {
             super(2, 2, PARAMETERS);
         }
 

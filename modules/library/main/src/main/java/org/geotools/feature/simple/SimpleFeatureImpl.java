@@ -576,10 +576,9 @@ public class SimpleFeatureImpl implements SimpleFeature {
                 return true;
             }
 
-            if (!(obj instanceof Attribute)) {
+            if (!(obj instanceof Attribute other)) {
                 return false;
             }
-            Attribute other = (Attribute) obj;
             if (!Utilities.equals(getDescriptor(), other.getDescriptor())) {
                 return false;
             }

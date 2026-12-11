@@ -358,7 +358,7 @@ public class Krovak extends MapProjection {
          * The operation parameter descriptor for the {@linkplain #latitudeOfOrigin latitude of origin} parameter value.
          * Valid values range is from -90 to 90. Default value is 49.5.
          */
-        public static final ParameterDescriptor LATITUDE_OF_CENTER = createDescriptor(
+        static final ParameterDescriptor LATITUDE_OF_CENTER = createDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.OGC, "latitude_of_center"),
                     new NamedIdentifier(Citations.EPSG, "Latitude of projection centre"),
@@ -375,7 +375,7 @@ public class Krovak extends MapProjection {
          * The operation parameter descriptor for the {@linkplain #centralMeridian central meridian} parameter value.
          * Valid values range is from -180 to 180. Default value is 24ï¿½50' (= 42ï¿½50' from Ferro prime meridian).
          */
-        public static final ParameterDescriptor LONGITUDE_OF_CENTER = createDescriptor(
+        static final ParameterDescriptor LONGITUDE_OF_CENTER = createDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.OGC, "longitude_of_center"),
                     new NamedIdentifier(Citations.EPSG, "Longitude of projection centre"),
@@ -392,7 +392,7 @@ public class Krovak extends MapProjection {
          * The operation parameter descriptor for the {@linkplain #azimuth azimuth} parameter value. Valid values range
          * is from -90 to 90. Default value is 30.28813972222.
          */
-        public static final ParameterDescriptor AZIMUTH = createDescriptor(
+        static final ParameterDescriptor AZIMUTH = createDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.EPSG, "Co-latitude of cone axis"),
                     new NamedIdentifier(Citations.OGC, "azimuth"),
@@ -410,7 +410,7 @@ public class Krovak extends MapProjection {
          * The operation parameter descriptor for the pseudo {@linkplain #pseudoStandardParallel pseudo standard
          * parallel} parameter value. Valid values range is from -90 to 90. Default value is 78.5.
          */
-        public static final ParameterDescriptor PSEUDO_STANDARD_PARALLEL = createDescriptor(
+        static final ParameterDescriptor PSEUDO_STANDARD_PARALLEL = createDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.OGC, "pseudo_standard_parallel_1"),
                     new NamedIdentifier(Citations.EPSG, "Latitude of Pseudo Standard Parallel"),
@@ -425,7 +425,7 @@ public class Krovak extends MapProjection {
          * The operation parameter descriptor for the {@link #scaleFactor scaleFactor} parameter value. Valid values
          * range is from 0 to infinity. Default value is 1.
          */
-        public static final ParameterDescriptor SCALE_FACTOR = createDescriptor(
+        static final ParameterDescriptor SCALE_FACTOR = createDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.OGC, "scale_factor"),
                     new NamedIdentifier(Citations.EPSG, "Scale factor on pseudo standard parallel"),
@@ -439,7 +439,7 @@ public class Krovak extends MapProjection {
                 AbstractUnit.ONE);
 
         /** ESRI Parameter for scale of X axis in projected coordinate system. */
-        public static final ParameterDescriptor X_SCALE = createOptionalDescriptor(
+        static final ParameterDescriptor X_SCALE = createOptionalDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.ESRI, "X_Scale"),
                 },
@@ -448,7 +448,7 @@ public class Krovak extends MapProjection {
                 AbstractUnit.ONE);
 
         /** ESRI Parameter for scale of Y axis in projected coordinate system. */
-        public static final ParameterDescriptor Y_SCALE = createOptionalDescriptor(
+        static final ParameterDescriptor Y_SCALE = createOptionalDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.ESRI, "Y_Scale"),
                 },
@@ -457,7 +457,7 @@ public class Krovak extends MapProjection {
                 AbstractUnit.ONE);
 
         /** ESRI Parameter for rotation of projected coordinate system. */
-        public static final ParameterDescriptor XY_PLANE_ROTATION = createOptionalDescriptor(
+        static final ParameterDescriptor XY_PLANE_ROTATION = createOptionalDescriptor(
                 new NamedIdentifier[] {
                     new NamedIdentifier(Citations.ESRI, "XY_Plane_Rotation"),
                 },
@@ -466,7 +466,7 @@ public class Krovak extends MapProjection {
                 NonSI.DEGREE_ANGLE);
 
         /** Constructs a new provider. */
-        public BaseProvider(final ParameterDescriptorGroup params) {
+        BaseProvider(final ParameterDescriptorGroup params) {
             super(params);
         }
 

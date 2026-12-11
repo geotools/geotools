@@ -174,15 +174,18 @@ public class BursaWolfParameters extends Formattable implements Cloneable, Seria
                     throw new IllegalArgumentException("Matrix is not antisymmetric.");
                 }
                 final double value = 0.5 * (elt1 - elt2);
-                if (j == 0)
+                if (j == 0) {
                     switch (i) {
-                        case 1:
+                        case 1 -> {
                             ez = -value;
                             continue;
-                        case 2:
+                        }
+                        case 2 -> {
                             ey = +value;
                             continue;
+                        }
                     }
+                }
                 assert j == 1 && i == 2;
                 ex = -value;
             }

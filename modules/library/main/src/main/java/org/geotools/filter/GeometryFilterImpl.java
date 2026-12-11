@@ -243,16 +243,11 @@ public abstract class GeometryFilterImpl extends BinaryComparisonAbstract implem
             }
         }
 
-        switch (matchAction) {
-            case ONE:
-                return count == 1;
-            case ALL:
-                return true;
-            case ANY:
-                return false;
-            default:
-                return false;
-        }
+        return switch (matchAction) {
+            case ONE -> count == 1;
+            case ALL -> true;
+            case ANY -> false;
+        };
     }
 
     /**

@@ -390,12 +390,12 @@ public class AttributeBuilder {
             throw new IllegalArgumentException(msg);
         }
 
-        if (!(descriptor instanceof AttributeDescriptor)) {
+        if (!(descriptor instanceof AttributeDescriptor attributeDescriptor)) {
             String msg = name + " references a non attribute";
             throw new IllegalArgumentException(msg);
         }
 
-        return (AttributeDescriptor) descriptor;
+        return attributeDescriptor;
     }
 
     /** Factors out attribute creation code, needs to be called with either one of type or descriptor null. */

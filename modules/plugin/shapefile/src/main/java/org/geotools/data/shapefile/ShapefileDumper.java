@@ -86,8 +86,7 @@ public class ShapefileDumper {
 
         SimpleFeatureType schema;
 
-        /** */
-        public StoreWriter(SimpleFeatureType schema) throws MalformedURLException, FileNotFoundException, IOException {
+        StoreWriter(SimpleFeatureType schema) throws MalformedURLException, FileNotFoundException, IOException {
             // create the datastore for the current geom type
             this.schema = schema;
             createStoreAndWriter(schema);

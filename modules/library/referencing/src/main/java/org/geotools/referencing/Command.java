@@ -241,31 +241,16 @@ final class Command {
                     table.setAlignment(TableWriter.ALIGN_RIGHT);
                     double v;
                     for (int k = 0; k < 7; k++) {
-                        switch (k) {
-                            case 0:
-                                v = p.dx;
-                                break;
-                            case 1:
-                                v = p.dy;
-                                break;
-                            case 2:
-                                v = p.dz;
-                                break;
-                            case 3:
-                                v = p.ex;
-                                break;
-                            case 4:
-                                v = p.ey;
-                                break;
-                            case 5:
-                                v = p.ez;
-                                break;
-                            case 6:
-                                v = p.ppm;
-                                break;
-                            default:
-                                throw new AssertionError(k);
-                        }
+                        v = switch (k) {
+                            case 0 -> p.dx;
+                            case 1 -> p.dy;
+                            case 2 -> p.dz;
+                            case 3 -> p.ex;
+                            case 4 -> p.ey;
+                            case 5 -> p.ez;
+                            case 6 -> p.ppm;
+                            default -> throw new AssertionError(k);
+                        };
                         table.write(nf.format(v));
                         table.nextColumn();
                     }
@@ -356,7 +341,7 @@ final class Command {
         final PrintWriter out = arguments.out;
         Locale.setDefault(arguments.locale);
         if (arguments.getFlag("-forcexy")) {
-            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
         }
         if (arguments.getFlag("-help")) {
             args = arguments.getRemainingArguments(0);

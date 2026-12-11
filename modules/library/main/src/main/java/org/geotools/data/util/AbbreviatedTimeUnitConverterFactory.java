@@ -33,20 +33,14 @@ public class AbbreviatedTimeUnitConverterFactory implements ConverterFactory {
                     @Override
                     public <T> T convert(Object source, Class<T> target) {
                         String timeUnitString = ((String) source).toUpperCase();
-                        switch (timeUnitString) {
-                            case "MS":
-                                return target.cast(TimeUnit.MILLISECONDS);
-                            case "S":
-                                return target.cast(TimeUnit.SECONDS);
-                            case "M":
-                                return target.cast(TimeUnit.MINUTES);
-                            case "H":
-                                return target.cast(TimeUnit.HOURS);
-                            case "D":
-                                return target.cast(TimeUnit.DAYS);
-                            default:
-                                return null;
-                        }
+                        return switch (timeUnitString) {
+                            case "MS" -> target.cast(TimeUnit.MILLISECONDS);
+                            case "S" -> target.cast(TimeUnit.SECONDS);
+                            case "M" -> target.cast(TimeUnit.MINUTES);
+                            case "H" -> target.cast(TimeUnit.HOURS);
+                            case "D" -> target.cast(TimeUnit.DAYS);
+                            default -> null;
+                        };
                     }
                 };
             }

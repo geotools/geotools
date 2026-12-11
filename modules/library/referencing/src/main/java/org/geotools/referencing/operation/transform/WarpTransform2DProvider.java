@@ -110,49 +110,45 @@ public class WarpTransform2DProvider extends MathTransformProvider {
         final float postScaleX = scale(POST_SCALE_X, values);
         final float postScaleY = scale(POST_SCALE_Y, values);
         try {
-            final Object warp;
-            switch (degree) {
-                case 1:
-                    warp = createWarp(
-                            "org.eclipse.imagen.WarpAffine",
-                            xCoeffs,
-                            yCoeffs,
-                            preScaleX,
-                            preScaleY,
-                            postScaleX,
-                            postScaleY);
-                    break;
-                case 2:
-                    warp = createWarp(
-                            "org.eclipse.imagen.WarpQuadratic",
-                            xCoeffs,
-                            yCoeffs,
-                            preScaleX,
-                            preScaleY,
-                            postScaleX,
-                            postScaleY);
-                    break;
-                case 3:
-                    warp = createWarp(
-                            "org.eclipse.imagen.WarpCubic",
-                            xCoeffs,
-                            yCoeffs,
-                            preScaleX,
-                            preScaleY,
-                            postScaleX,
-                            postScaleY);
-                    break;
-                default:
-                    warp = createWarp(
-                            "org.eclipse.imagen.WarpGeneralPolynomial",
-                            xCoeffs,
-                            yCoeffs,
-                            preScaleX,
-                            preScaleY,
-                            postScaleX,
-                            postScaleY);
-                    break;
-            }
+            final Object warp =
+                    switch (degree) {
+                        case 1 ->
+                            createWarp(
+                                    "org.eclipse.imagen.WarpAffine",
+                                    xCoeffs,
+                                    yCoeffs,
+                                    preScaleX,
+                                    preScaleY,
+                                    postScaleX,
+                                    postScaleY);
+                        case 2 ->
+                            createWarp(
+                                    "org.eclipse.imagen.WarpQuadratic",
+                                    xCoeffs,
+                                    yCoeffs,
+                                    preScaleX,
+                                    preScaleY,
+                                    postScaleX,
+                                    postScaleY);
+                        case 3 ->
+                            createWarp(
+                                    "org.eclipse.imagen.WarpCubic",
+                                    xCoeffs,
+                                    yCoeffs,
+                                    preScaleX,
+                                    preScaleY,
+                                    postScaleX,
+                                    postScaleY);
+                        default ->
+                            createWarp(
+                                    "org.eclipse.imagen.WarpGeneralPolynomial",
+                                    xCoeffs,
+                                    yCoeffs,
+                                    preScaleX,
+                                    preScaleY,
+                                    postScaleX,
+                                    postScaleY);
+                    };
             Class<? extends MathTransform> transformClass = (Class<? extends MathTransform>)
                     Class.forName("org.geotools.referencing.operation.transform.WarpTransform2D");
             Class warpClass = Class.forName("org.eclipse.imagen.Warp");

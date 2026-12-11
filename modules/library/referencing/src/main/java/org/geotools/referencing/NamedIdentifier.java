@@ -247,35 +247,31 @@ public class NamedIdentifier implements ReferenceIdentifier, GenericName, Compar
              *       so it should not change across implementations.
              */
             switch (key.hashCode()) {
-                case 3373707: {
+                case 3373707 -> {
                     if (!standalone && key.equals("name")) {
                         code = value;
                         continue;
                     }
-                    break;
                 }
-                case 3059181: {
+                case 3059181 -> {
                     if (key.equals(CODE_KEY)) {
                         code = value;
                         continue;
                     }
-                    break;
                 }
-                case -1108676807: {
+                case -1108676807 -> {
                     if (key.equals(CODESPACE_KEY)) {
                         codespace = value;
                         continue;
                     }
-                    break;
                 }
-                case 351608024: {
+                case 351608024 -> {
                     if (key.equals(VERSION_KEY)) {
                         version = value;
                         continue;
                     }
-                    break;
                 }
-                case 1475610435: {
+                case 1475610435 -> {
                     if (key.equals(AUTHORITY_KEY)) {
                         if (value instanceof String) {
                             value = Citations.fromName(value.toString());
@@ -283,16 +279,14 @@ public class NamedIdentifier implements ReferenceIdentifier, GenericName, Compar
                         authority = value;
                         continue;
                     }
-                    break;
                 }
-                case 1091415283: {
+                case 1091415283 -> {
                     if (standalone && key.equals(REMARKS_KEY)) {
                         if (value instanceof InternationalString) {
                             remarks = value;
                             continue;
                         }
                     }
-                    break;
                 }
             }
             /*
@@ -338,15 +332,20 @@ public class NamedIdentifier implements ReferenceIdentifier, GenericName, Compar
          */
         try {
             key = CODE_KEY;
-            this.code = (String) (value = code);
+            value = code;
+            this.code = (String) value;
             key = VERSION_KEY;
-            this.version = (String) (value = version);
+            value = version;
+            this.version = (String) value;
             key = CODESPACE_KEY;
-            this.codespace = (String) (value = codespace);
+            value = codespace;
+            this.codespace = (String) value;
             key = AUTHORITY_KEY;
-            this.authority = (Citation) (value = authority);
+            value = authority;
+            this.authority = (Citation) value;
             key = REMARKS_KEY;
-            this.remarks = (InternationalString) (value = remarks);
+            value = remarks;
+            this.remarks = (InternationalString) value;
         } catch (ClassCastException exception) {
             InvalidParameterValueException e = new InvalidParameterValueException(
                     MessageFormat.format(ErrorKeys.ILLEGAL_ARGUMENT_$2, key, value), key, value);

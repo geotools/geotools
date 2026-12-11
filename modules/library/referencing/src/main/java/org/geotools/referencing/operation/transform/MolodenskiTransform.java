@@ -406,11 +406,10 @@ public class MolodenskiTransform extends AbstractMathTransform implements Serial
             final float expected = srcPts2 != null ? (float) srcPts2[srcOff] : srcPts1[srcOff];
             float error = abs(tmp[i] - expected);
             switch (i % sourceDim) {
-                case 0:
-                    error -= 360 * floor(error / 360);
-                    break; // Roll Longitude
-                case 2:
+                case 0 -> error -= 360 * floor(error / 360);
+                case 2 -> {
                     continue; // Ignore height because inacurate.
+                }
             }
             if (error > max) {
                 max = error;
@@ -516,7 +515,7 @@ public class MolodenskiTransform extends AbstractMathTransform implements Serial
         private static final long serialVersionUID = 8098439371246167474L;
 
         /** Constructs a 2D transform using Molodenski formulas. */
-        public As2D(
+        As2D(
                 final boolean abridged,
                 final double a,
                 final double b,
@@ -700,21 +699,16 @@ public class MolodenskiTransform extends AbstractMathTransform implements Serial
             final boolean hasHeight;
             final int dim = intValue(DIM, values);
             switch (dim) {
-                case 0: // Default value: fall through
-                case DEFAULT_DIMENSION: {
-                    hasHeight = false;
-                    break;
-                }
-                case 3: {
+                case 0, // Default value: fall through
+                        DEFAULT_DIMENSION -> hasHeight = false;
+                case 3 -> {
                     hasHeight = true;
                     if (withHeight == null) {
                         withHeight = create3D();
                     }
-                    break;
                 }
-                default: {
+                default ->
                     throw new IllegalArgumentException(MessageFormat.format(ErrorKeys.ILLEGAL_ARGUMENT_$2, "dim", dim));
-                }
             }
             final double a = doubleValue(SRC_SEMI_MAJOR, values);
             final double b = doubleValue(SRC_SEMI_MINOR, values);

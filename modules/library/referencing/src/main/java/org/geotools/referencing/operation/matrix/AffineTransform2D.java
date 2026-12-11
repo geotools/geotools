@@ -106,44 +106,46 @@ public class AffineTransform2D extends AffineTransform implements Matrix {
     @Override
     public double getElement(final int row, final int column) {
         switch (row) {
-            case 0: {
+            case 0 -> {
                 switch (column) {
-                    case 0:
+                    case 0 -> {
                         return getScaleX();
-                    case 1:
+                    }
+                    case 1 -> {
                         return getShearX();
-                    case 2:
+                    }
+                    case 2 -> {
                         return getTranslateX();
+                    }
                 }
-                break;
             }
-            case 1: {
+            case 1 -> {
                 switch (column) {
-                    case 0:
+                    case 0 -> {
                         return getShearY();
-                    case 1:
+                    }
+                    case 1 -> {
                         return getScaleY();
-                    case 2:
+                    }
+                    case 2 -> {
                         return getTranslateY();
+                    }
                 }
-                break;
             }
-            case 2: {
+            case 2 -> {
                 switch (column) {
-                    case 0: // fall through
-                    case 1:
+                    case 0, 1 -> {
                         return 0;
-                    case 2:
+                    }
+                    case 2 -> {
                         return 1;
+                    }
                 }
-                break;
             }
-            default: {
-                throw new IndexOutOfBoundsException(
-                        MessageFormat.format(ErrorKeys.ILLEGAL_ARGUMENT_$2, "column", column));
-            }
+            default ->
+                throw new IndexOutOfBoundsException(MessageFormat.format(ErrorKeys.ILLEGAL_ARGUMENT_$2, "row", row));
         }
-        throw new IndexOutOfBoundsException(MessageFormat.format(ErrorKeys.ILLEGAL_ARGUMENT_$2, "row", row));
+        throw new IndexOutOfBoundsException(MessageFormat.format(ErrorKeys.ILLEGAL_ARGUMENT_$2, "column", column));
     }
 
     /**
@@ -202,11 +204,9 @@ public class AffineTransform2D extends AffineTransform implements Matrix {
     @Override
     @SuppressWarnings("PMD.OverrideBothEqualsAndHashcode")
     public boolean equals(Object obj) {
-        if (!(obj instanceof AffineTransform)) {
+        if (!(obj instanceof AffineTransform a)) {
             return false;
         }
-
-        AffineTransform a = (AffineTransform) obj;
 
         return Utilities.equals(getScaleX(), a.getScaleX())
                 && Utilities.equals(getScaleY(), a.getScaleY())

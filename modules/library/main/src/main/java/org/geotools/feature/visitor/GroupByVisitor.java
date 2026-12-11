@@ -220,11 +220,10 @@ public class GroupByVisitor implements FeatureCalc, FeatureAttributeVisitor {
                 // compatible with NULL result
                 return true;
             }
-            if (!(newResult instanceof GroupByResult)) {
+            if (!(newResult instanceof GroupByResult groupByResult)) {
                 // not compatible with results that are not group by results
                 return false;
             }
-            GroupByResult groupByResult = (GroupByResult) newResult;
             // compatible only if the aggregation visitor is the same and the group by attributes
             // are the same
             return aggregateVisitor == groupByResult.getAggregateVisitor()
@@ -356,13 +355,9 @@ public class GroupByVisitor implements FeatureCalc, FeatureAttributeVisitor {
             throw new IllegalArgumentException("Expecting " + expectedInputCount + " types, get: " + inputTypes);
 
         Class expressionType = inputTypes.get(expectedInputCount - 1);
-        switch (aggregate) {
-            case AVERAGE:
-            case STD_DEV:
-            case SUMAREA:
-                return Optional.of(Arrays.asList(Double.class));
-            default:
-                return Optional.of(Arrays.asList(expressionType));
-        }
+        return switch (aggregate) {
+            case AVERAGE, STD_DEV, SUMAREA -> Optional.of(List.of(Double.class));
+            default -> Optional.of(List.of(expressionType));
+        };
     }
 }

@@ -855,11 +855,10 @@ public class Query {
      */
     @Override
     public boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof Query)) {
+        if (obj == null || !(obj instanceof Query other)) {
             return false;
         }
         if (this == obj) return true;
-        Query other = (Query) obj;
 
         return Arrays.equals(getPropertyNames(), other.getPropertyNames())
                 && retrieveAllProperties() == other.retrieveAllProperties()

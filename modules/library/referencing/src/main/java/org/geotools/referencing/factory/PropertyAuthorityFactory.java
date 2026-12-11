@@ -131,9 +131,9 @@ public class PropertyAuthorityFactory extends DirectAuthorityFactory
 
         // TODO: Following line should not be commented-out.
         // See http://jira.codehaus.org/browse/GEOT-1699
-        //      hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.FALSE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.FALSE);
+        //      hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, false);
+        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, false);
         ensureNonNull("authorities", authorities);
         if (authorities.length == 0) {
             throw new IllegalArgumentException(ErrorKeys.EMPTY_ARRAY);
@@ -227,7 +227,7 @@ public class PropertyAuthorityFactory extends DirectAuthorityFactory
         private final Map<String, String> definitions;
 
         /** Constructs a set of codes for the specified type. */
-        public Codes(final Map<String, String> definitions, final Class<? extends IdentifiedObject> type) {
+        Codes(final Map<String, String> definitions, final Class<? extends IdentifiedObject> type) {
             super(definitions.keySet(), String.class);
             this.definitions = definitions;
             this.type = type;
@@ -384,7 +384,7 @@ public class PropertyAuthorityFactory extends DirectAuthorityFactory
         String code;
 
         /** Creates the parser. */
-        public Parser() {
+        Parser() {
             super(Symbols.DEFAULT, factories);
         }
 

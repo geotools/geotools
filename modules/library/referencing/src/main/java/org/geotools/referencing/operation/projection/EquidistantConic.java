@@ -117,7 +117,8 @@ public class EquidistantConic extends MapProjection {
             throw new IllegalArgumentException(MessageFormat.format(ErrorKeys.ANTIPODE_LATITUDES_$2, arg0, arg1));
         }
 
-        double sinphi = n = sin(phi1);
+        n = sin(phi1);
+        double sinphi = n;
         double cosphi = cos(phi1);
         boolean secant = abs(phi1 - phi2) >= EPSILON;
 
@@ -183,7 +184,8 @@ public class EquidistantConic extends MapProjection {
     /** Transforms the specified (<var>x</var>,<var>y</var>) coordinates and stores the result in {@code ptDst}. */
     @Override
     protected Point2D inverseTransformNormalized(double x, double y, final Point2D ptDst) throws ProjectionException {
-        double rho = hypot(x, y = this.rho0 - y);
+        y = this.rho0 - y;
+        double rho = hypot(x, y);
         double phi, lam;
 
         if (rho != 0.0) {

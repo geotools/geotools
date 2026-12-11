@@ -23,8 +23,10 @@ import java.awt.Shape;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.IllegalPathStateException;
+import java.awt.geom.Line2D;
 import java.awt.geom.PathIterator;
 import java.awt.geom.Point2D;
+import java.awt.geom.QuadCurve2D;
 import java.io.Serializable;
 import java.text.MessageFormat;
 import org.geotools.api.geometry.MismatchedDimensionException;
@@ -46,6 +48,7 @@ import org.geotools.geometry.util.ShapeUtilities;
 import org.geotools.metadata.i18n.ErrorKeys;
 import org.geotools.metadata.i18n.Vocabulary;
 import org.geotools.metadata.i18n.VocabularyKeys;
+import org.geotools.referencing.operation.DefaultMathTransformFactory;
 import org.geotools.referencing.operation.matrix.GeneralMatrix;
 import org.geotools.referencing.operation.matrix.Matrix1;
 import org.geotools.referencing.operation.matrix.MatrixFactory;
@@ -329,6 +332,7 @@ public abstract class AbstractMathTransform extends Formattable implements MathT
      * @throws TransformException If a transformation failed.
      * @todo Use double precision when we will be allowed to target Java 6.
      */
+    @SuppressWarnings("StatementSwitchToExpressionSwitch")
     final Shape createTransformedShape(
             final Shape shape,
             final AffineTransform preTransform,
@@ -348,9 +352,6 @@ public abstract class AbstractMathTransform extends Formattable implements MathT
         double px = 0, py = 0; // Coordinate of the last point after  transform.
         for (; !it.isDone(); it.next()) {
             switch (it.currentSegment(buffer)) {
-                default: {
-                    throw new IllegalPathStateException();
-                }
                 case PathIterator.SEG_CLOSE: {
                     /*
                      * Closes the geometric shape and continues the loop. We use the 'continue'
@@ -437,6 +438,9 @@ public abstract class AbstractMathTransform extends Formattable implements MathT
                     buffer[2] = ax;
                     buffer[3] = ay;
                     break;
+                }
+                default: {
+                    throw new IllegalPathStateException();
                 }
             }
             /*
@@ -664,7 +668,7 @@ public abstract class AbstractMathTransform extends Formattable implements MathT
      *     }
      * }</pre>
      *
-     * <blockquote>
+     * </blockquote>
      *
      * <strong>This method is for internal usage by the referencing module only. Do not use! It will be replaced by a
      * different mechanism in a future GeoTools version.</strong>
@@ -750,9 +754,7 @@ public abstract class AbstractMathTransform extends Formattable implements MathT
             m.invert();
             return m;
         } catch (SingularMatrixException exception) {
-            NoninvertibleTransformException e = new NoninvertibleTransformException(ErrorKeys.NONINVERTIBLE_TRANSFORM);
-            e.initCause(exception);
-            throw e;
+            throw new NoninvertibleTransformException(ErrorKeys.NONINVERTIBLE_TRANSFORM, exception);
         }
     }
 
@@ -876,12 +878,12 @@ public abstract class AbstractMathTransform extends Formattable implements MathT
          * Format the inner part of a <A
          * HREF="http://geoapi.sourceforge.net/snapshot/javadoc/org/opengis/referencing/doc-files/WKT.html"><cite>Well
          * Known Text</cite> (WKT)</A> element. If this inverse math transform has any parameter values, then this
-         * method format the WKT as in the {@linkplain AbstractMathTransform#formatWKT super-class method}. Otherwise
-         * this method format the math transform as an <code>"INVERSE_MT"</code> entity.
+         * method formats the WKT as in the {@linkplain AbstractMathTransform#formatWKT super-class method}. Otherwise
+         * this method formats the math transform as an {@code "INVERSE_MT"} entity.
          *
          * @param formatter The formatter to use.
-         * @return The WKT element name, which is <code>"PARAM_MT"</code> or <code>"INVERSE_MT"
-         *     </code> in the default implementation.
+         * @return The WKT element name, which is {@code "PARAM_MT"} or {@code "INVERSE_MT"} in the default
+         *     implementation.
          */
         @Override
         protected String formatWKT(final Formatter formatter) {

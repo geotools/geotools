@@ -276,9 +276,9 @@ public class CoordinateOperationFactoryUsingWKT extends DeferredAuthorityFactory
             // from AuthorityBackedFactory.
             // See also: http://jira.codehaus.org/browse/GEOT-1161
             Hints h = new Hints();
-            h.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
-            h.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.FALSE);
-            h.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.FALSE);
+            h.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
+            h.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, false);
+            h.put(Hints.FORCE_STANDARD_AXIS_UNITS, false);
 
             Set<CoordinateOperationAuthorityFactory> factories =
                     ReferencingFactoryFinder.getCoordinateOperationAuthorityFactories(h);

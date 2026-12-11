@@ -222,7 +222,7 @@ public class ClippedFeatureIterator implements SimpleFeatureIterator {
         private final List<PointDistance> elevations;
         private final CoordinateReferenceSystem crs;
 
-        public IDWElevationInterpolator(Geometry geom, CoordinateReferenceSystem crs) {
+        IDWElevationInterpolator(Geometry geom, CoordinateReferenceSystem crs) {
             this.elevations = gatherElevationPointCloud(geom);
             this.scale = crs instanceof GeographicCRS ? 9 : 6;
             this.crs = crs;

@@ -510,7 +510,10 @@ public class VectorMosaicSortTest {
         assertEquals(List.of(natural, natural, natural), sortingGranules.sorts);
     }
 
-    /** The capabilities report only the sorts the store accepts with rejectFullScanSort. */
+    /**
+     * The capabilities report every sort as supported, the rejected ones included. A wrapper or a service sorts in
+     * memory any sort reported as unsupported, so the store would never see it.
+     */
     @Test
     public void testRejectFullScanSortCapabilities() throws IOException {
         useStore(rejectingStore);
@@ -518,8 +521,8 @@ public class VectorMosaicSortTest {
 
         assertTrue(capabilities.supportsSorting(DAY_ASC, VALUE_ASC));
         assertTrue(capabilities.supportsSorting(SortBy.NATURAL_ORDER));
-        assertFalse(capabilities.supportsSorting(VALUE_ASC, DAY_ASC));
-        assertFalse(capabilities.supportsSorting(SortBy.REVERSE_ORDER));
+        assertTrue(capabilities.supportsSorting(VALUE_ASC, DAY_ASC));
+        assertTrue(capabilities.supportsSorting(SortBy.REVERSE_ORDER));
     }
 
     /** Without rejectFullScanSort, the store sorts a granule attribute on the whole result. */

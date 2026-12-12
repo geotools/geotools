@@ -29,12 +29,16 @@ MULTIPOINT ((1 1), (2 2)):MultiPolygon:MULTIPOLYGON (((1 1, 1 1, 1 1, 1 1)), ((2
 MULTIPOINT ((1 1), (2 2)):GeometryCollection:MULTIPOINT ((1 1), (2 2)):MultiPoint to GeometryCollection conversion
 MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):Point:POINT (2.8333333333333335 2.8333333333333335):MultiLineString to Point conversion
 MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):MultiPoint:MULTIPOINT ((2 2), (4.5 4.5)):MultiLineString to MultiPoint conversion
-MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):LineString:LINESTRING (1 1, 2 2, 3 3, 4 4, 5 5):MultiLineString to LineString conversion
+MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):LineString:IllegalArgumentException:MultiLineString to LineString conversion is rejected
+MULTILINESTRING ((1 1,2 2,3 3),(5 5,4 4,3 3)):LineString:LINESTRING (1 1, 2 2, 3 3, 4 4, 5 5):Connected MultiLineString to LineString conversion
+MULTILINESTRING ((2 1, 3 2), (4 2, 3 2), (0 0, 1 1), (2 1, 1 1)):LineString:LINESTRING (0 0, 1 1, 2 1, 3 2, 4 2):Unordered MultiLineString to LineString conversion
+MULTILINESTRING ((0 0, 1 1), (1 1, 2 2), (1 1, 2 0)):LineString:IllegalArgumentException:Branched MultiLineString to LineString conversion is rejected
 MULTILINESTRING ((1 1,2 2,3 3)):LineString:LINESTRING (1 1, 2 2, 3 3):MultiLineString with 1 LineString to LineString conversion
 MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):MultiLineString:MULTILINESTRING ((1 1, 2 2, 3 3), (4 4, 5 5)):MultiLineString to MultiLineString conversion
 MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):Polygon:POLYGON ((1 1, 2 2, 3 3, 4 4, 5 5, 1 1)):MultiLineString to Polygon conversion
 MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):MultiPolygon:MULTIPOLYGON (((1 1, 2 2, 3 3, 1 1)), ((4 4, 5 5, 4 4, 4 4))):MultiLineString to MultiPolygon conversion
 MULTILINESTRING ((1 1,2 2,3 3),(4 4,5 5)):GeometryCollection:MULTILINESTRING ((1 1, 2 2, 3 3), (4 4, 5 5)):MultiLineString to GeometryCollection conversion
+GEOMETRYCOLLECTION (LINESTRING (2 1, 3 2), LINESTRING (0 0, 2 1)):LineString:LINESTRING (0 0, 2 1, 3 2):GeometryCollection of connected lines to LineString conversion
 MULTIPOLYGON (((1 1,1 10,10 10,10 1,1 1)),((2 2,2 4,3 3,2 2))):Point:POINT (5.461382113821138 5.469512195121951):MultiPolygon to Point conversion
 MULTIPOLYGON (((1 1,1 10,10 10,10 1,1 1)),((2 2,2 4,3 3,2 2))):MultiPoint:MULTIPOINT ((5.5 5.5), (2.3333333333333335 3)):MultiPolygon to MultiPoint conversion
 MULTIPOLYGON (((1 1,1 10,10 10,10 1,1 1)),((2 2,2 4,3 3,2 2))):LineString:LINESTRING (1 1, 1 10, 10 10, 10 1, 1 1, 2 2, 2 4, 3 3, 2 2):MultiPolygon to LineString conversion

@@ -24,6 +24,7 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.io.WKTReader;
 
@@ -79,6 +80,10 @@ public class GeometryTypeConverterTest {
             source.setSRID(4326);
             Class<?> target = Class.forName("org.locationtech.jts.geom." + parts[1]);
             String expected = parts[2];
+            if ("IllegalArgumentException".equals(expected)) {
+                Assert.assertThrows(IllegalArgumentException.class, () -> convert(source, target));
+                continue;
+            }
             Geometry converted = convert(source, target);
             Assert.assertEquals(expected, converted.toText());
             Assert.assertEquals(4326, converted.getSRID());
@@ -141,6 +146,12 @@ public class GeometryTypeConverterTest {
         Assert.assertEquals(pol, mp.getGeometryN(0));
         Assert.assertNull(mp.getGeometryN(0).getUserData());
         Assert.assertEquals(userData, mp.getUserData());
+    }
+
+    @Test
+    public void testFailedConversionReturnsNull() throws Exception {
+        Geometry disconnected = wktReader.read("MULTILINESTRING ((0 0, 1 1, 2 1), (10 10, 11 11, 12 11))");
+        Assert.assertNull(Converters.convert(disconnected, LineString.class));
     }
 
     @Test

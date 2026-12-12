@@ -234,10 +234,8 @@ public class ObliqueMercator extends MapProjection {
     /** Constants used in the transformation. */
     private final double B, A, E;
 
-    /**
-     * Convenience values equal to {@link #A} / {@link #B}, {@link #A}&times;{@link #B}, and {@link #B} / {@link #A}.
-     */
-    private final double ArB, AB, BrA;
+    /** Convenience values equal to {@link #A} / {@link #B} and {@link #B} / {@link #A}. */
+    private final double ArB, BrA;
 
     /** <var>v</var> values when the input latitude is a pole. */
     private final double v_pole_n, v_pole_s;
@@ -424,10 +422,12 @@ public class ObliqueMercator extends MapProjection {
             gamma0 = asin(sin(azimuth) / D);
             // Check for asin(+-1.00000001)
             temp = 0.5 * (F - 1.0 / F) * tan(gamma0);
-            if (abs(temp) > 1.0) {
-                if (abs(abs(temp) - 1.0) > EPSILON) {
-                    throw new IllegalArgumentException(ErrorKeys.TOLERANCE_ERROR);
-                }
+            if (abs(temp) > 1.0 && abs(abs(temp) - 1.0) > EPSILON) {
+                throw new IllegalArgumentException(ErrorKeys.TOLERANCE_ERROR);
+            }
+            // temp is exactly +-1 at azimuth 90 (0 on the equator), but rounds to one ULP below; asin makes that ~1 cm
+            boolean azimuth90 = abs(abs(azimuth) - PI / 2.0) < EPSILON_LATITUDE;
+            if (azimuth90 && abs(abs(temp) - 1.0) < EPSILON || abs(temp) > 1.0) {
                 temp = temp > 0 ? 1.0 : -1.0;
             }
             centralMeridian = longitudeOfCentre - asin(temp) / B;
@@ -440,7 +440,6 @@ public class ObliqueMercator extends MapProjection {
         sinrot = sin(rectifiedGridAngle);
         cosrot = cos(rectifiedGridAngle);
         ArB = A / B;
-        AB = A * B;
         BrA = B / A;
         v_pole_n = ArB * log(tan(0.5 * (PI / 2.0 - gamma0)));
         v_pole_s = ArB * log(tan(0.5 * (PI / 2.0 + gamma0)));
@@ -448,8 +447,10 @@ public class ObliqueMercator extends MapProjection {
             u_c = 0.0;
         } else {
             if (abs(abs(azimuth) - PI / 2.0) < EPSILON_LATITUDE) {
-                // LongitudeOfCentre = NaN in twoPoint, but azimuth cannot be 90 here (lat1 != lat2)
-                u_c = A * (longitudeOfCentre - centralMeridian);
+                // LongitudeOfCentre = NaN in twoPoint, but azimuth cannot be 90 here (lat1 != lat2).
+                // u of the centre itself (Q = F there), so the centre maps to the false origin for -90 too
+                final double lambda = B * (longitudeOfCentre - centralMeridian);
+                u_c = ArB * atan2(0.5 * (F - 1.0 / F) * cosgamma0 + sin(lambda) * singamma0, cos(lambda));
             } else {
                 double u_c = abs(ArB * atan2(sqrt(D * D - 1.0), cos(azimuth)));
                 if (latitudeOfCentre < 0.0) {
@@ -504,12 +505,7 @@ public class ObliqueMercator extends MapProjection {
                 throw new ProjectionException(ErrorKeys.INFINITE_VALUE_$1, "v");
             }
             v = 0.5 * ArB * log((1.0 - U) / (1.0 + U));
-            temp = cos(B * x);
-            if (abs(temp) < EPSILON_LATITUDE) {
-                u = AB * x;
-            } else {
-                u = ArB * atan2(S * cosgamma0 + V * singamma0, temp);
-            }
+            u = ArB * atan2(S * cosgamma0 + V * singamma0, cos(B * x));
         } else {
             v = y > 0 ? v_pole_n : v_pole_s;
             u = ArB * y;

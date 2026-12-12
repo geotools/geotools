@@ -16,6 +16,7 @@
  */
 package org.geotools.data.shapefile;
 
+import static org.geotools.data.shapefile.files.ShpFileType.CPG;
 import static org.geotools.data.shapefile.files.ShpFileType.DBF;
 import static org.geotools.data.shapefile.files.ShpFileType.PRJ;
 import static org.geotools.data.shapefile.files.ShpFileType.SHP;
@@ -286,6 +287,7 @@ public class ShapefileDataStore extends ContentDataStore implements FileDataStor
         StorageFile shxStoragefile = shpFiles.getStorageFile(SHX);
         StorageFile dbfStoragefile = shpFiles.getStorageFile(DBF);
         StorageFile prjStoragefile = shpFiles.getStorageFile(PRJ);
+        StorageFile cpgStoragefile = shpFiles.getStorageFile(CPG);
 
         try (FileChannel shpChannel = shpStoragefile.getWriteChannel();
                 FileChannel shxChannel = shxStoragefile.getWriteChannel();
@@ -311,7 +313,13 @@ public class ShapefileDataStore extends ContentDataStore implements FileDataStor
         } else {
             LOGGER.fine("PRJ file not generated for null CoordinateReferenceSystem");
         }
-        StorageFile.replaceOriginals(shpStoragefile, shxStoragefile, dbfStoragefile, prjStoragefile);
+
+        // writes the DBF charset in the CPG file.
+        try (FileWriter cpgWriter = new FileWriter(cpgStoragefile.getFile(), StandardCharsets.UTF_8)) {
+            cpgWriter.write(charset.name());
+        }
+
+        StorageFile.replaceOriginals(shpStoragefile, shxStoragefile, dbfStoragefile, prjStoragefile, cpgStoragefile);
     }
 
     /** Turns the CRS into a single line WKT, more compatible with ESRI software */

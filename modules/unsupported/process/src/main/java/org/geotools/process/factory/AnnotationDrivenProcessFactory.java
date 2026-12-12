@@ -16,7 +16,7 @@
  */
 package org.geotools.process.factory;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
@@ -222,7 +222,7 @@ public abstract class AnnotationDrivenProcessFactory implements ProcessFactory {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return null;
     }
 

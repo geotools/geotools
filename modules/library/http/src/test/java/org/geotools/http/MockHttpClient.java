@@ -116,11 +116,7 @@ public class MockHttpClient extends AbstractHttpClient {
             this.isGetRequest = isGetRequest;
         }
 
-        /**
-         * A Get request
-         *
-         * @param url
-         */
+        /** A Get request */
         public Request(URL url) {
             this(url, true);
         }

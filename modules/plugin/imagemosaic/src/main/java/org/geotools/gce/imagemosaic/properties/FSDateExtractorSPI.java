@@ -16,7 +16,7 @@
  */
 package org.geotools.gce.imagemosaic.properties;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -35,7 +35,7 @@ public class FSDateExtractorSPI implements PropertiesCollectorSPI {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

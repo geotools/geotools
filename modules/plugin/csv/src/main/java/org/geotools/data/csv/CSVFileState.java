@@ -189,12 +189,10 @@ public class CSVFileState {
         this.quotechar = quotechar;
     }
 
-    /** @param escapechar2 */
     public void setEscapechar(char escapechar2) {
         this.escapechar = escapechar2;
     }
 
-    /** @return */
     public char getEscapechar() {
         return escapechar;
     }

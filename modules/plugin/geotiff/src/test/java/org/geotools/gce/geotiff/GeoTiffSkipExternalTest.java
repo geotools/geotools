@@ -17,6 +17,10 @@
  */
 package org.geotools.gce.geotiff;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageio.maskband.DatasetLayout;
 import it.geosolutions.imageio.utilities.ImageIOUtilities;
 import java.io.File;
@@ -36,7 +40,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 /** Testing the external files (prjs, masks, overviews) aren't retrieved when the skip flag is on. */
-public class GeoTiffSkipExternalTest extends org.junit.Assert {
+public class GeoTiffSkipExternalTest {
 
     private static void setStaticField(Class<?> clazz, String fieldName, Object value)
             throws ReflectiveOperationException {

@@ -99,11 +99,11 @@ import org.geotools.xsd.Node;
  */
 public class DimensionBinding extends DescriptionTypeBinding {
 
-    wmtsv_1Factory wmtsv_1Factory;
+    wmtsv_1Factory factory;
 
     public DimensionBinding(wmtsv_1Factory factory) {
         super(Ows10Factory.eINSTANCE);
-        this.wmtsv_1Factory = factory;
+        this.factory = factory;
     }
 
     /** @generated */
@@ -135,7 +135,7 @@ public class DimensionBinding extends DescriptionTypeBinding {
     public Object parse(ElementInstance instance, Node node, Object value) throws Exception {
 
         if (!(value instanceof DimensionType)) {
-            value = wmtsv_1Factory.createDimensionType();
+            value = factory.createDimensionType();
         }
 
         // Call DescriptionType parser to load the object with the DescriptionType values

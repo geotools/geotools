@@ -31,12 +31,7 @@ public final class DistanceUnits {
         return new DistanceUnits(distance, units);
     }
 
-    /**
-     * We still support old client queries without any units specified, thus allowing units to be null.
-     *
-     * @param distance
-     * @param units
-     */
+    /** We still support old client queries without any units specified, thus allowing units to be null. */
     private DistanceUnits(double distance, String units) {
         if (distance < 0) {
             throw new IllegalArgumentException("distance must be >= 0");

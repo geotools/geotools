@@ -16,7 +16,6 @@
  */
 package org.geotools.data.hana.metadata;
 
-import org.geotools.data.hana.metadata.Uom.Type;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -25,16 +24,16 @@ public class UomTest {
 
     @Test
     public void testValidUom() {
-        Uom uom = new Uom("kilometer", Type.LINEAR, 1000.0);
+        Uom uom = new Uom("kilometer", Uom.Type.LINEAR, 1000.0);
         Assert.assertEquals("kilometer", uom.getName());
-        Assert.assertEquals(Type.LINEAR, uom.getType());
+        Assert.assertEquals(Uom.Type.LINEAR, uom.getType());
         Assert.assertEquals(1000.0, uom.getFactor(), 0d);
     }
 
     @Test
     public void testNullName() {
         try {
-            new Uom(null, Type.LINEAR, 1000.0);
+            new Uom(null, Uom.Type.LINEAR, 1000.0);
             Assert.fail("Expected NullPointerException");
         } catch (NullPointerException e) {
         }
@@ -43,7 +42,7 @@ public class UomTest {
     @Test
     public void testEmptyName() {
         try {
-            new Uom("", Type.LINEAR, 1000.0);
+            new Uom("", Uom.Type.LINEAR, 1000.0);
             Assert.fail("Expected IllegalArgumentException");
         } catch (IllegalArgumentException e) {
         }
@@ -61,7 +60,7 @@ public class UomTest {
     @Test
     public void testInvalidFactor() {
         try {
-            new Uom("kilometer", Type.LINEAR, 0.0);
+            new Uom("kilometer", Uom.Type.LINEAR, 0.0);
             Assert.fail("Expected IllegalArgumentException");
         } catch (IllegalArgumentException e) {
         }

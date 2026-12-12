@@ -23,7 +23,6 @@ import javax.xml.namespace.QName;
 import org.eclipse.emf.ecore.EFactory;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EStructuralFeature;
-import org.eclipse.xsd.XSDTypeDefinition;
 import org.geotools.util.Converters;
 
 /**
@@ -134,7 +133,7 @@ public abstract class AbstractComplexEMFBinding extends AbstractComplexBinding {
 
             // check for a complex type with simpleContent, in this case use
             // the string value (if any) to set the value property
-            if (instance.getElementDeclaration().getTypeDefinition().getBaseType() instanceof XSDTypeDefinition) {
+            if (instance.getElementDeclaration().getTypeDefinition().getBaseType() != null) {
                 if (value != null && EMFUtils.has(eObject, "value")) {
                     setProperty(eObject, "value", value, false);
                 }

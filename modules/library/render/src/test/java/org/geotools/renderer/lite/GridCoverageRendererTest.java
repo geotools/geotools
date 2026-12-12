@@ -22,6 +22,7 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -234,7 +235,6 @@ public class GridCoverageRendererTest {
     /**
      * Returns a {@link GridCoverage} which may be used as a "real world" example.
      *
-     * @param number The example number. Numbers are numeroted from 0 to {@link #getNumExamples()} exclusive.
      * @return The "real world" grid coverage.
      * @throws IOException if an I/O operation was needed and failed.
      */
@@ -691,7 +691,8 @@ public class GridCoverageRendererTest {
 
         RasterSymbolizer rasterSymbolizer = new StyleBuilder().createRasterSymbolizer();
 
-        RenderedImage image = renderer.renderImage(
+        // rendering an area outside the valid one must complete without an exception
+        renderer.renderImage(
                 worldReader,
                 null,
                 rasterSymbolizer,
@@ -699,12 +700,6 @@ public class GridCoverageRendererTest {
                 Color.RED,
                 256,
                 256);
-        assertNull(image);
-    }
-
-    private void assertNull(RenderedImage image) {
-        // TODO Auto-generated method stub
-
     }
 
     @Test
@@ -2144,7 +2139,7 @@ public class GridCoverageRendererTest {
 
     @Test
     public void testOnEquivalentCRSs() throws Exception {
-        /**
+        /*
          * The test is checking that the rendering machinery is not applying the reprojection's extra steps when the
          * requested map's CRS and the reader CRS are the same. There might be the case of a ProjectedCRS which has the
          * baseCRS as lon/lat axis whilst the requested CRS is the same ProjectedCRS with same projection axis but with

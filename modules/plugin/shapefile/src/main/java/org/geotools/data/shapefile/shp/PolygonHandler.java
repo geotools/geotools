@@ -246,7 +246,6 @@ public class PolygonHandler implements ShapeHandler {
         }
     }
 
-    /** @param flatFeature */
     private CoordinateSequence readCoordinates(
             final ByteBuffer buffer, final int numPoints, final int dimensions, boolean flatFeature) {
         CoordinateSequence cs;
@@ -297,7 +296,6 @@ public class PolygonHandler implements ShapeHandler {
         return cs;
     }
 
-    /** */
     private Geometry buildGeometries(
             final List<LinearRing> shells, final List<LinearRing> holes, final List<List<LinearRing>> holesForShells) {
         Polygon[] polygons;

@@ -16,7 +16,7 @@
  */
 package org.geotools.data.wfs.impl;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.File;
 import java.io.IOException;
 import java.net.Authenticator;
@@ -601,7 +601,7 @@ public class WFSDataAccessFactory implements DataAccessFactory {
         {
             String user = config.getUser();
             String password = config.getPassword();
-            if (user == null && password != null || config.getPassword() == null && config.getUser() != null) {
+            if ((user == null && password != null) || (config.getPassword() == null && config.getUser() != null)) {
                 throw new IOException("Cannot define only one of USERNAME or PASSWORD, must define both or neither");
             }
         }
@@ -632,7 +632,7 @@ public class WFSDataAccessFactory implements DataAccessFactory {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

@@ -22,39 +22,21 @@ import org.locationtech.jts.geom.Polygon;
 /** A particular DGGS zone */
 public interface Zone {
 
-    /**
-     * The zone identifier
-     *
-     * @return
-     */
+    /** The zone identifier */
     String getId();
 
-    /**
-     * Returns the resoution level of a particular zone
-     *
-     * @return
-     */
+    /** Returns the resolution level of a particular zone */
     int getResolution();
 
-    /**
-     * Returns the zone center
-     *
-     * @return
-     */
+    /** Returns the zone center */
     Point getCenter();
 
-    /**
-     * Returns the zone boundary, in CRS84 (WGS84 with lon/lat axis order)
-     *
-     * @return
-     */
+    /** Returns the zone boundary, in CRS84 (WGS84 with lon/lat axis order) */
     Polygon getBoundary();
 
     /**
      * Returns the value of a given extra property value of a zone. Valid values are described by
      * {@link DGGSInstance#getExtraProperties()}.
-     *
-     * @return
      */
     public Object getExtraProperty(String name);
 }

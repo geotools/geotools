@@ -49,10 +49,10 @@ public class ClientPropertiesNoDuplicatesTest extends AbstractStationsTest {
     }
 
     protected static void loadDataAccesses() throws Exception {
-        /** Load measurements data access */
+        /* Load measurements data access */
         measurementsDataAccess = loadDataAccess("measurementsDefaultGeometry.xml");
 
-        /** Load stations data access */
+        /* Load stations data access */
         stationsDataAccess = loadDataAccess("stationsDefaultGeometry.xml");
     }
 

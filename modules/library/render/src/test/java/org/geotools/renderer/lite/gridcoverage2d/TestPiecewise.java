@@ -122,11 +122,7 @@ public class TestPiecewise {
 
         }
     }
-    /**
-     * Testing {@link DefaultConstantPiecewiseTransformElement}.
-     *
-     * @throws org.eclipse.imagen.media.piecewise.NoninvertibleTransformException
-     */
+    /** Testing {@link DefaultConstantPiecewiseTransformElement}. */
     @Test
     @SuppressWarnings("SelfEquals")
     public void constantTransform()

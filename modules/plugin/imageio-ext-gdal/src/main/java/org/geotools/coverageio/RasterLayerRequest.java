@@ -293,7 +293,6 @@ class RasterLayerRequest {
         }
     }
 
-    /** @param param */
     private void setTileSize(ParameterValue<?> param) {
         final String suggestedTileSize = (String) param.getValue();
         // Preliminary checks on parameter value

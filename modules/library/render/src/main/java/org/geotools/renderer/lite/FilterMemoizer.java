@@ -34,8 +34,6 @@ import org.geotools.util.logging.Logging;
  *
  * <p>Implementation note: has been implemented using proxies after checking they do not hold a significant overhead,
  * the cost of filter/expression evaluation in GeoTools is much more expensive in comparison
- *
- * @param <T>
  */
 class FilterMemoizer {
     static final Logger LOGGER = Logging.getLogger(FilterMemoizer.class);
@@ -62,8 +60,6 @@ class FilterMemoizer {
     /**
      * Wraps the provided delegate into a memoizing filter, if the filter in question is not using volatile functions
      * and there is a suitable wrapper implementation, returns the original filter otherwise.
-     *
-     * @param <T>
      */
     public static <T extends Filter> T memoize(T delegate) {
         // can it be memoized?
@@ -95,7 +91,8 @@ class FilterMemoizer {
 
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            if (lastMethod == method || "evaluate".equals(method.getName()) && method.getParameterTypes().length == 1) {
+            if (lastMethod == method
+                    || ("evaluate".equals(method.getName()) && method.getParameterTypes().length == 1)) {
                 lastMethod = method;
                 if (args[0] != lastFeature) {
                     lastFeature = args[0];

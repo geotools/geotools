@@ -237,7 +237,6 @@ public class GeneralBounds extends AbstractBounds implements Cloneable, Serializ
      * initially undefined.
      *
      * @param rect The rectangle to copy.
-     * @param crs
      * @since 30
      */
     public GeneralBounds(final Rectangle2D rect, final CoordinateReferenceSystem crs) {
@@ -527,7 +526,7 @@ public class GeneralBounds extends AbstractBounds implements Cloneable, Serializ
     }
 
     /**
-     * A coordinate position consisting of all the {@linkplain #getCenter(int) middle ordinates} for each dimension for
+     * A coordinate position consisting of all the {@linkplain #getMedian(int) middle ordinates} for each dimension for
      * all points within the {@code Envelope}.
      *
      * @return The median coordinates.
@@ -773,7 +772,7 @@ public class GeneralBounds extends AbstractBounds implements Cloneable, Serializ
 
     /**
      * Determines whether or not this envelope is empty. An envelope is non-empty only if it has at least one
-     * {@linkplain #getDimension dimension}, and the {@linkplain #getLength length} is greater than 0 along all
+     * {@linkplain #getDimension dimension}, and the {@linkplain #getSpan length} is greater than 0 along all
      * dimensions. Note that a non-empty envelope is always non- {@linkplain #isNull null}, but the converse is not
      * always true.
      *
@@ -1099,13 +1098,13 @@ public class GeneralBounds extends AbstractBounds implements Cloneable, Serializ
 
     /**
      * Compares to the specified envelope for equality up to the specified tolerance value. The tolerance value
-     * {@code eps} can be either relative to the {@linkplain #getLength envelope length} along each dimension or can be
-     * an absolute value (as for example some ground resolution of a
+     * {@code eps} can be either relative to the {@linkplain #getSpan envelope length} along each dimension or can be an
+     * absolute value (as for example some ground resolution of a
      * {@linkplain org.geotools.api.coverage.grid.GridCoverage grid coverage}).
      *
      * <p>If {@code relativeToLength} is set to {@code true}, the actual tolerance value for a given dimension
-     * <var>i</var> is {@code eps}&times;{@code length} where {@code length} is the maximum of {@linkplain #getLength
-     * this envelope length} and the specified envelope length along dimension <var>i</var>.
+     * <var>i</var> is {@code eps}&times;{@code length} where {@code length} is the maximum of {@linkplain #getSpan this
+     * envelope length} and the specified envelope length along dimension <var>i</var>.
      *
      * <p>If {@code relativeToLength} is set to {@code false}, the actual tolerance value for a given dimension
      * <var>i</var> is {@code eps}.

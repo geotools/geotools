@@ -129,7 +129,7 @@ public class ExpressionToCQL2Json implements ExpressionVisitor {
         } else if (expression.getValue() instanceof Date || expression.getValue() instanceof Instant) {
             toTimestamp(output, expression.getValue());
         } else if (expression.getValue() instanceof Period) {
-            toPeriod(output, (Period) expression.getValue());
+            toPeriod((Period) expression.getValue());
         } else if (expression.getValue() instanceof Color) {
             toColor(output, (Color) expression.getValue());
         } else if (expression.getValue() instanceof Boolean) {
@@ -169,7 +169,7 @@ public class ExpressionToCQL2Json implements ExpressionVisitor {
         output.add(stringBuilder.toString());
     }
 
-    private void toPeriod(ArrayNode output, Period period) {
+    private void toPeriod(Period period) {
         if (period != null) {
             String date1 = toTimestampText(period.getBeginning().getPosition().getDate());
             String date2 = toTimestampText(period.getEnding().getPosition().getDate());

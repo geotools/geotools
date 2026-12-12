@@ -463,12 +463,12 @@ public final class RendererUtilities {
         return calculator.getOrthodromicDistance();
     }
 
-    protected static double rollLongitude(final double x) {
+    static double rollLongitude(final double x) {
         double rolled = x - ((int) (x + Math.signum(x) * 180) / 360) * 360.0;
         return rolled;
     }
 
-    protected static double rollLatitude(final double x) {
+    static double rollLatitude(final double x) {
         double rolled = x - ((int) (x + Math.signum(x) * 90) / 180) * 180.0;
         return rolled;
     }

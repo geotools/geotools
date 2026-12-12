@@ -53,11 +53,11 @@ public class HexBinary {
             char c = pValue.charAt(i++);
             char d = pValue.charAt(i++);
             if (c >= '0' && c <= '9') {
-                b = (byte) (c - '0' << 4);
+                b = (byte) ((c - '0') << 4);
             } else if (c >= 'A' && c <= 'F') {
-                b = (byte) (c - 'A' + 10 << 4);
+                b = (byte) ((c - 'A' + 10) << 4);
             } else if (c >= 'a' && c <= 'f') {
-                b = (byte) (c - 'a' + 10 << 4);
+                b = (byte) ((c - 'a' + 10) << 4);
             } else {
                 throw new IllegalArgumentException("Invalid hex digit: " + c);
             }

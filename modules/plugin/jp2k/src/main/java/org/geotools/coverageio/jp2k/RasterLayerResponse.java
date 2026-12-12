@@ -190,7 +190,6 @@ class RasterLayerResponse {
             inputTransparentColor = request.getInputTransparentColor();
             doInputTransparency = inputTransparentColor != null;
             // execute them all
-            boolean firstGranule = true;
 
             for (Future<RenderedImage> future : tasks) {
                 final RenderedImage loadedImage;
@@ -209,17 +208,6 @@ class RasterLayerResponse {
                                             + request.toString());
                         continue;
                     }
-                    if (firstGranule) {
-                        //
-                        // We check here if the images have an alpha channel or some
-                        // other sort of transparency. In case we have transparency
-                        // I also save the index of the transparent channel.
-                        //
-                        final ColorModel cm = loadedImage.getColorModel();
-                        alphaIn = cm.hasAlpha();
-                        firstGranule = false;
-                    }
-
                 } catch (InterruptedException | ExecutionException e) {
                     if (LOGGER.isLoggable(Level.SEVERE))
                         LOGGER.log(Level.SEVERE, "Unable to load the raster for granule " + granuleIndex, e);
@@ -233,8 +221,8 @@ class RasterLayerResponse {
 
                 if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("Loading image number " + granuleIndex);
 
-                final RenderedImage raster = processGranuleRaster(
-                        loadedImage, granuleIndex, alphaIn, doInputTransparency, inputTransparentColor);
+                final RenderedImage raster =
+                        processGranuleRaster(loadedImage, granuleIndex, doInputTransparency, inputTransparentColor);
 
                 theImage = raster;
 
@@ -252,7 +240,7 @@ class RasterLayerResponse {
     /** Logger. */
     private static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(RasterLayerResponse.class);
 
-    /** The GridCoverage produced after a {@link #compute()} method call */
+    /** The GridCoverage produced after a {@link #createResponse()} method call */
     private GridCoverage2D gridCoverage;
 
     /** The {@link RasterLayerRequest} originating this response */
@@ -286,8 +274,6 @@ class RasterLayerResponse {
 
     private ImageReadParam baseReadParameters = new ImageReadParam();
 
-    private boolean alphaIn = false;
-
     private String location;
 
     private MathTransform baseGridToWorld;
@@ -319,7 +305,7 @@ class RasterLayerResponse {
      * Compute the coverage request and produce a grid coverage which will be returned by {@link #createResponse()}. The
      * produced grid coverage may be {@code null} in case of empty request.
      *
-     * @return the {@link GridCoverage} produced as computation of this response using the {@link #compute()} method.
+     * @return the {@link GridCoverage} produced as computation of this response.
      * @uml.property name="gridCoverage"
      */
     public GridCoverage2D createResponse() throws IOException {
@@ -338,8 +324,6 @@ class RasterLayerResponse {
     /**
      * This method creates the GridCoverage2D from the underlying file given a specified envelope, and a requested
      * dimension.
-     *
-     * @throws java.io.IOException
      */
     private synchronized void processRequest() throws IOException {
 
@@ -454,7 +438,6 @@ class RasterLayerResponse {
     private RenderedImage processGranuleRaster(
             RenderedImage granule,
             final int granuleIndex,
-            final boolean alphaIn,
             final boolean doTransparentColor,
             final Color transparentColor) {
 

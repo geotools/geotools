@@ -23,6 +23,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.Period;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalAmount;
@@ -90,7 +91,7 @@ public class ParseTimeFunctionTest {
         Function parseTime = FF.function("parseTime", FF.literal(expression));
         Date date = (Date) parseTime.evaluate(null);
 
-        LocalDateTime generatedDate = LocalDateTime.now().minus(timeInThePast);
+        LocalDateTime generatedDate = LocalDateTime.now(ZoneId.systemDefault()).minus(timeInThePast);
 
         LocalDateTime evaluatedTime = date.toInstant().atZone(ZoneOffset.UTC).toLocalDateTime();
         assertTrue(ChronoUnit.DAYS.between(generatedDate, evaluatedTime) < daysPrecision);

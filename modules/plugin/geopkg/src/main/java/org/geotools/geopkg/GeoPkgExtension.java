@@ -119,11 +119,7 @@ public class GeoPkgExtension {
         return definition;
     }
 
-    /**
-     * The scope of the extension
-     *
-     * @return
-     */
+    /** The scope of the extension */
     public Scope getScope() {
         return scope;
     }

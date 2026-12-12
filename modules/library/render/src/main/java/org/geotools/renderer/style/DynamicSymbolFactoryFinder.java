@@ -44,8 +44,7 @@ import org.geotools.util.factory.Hints;
  */
 public final class DynamicSymbolFactoryFinder {
     /** The logger for the filter module. */
-    protected static final Logger LOGGER =
-            org.geotools.util.logging.Logging.getLogger(DynamicSymbolFactoryFinder.class);
+    static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(DynamicSymbolFactoryFinder.class);
 
     /**
      * Rendering hint key to store a {@link Comparator}<{@link MarkFactory}> instance to set the {@link MarkFactory}

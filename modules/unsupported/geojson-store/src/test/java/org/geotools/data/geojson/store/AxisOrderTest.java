@@ -15,7 +15,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.geotools.TestData;
 import org.geotools.api.data.DataStore;
 import org.geotools.api.data.DataStoreFinder;
 import org.geotools.api.data.FileDataStore;
@@ -47,7 +46,6 @@ import org.locationtech.jts.geom.Point;
 public class AxisOrderTest {
 
     private static DataStore store;
-    private static SimpleFeatureCollection features;
     private static File directory;
     private static FileDataStore parkStore;
     private static GeometryFactory gf = new GeometryFactory();
@@ -55,8 +53,7 @@ public class AxisOrderTest {
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
-        URL states = TestData.url("shapes/statepop.shp");
-        states = org.geotools.test.TestData.url(AxisOrderTest.class, "atlas.shp");
+        URL states = org.geotools.test.TestData.url(AxisOrderTest.class, "atlas.shp");
         Map<String, Object> params = new HashMap<>();
         params.put(ShapefileDataStoreFactory.URLP.key, states);
         try {
@@ -67,13 +64,7 @@ public class AxisOrderTest {
         store = DataStoreFinder.getDataStore(params);
 
         assertNotNull(store);
-        features = store.getFeatureSource(store.getTypeNames()[0]).getFeatures();
 
-        try { // Make sure the CRS is correctly set features = new
-            ReprojectingFeatureCollection(features, CRS.decode("EPSG:4269"));
-        } catch (FactoryException e) {
-            LOGGER.log(Level.SEVERE, "", e);
-        }
         File parks = org.geotools.test.TestData.file(AxisOrderTest.class, "national-parks.shp");
         parkStore = FileDataStoreFinder.getDataStore(parks);
         directory = File.createTempFile("geojson", "");
@@ -85,12 +76,6 @@ public class AxisOrderTest {
             }
         }
         directory.mkdirs();
-    }
-
-    private static void ReprojectingFeatureCollection(
-            SimpleFeatureCollection features2, CoordinateReferenceSystem decode) {
-        // TODO Auto-generated method stub
-
     }
 
     @Before

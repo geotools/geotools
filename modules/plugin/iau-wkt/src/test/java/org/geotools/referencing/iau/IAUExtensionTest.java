@@ -56,7 +56,6 @@ public class IAUExtensionTest {
         Citation authority = factory.getAuthority();
         assertNotNull(authority);
         assertEquals("IAU", authority.getTitle().toString());
-        assertTrue(factory instanceof IAUAuthorityFactory);
     }
 
     @Test

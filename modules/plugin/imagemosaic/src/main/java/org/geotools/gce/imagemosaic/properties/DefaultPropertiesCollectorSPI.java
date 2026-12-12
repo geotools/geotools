@@ -16,7 +16,7 @@
  */
 package org.geotools.gce.imagemosaic.properties;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
@@ -56,7 +56,7 @@ public abstract class DefaultPropertiesCollectorSPI implements PropertiesCollect
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

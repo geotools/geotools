@@ -66,7 +66,6 @@ import org.geotools.data.crs.ReprojectFeatureReader;
 import org.geotools.data.sort.SortedFeatureReader;
 import org.geotools.data.util.NullProgressListener;
 import org.geotools.factory.CommonFactoryFinder;
-import org.geotools.feature.FeatureCollection;
 import org.geotools.feature.FeatureTypes;
 import org.geotools.feature.SchemaException;
 import org.geotools.feature.simple.SimpleFeatureTypeBuilder;
@@ -79,23 +78,22 @@ import org.geotools.filter.function.Collection_SumFunction;
 import org.geotools.filter.function.Collection_UniqueFunction;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 
 /**
  * Abstract implementation of FeatureSource.
  *
- * <p>This feature source works off of operations provided by {@link FeatureCollection}. Individual
- * SimpleFeatureCollection implementations are provided by subclasses:
+ * <p>Subclasses provide access to the data by implementing:
  *
  * <ul>
- *   {@link #all(ContentState)}: Access to entire dataset {@link #filtered(ContentState, Filter)}: Access to filtered
- *   dataset
+ *   <li>{@link #getReaderInternal(Query)}: the features matching a query
+ *   <li>{@link #getCountInternal(Query)}: their number
+ *   <li>{@link #getBoundsInternal(Query)}: their bounds
  * </ul>
  *
  * <p>Even though a feature source is read-only, this class is transaction aware. (see
  * {@link #setTransaction(Transaction)}. The transaction is taken into account during operations such as
- * {@link #getCount()} and {@link #getBounds()} since these values may be affected by another operation (like writing to
- * a FeautreStore) working against the same transaction.
+ * {@link #getCount(Query)} and {@link #getBounds()} since these values may be affected by another operation (like
+ * writing to a FeautreStore) working against the same transaction.
  *
  * <p>Subclasses must also implement the {@link #buildFeatureType()} method which builds the schema for the feature
  * source.
@@ -123,7 +121,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
     protected FeatureLock lock = FeatureLock.TRANSACTION;
 
     /** Hints */
-    protected Set<Key> hints;
+    protected Set<Hints.Key> hints;
 
     /** The query defining the feature source */
     protected Query query;
@@ -168,7 +166,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      * <p>This transaction is used to derive the state for the feature source. A <code>null</code> value for a
      * transaction represents the auto commit transaction: {@link Transaction#AUTO_COMMIT}.
      *
-     * @see {@link #getState()}.
+     * @see #getState()
      */
     public Transaction getTransaction() {
         return transaction;
@@ -190,7 +188,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      *
      * <p>This value is derived from current transaction of the feature source.
      *
-     * @see {@link #setTransaction(Transaction)}.
+     * @see #setTransaction(Transaction)
      */
     public ContentState getState() {
         return entry.getState(transaction);
@@ -740,7 +738,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      * <ul>
      *   <li>{@link Collection_AverageFunction}
      *   <li>{@link Collection_BoundsFunction}
-     *   <li>(@link Collection_CountFunction}
+     *   <li>{@link org.geotools.filter.function.Collection_CountFunction}
      *   <li>{@link Collection_MaxFunction}
      *   <li>{@link Collection_MedianFunction}
      *   <li>{@link Collection_MinFunction}
@@ -817,31 +815,32 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
 
     /**
      * Subclass method for returning a native reader from the datastore.
-     * <p>
-     * It is important to note that if the native reader intends to handle any
-     * of the following natively:
-     * <ul>
-     *   <li>reprojection</li>
-     *   <li>filtering</li>
-     *   <li>max feature limiting</li>
-     *   <li>sorting</li>
-     *   <li>locking</li>
-     *   <li>transactions</li>
-     * </ul>
-     * Then it <b>*must*</b> set the corresponding flags to <code>true</code>:
-     * <ul>
-     *   <li>{@link #canReproject()} - handles {@link Query#getCoordinateSystemReproject()} internally.
-     *       Example would be PostGIS using Proj to handle reproejction internally</li>
-     *   <li>{@link #canFilter(Query)} - handles {@link Query#getFilter() internally.</li>
-     *   <li>{@link #canLimit(Query)} - handles {@link Query#getMaxFeatures()} and {@link Query#getStartIndex()} internally.</li>
-     *   <li>{@link #canSort(Query)} - handles {@link Query#getSortBy()} natively.</li>
-     *   <li>{@link #canRetype(Query)} - handles {@link Query#getProperties()} natively. Example would
-     *   be only parsing the properties the user asks for from an XML file</li>
-     *   <li>{@link #canLock()} - handles read-locks natively</li>
-     *   <li>{@link #canTransact()} - handles transactions natively</li>
-     * </ul>
-     * </p>
      *
+     * <p>It is important to note that if the native reader intends to handle any of the following natively:
+     *
+     * <ul>
+     *   <li>reprojection
+     *   <li>filtering
+     *   <li>max feature limiting
+     *   <li>sorting
+     *   <li>locking
+     *   <li>transactions
+     * </ul>
+     *
+     * Then it <b>*must*</b> set the corresponding flags to <code>true</code>:
+     *
+     * <ul>
+     *   <li>{@link #canReproject()} - handles {@link Query#getCoordinateSystemReproject()} internally. Example would be
+     *       PostGIS using Proj to handle reproejction internally
+     *   <li>{@link #canFilter(Query)} - handles {@link Query#getFilter()} internally.
+     *   <li>{@link #canLimit(Query)} - handles {@link Query#getMaxFeatures()} and {@link Query#getStartIndex()}
+     *       internally.
+     *   <li>{@link #canSort(Query)} - handles {@link Query#getSortBy()} natively.
+     *   <li>{@link #canRetype(Query)} - handles {@link Query#getProperties()} natively. Example would be only parsing
+     *       the properties the user asks for from an XML file
+     *   <li>{@link #canLock()} - handles read-locks natively
+     *   <li>{@link #canTransact()} - handles transactions natively
+     * </ul>
      */
     protected abstract FeatureReader<SimpleFeatureType, SimpleFeature> getReaderInternal(Query query)
             throws IOException;
@@ -1093,7 +1092,7 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
      *
      * @param hints The set of hints supported by the feature source.
      */
-    protected void addHints(Set<Key> hints) {}
+    protected void addHints(Set<Hints.Key> hints) {}
 
     /** Convenience method for joining a query with the definining query of the feature source. */
     protected Query joinQuery(Query query) {
@@ -1319,12 +1318,13 @@ public abstract class ContentFeatureSource implements SimpleFeatureSource {
     /**
      * Determines if the {@link #getDataStore() datastore} can perform feature locking natively.
      *
-     * <p>If {@link #getWriterInternal(Query, int)} returns a {@link FeatureWriter feature writer} that supports feature
-     * locking natively, it should override this method to return <code>true
+     * <p>If {@link ContentFeatureStore#getWriterInternal(Query, int)} returns a {@link FeatureWriter feature writer}
+     * that supports feature locking natively, it should override this method to return <code>true
      * </code>.
      *
      * <p>Not overriding this method or returning <code>false</code> will cause {@link ContentFeatureStore} to use the
-     * {@link InProcessLockingManager} to return a {@link #getWriter FeatureWriter} that honors locks.
+     * {@link InProcessLockingManager} to return a {@link ContentFeatureStore#getWriter FeatureWriter} that honors
+     * locks.
      */
     protected boolean canLock() {
         return false;

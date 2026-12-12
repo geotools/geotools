@@ -22,7 +22,6 @@ import java.util.Map;
 import org.geotools.api.data.DataStore;
 import org.geotools.api.data.DataStoreFactorySpi;
 import org.geotools.jdbc.JDBCDataStore;
-import org.geotools.jdbc.JDBCDataStoreFactory;
 
 /**
  * Public DuckDB datastore factory that wraps the internal JDBC datastore to avoid exposing the raw JDBC store type to
@@ -31,9 +30,9 @@ import org.geotools.jdbc.JDBCDataStoreFactory;
 public class DuckDBDataStoreFactory extends ForwardingDataStoreFactory<DuckDBJDBCDataStoreFactory>
         implements DataStoreFactorySpi {
 
-    public static final JDBCDataStoreFactory.Param IN_MEMORY = DuckDBJDBCDataStoreFactory.IN_MEMORY;
+    public static final Param IN_MEMORY = DuckDBJDBCDataStoreFactory.IN_MEMORY;
 
-    public static final JDBCDataStoreFactory.Param DB_PATH = DuckDBJDBCDataStoreFactory.DB_PATH;
+    public static final Param DB_PATH = DuckDBJDBCDataStoreFactory.DB_PATH;
 
     public DuckDBDataStoreFactory() {
         super(new DuckDBJDBCDataStoreFactory());

@@ -20,7 +20,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import java.awt.AWTEvent;
 import java.awt.Dialog;
@@ -32,7 +31,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import org.assertj.swing.driver.DialogDriver;
 import org.assertj.swing.fixture.DialogFixture;
 import org.assertj.swing.fixture.JButtonFixture;
@@ -307,15 +305,6 @@ public class JCRSChooserTest extends GraphicsTestBase<DialogFixture, Dialog, Dia
      * @return the CRS
      */
     private CoordinateReferenceSystem retrieveCRS(Future<CoordinateReferenceSystem> future) throws Exception {
-
-        CoordinateReferenceSystem crs = null;
-        try {
-            crs = future.get(RETURN_TIMEOUT, TimeUnit.MILLISECONDS);
-
-        } catch (TimeoutException ex) {
-            fail("Value not returned within max waiting time");
-        }
-
-        return crs;
+        return future.get(RETURN_TIMEOUT, TimeUnit.MILLISECONDS);
     }
 }

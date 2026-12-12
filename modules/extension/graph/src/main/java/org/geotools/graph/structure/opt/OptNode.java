@@ -85,8 +85,8 @@ public class OptNode extends OptGraphable implements Node {
     @Override
     public Edge getEdge(Node other) {
         for (Edge m_edge : m_edges) {
-            if (m_edge.getNodeA().equals(this) && m_edge.getNodeB().equals(other)
-                    || m_edge.getNodeB().equals(this) && m_edge.getNodeA().equals(other)) return m_edge;
+            if ((m_edge.getNodeA().equals(this) && m_edge.getNodeB().equals(other))
+                    || (m_edge.getNodeB().equals(this) && m_edge.getNodeA().equals(other))) return m_edge;
         }
         return null;
     }
@@ -96,8 +96,8 @@ public class OptNode extends OptGraphable implements Node {
     public List<Edge> getEdges(Node other) {
         ArrayList<Edge> edges = new ArrayList<>();
         for (Edge m_edge : m_edges) {
-            if (m_edge.getNodeA().equals(this) && m_edge.getNodeB().equals(other)
-                    || m_edge.getNodeB().equals(this) && m_edge.getNodeA().equals(other)) edges.add(m_edge);
+            if ((m_edge.getNodeA().equals(this) && m_edge.getNodeB().equals(other))
+                    || (m_edge.getNodeB().equals(this) && m_edge.getNodeA().equals(other))) edges.add(m_edge);
         }
         return edges;
     }

@@ -662,7 +662,7 @@ public class MolodenskiTransform extends AbstractMathTransform implements Serial
                     DIM, DX, DY, DZ, SRC_SEMI_MAJOR, SRC_SEMI_MINOR, TGT_SEMI_MAJOR, TGT_SEMI_MINOR
                 });
 
-        /** The provider for the 3D case. Will be constructed by {@link #getMethod} when first needed. */
+        /** The provider for the 3D case. Will be constructed by {@link #createMathTransform} when first needed. */
         private transient Provider withHeight;
 
         /** Constructs a provider. */

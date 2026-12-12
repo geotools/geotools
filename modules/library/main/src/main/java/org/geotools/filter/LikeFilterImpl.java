@@ -246,11 +246,7 @@ public class LikeFilterImpl extends AbstractFilter implements PropertyIsLike {
         setEscape(escape);
     }
 
-    /**
-     * Gets the expression for hte filter.
-     *
-     * <p>This method calls th deprecated {@link #getValue()} for backwards compatability with subclasses.
-     */
+    /** Gets the expression for the filter. */
     @Override
     public org.geotools.api.filter.expression.Expression getExpression() {
         return attribute;

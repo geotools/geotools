@@ -279,8 +279,6 @@ public class DuplicatingStyleVisitorTest {
             rasterSymb3.setOverlap(ff.literal("invalid string"));
         } catch (IllegalArgumentException e) {
             // Expected result
-        } catch (Exception e) {
-            Assert.fail();
         }
 
         // Compare rastersymbolizer overlap behaviour

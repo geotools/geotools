@@ -123,7 +123,7 @@ public class TripletId extends Number {
                         piece += -2 * Byte.MIN_VALUE;
                     }
 
-                    result += piece << 8 * inx;
+                    result += piece << (8 * inx);
                 }
             } catch (RuntimeException exp) {
                 LOGGER.log(Level.SEVERE, "", exp);
@@ -155,7 +155,7 @@ public class TripletId extends Number {
                         piece += 2 * Byte.MAX_VALUE;
                     }
 
-                    result += piece << 8 * inx;
+                    result += piece << (8 * inx);
                 }
             } catch (RuntimeException exp) {
                 LOGGER.log(Level.SEVERE, "", exp);
@@ -187,7 +187,7 @@ public class TripletId extends Number {
                         piece += 2 * Byte.MAX_VALUE;
                     }
 
-                    result += piece << 8 * inx;
+                    result += piece << (8 * inx);
                 }
             } catch (RuntimeException exp) {
                 LOGGER.log(Level.SEVERE, "", exp);

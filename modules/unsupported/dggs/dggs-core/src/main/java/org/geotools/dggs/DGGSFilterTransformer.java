@@ -158,11 +158,6 @@ public class DGGSFilterTransformer extends DuplicatingFilterVisitor {
     /**
      * Maps a list of zones and a target resolution to an optimized equivalent for a database only having zone ids and
      * resolution fields.
-     *
-     * @param zones
-     * @param resolution
-     * @param zoneAttribute
-     * @return
      */
     public static Filter getFilterFrom(
             DGGSInstance<?> dggs,
@@ -208,14 +203,7 @@ public class DGGSFilterTransformer extends DuplicatingFilterVisitor {
         }
     }
 
-    /**
-     * Builds a literal expression for the zone identifier, converting to the appropriate type if needed.
-     *
-     * @param dggs
-     * @param zoneAttribute
-     * @param zoneIdText
-     * @return
-     */
+    /** Builds a literal expression for the zone identifier, converting to the appropriate type if needed. */
     private static Expression buildZoneLiteral(
             DGGSInstance<?> dggs, AttributeDescriptor zoneAttribute, String zoneIdText) {
 

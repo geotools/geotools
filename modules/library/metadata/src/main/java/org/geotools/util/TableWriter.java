@@ -100,14 +100,14 @@ public class TableWriter extends FilterWriter {
     public static final String DOUBLE_VERTICAL_LINE = " \u2551 ";
 
     /**
-     * A line separator for {@plain #nextLine(char)}.
+     * A line separator for {@link #nextLine(char)}.
      *
      * @since 2.5
      */
     public static final char SINGLE_HORIZONTAL_LINE = '\u2500';
 
     /**
-     * A line separator for {@plain #nextLine(char)}.
+     * A line separator for {@link #nextLine(char)}.
      *
      * @since 2.5
      */

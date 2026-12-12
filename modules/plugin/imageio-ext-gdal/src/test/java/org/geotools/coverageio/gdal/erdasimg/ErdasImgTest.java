@@ -48,7 +48,7 @@ import org.junit.Test;
  *     <p>Testing {@link ErdasImgReader}
  */
 public final class ErdasImgTest extends GDALTestCase {
-    protected static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(ErdasImgTest.class);
+    static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(ErdasImgTest.class);
 
     /** file name of a valid Erdas Imagine sample data to be used for tests. */
     private static final String fileName = "sample.img";

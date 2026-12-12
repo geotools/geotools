@@ -32,13 +32,7 @@ import org.geotools.tile.impl.ZoomLevel;
  */
 public abstract class TileFactory {
 
-    /**
-     * Creates a new tile for the given position using a service.
-     *
-     * @param identifier
-     * @param service
-     * @return
-     */
+    /** Creates a new tile for the given position using a service. */
     public abstract Tile create(TileIdentifier identifier, TileService service);
 
     /**

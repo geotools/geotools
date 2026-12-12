@@ -34,7 +34,6 @@ import org.junit.Test;
 /** @author ian */
 public class Geot5777Test {
 
-    /** @throws java.lang.Exception */
     @Before
     public void setUp() throws Exception {}
 

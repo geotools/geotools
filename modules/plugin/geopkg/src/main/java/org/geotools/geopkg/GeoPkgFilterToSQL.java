@@ -38,7 +38,6 @@ public class GeoPkgFilterToSQL extends PreparedFilterToSQL {
 
     GeoPkgDialect dialect;
 
-    /** @param dialect */
     public GeoPkgFilterToSQL(GeoPkgDialect dialect) {
         super(dialect);
         this.dialect = dialect;
@@ -108,7 +107,6 @@ public class GeoPkgFilterToSQL extends PreparedFilterToSQL {
         }
     }
 
-    /** @param out */
     public GeoPkgFilterToSQL(Writer out) {
         super(out);
         // TODO Auto-generated constructor stub

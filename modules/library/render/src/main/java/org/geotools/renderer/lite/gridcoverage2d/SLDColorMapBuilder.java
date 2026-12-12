@@ -432,12 +432,10 @@ public class SLDColorMapBuilder {
         return this;
     }
 
-    /** @return */
     public Color getColorForValuesToPreserve() {
         return this.preservedValuesColor;
     }
 
-    /** */
     @SuppressFBWarnings("NP_NULL_PARAM_DEREF")
     private static Color getColor(ColorMapEntry entry) throws NumberFormatException {
         ColorMapUtilities.ensureNonNull("ColorMapEntry", entry);
@@ -452,7 +450,6 @@ public class SLDColorMapBuilder {
         return Color.decode(colorString);
     }
 
-    /** */
     private static double getOpacity(ColorMapEntry entry) throws IllegalArgumentException, MissingResourceException {
 
         ColorMapUtilities.ensureNonNull("ColorMapEntry", entry);
@@ -486,7 +483,6 @@ public class SLDColorMapBuilder {
         return opacityValue.doubleValue();
     }
 
-    /** */
     @SuppressFBWarnings("NP_NULL_ON_SOME_PATH")
     private static double getQuantity(ColorMapEntry entry) {
         ColorMapUtilities.ensureNonNull("ColorMapEntry", entry);
@@ -579,7 +575,6 @@ public class SLDColorMapBuilder {
         return numberOfColorMapElements;
     }
 
-    /** */
     public LinearColorMap buildLinearColorMap() {
         if (this.numberColorMapEntries == -1) throw new IllegalStateException(ErrorKeys.ILLEGAL_STATE);
 

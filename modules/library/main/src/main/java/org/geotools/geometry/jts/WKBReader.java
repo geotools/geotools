@@ -191,7 +191,7 @@ public class WKBReader {
     }
 
     private Geometry read(InStream is, int maxCoordNum) throws IOException, ParseException {
-        /**
+        /*
          * This puts an upper bound on the allowed value in coordNum fields. It avoids OOM exceptions due to malformed
          * input.
          */
@@ -232,7 +232,7 @@ public class WKBReader {
 
         int typeInt = dis.readInt();
 
-        /**
+        /*
          * To get geometry type mask out EWKB flag bits, and use only low 3 digits of type word. This supports both EWKB
          * and ISO/OGC.
          */
@@ -577,8 +577,6 @@ public class WKBReader {
     /**
      * Reads a coordinate value with the specified dimensionality. Makes the X and Y ordinates precise according to the
      * precision model in use.
-     *
-     * @throws ParseException
      */
     private void readCoordinate() throws IOException, ParseException {
         for (int i = 0; i < inputDimension; i++) {

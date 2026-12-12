@@ -51,7 +51,7 @@ import org.locationtech.jts.index.quadtree.Quadtree;
  * <p>Since the {@link QuadTree} leaf nodes hold only the shapefile record ids, and not their bounds, the tree layout
  * optimization phase may incur into too much random disk reads on the {@code .shp} file.
  *
- * <p>The strategy object {@link #create provided} is meant to avoid that to the extent possible.
+ * <p>The strategy object {@link #createBoundsReader provided} is meant to avoid that to the extent possible.
  *
  * <p>To a given point, record bounds will be stored in heap memory (up to 1MiB, accounting for 32K records, or 64K
  * records if it's a points shapefile).
@@ -59,7 +59,7 @@ import org.locationtech.jts.index.quadtree.Quadtree;
  * <p>For a bigger number of {@link IndexFile#getRecordCount() shapefile records}, the strategy is to store the bounds
  * in a temporary file (named {@code GeoTools_shp_qix_bounds_<random number>.tmp} under {@code java.io.tmpdir}), which
  * is memory mapped and deleted at {@link BoundsReader#close()}. This leverages the Operating System's native paging,
- * and due to the reduced size of the bounds file compared to the actual {@code.shp} and avoiding the parsing performed
+ * and due to the reduced size of the bounds file compared to the actual {@code .shp} and avoiding the parsing performed
  * by {@link ShapefileReader#nextRecord()}, results in dramatically less random I/O and computing.
  *
  * <p>Note, however, that if there's not enough temporary space in the file system where the {@code java.io.tmpdir}
@@ -140,8 +140,9 @@ class ShapefileIndexerBoundsHelper {
      * A fallback strategy to use {@link ShapefileReader}'s random access to records through (e.g.
      * {@link ShapefileReader#recordAt(int)}).
      *
-     * <p>Note {@link #insert(int, Envelope)} is a no-op operation, {@link #read} and {@link #expand} will incur into
-     * random disk reads as they position on the {@code .shp} record index and read them to obtain each record bounds.
+     * <p>Note {@link #insert(int, Envelope)} is a no-op operation, {@link #read} and {@link #expandEnvelope} will incur
+     * into random disk reads as they position on the {@code .shp} record index and read them to obtain each record
+     * bounds.
      */
     private static class ShapefileReaderBoundsReader implements BoundsReader {
 

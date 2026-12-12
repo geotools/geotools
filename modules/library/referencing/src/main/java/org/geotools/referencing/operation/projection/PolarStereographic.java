@@ -72,9 +72,7 @@ public class PolarStereographic extends Stereographic {
     /** A constant used in the transformations. This is <strong>not</strong> equal to the {@link #scaleFactor}. */
     private final double k0;
 
-    /**
-     * Latitude of true scale, in radians (a.k.a. {@code "standard_parallel_1").
-     */
+    /** Latitude of true scale, in radians (a.k.a. {@code "standard_parallel_1"}). */
     final double standardParallel;
 
     /** {@code true} if this projection is for the south pole, or {@code false} if it is for the north pole. */

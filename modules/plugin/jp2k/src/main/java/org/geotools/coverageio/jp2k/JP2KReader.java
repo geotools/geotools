@@ -131,7 +131,7 @@ public final class JP2KReader extends AbstractGridCoverage2DReader implements Gr
      *
      * @param reader the {@code ImageReader} from which to retrieve metadata (if available) for setting properties
      */
-    protected void setCoverageProperties(ImageReader reader) throws IOException {
+    void setCoverageProperties(ImageReader reader) throws IOException {
         // //
         //
         // Getting stream metadata from the underlying layer
@@ -177,22 +177,22 @@ public final class JP2KReader extends AbstractGridCoverage2DReader implements Gr
     }
 
     /** @param coverageEnvelope the envelope to set */
-    protected void setCoverageEnvelope(GeneralBounds coverageEnvelope) {
+    void setCoverageEnvelope(GeneralBounds coverageEnvelope) {
         this.nativeEnvelope = coverageEnvelope;
     }
 
     /** @return the nativeEnvelope */
-    protected GeneralBounds getCoverageEnvelope() {
+    GeneralBounds getCoverageEnvelope() {
         return nativeEnvelope;
     }
 
     /** @param coverageGridRange the coverage grid range to set */
-    protected void setCoverageGridRange(GridEnvelope2D coverageGridRange) {
+    void setCoverageGridRange(GridEnvelope2D coverageGridRange) {
         this.nativeGridRange = coverageGridRange;
     }
 
     /** @return the nativeGridRange */
-    protected GridEnvelope2D getCoverageGridRange() {
+    GridEnvelope2D getCoverageGridRange() {
         return nativeGridRange;
     }
 
@@ -693,7 +693,6 @@ public final class JP2KReader extends AbstractGridCoverage2DReader implements Gr
         return super.highestRes;
     }
 
-    /** @return */
     double[][] getOverviewsResolution() {
         return super.overViewResolutions;
     }
@@ -724,7 +723,7 @@ public final class JP2KReader extends AbstractGridCoverage2DReader implements Gr
      * Gets the coordinate reference system that will be associated to the {@link GridCoverage} by looking for a related
      * PRJ.
      */
-    protected void parsePRJFile() throws UnsupportedEncodingException {
+    void parsePRJFile() throws UnsupportedEncodingException {
         String prjPath = new StringBuilder(parentPath)
                 .append(SEPARATOR)
                 .append(coverageName)
@@ -749,7 +748,7 @@ public final class JP2KReader extends AbstractGridCoverage2DReader implements Gr
     }
 
     /** Checks whether a world file is associated with the data source. If found, set a proper envelope. */
-    protected void parseWorldFile() throws IOException {
+    void parseWorldFile() throws IOException {
         final String worldFilePath = new StringBuffer(this.parentPath)
                 .append(SEPARATOR)
                 .append(coverageName)

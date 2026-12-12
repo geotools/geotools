@@ -77,11 +77,7 @@ public class SimpleHttpClientTest {
                 .withHeader("Authorization", equalTo("Basic " + encodedCredentials)));
     }
 
-    /**
-     * Tests if additional headers are added to requests as expected
-     *
-     * @throws IOException
-     */
+    /** Tests if additional headers are added to requests as expected */
     @Test
     public void testRequestsWithAdditionalHeaders() throws IOException {
         String headerValue;
@@ -107,11 +103,7 @@ public class SimpleHttpClientTest {
         service.verify(postRequestedFor(urlEqualTo("/test")).withHeader("Authorization", equalTo(headerValue)));
     }
 
-    /**
-     * Tests if extraParams are added to requests as expected
-     *
-     * @throws IOException
-     */
+    /** Tests if extraParams are added to requests as expected */
     @Test
     public void testRequestsWithExtraParams() throws IOException {
         SimpleHttpClient client = new SimpleHttpClient();
@@ -182,11 +174,7 @@ public class SimpleHttpClientTest {
                 .withQueryParam("x", equalTo("y")));
     }
 
-    /**
-     * Tests if redirection (HTTP -> HTTPS) is followed
-     *
-     * @throws IOException
-     */
+    /** Tests if redirection (HTTP -> HTTPS) is followed */
     @Test
     public void testRedirect() throws IOException {
         trustSelfSignedCertificate();
@@ -210,11 +198,7 @@ public class SimpleHttpClientTest {
         service.verify(getRequestedFor(urlEqualTo("/test-redirected")));
     }
 
-    /**
-     * Tests that the maximum number of redirections is respected in case of a redirection loop
-     *
-     * @throws IOException
-     */
+    /** Tests that the maximum number of redirections is respected in case of a redirection loop */
     @Test
     public void testMaxRedirectionLimit() throws IOException {
         trustSelfSignedCertificate();

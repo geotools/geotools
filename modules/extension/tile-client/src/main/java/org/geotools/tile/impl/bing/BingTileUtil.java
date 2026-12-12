@@ -120,7 +120,7 @@ public final class BingTileUtil {
         StringBuilder quadKey = new StringBuilder();
         for (int i = zoomLevel; i > 0; i--) {
             char digit = '0';
-            int mask = 1 << i - 1;
+            int mask = 1 << (i - 1);
             if ((tileX & mask) != 0) {
                 digit++;
             }

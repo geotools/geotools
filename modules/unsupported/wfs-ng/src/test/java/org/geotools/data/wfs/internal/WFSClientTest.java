@@ -222,9 +222,6 @@ public class WFSClientTest {
      *   <li>GetCapabilities (GET) and DescribeFeatureFeature (POST) is run with additional headers. Tests if HTTPClient
      *       API for GET and POST with providing headers is used.
      * </ol>
-     *
-     * @throws ServiceException
-     * @throws IOException
      */
     @Test
     public void testHeaderHandling() throws ServiceException, IOException {

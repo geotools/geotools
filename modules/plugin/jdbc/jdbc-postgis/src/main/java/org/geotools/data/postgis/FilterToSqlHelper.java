@@ -260,7 +260,7 @@ class FilterToSqlHelper {
     void visitDistanceSpatialOperator(
             DistanceBufferOperator filter, PropertyName property, Literal geometry, boolean swapped, Object extraData)
             throws IOException {
-        if (filter instanceof DWithin && !swapped || filter instanceof Beyond && swapped) {
+        if ((filter instanceof DWithin && !swapped) || (filter instanceof Beyond && swapped)) {
             out.write("ST_DWithin(");
             property.accept(delegate, extraData);
             out.write(",");
@@ -269,7 +269,7 @@ class FilterToSqlHelper {
             out.write(toNativeUnits(filter));
             out.write(")");
         }
-        if (filter instanceof DWithin && swapped || filter instanceof Beyond && !swapped) {
+        if ((filter instanceof DWithin && swapped) || (filter instanceof Beyond && !swapped)) {
             out.write("ST_Distance(");
             property.accept(delegate, extraData);
             out.write(",");
@@ -364,7 +364,7 @@ class FilterToSqlHelper {
         if (!DISABLE_CURVE_ACCURATE_INTERSECTION
                 && (filter instanceof Intersects || filter instanceof BBOX || filter instanceof Disjoint)
                 && (mayHaveCurves(e1) || mayHaveCurves(e2))) {
-            writeCurveIntersection(filter, e1, e2, swapped, extraData);
+            writeCurveIntersection(filter, e1, e2, extraData);
             return;
         }
 
@@ -400,8 +400,7 @@ class FilterToSqlHelper {
         out.write(closingParenthesis);
     }
 
-    private void writeCurveIntersection(
-            BinarySpatialOperator filter, Expression e1, Expression e2, boolean swapped, Object extraData)
+    private void writeCurveIntersection(BinarySpatialOperator filter, Expression e1, Expression e2, Object extraData)
             throws IOException {
 
         out.write("ST_Distance(");
@@ -427,9 +426,9 @@ class FilterToSqlHelper {
         if (ex instanceof Literal) {
             Object value = ex.evaluate(null, Geometry.class);
             return value instanceof CurvedGeometry
-                    || value != null
+                    || (value != null
                             && (Geometry.class.equals(value.getClass())
-                                    || GeometryCollection.class.equals(value.getClass()));
+                                    || GeometryCollection.class.equals(value.getClass())));
         } else if (ex instanceof PropertyName) {
             AttributeDescriptor ad = ex.evaluate(delegate.getFeatureType(), AttributeDescriptor.class);
             return Optional.ofNullable(ad)
@@ -847,8 +846,6 @@ class FilterToSqlHelper {
             return property + "::numeric";
         } else if (BigDecimal.class.equals(target)) {
             return property + "::decimal";
-        } else if (Double.class.equals(target)) {
-            return property + "::float8";
         } else if (Time.class.isAssignableFrom(target)) {
             return property + "::time";
         } else if (Timestamp.class.isAssignableFrom(target)) {
@@ -872,7 +869,7 @@ class FilterToSqlHelper {
     }
 
     boolean isNull(Expression exp) {
-        return exp instanceof Literal && exp.evaluate(null) == null || exp instanceof NilExpression;
+        return (exp instanceof Literal && exp.evaluate(null) == null) || exp instanceof NilExpression;
     }
 
     boolean isArray(Class clazz) {
@@ -942,10 +939,10 @@ class FilterToSqlHelper {
                     }
                     out.write(") WHERE ");
                     // oh fun, if there are nulls we cannot write the same sql
-                    if (isPropertyLeft && isNull(right)
-                            || isPropertyRight
+                    if ((isPropertyLeft && isNull(right))
+                            || (isPropertyRight
                                     && isNull(left)
-                                    && ("=".equalsIgnoreCase(type) || "!=".equalsIgnoreCase(type))) {
+                                    && ("=".equalsIgnoreCase(type) || "!=".equalsIgnoreCase(type)))) {
                         if ("=".equalsIgnoreCase(type)) {
                             out.write("unnest is NULL");
                         } else if ("!=".equalsIgnoreCase(type)) {

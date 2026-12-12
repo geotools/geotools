@@ -62,19 +62,11 @@ public class StyleTest {
                 return visitor.visit(this, data);
             }
 
-            /**
-             * Sets the expression that computes a pixel offset from the geometry point.
-             *
-             * @param x
-             */
+            /** Sets the expression that computes a pixel offset from the geometry point. */
             @Override
             public void setDisplacementX(Expression x) {}
 
-            /**
-             * Sets the expression that computes a pixel offset from the geometry point.
-             *
-             * @param y
-             */
+            /** Sets the expression that computes a pixel offset from the geometry point. */
             @Override
             public void setDisplacementY(Expression y) {}
 

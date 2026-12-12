@@ -504,7 +504,9 @@
     <checkstyle.file>checkstyle.xml</checkstyle.file>
     <checkstyle.skip>false</checkstyle.skip>
     <errorProne.version>2.31.0</errorProne.version>
+    <errorProneFailOnWarning>true</errorProneFailOnWarning>
     <errorProneFlags></errorProneFlags>
+    <errorPronePatchFlags></errorPronePatchFlags>
     <pmd.skip>false</pmd.skip>
     <pmd.version>7.29.0</pmd.version>
     <pom.fmt.action>sort</pom.fmt.action>
@@ -1759,98 +1761,54 @@
                 <arg>-XDcompilePolicy=simple</arg>
                 <arg>--should-stop=ifError=FLOW</arg>
                 <arg>-Xplugin:ErrorProne -XepExcludedPaths:\Q${project.build.directory}\E/generated-sources/.*  \
-                -Xep:DeadException:WARN \
-                -Xep:GuardedBy:OFF \
-                -Xep:BanJNDI:WARN \
-                -Xep:AlmostJavadoc:OFF \
-                -Xep:AlreadyChecked:OFF \
                 -Xep:AssertionFailureIgnored:OFF \
-                -Xep:AssertThrowsMultipleStatements:OFF \
-                -Xep:BadImport:OFF \
-                -Xep:BadInstanceof:OFF \
-                -Xep:CatchFail:OFF \
                 -Xep:ClassInitializationDeadlock:OFF \
                 -Xep:CollectionUndefinedEquality:OFF \
-                -Xep:DateFormatConstant:OFF \
                 -Xep:DefaultCharset:OFF \
                 -Xep:DoNotCallSuggester:OFF \
                 -Xep:DoubleCheckedLocking:OFF \
-                -Xep:DuplicateDateFormatField:OFF \
-                -Xep:EmptyBlockTag:OFF \
                 -Xep:EmptyCatch:OFF \
                 -Xep:EnumOrdinal:OFF \
                 -Xep:EqualsGetClass:OFF \
-                -Xep:EqualsUnsafeCast:OFF \
-                -Xep:ExtendingJUnitAssert:OFF \
                 -Xep:FallThrough:OFF \
                 -Xep:Finalize:OFF \
                 -Xep:Finally:OFF \
-                -Xep:FloatCast:OFF \
-                -Xep:FloatingPointLiteralPrecision:OFF \
                 -Xep:FutureReturnValueIgnored:OFF \
                 -Xep:HidingField:OFF \
                 -Xep:ImmutableEnumChecker:OFF \
                 -Xep:InconsistentCapitalization:OFF \
-                -Xep:InconsistentHashCode:OFF \
-                -Xep:InlineFormatString:OFF \
                 -Xep:InlineMeSuggester:OFF \
-                -Xep:IntLongMath:OFF \
                 -Xep:InvalidBlockTag:OFF \
-                -Xep:InvalidInlineTag:OFF \
-                -Xep:InvalidLink:OFF \
-                -Xep:InvalidParam:OFF \
-                -Xep:InvalidThrows:OFF \
                 -Xep:JavaLangClash:OFF \
-                -Xep:JavaTimeDefaultTimeZone:OFF \
                 -Xep:JavaUtilDate:OFF \
                 -Xep:JdkObsolete:OFF \
                 -Xep:JUnitAmbiguousTestClass:OFF \
                 -Xep:LockOnNonEnclosingClassLiteral:OFF \
-                -Xep:LongDoubleConversion:OFF \
-                -Xep:MalformedInlineTag:OFF \
                 -Xep:MissingFail:OFF \
                 -Xep:MissingSummary:OFF \
                 -Xep:MixedMutabilityReturnType:OFF \
-                -Xep:ModifiedButNotUsed:OFF \
                 -Xep:MutablePublicArray:OFF \
                 -Xep:NarrowCalculation:OFF \
-                -Xep:NarrowingCompoundAssignment:OFF \
                 -Xep:NonApiType:OFF \
-                -Xep:NonCanonicalType:OFF \
                 -Xep:NonOverridingEquals:OFF \
-                -Xep:NotJavadoc:OFF \
-                -Xep:OperatorPrecedence:OFF \
-                -Xep:ProtectedMembersInFinalClass:OFF \
                 -Xep:ReferenceEquality:OFF \
                 -Xep:SelfAssertion:OFF \
-                -Xep:ShortCircuitBoolean:OFF \
-                -Xep:StaticAssignmentInConstructor:OFF \
                 -Xep:StringCaseLocaleUsage:OFF \
-                -Xep:StringCharset:OFF \
                 -Xep:StringSplitter:OFF \
                 -Xep:SynchronizeOnNonFinalField:OFF \
                 -Xep:ThreadLocalUsage:OFF \
                 -Xep:ThreadPriorityCheck:OFF \
-                -Xep:ThreeLetterTimeZoneID:OFF \
-                -Xep:TypeParameterShadowing:OFF \
                 -Xep:TypeParameterUnusedInFormals:OFF \
                 -Xep:UndefinedEquals:OFF \
-                -Xep:UnnecessaryAssignment:OFF \
-                -Xep:UnnecessaryParentheses:OFF \
                 -Xep:UnnecessaryStringBuilder:OFF \
-                -Xep:UnrecognisedJavadocTag:OFF \
                 -Xep:UnsynchronizedOverridesSynchronized:OFF \
-                -Xep:UnusedLabel:OFF \
                 -Xep:UnusedMethod:OFF \
-                -Xep:UnusedNestedClass:OFF \
-                -Xep:UnusedVariable:OFF \
-                -Xep:VariableNameSameAsType:OFF \
-                ${errorProneFlags}</arg>
+                ${errorProneFlags} ${errorPronePatchFlags}</arg>
                 <arg>-Xlint:${lint}</arg>
-                <arg>-Werror</arg>
                 <arg>-Xmaxwarns</arg>
                 <arg>1000</arg>
               </compilerArgs>
+              <failOnWarning>${errorProneFailOnWarning}</failOnWarning>
               <annotationProcessorPaths>
                 <path>
                   <groupId>com.google.errorprone</groupId>

@@ -52,7 +52,7 @@ class ZGroupLayerFactory {
         // go though the complex splitting and checking logic
         // Also check that the usage of groups is not made in conjunction with incompatible
         // functionality
-        if (!hasZGroup(mapContent, false)) {
+        if (!hasZGroup(mapContent)) {
             return mapContent;
         }
 
@@ -109,7 +109,7 @@ class ZGroupLayerFactory {
         List<FeatureTypeStyle> featureTypeStyles = new ArrayList<>();
         for (FeatureTypeStyle fts : layer.getStyle().featureTypeStyles()) {
             String groupName = fts.getOptions().get(org.geotools.api.style.FeatureTypeStyle.SORT_BY_GROUP);
-            if (!(groupName == currentGroupId || groupName != null && groupName.equals(currentGroupId))
+            if (!(groupName == currentGroupId || (groupName != null && groupName.equals(currentGroupId)))
                     && !featureTypeStyles.isEmpty()) {
                 // the group name changed, dump the current feature type styles
                 addToSplitLayers(layer, previousGroup, splitLayers, currentGroupId, featureTypeStyles);
@@ -183,7 +183,7 @@ class ZGroupLayerFactory {
         return q;
     }
 
-    private static boolean hasZGroup(MapContent mapContent, boolean checkValid) {
+    private static boolean hasZGroup(MapContent mapContent) {
         for (Layer layer : mapContent.layers()) {
             if (hasZGroup(layer, true)) {
                 return true;

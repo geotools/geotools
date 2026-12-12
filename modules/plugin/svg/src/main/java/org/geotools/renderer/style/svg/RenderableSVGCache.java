@@ -16,7 +16,7 @@
  */
 package org.geotools.renderer.style.svg;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.net.URL;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
@@ -63,7 +63,7 @@ public class RenderableSVGCache {
         this(null);
     }
 
-    public RenderableSVGCache(Map<Key, Object> hints) {}
+    public RenderableSVGCache(Map<RenderingHints.Key, Object> hints) {}
 
     public RenderableSVG getRenderableSVG(Feature feature, Expression url, String format) throws Exception {
         // check we do support the declared format

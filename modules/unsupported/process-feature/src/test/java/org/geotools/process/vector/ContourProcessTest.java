@@ -144,7 +144,6 @@ public class ContourProcessTest {
         assertEquals(120, results.size());
     }
 
-    /** @param results */
     private static Object lock = new Object();
 
     private void displayResults(SimpleFeatureCollection points, SimpleFeatureCollection results)

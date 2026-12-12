@@ -225,7 +225,7 @@ public class BarnesSurfaceProcess implements VectorProcess {
             ProgressListener monitor)
             throws ProcessException {
 
-        /**
+        /*
          * --------------------------------------------- Check that process arguments are valid
          * ---------------------------------------------
          */
@@ -233,7 +233,7 @@ public class BarnesSurfaceProcess implements VectorProcess {
             throw new IllegalArgumentException("Value attribute must be specified");
         }
 
-        /**
+        /*
          * --------------------------------------------- Set up required information from process arguments.
          * ---------------------------------------------
          */
@@ -265,7 +265,7 @@ public class BarnesSurfaceProcess implements VectorProcess {
         } catch (FactoryException e) {
             throw new ProcessException(e);
         }
-        /**
+        /*
          * --------------------------------------------- Convert distance parameters to units of the destination CRS.
          * ---------------------------------------------
          */
@@ -273,7 +273,7 @@ public class BarnesSurfaceProcess implements VectorProcess {
         double dstLengthScale = lengthScale * distanceConversionFactor;
         double dstMaxObsDistance = maxObsDistance * distanceConversionFactor;
 
-        /**
+        /*
          * --------------------------------------------- Extract the input observation points
          * ---------------------------------------------
          */
@@ -284,7 +284,7 @@ public class BarnesSurfaceProcess implements VectorProcess {
             throw new ProcessException(e);
         }
 
-        /**
+        /*
          * --------------------------------------------- Do the processing ---------------------------------------------
          */
         // Stopwatch sw = new Stopwatch();

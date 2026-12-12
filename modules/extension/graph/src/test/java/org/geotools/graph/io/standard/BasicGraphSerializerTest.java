@@ -98,8 +98,8 @@ public class BasicGraphSerializerTest {
                 Edge e0 = n.getEdges().get(0);
                 Edge e1 = n.getEdges().get(1);
 
-                Assert.assertTrue(e0.getID() == n.getID() - 1 && e1.getID() == n.getID()
-                        || e1.getID() == n.getID() - 1 && e0.getID() == n.getID());
+                Assert.assertTrue((e0.getID() == n.getID() - 1 && e1.getID() == n.getID())
+                        || (e1.getID() == n.getID() - 1 && e0.getID() == n.getID()));
             }
 
             return 0;
@@ -148,9 +148,9 @@ public class BasicGraphSerializerTest {
                     Node n0 = n.getEdges().get(0).getOtherNode(n);
                     Node n1 = n.getEdges().get(1).getOtherNode(n);
 
-                    Assert.assertTrue(n0.getObject().equals("0.0")
-                                    && n1.getObject().equals("0.1")
-                            || n0.getObject().equals("0.1") && n1.getObject().equals("0.0"));
+                    Assert.assertTrue((n0.getObject().equals("0.0")
+                                    && n1.getObject().equals("0.1"))
+                            || (n0.getObject().equals("0.1") && n1.getObject().equals("0.0")));
                 } else if (st.countTokens() == k + 1) {
                     // leaf
                     Assert.assertEquals(1, n.getDegree());
@@ -169,12 +169,12 @@ public class BasicGraphSerializerTest {
 
                     String parentid = id.substring(0, id.length() - 2);
 
-                    Assert.assertTrue(id0.equals(parentid) && id1.equals(id + ".0") && id2.equals(id + ".1")
-                            || id0.equals(parentid) && id2.equals(id + ".0") && id1.equals(id + ".1")
-                            || id1.equals(parentid) && id0.equals(id + ".0") && id2.equals(id + ".1")
-                            || id1.equals(parentid) && id2.equals(id + ".0") && id0.equals(id + ".1")
-                            || id2.equals(parentid) && id0.equals(id + ".0") && id1.equals(id + ".1")
-                            || id2.equals(parentid) && id1.equals(id + ".0") && id0.equals(id + ".1"));
+                    Assert.assertTrue((id0.equals(parentid) && id1.equals(id + ".0") && id2.equals(id + ".1"))
+                            || (id0.equals(parentid) && id2.equals(id + ".0") && id1.equals(id + ".1"))
+                            || (id1.equals(parentid) && id0.equals(id + ".0") && id2.equals(id + ".1"))
+                            || (id1.equals(parentid) && id2.equals(id + ".0") && id0.equals(id + ".1"))
+                            || (id2.equals(parentid) && id0.equals(id + ".0") && id1.equals(id + ".1"))
+                            || (id2.equals(parentid) && id1.equals(id + ".0") && id0.equals(id + ".1")));
                 }
 
                 return 0;

@@ -27,9 +27,7 @@ import org.geotools.jdbc.JDBCVirtualTableOnlineTest;
 import org.geotools.util.logging.Logging;
 import org.junit.Test;
 
-/*
- * @author Johannes Quast, SAP SE
- */
+/** @author Johannes Quast, SAP SE */
 public class HanaVirtualTableOnlineTest extends JDBCVirtualTableOnlineTest {
 
     @Override

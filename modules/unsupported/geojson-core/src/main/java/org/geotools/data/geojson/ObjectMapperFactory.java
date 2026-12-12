@@ -36,8 +36,6 @@ public class ObjectMapperFactory {
      * {@link JtsModule#DEFAULT_MAX_DECIMALS}, {@link JtsModule#DEFAULT_MIN_DECIMALS} and
      * {@link JtsModule#DEFAULT_ROUND_MODE}. It is to be noticed, the settings above only affects writing, so the
      * default mapper should be used for all read operations.
-     *
-     * @return
      */
     public static ObjectMapper getDefaultMapper() {
         return DEFAULT_MAPPER;

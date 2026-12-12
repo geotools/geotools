@@ -679,7 +679,7 @@ public abstract class AbstractMathTransform extends Formattable implements MathT
      */
     protected static boolean needCopy(
             final int srcOff, final int dimSource, final int dstOff, final int dimTarget, final int numPts) {
-        if (numPts <= 1 || srcOff >= dstOff && dimSource >= dimTarget) {
+        if (numPts <= 1 || (srcOff >= dstOff && dimSource >= dimTarget)) {
             /*
              * Source coordinates are stored after target coordinates. If implementation
              * read coordinates from lower index to upper index, then the destination will

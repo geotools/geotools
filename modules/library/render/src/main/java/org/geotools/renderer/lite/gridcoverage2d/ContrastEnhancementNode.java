@@ -87,7 +87,7 @@ class ContrastEnhancementNode extends StyleVisitorCoverageProcessingNodeAdapter
      */
     private static final Set<String> SUPPORTED_HE_ALGORITHMS;
 
-    /**
+    /*
      * This are the different types f histogram equalization that we support for the moment. MOre should be added soon.
      */
     static {
@@ -229,8 +229,8 @@ class ContrastEnhancementNode extends StyleVisitorCoverageProcessingNodeAdapter
             GridCoverageRendererUtilities.ensureSourceNotNull(
                     source, this.getName().toString());
             GridCoverage2D output;
-            if (!Double.isNaN(gammaValue) && !Double.isInfinite(gammaValue) && !(Math.abs(gammaValue - 1) < 1E-6)
-                    || type != null && type.length() > 0) {
+            if ((!Double.isNaN(gammaValue) && !Double.isInfinite(gammaValue) && !(Math.abs(gammaValue - 1) < 1E-6))
+                    || (type != null && type.length() > 0)) {
 
                 // /////////////////////////////////////////////////////////////////////
                 //

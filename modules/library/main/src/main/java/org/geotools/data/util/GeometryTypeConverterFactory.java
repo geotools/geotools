@@ -102,11 +102,7 @@ public class GeometryTypeConverterFactory implements ConverterFactory {
     }
 
     private class GeometryToGeometryConverter implements Converter {
-        /**
-         * Converts all the geometries of the given GeometryCollection to a specified simple type.
-         *
-         * @param <T>
-         */
+        /** Converts all the geometries of the given GeometryCollection to a specified simple type. */
         public <T> List<T> convertAll(GeometryCollection gc, Class<T> target) throws Exception {
             List<T> result = new ArrayList<>();
             for (int count = 0; count < gc.getNumGeometries(); count++) {

@@ -220,7 +220,6 @@ public class AutoClust {
         LOGGER.fine("Nodes are " + nodes);
         LOGGER.fine("Edges are " + edges);
         showGraph(nodes, edges, 2);
-        connectedComponents = AutoClustUtils.findConnectedComponents(nodes, edges);
 
         // Phase III
         Iterator nodeIt5 = nodes.iterator();
@@ -266,7 +265,6 @@ public class AutoClust {
         LOGGER.fine("Nodes are " + nodes);
         LOGGER.fine("Edges are " + edges);
         showGraph(nodes, edges, 3);
-        connectedComponents = AutoClustUtils.findConnectedComponents(nodes, edges);
 
         return new BasicGraph(nodes, edges);
     }

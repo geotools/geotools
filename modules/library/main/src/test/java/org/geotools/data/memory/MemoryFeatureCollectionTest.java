@@ -56,6 +56,7 @@ public class MemoryFeatureCollectionTest extends DataTestCase {
     public void testAddAll() {
         MemoryFeatureCollection rivers = new MemoryFeatureCollection(riverType);
         rivers.addAll(Arrays.asList(riverFeatures));
+        assertEquals(riverFeatures.length, rivers.size());
     }
 
     @Test

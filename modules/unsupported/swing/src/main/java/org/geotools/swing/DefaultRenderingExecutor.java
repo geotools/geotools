@@ -89,20 +89,13 @@ public class DefaultRenderingExecutor implements RenderingExecutor {
     private static class TaskInfo {
         final long id;
         final RenderingTask task;
-        final MapContent mapContent;
         final Future<Boolean> future;
         final RenderingExecutorListener listener;
         boolean polledDone;
 
-        TaskInfo(
-                long id,
-                RenderingTask task,
-                MapContent mapContent,
-                Future<Boolean> future,
-                RenderingExecutorListener listener) {
+        TaskInfo(long id, RenderingTask task, Future<Boolean> future, RenderingExecutorListener listener) {
             this.id = id;
             this.task = task;
-            this.mapContent = mapContent;
             this.future = future;
             this.listener = listener;
             this.polledDone = false;
@@ -173,7 +166,7 @@ public class DefaultRenderingExecutor implements RenderingExecutor {
 
             RenderingTask task = new RenderingTask(mapContent, graphics, renderer);
             Future<Boolean> future = taskExecutor.submit(task);
-            currentTasks.add(new TaskInfo(id, task, mapContent, future, listener));
+            currentTasks.add(new TaskInfo(id, task, future, listener));
             rtnValue = id;
         }
 
@@ -220,7 +213,7 @@ public class DefaultRenderingExecutor implements RenderingExecutor {
                 op.getRenderer().setMapContent(mc);
                 RenderingTask task = new RenderingTask(mapContent, op.getGraphics(), op.getRenderer());
                 Future<Boolean> future = taskExecutor.submit(task);
-                currentTasks.add(new TaskInfo(id, task, mc, future, listener));
+                currentTasks.add(new TaskInfo(id, task, future, listener));
             }
             rtnValue = id;
         }

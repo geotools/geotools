@@ -643,9 +643,6 @@ public class Types {
      * Validate complex attribute, including all properties.
      *
      * <p>Same result as calling: {@code validate(attribute,attribute.getProperties())}
-     *
-     * @param attribute
-     * @throws IllegalArgumentException
      */
     public static void validate(ComplexAttribute attribute) throws IllegalArgumentException {
         validate(attribute, attribute.getProperties());
@@ -655,23 +652,13 @@ public class Types {
      * Validate content using complex attribute restrictions.
      *
      * <p>Same result as calling: {@code validate(attribute.type(), attribute)}
-     *
-     * @param attribute
-     * @throws IllegalArgumentException
      */
     public static void validate(ComplexAttribute attribute, Collection<Attribute> content)
             throws IllegalArgumentException {
         validate(attribute.getType(), attribute, content);
     }
 
-    /**
-     * Validate content using complex attribute and type restrictions.
-     *
-     * @param type
-     * @param attribute
-     * @param content
-     * @throws IllegalAttributeException
-     */
+    /** Validate content using complex attribute and type restrictions. */
     protected static void validate(ComplexType type, ComplexAttribute attribute, Collection<Attribute> content)
             throws IllegalAttributeException {
 
@@ -740,7 +727,6 @@ public class Types {
      *
      * @param type ComplexType being validated, may be a super type or abstract
      * @param content Attributes in order provided for validation
-     * @throws IllegalAttributeException
      */
     private static void validateAll(ComplexType type, Collection<Attribute> content) throws IllegalAttributeException {
 
@@ -759,7 +745,6 @@ public class Types {
      *
      * @param all Descriptors providing min / max occurs restrictions
      * @param content attribute content in supplied in order
-     * @throws IllegalAttributeException
      */
     private static void processAll(Collection<PropertyDescriptor> all, Collection<Attribute> content)
             throws IllegalAttributeException {

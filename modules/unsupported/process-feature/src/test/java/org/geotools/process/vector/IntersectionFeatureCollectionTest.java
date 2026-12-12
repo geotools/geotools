@@ -108,8 +108,7 @@ public class IntersectionFeatureCollectionTest {
                 false);
     }
 
-    private Polygon createRectangularPolygonByCoords(
-            double xMin, double xMax, double yMin, double yMax, CoordinateReferenceSystem sourceCRS) {
+    private Polygon createRectangularPolygonByCoords(double xMin, double xMax, double yMin, double yMax) {
         GeometryFactory geomFactory = new GeometryFactory();
 
         // creates the  polygon
@@ -147,10 +146,10 @@ public class IntersectionFeatureCollectionTest {
         CoordinateReferenceSystem sourceCRS = org.geotools.referencing.crs.DefaultGeographicCRS.WGS84;
 
         // creates the world state polygon
-        Polygon worldPolygon = createRectangularPolygonByCoords(-180, 180, -90, 90, sourceCRS);
+        Polygon worldPolygon = createRectangularPolygonByCoords(-180, 180, -90, 90);
 
         // creates the Colorado state polygon
-        Polygon coloradoPolygon = createRectangularPolygonByCoords(-102, -109, 37, 41, sourceCRS);
+        Polygon coloradoPolygon = createRectangularPolygonByCoords(-102, -109, 37, 41);
 
         // calculates the estimated value
         double calculatedRate = IntersectionFeatureCollection.getIntersectionArea(

@@ -124,7 +124,7 @@ public class CSWCapabilitiesTest extends XmlTestSupport {
         assertEquals("RevisionDate", ct.getValue().get(0));
         assertEquals("OperatesOnWithOpName", ct.getValue().get(24));
 
-        /** This fails, caps are not getting parsed * */
+        /* This fails, caps are not getting parsed * */
         FilterCapabilities filterCapabilities = caps.getFilterCapabilities();
         assertNotNull(filterCapabilities);
         SpatialCapabilities spatial = filterCapabilities.getSpatialCapabilities();

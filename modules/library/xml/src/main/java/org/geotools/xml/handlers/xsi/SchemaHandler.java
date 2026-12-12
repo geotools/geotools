@@ -103,7 +103,8 @@ public class SchemaHandler extends XSIElementHandler {
                 prefixCache = new HashMap<>();
             }
 
-            if (pref != null && !pref.trim().equals("") || !prefixCache.containsKey(uri1)) prefixCache.put(uri1, pref);
+            if ((pref != null && !pref.trim().equals("")) || !prefixCache.containsKey(uri1))
+                prefixCache.put(uri1, pref);
 
             if (this.uri == null && (pref == null || "".equals(pref)))
                 try {
@@ -621,7 +622,7 @@ public class SchemaHandler extends XSIElementHandler {
         logger.finest("prefix is " + prefix1);
         logger.finest("localName is " + localName);
         Iterator it;
-        if (this.prefix == null && prefix1 == null || this.prefix != null && this.prefix.equals(prefix1)) {
+        if ((this.prefix == null && prefix1 == null) || (this.prefix != null && this.prefix.equals(prefix1))) {
             if (schema != null) return lookUpSimpleType(localName, schema, new TreeSet<>());
         } else {
             if (imports != null) {
@@ -725,7 +726,7 @@ public class SchemaHandler extends XSIElementHandler {
         logger.finest("localName is " + localName);
 
         Iterator it;
-        if (this.prefix == null && prefix1 == null || this.prefix != null && this.prefix.equals(prefix1)) {
+        if ((this.prefix == null && prefix1 == null) || (this.prefix != null && this.prefix.equals(prefix1))) {
             if (schema != null) return lookUpComplexType(localName, schema, new TreeSet<>());
         } else {
             if (imports != null) {
@@ -825,7 +826,7 @@ public class SchemaHandler extends XSIElementHandler {
         logger.finest("localName is " + localName);
 
         Iterator it;
-        if (this.prefix == null && prefix1 == null || this.prefix != null && this.prefix.equals(prefix1)) {
+        if ((this.prefix == null && prefix1 == null) || (this.prefix != null && this.prefix.equals(prefix1))) {
             if (schema != null) return lookupElement(localName, schema, new TreeSet<>());
         } else {
             if (imports != null) {
@@ -932,7 +933,7 @@ public class SchemaHandler extends XSIElementHandler {
         logger.finest("localName is " + localName);
 
         Iterator it;
-        if (this.prefix == null && prefix1 == null || this.prefix != null && this.prefix.equals(prefix1)) {
+        if ((this.prefix == null && prefix1 == null) || (this.prefix != null && this.prefix.equals(prefix1))) {
             if (schema != null) return lookUpGroup(localName, schema, new TreeSet<>());
         } else {
             if (imports != null) {
@@ -1028,7 +1029,7 @@ public class SchemaHandler extends XSIElementHandler {
         logger.finest("localName is " + localName);
 
         Iterator it;
-        if (this.prefix == null && prefix1 == null || this.prefix != null && this.prefix.equals(prefix1)) {
+        if ((this.prefix == null && prefix1 == null) || (this.prefix != null && this.prefix.equals(prefix1))) {
             if (schema != null) return lookUpAttributeGroup(localName, schema, new TreeSet<>());
         } else {
             if (imports != null) {
@@ -1126,7 +1127,7 @@ public class SchemaHandler extends XSIElementHandler {
         logger.finest("localName is " + localName);
 
         Iterator it;
-        if (this.prefix == null && prefix1 == null || this.prefix != null && this.prefix.equals(prefix1)) {
+        if ((this.prefix == null && prefix1 == null) || (this.prefix != null && this.prefix.equals(prefix1))) {
             if (schema != null) return lookUpAttribute(localName, schema, new TreeSet<>());
         } else {
             if (imports != null) {
@@ -1172,8 +1173,7 @@ public class SchemaHandler extends XSIElementHandler {
     /** convinience method for package */
     protected Type lookUpType(String qname) throws SAXException {
         if (qname == null) return null;
-        Type t = null;
-        t = lookUpComplexType(qname);
+        Type t = lookUpComplexType(qname);
         t = t == null ? lookUpSimpleType(qname) : t;
         return t;
     }

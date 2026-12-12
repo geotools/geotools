@@ -142,7 +142,8 @@ import org.locationtech.jts.geom.Point;
  * <h3>Spatial Functions</h3>
  *
  * The set of spatial operations or functions that are supported by the specific database are reported with a
- * {@link FilterCapabilities} instance. This is specified using {@link #setFilterCapabilities(FilterCapabilities)}.
+ * {@link FilterCapabilities} instance. {@link #getFilterCapabilities()} returns the one declared by the
+ * {@link FilterToSQL} of the dialect.
  *
  * @author Justin Deoliveira, The Open Planning Project
  */
@@ -155,7 +156,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * When true, record a stack trace documenting who disposed the JDBCDataStore. If dispose() is called a second time
      * we can identify the offending parties.
      */
-    protected static final Boolean TRACE_ENABLED = "true".equalsIgnoreCase(System.getProperty("gt2.jdbc.trace"));
+    static final Boolean TRACE_ENABLED = "true".equalsIgnoreCase(System.getProperty("gt2.jdbc.trace"));
 
     /** The native SRID associated to a certain descriptor TODO: qualify this key with 'org.geotools.jdbc' */
     public static final String JDBC_NATIVE_SRID = "nativeSRID";
@@ -182,33 +183,33 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     public static final String JDBC_ENUM_MAP = "org.geotools.jdbc.enumMap";
 
     /** name of table to use to store geometries when {@link #associations} is set. */
-    protected static final String GEOMETRY_TABLE = "geometry";
+    static final String GEOMETRY_TABLE = "geometry";
 
     /**
      * name of table to use to store multi geometries made up of non-multi geometries when {@link #associations} is set.
      */
-    protected static final String MULTI_GEOMETRY_TABLE = "multi_geometry";
+    static final String MULTI_GEOMETRY_TABLE = "multi_geometry";
 
     /** name of table to use to store geometry associations when {@link #associations} is set. */
-    protected static final String GEOMETRY_ASSOCIATION_TABLE = "geometry_associations";
+    static final String GEOMETRY_ASSOCIATION_TABLE = "geometry_associations";
 
     /**
      * name of table to use to store feature relationships (information about associations) when {@link #associations}
      * is set.
      */
-    protected static final String FEATURE_RELATIONSHIP_TABLE = "feature_relationships";
+    static final String FEATURE_RELATIONSHIP_TABLE = "feature_relationships";
 
     /** name of table to use to store feature associations when {@link #associations} is set. */
-    protected static final String FEATURE_ASSOCIATION_TABLE = "feature_associations";
+    static final String FEATURE_ASSOCIATION_TABLE = "feature_associations";
 
     /** The envelope returned when bounds is called against a geometryless feature type */
-    protected static final ReferencedEnvelope EMPTY_ENVELOPE = new ReferencedEnvelope();
+    static final ReferencedEnvelope EMPTY_ENVELOPE = new ReferencedEnvelope();
 
     /** Max number of ids to use for the optimized locks checking filter. */
     public static final int MAX_IDS_IN_FILTER = 100;
 
     /** data source */
-    protected DataSource dataSource;
+    DataSource dataSource;
 
     /**
      * Used with TRACE_ENABLED to record the thread responsible for disposing the JDBCDataStore. In the event dispose()
@@ -220,31 +221,31 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     public SQLDialect dialect;
 
     /** The database schema. */
-    protected String databaseSchema;
+    String databaseSchema;
 
     /** sql type to java class mappings */
-    protected HashMap<Integer, Class<?>> sqlTypeToClassMappings;
+    HashMap<Integer, Class<?>> sqlTypeToClassMappings;
 
     /** sql type name to java class mappings */
-    protected HashMap<String, Class<?>> sqlTypeNameToClassMappings;
+    HashMap<String, Class<?>> sqlTypeNameToClassMappings;
 
     /** java class to sql type mappings; */
-    protected HashMap<Class<?>, Integer> classToSqlTypeMappings;
+    HashMap<Class<?>, Integer> classToSqlTypeMappings;
 
     /** sql type to sql type name overrides */
-    protected HashMap<Integer, String> sqlTypeToSqlTypeNameOverrides;
+    HashMap<Integer, String> sqlTypeToSqlTypeNameOverrides;
 
     /** cache of sqltypes found in database */
-    protected ConcurrentHashMap<Integer, String> dBsqlTypesCache;
+    ConcurrentHashMap<Integer, String> dBsqlTypesCache;
 
     /** Feature visitor to aggregate function name */
-    protected HashMap<Class<? extends FeatureVisitor>, String> aggregateFunctions;
+    HashMap<Class<? extends FeatureVisitor>, String> aggregateFunctions;
 
     /** java supported filter function mappings to dialect name; */
-    protected HashMap<String, String> supportedFunctions;
+    HashMap<String, String> supportedFunctions;
 
     /** flag controlling if the datastore is supporting feature and geometry relationships with associations */
-    protected boolean associations = false;
+    boolean associations = false;
 
     /**
      * The fetch size for this datastore, defaulting to 1000. Set to a value less or equal to 0 to disable fetch size
@@ -258,22 +259,22 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * <p>By default 1 to avoid backward compatibility with badly written code that forgets to close the
      * JDBCInsertFeatureWriter or does it after closing the DB connection.
      */
-    protected int batchInsertSize = 1;
+    int batchInsertSize = 1;
 
     /** flag controlling whether primary key columns of a table are exposed via the feature type. */
-    protected boolean exposePrimaryKeyColumns = false;
+    boolean exposePrimaryKeyColumns = false;
 
     /** Finds the primary key definitions (instantiated here because the finders might keep state) */
-    protected PrimaryKeyFinder primaryKeyFinder =
+    PrimaryKeyFinder primaryKeyFinder =
             new CompositePrimaryKeyFinder(new MetadataTablePrimaryKeyFinder(), new HeuristicPrimaryKeyFinder());
 
     /** Contains the SQL definition of the various virtual tables */
-    protected Map<String, VirtualTable> virtualTables = new ConcurrentHashMap<>();
+    Map<String, VirtualTable> virtualTables = new ConcurrentHashMap<>();
 
     /** The listeners that are allowed to handle the connection lifecycle */
-    protected List<ConnectionLifecycleListener> connectionLifecycleListeners = new CopyOnWriteArrayList<>();
+    List<ConnectionLifecycleListener> connectionLifecycleListeners = new CopyOnWriteArrayList<>();
 
-    protected JDBCCallbackFactory callbackFactory = JDBCCallbackFactory.NULL;
+    JDBCCallbackFactory callbackFactory = JDBCCallbackFactory.NULL;
 
     private volatile NamePatternEscaping namePatternEscaping;
 
@@ -622,7 +623,6 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * Returns the sqlType of the given attribute, if present. Falls back to sqlType of class. Considering the specific
      * attribute first, enables binding multiple sqlTypes to a single class.
      *
-     * @param binding
      * @param d optional descriptor
      * @return sqlType or Types.OTHER if no such mapping exists.
      */
@@ -791,7 +791,6 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         }
     }
 
-    /** */
     @Override
     public Object getGmlObject(GmlObjectId id, Hints hints) throws IOException {
         // geometry?
@@ -995,7 +994,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Returns the primary key object for a particular entry, deriving it from the underlying database metadata. */
-    protected PrimaryKey getPrimaryKey(ContentEntry entry) throws IOException {
+    PrimaryKey getPrimaryKey(ContentEntry entry) throws IOException {
         JDBCState state = (JDBCState) entry.getState(Transaction.AUTO_COMMIT);
 
         if (state.getPrimaryKey() == null) {
@@ -1161,8 +1160,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Returns the type of the column by inspecting the metadata, with the collaboration of the dialect */
-    protected Class getColumnType(
-            DatabaseMetaData metaData, String databaseSchema2, String tableName, String columnName)
+    Class getColumnType(DatabaseMetaData metaData, String databaseSchema2, String tableName, String columnName)
             throws SQLException {
         ResultSet columns = null;
         try {
@@ -1198,7 +1196,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Returns the expose primary key columns flag for the specified feature type */
-    protected boolean isExposePrimaryKeyColumns(SimpleFeatureType featureType) throws IOException {
+    boolean isExposePrimaryKeyColumns(SimpleFeatureType featureType) throws IOException {
         ContentEntry entry = ensureEntry(featureType.getName());
         JDBCState state = (JDBCState) entry.getState(Transaction.AUTO_COMMIT);
         return state.isExposePrimaryKeyColumns();
@@ -1211,8 +1209,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param query Specifies rows to include in bounds calculation, as well as how many features and the offset if
      *     needed
      */
-    protected ReferencedEnvelope getBounds(SimpleFeatureType featureType, Query query, Connection cx)
-            throws IOException {
+    ReferencedEnvelope getBounds(SimpleFeatureType featureType, Query query, Connection cx) throws IOException {
 
         // handle geometryless case by returning an emtpy envelope
         if (featureType.getGeometryDescriptor() == null) return EMPTY_ENVELOPE;
@@ -1334,7 +1331,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Returns the count of the features for a particular feature type / table. */
-    protected int getCount(SimpleFeatureType featureType, Query query, Connection cx) throws IOException {
+    int getCount(SimpleFeatureType featureType, Query query, Connection cx) throws IOException {
 
         CountVisitor v = new CountVisitor();
         visitAggregateValue(v, featureType, query, cx);
@@ -1347,8 +1344,8 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * @return true if the aggregate has been computed and set on the visitor, false if unsupported
      */
-    protected boolean visitAggregateValue(
-            FeatureVisitor visitor, SimpleFeatureType featureType, Query query, Connection cx) throws IOException {
+    boolean visitAggregateValue(FeatureVisitor visitor, SimpleFeatureType featureType, Query query, Connection cx)
+            throws IOException {
         // check if group by is supported by the underlying store
         if (isGroupByVisitor(visitor)
                 && (!dialect.isGroupBySupported() || !isSupportedGroupBy(featureType, (GroupByVisitor) visitor))) {
@@ -1527,7 +1524,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     // Helper method that checks if the visitor is of type count visitor.
-    protected boolean isCountVisitor(FeatureVisitor visitor) {
+    boolean isCountVisitor(FeatureVisitor visitor) {
         if (visitor instanceof CountVisitor) {
             // is count visitor nothing else to test
             return true;
@@ -1542,7 +1539,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param visitor the feature visitor
      * @return TRUE if the visitor is a group by visitor otherwise FALSE
      */
-    protected boolean isGroupByVisitor(FeatureVisitor visitor) {
+    boolean isGroupByVisitor(FeatureVisitor visitor) {
         return visitor instanceof GroupByVisitor;
     }
 
@@ -1553,7 +1550,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param visitor the feature visitor
      * @return the match aggregate function name, or NULL if no match
      */
-    protected String matchAggregateFunction(FeatureVisitor visitor) {
+    String matchAggregateFunction(FeatureVisitor visitor) {
         // if is a group by visitor we use use the internal aggregate visitor class otherwise we use
         // the visitor class
         Class visitorClass = isGroupByVisitor(visitor)
@@ -1592,7 +1589,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param visitor the feature visitor
      * @return the list of the group by attributes or an empty list
      */
-    protected List<Expression> extractGroupByExpressions(FeatureVisitor visitor) {
+    List<Expression> extractGroupByExpressions(FeatureVisitor visitor) {
         // if is a group by visitor we get the list of attributes expressions otherwise we get an
         // empty list
         List<Expression> expressions =
@@ -1655,7 +1652,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Helper method that translate the result set to the appropriate group by visitor result format */
-    protected GroupByVisitor.GroupByRawResult extractValuesFromResultSet(
+    GroupByVisitor.GroupByRawResult extractValuesFromResultSet(
             Connection cx,
             SimpleFeatureType featureType,
             ResultSet resultSet,
@@ -1755,12 +1752,12 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Inserts a new feature into the database for a particular feature type / table. */
-    protected void insert(SimpleFeature feature, SimpleFeatureType featureType, Connection cx) throws IOException {
+    void insert(SimpleFeature feature, SimpleFeatureType featureType, Connection cx) throws IOException {
         insert(Collections.singletonList(feature), featureType, cx);
     }
 
     /** Inserts a collection of new features into the database for a particular feature type / table. */
-    protected void insert(Collection<? extends SimpleFeature> features, SimpleFeatureType featureType, Connection cx)
+    void insert(Collection<? extends SimpleFeature> features, SimpleFeatureType featureType, Connection cx)
             throws IOException {
         PrimaryKey key = getPrimaryKey(featureType);
 
@@ -1856,7 +1853,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         }
     }
 
-    protected int setInsertParameters(
+    int setInsertParameters(
             PreparedStatement ps,
             SimpleFeatureType featureType,
             SimpleFeature feature,
@@ -2022,7 +2019,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Updates an existing feature(s) in the database for a particular feature type / table. */
-    protected void update(
+    void update(
             SimpleFeatureType featureType,
             List<AttributeDescriptor> attributes,
             List<Object> values,
@@ -2038,7 +2035,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Updates an existing feature(s) in the database for a particular feature type / table. */
-    protected void update(
+    void update(
             SimpleFeatureType featureType,
             AttributeDescriptor[] attributes,
             Object[] values,
@@ -2105,13 +2102,13 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Deletes an existing feature in the database for a particular feature type / fid. */
-    protected void delete(SimpleFeatureType featureType, String fid, Connection cx) throws IOException {
+    void delete(SimpleFeatureType featureType, String fid, Connection cx) throws IOException {
         Filter filter = filterFactory.id(Collections.singleton(filterFactory.featureId(fid)));
         delete(featureType, filter, cx);
     }
 
     /** Deletes an existing feature(s) in the database for a particular feature type / table. */
-    protected void delete(SimpleFeatureType featureType, Filter filter, Connection cx) throws IOException {
+    void delete(SimpleFeatureType featureType, Filter filter, Connection cx) throws IOException {
 
         Statement st = null;
         try {
@@ -2199,7 +2196,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Gets a database connection for the specified feature store. */
-    protected final Connection getConnection(JDBCState state) throws IOException {
+    final Connection getConnection(JDBCState state) throws IOException {
         return getConnection(state.getTransaction());
     }
 
@@ -2208,7 +2205,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * <p>Callers of this method should close the connection when done with it. .
      */
-    protected final Connection createConnection() {
+    final Connection createConnection() {
         try {
             LOGGER.fine("CREATE CONNECTION");
 
@@ -2237,7 +2234,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * <p>Under AUTO_COMMIT, turns autocommit back on and closes the connection with {@link #closeSafe(Connection)}.
      * Under any other transaction, leaves the connection open, and {@link Transaction#close()} closes it.
      */
-    protected final void releaseConnection(Connection cx, JDBCState state) {
+    final void releaseConnection(Connection cx, JDBCState state) {
         if (state.getTransaction() == Transaction.AUTO_COMMIT) {
             // A read turns autocommit off to stream with a cursor, see SQLDialect.isAutoCommitQuery().
             // Turning it back on commits the read, so the connection goes back to the pool outside a transaction.
@@ -2257,7 +2254,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *   encodeFID(pkey, rs, 0);
      * </pre></code>
      */
-    protected String encodeFID(PrimaryKey pkey, ResultSet rs) throws SQLException, IOException {
+    String encodeFID(PrimaryKey pkey, ResultSet rs) throws SQLException, IOException {
         return encodeFID(pkey, rs, 0);
     }
 
@@ -2266,7 +2263,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * <p><tt>offset</tt> specifies where in the result set to start from when reading values for the primary key.
      */
-    protected String encodeFID(PrimaryKey pkey, ResultSet rs, int offset) throws SQLException, IOException {
+    String encodeFID(PrimaryKey pkey, ResultSet rs, int offset) throws SQLException, IOException {
         // no pk columns
         List<PrimaryKeyColumn> columns = pkey.getColumns();
         if (columns.isEmpty()) {
@@ -2287,7 +2284,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         return encodeFID(keyValues);
     }
 
-    protected static String encodeFID(List<Object> keyValues) {
+    static String encodeFID(List<Object> keyValues) {
         StringBuffer fid = new StringBuffer();
         for (Object o : keyValues) {
             fid.append(o).append(".");
@@ -2358,7 +2355,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * Determines if a primary key is made up entirely of column which are generated via an auto-generating column or a
      * sequence.
      */
-    protected boolean isGenerated(PrimaryKey pkey) {
+    boolean isGenerated(PrimaryKey pkey) {
         for (PrimaryKeyColumn col : pkey.getColumns()) {
             if (!(col instanceof AutoGeneratedPrimaryKeyColumn)) {
                 return false;
@@ -2372,7 +2369,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     // SQL generation
     //
     /** Generates a 'CREATE TABLE' sql statement. */
-    protected String createTableSQL(SimpleFeatureType featureType, Connection cx) throws Exception {
+    String createTableSQL(SimpleFeatureType featureType, Connection cx) throws Exception {
         // figure out the names and types of the columns
         String[] columnNames = new String[featureType.getAttributeCount()];
         Class[] classes = new Class[featureType.getAttributeCount()];
@@ -2415,7 +2412,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     /*
      * search feature type looking for suitable unique column for primary key.
      */
-    protected String findPrimaryKeyColumnName(SimpleFeatureType featureType) {
+    String findPrimaryKeyColumnName(SimpleFeatureType featureType) {
         String[] suffix = {"", "_1", "_2"};
         String[] base = {"fid", "id", "gt_id", "ogc_fid"};
 
@@ -2437,7 +2434,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Generates a 'DROP TABLE' sql statement. */
-    protected String dropTableSQL(SimpleFeatureType featureType, Connection cx) throws Exception {
+    String dropTableSQL(SimpleFeatureType featureType, Connection cx) throws Exception {
         StringBuffer sql = new StringBuffer();
         sql.append("DROP TABLE ");
 
@@ -2457,7 +2454,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param tx The transaction.
      * @param cx The database connection.
      */
-    protected void ensureAuthorization(SimpleFeatureType featureType, Filter filter, Transaction tx, Connection cx)
+    void ensureAuthorization(SimpleFeatureType featureType, Filter filter, Transaction tx, Connection cx)
             throws IOException, SQLException {
 
         InProcessLockingManager lm = (InProcessLockingManager) getLockingManager();
@@ -2520,7 +2517,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Helper method for creating geometry association table if it does not exist. */
-    protected void ensureAssociationTablesExist(Connection cx) throws IOException, SQLException {
+    void ensureAssociationTablesExist(Connection cx) throws IOException, SQLException {
         // look for feature relationship table
         DatabaseMetaData metadata = cx.getMetaData();
         ResultSet tables = metadata.getTables(
@@ -2650,7 +2647,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * <p>This method is only called when {@link JDBCDataStore#isAssociations()} is true.
      */
-    protected String createRelationshipTableSQL(Connection cx) throws SQLException {
+    String createRelationshipTableSQL(Connection cx) throws SQLException {
         String[] sqlTypeNames = getSQLTypeNames(descriptors(String.class, String.class), cx);
         String[] columnNames = {"table", "col"};
 
@@ -2662,7 +2659,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * <p>This method is only called when {@link JDBCDataStore#isAssociations()} is true.
      */
-    protected String createAssociationTableSQL(Connection cx) throws SQLException {
+    String createAssociationTableSQL(Connection cx) throws SQLException {
         String[] sqlTypeNames =
                 getSQLTypeNames(descriptors(String.class, String.class, String.class, String.class), cx);
         String[] columnNames = {"fid", "rtable", "rcol", "rfid"};
@@ -2675,7 +2672,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * <p>This method is only called when {@link JDBCDataStore#isAssociations()} is true.
      */
-    protected String createGeometryTableSQL(Connection cx) throws SQLException {
+    String createGeometryTableSQL(Connection cx) throws SQLException {
         String[] sqlTypeNames = getSQLTypeNames(
                 descriptors(String.class, String.class, String.class, String.class, Geometry.class), cx);
         String[] columnNames = {"id", "name", "description", "type", "geometry"};
@@ -2688,7 +2685,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * <p>This method is only called when {@link JDBCDataStore#isAssociations()} is true.
      */
-    protected String createMultiGeometryTableSQL(Connection cx) throws SQLException {
+    String createMultiGeometryTableSQL(Connection cx) throws SQLException {
         String[] sqlTypeNames = getSQLTypeNames(descriptors(String.class, String.class, Boolean.class), cx);
         String[] columnNames = {"id", "mgid", "ref"};
 
@@ -2715,7 +2712,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param table The table of the association
      * @param column The column of the association
      */
-    protected String selectRelationshipSQL(String table, String column) throws SQLException {
+    String selectRelationshipSQL(String table, String column) throws SQLException {
         BasicSQLDialect dialect = (BasicSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -2758,8 +2755,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param table The table of the association
      * @param column The column of the association
      */
-    protected PreparedStatement selectRelationshipSQLPS(String table, String column, Connection cx)
-            throws SQLException {
+    PreparedStatement selectRelationshipSQLPS(String table, String column, Connection cx) throws SQLException {
         PreparedStatementSQLDialect dialect = (PreparedStatementSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -2807,7 +2803,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * @param fid The feature id of the association
      */
-    protected String selectAssociationSQL(String fid) throws SQLException {
+    String selectAssociationSQL(String fid) throws SQLException {
         BasicSQLDialect dialect = (BasicSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -2841,7 +2837,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * @param fid The feature id of the association
      */
-    protected PreparedStatement selectAssociationSQLPS(String fid, Connection cx) throws SQLException {
+    PreparedStatement selectAssociationSQLPS(String fid, Connection cx) throws SQLException {
         PreparedStatementSQLDialect dialect = (PreparedStatementSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -2880,7 +2876,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * @param gid The geometry id to select for, may be <code>null</code>
      */
-    protected String selectGeometrySQL(String gid) throws SQLException {
+    String selectGeometrySQL(String gid) throws SQLException {
 
         BasicSQLDialect dialect = (BasicSQLDialect) getSQLDialect();
 
@@ -2916,7 +2912,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * @param gid The geometry id to select for, may be <code>null</code>
      */
-    protected PreparedStatement selectGeometrySQLPS(String gid, Connection cx) throws SQLException {
+    PreparedStatement selectGeometrySQLPS(String gid, Connection cx) throws SQLException {
         PreparedStatementSQLDialect dialect = (PreparedStatementSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -2956,7 +2952,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * @param gid The geometry id to select for, may be <code>null</code>.
      */
-    protected String selectMultiGeometrySQL(String gid) throws SQLException {
+    String selectMultiGeometrySQL(String gid) throws SQLException {
         BasicSQLDialect dialect = (BasicSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -2988,7 +2984,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * @param gid The geometry id to select for, may be <code>null</code>.
      */
-    protected PreparedStatement selectMultiGeometrySQLPS(String gid, Connection cx) throws SQLException {
+    PreparedStatement selectMultiGeometrySQLPS(String gid, Connection cx) throws SQLException {
         PreparedStatementSQLDialect dialect = (PreparedStatementSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -3023,7 +3019,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *
      * <p>This method is only called when {@link JDBCDataStore#isAssociations()} is true.
      */
-    protected String createGeometryAssociationTableSQL(Connection cx) throws SQLException {
+    String createGeometryAssociationTableSQL(Connection cx) throws SQLException {
         String[] sqlTypeNames =
                 getSQLTypeNames(descriptors(String.class, String.class, String.class, Boolean.class), cx);
         String[] columnNames = {"fid", "gname", "gid", "ref"};
@@ -3040,7 +3036,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param gid The geometry id to select for, may be <code>null</code>
      * @param gname The geometry name to select for, may be <code>null</code>
      */
-    protected String selectGeometryAssociationSQL(String fid, String gid, String gname) throws SQLException {
+    String selectGeometryAssociationSQL(String fid, String gid, String gname) throws SQLException {
         BasicSQLDialect dialect = (BasicSQLDialect) getSQLDialect();
 
         StringBuffer sql = new StringBuffer();
@@ -3099,7 +3095,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param gid The geometry id to select for, may be <code>null</code>
      * @param gname The geometry name to select for, may be <code>null</code>
      */
-    protected PreparedStatement selectGeometryAssociationSQLPS(String fid, String gid, String gname, Connection cx)
+    PreparedStatement selectGeometryAssociationSQLPS(String fid, String gid, String gname, Connection cx)
             throws SQLException {
         PreparedStatementSQLDialect dialect = (PreparedStatementSQLDialect) getSQLDialect();
 
@@ -3400,7 +3396,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param query the query to be run. The type name and property will be ignored, as they are supposed to have been
      *     already embedded into the provided feature type
      */
-    protected String selectSQL(SimpleFeatureType featureType, Query query) throws IOException, SQLException {
+    String selectSQL(SimpleFeatureType featureType, Query query) throws IOException, SQLException {
         StringBuffer sql = new StringBuffer();
         sql.append("SELECT ");
 
@@ -3443,8 +3439,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         dialect.handleSelectHints(sql, featureType, query);
     }
 
-    protected String selectJoinSQL(SimpleFeatureType featureType, JoinInfo join, Query query)
-            throws IOException, SQLException {
+    String selectJoinSQL(SimpleFeatureType featureType, JoinInfo join, Query query) throws IOException, SQLException {
 
         StringBuffer sql = new StringBuffer();
         sql.append("SELECT ");
@@ -3608,7 +3603,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *     already embedded into the provided feature type
      * @param cx The database connection to be used to create the prepared statement
      */
-    protected PreparedStatement selectSQLPS(SimpleFeatureType featureType, Query query, Connection cx)
+    PreparedStatement selectSQLPS(SimpleFeatureType featureType, Query query, Connection cx)
             throws SQLException, IOException {
 
         StringBuffer sql = new StringBuffer();
@@ -3653,8 +3648,8 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         return ps;
     }
 
-    protected PreparedStatement selectJoinSQLPS(
-            SimpleFeatureType featureType, JoinInfo join, Query query, Connection cx) throws SQLException, IOException {
+    PreparedStatement selectJoinSQLPS(SimpleFeatureType featureType, JoinInfo join, Query query, Connection cx)
+            throws SQLException, IOException {
 
         StringBuffer sql = new StringBuffer();
         sql.append("SELECT ");
@@ -3697,8 +3692,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * Helper method for setting the values of the WHERE class of a prepared statement from a list of
      * PreparedFilterToSQL.
      */
-    protected void setPreparedFilterValues(PreparedStatement ps, List<FilterToSQL> toSQLs, Connection cx)
-            throws SQLException {
+    void setPreparedFilterValues(PreparedStatement ps, List<FilterToSQL> toSQLs, Connection cx) throws SQLException {
         int offset = 0;
         for (FilterToSQL fts : toSQLs) {
             PreparedFilterToSQL toSQL = (PreparedFilterToSQL) fts;
@@ -3745,7 +3739,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * <p>This method will fall back on {@link PropertyName#getPropertyName()} if it does not evaulate against the
      * feature type.
      */
-    protected String getPropertyName(SimpleFeatureType featureType, PropertyName propertyName) {
+    String getPropertyName(SimpleFeatureType featureType, PropertyName propertyName) {
         AttributeDescriptor att = (AttributeDescriptor) propertyName.evaluate(featureType);
 
         if (att != null) {
@@ -3762,7 +3756,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param query Specifies which features are to be used for the bounds computation (and in particular uses filter,
      *     start index and max features)
      */
-    protected String selectBoundsSQL(SimpleFeatureType featureType, Query query) throws SQLException, IOException {
+    String selectBoundsSQL(SimpleFeatureType featureType, Query query) throws SQLException, IOException {
         StringBuffer sql = new StringBuffer();
 
         boolean offsetLimit = checkLimitOffset(query.getStartIndex(), query.getMaxFeatures());
@@ -3821,8 +3815,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      *     start index and max features)
      * @param cx A database connection.
      */
-    protected PreparedStatement selectBoundsSQLPS(SimpleFeatureType featureType, Query query, Connection cx)
-            throws SQLException {
+    PreparedStatement selectBoundsSQLPS(SimpleFeatureType featureType, Query query, Connection cx) throws SQLException {
 
         StringBuffer sql = new StringBuffer();
 
@@ -3902,7 +3895,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         sql.setLength(sql.length() - 1);
     }
 
-    protected String selectAggregateSQL(
+    String selectAggregateSQL(
             String function,
             List<Expression> attributes,
             List<Expression> groupByExpressions,
@@ -3915,7 +3908,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         return sql.toString();
     }
 
-    protected PreparedStatement selectAggregateSQLPS(
+    PreparedStatement selectAggregateSQLPS(
             String function,
             List<Expression> attributes,
             List<Expression> groupByExpressions,
@@ -4071,7 +4064,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
                 throw new RuntimeException("Failed to encode group by expressions", e);
             }
             FilterToSQL filterToSQL = getFilterToSQL(featureType);
-            boolean countQuery = isUniqueCount || groupByComplexExpressions && "count".equals(function);
+            boolean countQuery = isUniqueCount || (groupByComplexExpressions && "count".equals(function));
             if (countQuery) sql2.append("count(*)");
             else if (groupByComplexExpressions) {
                 sql2.append(function).append("(");
@@ -4141,7 +4134,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param groupByExpressions the group by attributes to be encoded
      * @param sql the sql query buffer
      */
-    protected void encodeGroupByStatement(
+    void encodeGroupByStatement(
             List<Expression> groupByExpressions,
             StringBuffer sql,
             FilterToSQL filterToSQL,
@@ -4167,12 +4160,11 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         sql.setLength(sql.length() - 2);
     }
 
-    protected void encodeFunction(String function, Expression expression, StringBuffer sql, FilterToSQL filterToSQL) {
+    void encodeFunction(String function, Expression expression, StringBuffer sql, FilterToSQL filterToSQL) {
         encodeFunction(function, Arrays.asList(expression), sql, filterToSQL);
     }
 
-    protected void encodeFunction(
-            String function, List<Expression> expressions, StringBuffer sql, FilterToSQL filterToSQL) {
+    void encodeFunction(String function, List<Expression> expressions, StringBuffer sql, FilterToSQL filterToSQL) {
         if (expressions == null || expressions.isEmpty()) {
             sql.append(function);
             sql.append("(");
@@ -4205,7 +4197,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Generates a 'DELETE FROM' sql statement. */
-    protected String deleteSQL(SimpleFeatureType featureType, Filter filter) throws SQLException {
+    String deleteSQL(SimpleFeatureType featureType, Filter filter) throws SQLException {
         StringBuffer sql = new StringBuffer();
 
         sql.append("DELETE FROM ");
@@ -4225,8 +4217,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Generates a 'DELETE FROM' prepared statement. */
-    protected PreparedStatement deleteSQLPS(SimpleFeatureType featureType, Filter filter, Connection cx)
-            throws SQLException {
+    PreparedStatement deleteSQLPS(SimpleFeatureType featureType, Filter filter, Connection cx) throws SQLException {
         StringBuffer sql = new StringBuffer();
 
         sql.append("DELETE FROM ");
@@ -4254,8 +4245,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Generates a 'INSERT INFO' sql statement. */
-    protected String insertSQL(
-            SimpleFeatureType featureType, SimpleFeature feature, KeysFetcher keysFetcher, Connection cx)
+    String insertSQL(SimpleFeatureType featureType, SimpleFeature feature, KeysFetcher keysFetcher, Connection cx)
             throws SQLException, IOException {
         BasicSQLDialect dialect = (BasicSQLDialect) getSQLDialect();
 
@@ -4337,7 +4327,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * Returns the set of the primary key column names. The set is guaranteed to have the same iteration order as the
      * primary key.
      */
-    protected static LinkedHashSet<String> getColumnNames(PrimaryKey key) {
+    static LinkedHashSet<String> getColumnNames(PrimaryKey key) {
         LinkedHashSet<String> pkColumnNames = new LinkedHashSet<>();
         for (PrimaryKeyColumn pkcol : key.getColumns()) {
             pkColumnNames.add(pkcol.getName());
@@ -4349,7 +4339,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * Looks up the geometry srs by trying a number of heuristics. Returns -1 if all attempts at guessing the srid
      * failed.
      */
-    protected int getGeometrySRID(Geometry g, AttributeDescriptor descriptor) throws IOException {
+    int getGeometrySRID(Geometry g, AttributeDescriptor descriptor) throws IOException {
         int srid = getDescriptorSRID(descriptor);
 
         if (g == null) {
@@ -4381,7 +4371,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * Looks up the geometry dimension by trying a number of heuristics. Returns 2 if all attempts at guessing the
      * dimension failed.
      */
-    protected int getGeometryDimension(Geometry g, AttributeDescriptor descriptor) throws IOException {
+    int getGeometryDimension(Geometry g, AttributeDescriptor descriptor) throws IOException {
         int dimension = getDescriptorDimension(descriptor);
 
         if (g == null || dimension > 0) {
@@ -4395,7 +4385,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Extracts the eventual native SRID user property from the descriptor, returns -1 if not found */
-    protected int getDescriptorSRID(AttributeDescriptor descriptor) {
+    int getDescriptorSRID(AttributeDescriptor descriptor) {
         int srid = -1;
 
         // check if we have stored the native srid in the descriptor (we should)
@@ -4406,7 +4396,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Extracts the eventual native dimension user property from the descriptor, returns -1 if not found */
-    protected int getDescriptorDimension(AttributeDescriptor descriptor) {
+    int getDescriptorDimension(AttributeDescriptor descriptor) {
         int dimension = -1;
 
         // check if we have stored the native srid in the descriptor (we should)
@@ -4418,7 +4408,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Generates an 'UPDATE' sql statement. */
-    protected String updateSQL(
+    String updateSQL(
             SimpleFeatureType featureType,
             AttributeDescriptor[] attributes,
             Object[] values,
@@ -4485,7 +4475,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Generates an 'UPDATE' prepared statement. */
-    protected PreparedStatement updateSQLPS(
+    PreparedStatement updateSQLPS(
             SimpleFeatureType featureType,
             AttributeDescriptor[] attributes,
             Object[] values,
@@ -4593,7 +4583,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Helper method to initialize a filter encoder instance. */
-    protected <F extends FilterToSQL> F initializeFilterToSQL(F toSQL, final SimpleFeatureType featureType) {
+    <F extends FilterToSQL> F initializeFilterToSQL(F toSQL, final SimpleFeatureType featureType) {
         toSQL.setSqlNameEscape(dialect.getNameEscape());
 
         if (featureType != null) {
@@ -4647,7 +4637,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Helper method to encode the join clause(s) of a query. */
-    protected void encodeTableJoin(SimpleFeatureType featureType, JoinInfo join, Query query, StringBuffer sql)
+    void encodeTableJoin(SimpleFeatureType featureType, JoinInfo join, Query query, StringBuffer sql)
             throws SQLException {
         encodeAliasedTableName(featureType.getTypeName(), sql, query.getHints(), join.getPrimaryAlias());
 
@@ -4679,7 +4669,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         }
     }
 
-    protected List<FilterToSQL> encodeWhereJoin(SimpleFeatureType featureType, JoinInfo join, StringBuffer sql)
+    List<FilterToSQL> encodeWhereJoin(SimpleFeatureType featureType, JoinInfo join, StringBuffer sql)
             throws IOException {
 
         List<FilterToSQL> toSQL = new ArrayList<>();
@@ -4713,7 +4703,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     }
 
     /** Helper method for setting the gml:id of a geometry as user data. */
-    protected void setGmlProperties(Geometry g, String gid, String name, String description) {
+    void setGmlProperties(Geometry g, String gid, String name, String description) {
         // set up the user data
         Map<Object, Object> userData = null;
 
@@ -4777,7 +4767,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         // if we cannot, don't bother checking the query
         if (!dialect.isLimitOffsetSupported()) return false;
 
-        return limit != Integer.MAX_VALUE || offset != null && offset > 0;
+        return limit != Integer.MAX_VALUE || (offset != null && offset > 0);
     }
 
     /**
@@ -4896,7 +4886,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param gatt Geometry attribute descriptor
      * @return true to indicate generalization
      */
-    protected boolean isGeneralizationRequired(Hints hints, GeometryDescriptor gatt) {
+    boolean isGeneralizationRequired(Hints hints, GeometryDescriptor gatt) {
         return isGeometryReduceRequired(hints, gatt, Hints.GEOMETRY_GENERALIZATION);
     }
 
@@ -4907,7 +4897,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param gatt Geometry attribute descriptor
      * @return true to indicate simplification
      */
-    protected boolean isSimplificationRequired(Hints hints, GeometryDescriptor gatt) {
+    boolean isSimplificationRequired(Hints hints, GeometryDescriptor gatt) {
         return isGeometryReduceRequired(hints, gatt, Hints.GEOMETRY_SIMPLIFICATION);
     }
 
@@ -4919,7 +4909,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @param param {@link Hints#GEOMETRY_GENERALIZATION} or {@link Hints#GEOMETRY_SIMPLIFICATION}
      * @return true to indicate reducing the geometry, false otherwise
      */
-    protected boolean isGeometryReduceRequired(Hints hints, GeometryDescriptor gatt, Hints.Key param) {
+    boolean isGeometryReduceRequired(Hints hints, GeometryDescriptor gatt, Hints.Key param) {
         if (hints == null) return false;
         if (hints.containsKey(param) == false) return false;
         if (gatt.getType().getBinding() == Point.class && !dialect.canSimplifyPoints()) return false;
@@ -4936,7 +4926,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
         encodeGeometryColumn(gatt, null, sql, hints);
     }
 
-    protected void encodeGeometryColumn(GeometryDescriptor gatt, String prefix, StringBuffer sql, Hints hints) {
+    void encodeGeometryColumn(GeometryDescriptor gatt, String prefix, StringBuffer sql, Hints hints) {
 
         int srid = getDescriptorSRID(gatt);
         if (isGeneralizationRequired(hints, gatt) == true) {

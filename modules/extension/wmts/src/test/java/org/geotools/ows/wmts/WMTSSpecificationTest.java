@@ -27,11 +27,7 @@ import org.junit.Test;
 /** @author ian */
 public class WMTSSpecificationTest {
 
-    /**
-     * Test for GEOT-6677 *
-     *
-     * @throws MalformedURLException
-     */
+    /** Test for GEOT-6677 * */
     @Test
     public void testProcessKey() throws MalformedURLException {
 

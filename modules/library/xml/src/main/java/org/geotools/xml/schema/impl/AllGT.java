@@ -38,49 +38,32 @@ public class AllGT implements All {
         this.min = min;
         this.max = max;
     }
-    /* (non-Javadoc)
-     * @see org.geotools.xml.schema.All#getElements()
-     */
+
     @Override
     public Element[] getElements() {
         return elements;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.xml.schema.All#getId()
-     */
     @Override
     public String getId() {
         return id;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.xml.schema.ElementGrouping#getMaxOccurs()
-     */
     @Override
     public int getMaxOccurs() {
         return max;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.xml.schema.ElementGrouping#getMinOccurs()
-     */
     @Override
     public int getMinOccurs() {
         return min;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.xml.schema.ElementGrouping#getGrouping()
-     */
     @Override
     public int getGrouping() {
         return ALL;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.xml.schema.ElementGrouping#findChildElement(java.lang.String)
-     */
     @Override
     public Element findChildElement(String name) {
         if (elements != null) {

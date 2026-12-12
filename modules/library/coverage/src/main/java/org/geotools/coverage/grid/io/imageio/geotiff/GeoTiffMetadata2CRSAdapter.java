@@ -862,7 +862,7 @@ public final class GeoTiffMetadata2CRSAdapter {
         }
 
         if (datumCode.equals(GeoTiffConstants.GTUserDefinedGeoKey_String)) {
-            /**
+            /*
              * USER DEFINED DATUM
              *
              * <p>From the spec:
@@ -889,7 +889,7 @@ public final class GeoTiffMetadata2CRSAdapter {
             // DATUM
             datum = new DefaultGeodeticDatum(cleanName(name), ellipsoid, primeMeridian);
         } else {
-            /** NOT USER DEFINED DATUM */
+            /* NOT USER DEFINED DATUM */
 
             // we are going to use the provided EPSG code
             try {
@@ -1061,7 +1061,7 @@ public final class GeoTiffMetadata2CRSAdapter {
             int code = 0;
             if (coordTransCode != null) code = Integer.parseInt(coordTransCode);
             if (name == null) name = UNNAMED;
-            /** Transverse Mercator */
+            /* Transverse Mercator */
             if (name.equalsIgnoreCase("transverse_mercator")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_TransverseMercator) {
                 parameters = mtFactory.getDefaultParameters("transverse_mercator");
@@ -1076,7 +1076,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Equidistant Cylindrical - Plate Caree - Equirectangular */
+            /* Equidistant Cylindrical - Plate Caree - Equirectangular */
             if (name.equalsIgnoreCase("Equidistant_Cylindrical")
                     || name.equalsIgnoreCase("Plate_Carree")
                     || name.equalsIgnoreCase("Equidistant_Cylindrical")
@@ -1090,7 +1090,7 @@ public final class GeoTiffMetadata2CRSAdapter {
 
                 return parameters;
             }
-            /** Mercator_1SP Mercator_2SP */
+            /* Mercator_1SP Mercator_2SP */
             if (name.equalsIgnoreCase("mercator_1SP")
                     || name.equalsIgnoreCase("Mercator_2SP")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_Mercator) {
@@ -1111,7 +1111,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Lambert_conformal_conic_1SP */
+            /* Lambert_conformal_conic_1SP */
             if (name.equalsIgnoreCase("lambert_conformal_conic_1SP")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_LambertConfConic_Helmert) {
                 parameters = mtFactory.getDefaultParameters("lambert_conformal_conic_1SP");
@@ -1126,7 +1126,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Lambert_conformal_conic_2SP */
+            /* Lambert_conformal_conic_2SP */
             if (name.equalsIgnoreCase("lambert_conformal_conic_2SP")
                     || name.equalsIgnoreCase("lambert_conformal_conic_2SP_Belgium")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_LambertConfConic_2SP) {
@@ -1145,7 +1145,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Krovak */
+            /* Krovak */
             if (name.equalsIgnoreCase("Krovak")) {
                 parameters = mtFactory.getDefaultParameters("Krovak");
                 parameters.parameter("longitude_of_center").setValue(getOriginLong(metadata));
@@ -1187,7 +1187,7 @@ public final class GeoTiffMetadata2CRSAdapter {
             // return parameters;
             // }
 
-            /** STEREOGRAPHIC */
+            /* STEREOGRAPHIC */
             if (name.equalsIgnoreCase("stereographic")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_Stereographic) {
                 parameters = mtFactory.getDefaultParameters("stereographic");
@@ -1204,7 +1204,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** POLAR_STEREOGRAPHIC. */
+            /* POLAR_STEREOGRAPHIC. */
             if (name.equalsIgnoreCase("polar_stereographic")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_PolarStereographic) {
                 parameters = mtFactory.getDefaultParameters("polar_stereographic");
@@ -1220,7 +1220,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Oblique Stereographic */
+            /* Oblique Stereographic */
             if (name.equalsIgnoreCase("oblique_stereographic")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_ObliqueStereographic) {
                 parameters = mtFactory.getDefaultParameters("Oblique_Stereographic");
@@ -1235,7 +1235,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** OBLIQUE_MERCATOR. */
+            /* OBLIQUE_MERCATOR. */
             if (name.equalsIgnoreCase("oblique_mercator")
                     || name.equalsIgnoreCase("hotine_oblique_mercator")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_ObliqueMercator) {
@@ -1252,7 +1252,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** albers_Conic_Equal_Area */
+            /* albers_Conic_Equal_Area */
             if (name.equalsIgnoreCase("albers_Conic_Equal_Area")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_AlbersEqualArea) {
                 parameters = mtFactory.getDefaultParameters("Albers_Conic_Equal_Area");
@@ -1270,7 +1270,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Orthographic */
+            /* Orthographic */
             if (name.equalsIgnoreCase("Orthographic")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_Orthographic) {
                 parameters = mtFactory.getDefaultParameters("orthographic");
@@ -1283,7 +1283,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Lambert Azimuthal Equal Area */
+            /* Lambert Azimuthal Equal Area */
             if (name.equalsIgnoreCase("Lambert_Azimuthal_Equal_Area")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_LambertAzimEqualArea) {
                 parameters = mtFactory.getDefaultParameters("Lambert_Azimuthal_Equal_Area");
@@ -1296,7 +1296,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Azimuthal Equidistant */
+            /* Azimuthal Equidistant */
             if (name.equalsIgnoreCase("Azimuthal_Equidistant")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_AzimuthalEquidistant) {
                 parameters = mtFactory.getDefaultParameters("Azimuthal_Equidistant");
@@ -1307,7 +1307,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** New Zealand Map Grid */
+            /* New Zealand Map Grid */
             if (name.equalsIgnoreCase("New_Zealand_Map_Grid")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_NewZealandMapGrid) {
                 parameters = mtFactory.getDefaultParameters("New_Zealand_Map_Grid");
@@ -1320,7 +1320,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** World Van der Grinten I */
+            /* World Van der Grinten I */
             if (name.equalsIgnoreCase("World_Van_der_Grinten_I")
                     || code == GeoTiffCoordinateTransformationsCodes.CT_VanDerGrinten) {
                 parameters = mtFactory.getDefaultParameters("World_Van_der_Grinten_I");
@@ -1332,7 +1332,7 @@ public final class GeoTiffMetadata2CRSAdapter {
                 return parameters;
             }
 
-            /** Sinusoidal */
+            /* Sinusoidal */
             if (name.equalsIgnoreCase("Sinusoidal") || code == GeoTiffCoordinateTransformationsCodes.CT_Sinusoidal) {
                 parameters = mtFactory.getDefaultParameters("Sinusoidal");
                 parameters.parameter("central_meridian").setValue(getOriginLong(metadata));

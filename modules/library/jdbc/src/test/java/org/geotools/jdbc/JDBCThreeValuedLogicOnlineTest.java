@@ -41,8 +41,6 @@ public abstract class JDBCThreeValuedLogicOnlineTest extends JDBCTestSupport {
     /**
      * Allow full 3 way logic, ABC has a row where A is null, won't be matched by <code>not(A = 10)
      * </code> because <code>not(null = 10) -> null</code>
-     *
-     * @throws Exception
      */
     @Test
     public void testSimpleNegatione3way() throws Exception {

@@ -634,43 +634,37 @@ public class FilterFunction_Test {
             Assert.assertEquals(
                     "min of (1.0,-1.0):",
                     (long) Math.min(1.0, -1.0),
-                    ((Integer) min_4Function.evaluate(null)).intValue(),
-                    0.00001);
+                    ((Integer) min_4Function.evaluate(null)).intValue());
 
             min_4Function = ff.function("min_4", literal_m1, literal_2);
             Assert.assertEquals(
                     "min of (-1.0,2.0):",
                     (long) Math.min(-1.0, 2.0),
-                    ((Integer) min_4Function.evaluate(null)).intValue(),
-                    0.00001);
+                    ((Integer) min_4Function.evaluate(null)).intValue());
 
             min_4Function = ff.function("min_4", literal_2, literal_m2);
             Assert.assertEquals(
                     "min of (2.0,-2.0):",
                     (long) Math.min(2.0, -2.0),
-                    ((Integer) min_4Function.evaluate(null)).intValue(),
-                    0.00001);
+                    ((Integer) min_4Function.evaluate(null)).intValue());
 
             min_4Function = ff.function("min_4", literal_m2, literal_pi);
             Assert.assertEquals(
                     "min of (-2.0,3.141592653589793):",
                     (long) Math.min(-2.0, 3.141592653589793),
-                    ((Integer) min_4Function.evaluate(null)).intValue(),
-                    0.00001);
+                    ((Integer) min_4Function.evaluate(null)).intValue());
 
             min_4Function = ff.function("min_4", literal_pi, literal_05pi);
             Assert.assertEquals(
                     "min of (3.141592653589793,1.5707963267948966):",
                     (long) Math.min(3.141592653589793, 1.5707963267948966),
-                    ((Integer) min_4Function.evaluate(null)).intValue(),
-                    0.00001);
+                    ((Integer) min_4Function.evaluate(null)).intValue());
 
             min_4Function = ff.function("min_4", literal_05pi, literal_1);
             Assert.assertEquals(
                     "min of (1.5707963267948966,1.0):",
                     (long) Math.min(1.5707963267948966, 1.0),
-                    ((Integer) min_4Function.evaluate(null)).intValue(),
-                    0.00001);
+                    ((Integer) min_4Function.evaluate(null)).intValue());
 
             min_4Function = ff.function("min_4", literal_null, literal_1);
             Assert.assertNull(min_4Function.evaluate(null));
@@ -700,43 +694,37 @@ public class FilterFunction_Test {
             Assert.assertEquals(
                     "min of (1.0,-1.0):",
                     (long) Math.min(1.0, -1.0),
-                    ((Long) min_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) min_2Function.evaluate(null)).longValue());
 
             min_2Function = ff.function("min_2", literal_m1, literal_2);
             Assert.assertEquals(
                     "min of (-1.0,2.0):",
                     (long) Math.min(-1.0, 2.0),
-                    ((Long) min_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) min_2Function.evaluate(null)).longValue());
 
             min_2Function = ff.function("min_2", literal_2, literal_m2);
             Assert.assertEquals(
                     "min of (2.0,-2.0):",
                     (long) Math.min(2.0, -2.0),
-                    ((Long) min_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) min_2Function.evaluate(null)).longValue());
 
             min_2Function = ff.function("min_2", literal_m2, literal_pi);
             Assert.assertEquals(
                     "min of (-2.0,3.141592653589793):",
                     (long) Math.min(-2.0, 3.141592653589793),
-                    ((Long) min_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) min_2Function.evaluate(null)).longValue());
 
             min_2Function = ff.function("min_2", literal_pi, literal_05pi);
             Assert.assertEquals(
                     "min of (3.141592653589793,1.5707963267948966):",
                     (long) Math.min(3.141592653589793, 1.5707963267948966),
-                    ((Long) min_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) min_2Function.evaluate(null)).longValue());
 
             min_2Function = ff.function("min_2", literal_05pi, literal_1);
             Assert.assertEquals(
                     "min of (1.5707963267948966,1.0):",
                     (long) Math.min(1.5707963267948966, 1.0),
-                    ((Long) min_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) min_2Function.evaluate(null)).longValue());
 
             min_2Function = ff.function("min_2", literal_null, literal_1);
             Assert.assertNull(min_2Function.evaluate(null));
@@ -964,43 +952,37 @@ public class FilterFunction_Test {
             Assert.assertEquals(
                     "max_2 of (1.0,-1.0):",
                     (long) Math.max(1.0, -1.0),
-                    ((Long) max_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) max_2Function.evaluate(null)).longValue());
 
             max_2Function = ff.function("max_2", literal_m1, literal_2);
             Assert.assertEquals(
                     "max_2 of (-1.0,2.0):",
                     (long) Math.max(-1.0, 2.0),
-                    ((Long) max_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) max_2Function.evaluate(null)).longValue());
 
             max_2Function = ff.function("max_2", literal_2, literal_m2);
             Assert.assertEquals(
                     "max_2 of (2.0,-2.0):",
                     (long) Math.max(2.0, -2.0),
-                    ((Long) max_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) max_2Function.evaluate(null)).longValue());
 
             max_2Function = ff.function("max_2", literal_m2, literal_pi);
             Assert.assertEquals(
                     "max_2 of (-2.0,3.141592653589793):",
                     (long) Math.max(-2.0, 3.141592653589793),
-                    ((Long) max_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) max_2Function.evaluate(null)).longValue());
 
             max_2Function = ff.function("max_2", literal_pi, literal_05pi);
             Assert.assertEquals(
                     "max_2 of (3.141592653589793,1.5707963267948966):",
                     (long) Math.max(3.141592653589793, 1.5707963267948966),
-                    ((Long) max_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) max_2Function.evaluate(null)).longValue());
 
             max_2Function = ff.function("max_2", literal_05pi, literal_1);
             Assert.assertEquals(
                     "max_2 of (1.5707963267948966,1.0):",
                     (long) Math.max(1.5707963267948966, 1.0),
-                    ((Long) max_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) max_2Function.evaluate(null)).longValue());
 
             max_2Function = ff.function("max_2", literal_null, literal_1);
             Assert.assertNull(max_2Function.evaluate(null));
@@ -1314,45 +1296,31 @@ public class FilterFunction_Test {
 
             Function abs_2Function = ff.function("abs_2", literal_1);
             Assert.assertEquals(
-                    "abs_2 of (1.0):",
-                    (long) Math.abs(1.0),
-                    ((Long) abs_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    "abs_2 of (1.0):", (long) Math.abs(1.0), ((Long) abs_2Function.evaluate(null)).longValue());
 
             abs_2Function = ff.function("abs_2", literal_m1);
             Assert.assertEquals(
-                    "abs_2 of (-1.0):",
-                    (long) Math.abs(-1.0),
-                    ((Long) abs_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    "abs_2 of (-1.0):", (long) Math.abs(-1.0), ((Long) abs_2Function.evaluate(null)).longValue());
 
             abs_2Function = ff.function("abs_2", literal_2);
             Assert.assertEquals(
-                    "abs_2 of (2.0):",
-                    (long) Math.abs(2.0),
-                    ((Long) abs_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    "abs_2 of (2.0):", (long) Math.abs(2.0), ((Long) abs_2Function.evaluate(null)).longValue());
 
             abs_2Function = ff.function("abs_2", literal_m2);
             Assert.assertEquals(
-                    "abs_2 of (-2.0):",
-                    (long) Math.abs(-2.0),
-                    ((Long) abs_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    "abs_2 of (-2.0):", (long) Math.abs(-2.0), ((Long) abs_2Function.evaluate(null)).longValue());
 
             abs_2Function = ff.function("abs_2", literal_pi);
             Assert.assertEquals(
                     "abs_2 of (3.141592653589793):",
                     (long) Math.abs(3.141592653589793),
-                    ((Long) abs_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) abs_2Function.evaluate(null)).longValue());
 
             abs_2Function = ff.function("abs_2", literal_05pi);
             Assert.assertEquals(
                     "abs_2 of (1.5707963267948966):",
                     (long) Math.abs(1.5707963267948966),
-                    ((Long) abs_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) abs_2Function.evaluate(null)).longValue());
 
             abs_2Function = ff.function("abs_2", literal_null);
             Assert.assertNull(abs_2Function.evaluate(null));
@@ -2301,39 +2269,31 @@ public class FilterFunction_Test {
 
             Function round_2Function = ff.function("round_2", literal_1);
             Assert.assertEquals(
-                    "round_2 of (1.0):", Math.round(1.0), ((Long) round_2Function.evaluate(null)).longValue(), 0.00001);
+                    "round_2 of (1.0):", Math.round(1.0), ((Long) round_2Function.evaluate(null)).longValue());
 
             round_2Function = ff.function("round_2", literal_m1);
             Assert.assertEquals(
-                    "round_2 of (-1.0):",
-                    Math.round(-1.0),
-                    ((Long) round_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    "round_2 of (-1.0):", Math.round(-1.0), ((Long) round_2Function.evaluate(null)).longValue());
 
             round_2Function = ff.function("round_2", literal_2);
             Assert.assertEquals(
-                    "round_2 of (2.0):", Math.round(2.0), ((Long) round_2Function.evaluate(null)).longValue(), 0.00001);
+                    "round_2 of (2.0):", Math.round(2.0), ((Long) round_2Function.evaluate(null)).longValue());
 
             round_2Function = ff.function("round_2", literal_m2);
             Assert.assertEquals(
-                    "round_2 of (-2.0):",
-                    Math.round(-2.0),
-                    ((Long) round_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    "round_2 of (-2.0):", Math.round(-2.0), ((Long) round_2Function.evaluate(null)).longValue());
 
             round_2Function = ff.function("round_2", literal_pi);
             Assert.assertEquals(
                     "round_2 of (3.141592653589793):",
                     Math.round(3.141592653589793),
-                    ((Long) round_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) round_2Function.evaluate(null)).longValue());
 
             round_2Function = ff.function("round_2", literal_05pi);
             Assert.assertEquals(
                     "round_2 of (1.5707963267948966):",
                     Math.round(1.5707963267948966),
-                    ((Long) round_2Function.evaluate(null)).longValue(),
-                    0.00001);
+                    ((Long) round_2Function.evaluate(null)).longValue());
 
             round_2Function = ff.function("round_2", literal_null);
             Assert.assertNull(round_2Function.evaluate(null));

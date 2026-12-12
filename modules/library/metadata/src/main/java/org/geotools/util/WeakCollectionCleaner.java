@@ -34,7 +34,7 @@ public final class WeakCollectionCleaner extends Thread {
     /** The default thread. */
     public static final WeakCollectionCleaner DEFAULT = new WeakCollectionCleaner();
 
-    /** List of reference collected by the garbage collector. Those elements must be removed from {@link #table}. */
+    /** List of reference collected by the garbage collector. Those elements must be removed from {@code table}. */
     ReferenceQueue<Object> referenceQueue = new ReferenceQueue<>();
 
     /**

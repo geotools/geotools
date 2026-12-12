@@ -92,7 +92,7 @@ import org.geotools.util.factory.Hints;
  * @author Martin Desruisseaux (IRD)
  */
 public class ThreadedAuthorityFactory extends AbstractAuthorityFactory implements BufferedFactory {
-    /** The default value for {@link #maxStrongReferences}. */
+    /** The default value for {@code maxStrongReferences}. */
     static final int DEFAULT_MAX = 20;
 
     /**
@@ -109,7 +109,7 @@ public class ThreadedAuthorityFactory extends AbstractAuthorityFactory implement
     /** The cache for referencing objects. */
     private final OldReferencingObjectCache objectCache;
 
-    /** The pool of objects identified by {@link find}. */
+    /** The pool of objects identified by {@link Finder#find}. */
     private final Map<IdentifiedObject, IdentifiedObject> findPool = new WeakHashMap<>();
 
     /**
@@ -311,7 +311,7 @@ public class ThreadedAuthorityFactory extends AbstractAuthorityFactory implement
      * @param type The spatial reference objects type.
      * @return The set of authority codes for spatial reference objects of the given type. If this factory doesn't
      *     contains any object of the given type, then this method returns an
-     *     {@linkplain java.util.Collections.emptySet() empty set}.
+     *     {@linkplain java.util.Collections#emptySet() empty set}.
      * @throws FactoryException if access to the underlying database failed.
      */
     @Override

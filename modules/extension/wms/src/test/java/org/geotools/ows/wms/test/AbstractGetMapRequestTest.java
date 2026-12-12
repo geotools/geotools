@@ -54,9 +54,6 @@ public class AbstractGetMapRequestTest {
             // TODO Auto-generated constructor stub
         }
 
-        /* (non-Javadoc)
-         * @see AbstractGetMapRequest#initVersion()
-         */
         @Override
         protected void initVersion() {
             // TODO Auto-generated method stub

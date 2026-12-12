@@ -16,6 +16,11 @@
  */
 package org.geotools.gce.imagepyramid;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageio.utilities.ImageIOUtilities;
 import java.awt.Rectangle;
 import java.awt.image.RenderedImage;
@@ -37,10 +42,9 @@ import org.geotools.gce.imagemosaic.ImageMosaicReader;
 import org.geotools.parameter.Parameter;
 import org.geotools.referencing.CRS;
 import org.geotools.util.factory.Hints;
-import org.junit.Assert;
 
 /** @author Simone Giannecchini, GeoSolutions SAS */
-final class TestUtils extends Assert {
+final class TestUtils {
 
     private TestUtils() {}
 
@@ -80,7 +84,7 @@ final class TestUtils extends Assert {
      * provided {@link ParameterValue}.
      *
      * @param reader to use for creating a {@link GridCoverage2D}.
-     * @param value that control the actions to take for creating a {@link GridCoverage2D}.
+     * @param values that control the actions to take for creating a {@link GridCoverage2D}.
      * @param title to print out as the head of the frame in case we visualize it.
      */
     static void checkCoverage(final ImageMosaicReader reader, GeneralParameterValue[] values, String title)
@@ -101,7 +105,7 @@ final class TestUtils extends Assert {
             throws IOException {
         final GridCoverage2D coverage = reader.read(values);
         if (checkForNull) {
-            Assert.assertNotNull(coverage);
+            assertNotNull(coverage);
         }
         return coverage;
     }
@@ -117,8 +121,8 @@ final class TestUtils extends Assert {
         final Hints hints = new Hints(Hints.DEFAULT_COORDINATE_REFERENCE_SYSTEM, CRS.decode("EPSG:4326", true));
         // Get format
         final AbstractGridFormat format = GridFormatFinder.findFormat(testURL, hints);
-        Assert.assertNotNull(format);
-        Assert.assertFalse("UknownFormat", format instanceof UnknownFormat);
+        assertNotNull(format);
+        assertFalse("UknownFormat", format instanceof UnknownFormat);
         return format;
     }
 
@@ -141,7 +145,7 @@ final class TestUtils extends Assert {
     static ImageMosaicReader getReader(URL testURL, final AbstractGridFormat format, Hints hints) {
         // Get a reader
         final ImageMosaicReader reader = (ImageMosaicReader) format.getReader(testURL, hints);
-        Assert.assertNotNull(reader);
+        assertNotNull(reader);
         return reader;
     }
 

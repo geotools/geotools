@@ -17,7 +17,7 @@
 
 package org.geotools.appschema.resolver.data;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
@@ -179,7 +179,7 @@ public class SampleDataAccessFeatureSource implements FeatureSource<FeatureType,
      * @see FeatureSource#getSupportedHints()
      */
     @Override
-    public Set<Key> getSupportedHints() {
+    public Set<RenderingHints.Key> getSupportedHints() {
         return new HashSet<>();
     }
 

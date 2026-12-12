@@ -69,7 +69,7 @@ public final class VSIUtils {
     /**
      * Get a filename from a source location
      *
-     * @return {@String} of the filename with extension
+     * @return {@link String} of the filename with extension
      */
     public static String getFileName(String input) {
         if (isVSILocation(input)) {
@@ -84,7 +84,6 @@ public final class VSIUtils {
      *
      * @param input {@link String} representation of a virtual location
      * @return {@link Dataset} object containing the layer data
-     * @throws IOException
      */
     public static Dataset openDataset(String input) throws IOException {
         final Dataset dataset = gdal.Open(input, gdalconstConstants.GA_ReadOnly);
@@ -123,7 +122,6 @@ public final class VSIUtils {
      * @param source input GDAL {@link Dataset}
      * @param destination output VRT {@link File} object
      * @return output VRT file as a {@link Dataset}
-     * @throws IOException
      */
     public static Dataset datasetToVRT(Dataset source, File destination) throws IOException {
         final String path = destination.getAbsolutePath();

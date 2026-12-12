@@ -70,11 +70,7 @@ public class GeoPkgMetadataExtension extends GeoPkgExtension {
         super(NAME, DEFINITION, Scope.ReadWrite, geoPackage);
     }
 
-    /**
-     * Lists all metadata entries present in the GeoPackage
-     *
-     * @throws SQLException
-     */
+    /** Lists all metadata entries present in the GeoPackage */
     public List<GeoPkgMetadata> getMetadatas() throws SQLException {
         try (Connection cx = getConnection()) {
 
@@ -240,12 +236,7 @@ public class GeoPkgMetadataExtension extends GeoPkgExtension {
         return GeoPkgMetadataReference.Scope.GeoPackage;
     }
 
-    /**
-     * Adds a metadata reference in the package
-     *
-     * @param reference
-     * @throws SQLException
-     */
+    /** Adds a metadata reference in the package */
     public void addReference(GeoPkgMetadataReference reference) throws SQLException {
         String sql = String.format(
                 "INSERT INTO %s(reference_scope, table_name, column_name, row_id_value, "
@@ -272,12 +263,7 @@ public class GeoPkgMetadataExtension extends GeoPkgExtension {
         }
     }
 
-    /**
-     * Updates a metadata reference in the pacakge
-     *
-     * @param reference
-     * @throws SQLException
-     */
+    /** Updates a metadata reference in the package */
     public void updateReference(GeoPkgMetadataReference reference) throws SQLException {
         String sql = String.format(
                 "UPDATE %s set reference_scope = ?, "

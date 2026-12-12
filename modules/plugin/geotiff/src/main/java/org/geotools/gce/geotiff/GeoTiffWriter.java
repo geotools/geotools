@@ -253,8 +253,10 @@ public class GeoTiffWriter extends AbstractGridCoverageWriter implements GridCov
      * <p>This method works regardles of the nature fo the crs without making any assumptions on the order or the
      * direction of the axes, but checking them from the supplied CRS.
      *
-     * @see {@link http://lists.maptools.org/pipermail/geotiff/2006-January/000213.html}
-     * @see {@http://lists.maptools.org/pipermail/geotiff/2006-January/000212.html}
+     * @see <a
+     *     href="http://lists.maptools.org/pipermail/geotiff/2006-January/000213.html">http://lists.maptools.org/pipermail/geotiff/2006-January/000213.html</a>
+     * @see <a
+     *     href="http://lists.maptools.org/pipermail/geotiff/2006-January/000212.html">http://lists.maptools.org/pipermail/geotiff/2006-January/000212.html</a>
      * @param crs The {@link CoordinateReferenceSystem} of the {@link GridCoverage2D} to encode.
      * @param metadata where to set the georeferencing information.
      * @param range that describes the raster space for this geotiff.

@@ -21,7 +21,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
-import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
 
 /**
  * Base interface for all coordinate reference system types in PROJJSON.
@@ -43,7 +42,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
  * </ul>
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-@JsonTypeInfo(use = Id.NAME, include = As.PROPERTY, property = "type", visible = true)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = As.PROPERTY, property = "type", visible = true)
 @JsonSubTypes({
     @JsonSubTypes.Type(value = GeographicCRS.class, name = "GeographicCRS"),
     @JsonSubTypes.Type(value = ProjectedCRS.class, name = "ProjectedCRS"),

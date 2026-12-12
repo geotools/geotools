@@ -45,7 +45,6 @@ import ucar.nc2.dataset.CoordinateAxis2D;
 /**
  * @author Simone Giannecchini GeoSolutions SAS
  * @author Niels Charlier
- * @param <T>
  */
 public abstract class CoordinateVariable<T> {
 
@@ -297,7 +296,6 @@ public abstract class CoordinateVariable<T> {
 
     private AxisHelper<T> axisHelper;
 
-    /** */
     public CoordinateVariable(Class<T> binding, CoordinateAxis coordinateAxis) {
         Utilities.ensureNonNull("coordinateAxis", coordinateAxis);
         Utilities.ensureNonNull("binding", binding);
@@ -317,7 +315,7 @@ public abstract class CoordinateVariable<T> {
     protected void init() {
         if (!coordinateAxis.isNumeric()
                 || !(coordinateAxis instanceof CoordinateAxis1D)
-                || coordinateAxis.hasMissing() && !AxisType.Time.equals(coordinateAxis.getAxisType())) {
+                || (coordinateAxis.hasMissing() && !AxisType.Time.equals(coordinateAxis.getAxisType()))) {
             // Not sure time variable can have actual NoData values in the array.
             // Let's exclude it from GeneralHelper case.
             // We may revisit it if we find some data with FillValues in the array.

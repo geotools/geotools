@@ -16,7 +16,7 @@
  */
 package org.geotools.process.impl;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -53,7 +53,6 @@ public abstract class SingleProcessFactory implements ProcessFactory {
         processName = new NameImpl(GT_NAMESPACE, localName);
     }
 
-    /** @param processName */
     protected SingleProcessFactory(Name processName) {
         if (processName == null) throw new NullPointerException("Process name cannot be null");
         this.processName = processName;
@@ -123,7 +122,7 @@ public abstract class SingleProcessFactory implements ProcessFactory {
 
     /** The default implementation returns an empty map. */
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

@@ -115,7 +115,7 @@ public class EmfAppSchemaParserTest {
         */
     }
 
-    /** @see {@link EmfAppSchemaParser#parseSimpleFeatureType(Configuration, QName, URL, CoordinateReferenceSystem)} */
+    /** @see EmfAppSchemaParser#parseSimpleFeatureType(Configuration, QName, URL, CoordinateReferenceSystem) */
     private SimpleFeatureType testParseDescribeSimpleFeatureType(
             final QName featureTypeName, final URL schemaLocation, int expectedAttributeCount) throws IOException {
         assertNotNull(schemaLocation);

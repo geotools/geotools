@@ -102,12 +102,7 @@ public class DGGSQuerySplitter {
         return result;
     }
 
-    /**
-     * Adapts the property names
-     *
-     * @param query
-     * @return
-     */
+    /** Adapts the property names */
     private Query adaptQuery(Query query) {
         if (query == null) return Query.ALL;
 

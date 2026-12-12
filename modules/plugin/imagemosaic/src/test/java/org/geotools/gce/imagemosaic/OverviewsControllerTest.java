@@ -16,6 +16,10 @@
  */
 package org.geotools.gce.imagemosaic;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
+
 import it.geosolutions.imageioimpl.plugins.tiff.TIFFImageReaderSpi;
 import java.awt.Rectangle;
 import java.awt.geom.AffineTransform;
@@ -50,7 +54,6 @@ import org.geotools.test.TestData;
 import org.geotools.util.URLs;
 import org.geotools.util.factory.Hints;
 import org.junit.After;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -59,7 +62,7 @@ import org.junit.Test;
  *
  * @author Daniele Romagnoli, GeoSolutions SAS
  */
-public class OverviewsControllerTest extends Assert {
+public class OverviewsControllerTest {
 
     static double THRESHOLD = 0.000001;
 
@@ -151,11 +154,11 @@ public class OverviewsControllerTest extends Assert {
         final Hints hints = new Hints(Hints.DEFAULT_COORDINATE_REFERENCE_SYSTEM, WGS84);
         hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
         final AbstractGridFormat format = GridFormatFinder.findFormat(heterogeneousGranulesURL, hints);
-        Assert.assertNotNull(format);
-        Assert.assertFalse("UknownFormat", format instanceof UnknownFormat);
+        assertNotNull(format);
+        assertFalse("UknownFormat", format instanceof UnknownFormat);
 
         final ImageMosaicReader reader = (ImageMosaicReader) format.getReader(heterogeneousGranulesURL, hints);
-        Assert.assertNotNull(reader);
+        assertNotNull(reader);
 
         final String name = reader.getGridCoverageNames()[0];
         final int nOv = reader.getDatasetLayout().getNumInternalOverviews();

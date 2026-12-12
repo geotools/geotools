@@ -74,7 +74,7 @@ final class FilterSplittingVisitor extends PostPreProcessFilterSplittingVisitor 
     public Object visit(PropertyIsEqualTo filter, Object extraData) {
         return isSupportedComparison(filter.getExpression1(), filter.getExpression2())
                 ? super.visit(filter, extraData)
-                : postProcess(filter, extraData);
+                : postProcess(filter);
     }
 
     @Override
@@ -84,35 +84,35 @@ final class FilterSplittingVisitor extends PostPreProcessFilterSplittingVisitor 
                 && filter.getUpperBoundary() instanceof Literal
                 && isKnownDimension(property);
 
-        return supported ? super.visit(filter, extraData) : postProcess(filter, extraData);
+        return supported ? super.visit(filter, extraData) : postProcess(filter);
     }
 
     @Override
     public Object visit(PropertyIsLessThan filter, Object extraData) {
         return isSupportedComparison(filter.getExpression1(), filter.getExpression2())
                 ? super.visit(filter, extraData)
-                : postProcess(filter, extraData);
+                : postProcess(filter);
     }
 
     @Override
     public Object visit(PropertyIsLessThanOrEqualTo filter, Object extraData) {
         return isSupportedComparison(filter.getExpression1(), filter.getExpression2())
                 ? super.visit(filter, extraData)
-                : postProcess(filter, extraData);
+                : postProcess(filter);
     }
 
     @Override
     public Object visit(PropertyIsGreaterThan filter, Object extraData) {
         return isSupportedComparison(filter.getExpression1(), filter.getExpression2())
                 ? super.visit(filter, extraData)
-                : postProcess(filter, extraData);
+                : postProcess(filter);
     }
 
     @Override
     public Object visit(PropertyIsGreaterThanOrEqualTo filter, Object extraData) {
         return isSupportedComparison(filter.getExpression1(), filter.getExpression2())
                 ? super.visit(filter, extraData)
-                : postProcess(filter, extraData);
+                : postProcess(filter);
     }
 
     @Override
@@ -123,7 +123,7 @@ final class FilterSplittingVisitor extends PostPreProcessFilterSplittingVisitor 
             preStack.push(filter);
             return filter;
         }
-        return postProcess(filter, extraData);
+        return postProcess(filter);
     }
 
     /** Returns true when the predicate is a property/literal comparison on a known dimension. */
@@ -171,7 +171,7 @@ final class FilterSplittingVisitor extends PostPreProcessFilterSplittingVisitor 
     }
 
     /** Marks a predicate as post-process only. */
-    private Object postProcess(Filter filter, Object extraData) {
+    private Object postProcess(Filter filter) {
         if (original == null) {
             original = filter;
         }

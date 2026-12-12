@@ -140,12 +140,7 @@ public class ECQLINPredicateTest {
         assertFilterHasProperty((Or) filter, propName);
     }
 
-    /**
-     * Test the IN Predicate with list of integers
-     *
-     * @param propName property name
-     * @param exprList list of integer values
-     */
+    /** Test the IN Predicate with list of integers */
     protected void commonAssertForInPredicate(Filter filter) throws CQLException {
 
         Assert.assertNotNull(filter);

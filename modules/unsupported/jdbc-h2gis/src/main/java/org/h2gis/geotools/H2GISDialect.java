@@ -19,7 +19,6 @@ package org.h2gis.geotools;
 
 import static java.util.Map.entry;
 
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.ResultSet;
@@ -136,11 +135,7 @@ public class H2GISDialect extends BasicSQLDialect {
         return "distinct".equalsIgnoreCase(function);
     }
 
-    /**
-     * true is the dialect uses the ST_EstimatedExtent function to compute the envelope of the table
-     *
-     * @return
-     */
+    /** true is the dialect uses the ST_EstimatedExtent function to compute the envelope of the table */
     public boolean isEstimatedExtentsEnabled() {
         return estimatedExtentsEnabled;
     }
@@ -526,14 +521,7 @@ public class H2GISDialect extends BasicSQLDialect {
         sql.append(" SERIAL PRIMARY KEY");
     }
 
-    /**
-     * Creates GEOMETRY_COLUMN registrations
-     *
-     * @param schemaName
-     * @param featureType
-     * @param cx
-     * @throws java.sql.SQLException
-     */
+    /** Creates GEOMETRY_COLUMN registrations */
     @Override
     public void postCreateTable(String schemaName, SimpleFeatureType featureType, Connection cx) throws SQLException {
         schemaName = schemaName != null ? schemaName : "PUBLIC";
@@ -790,13 +778,7 @@ public class H2GISDialect extends BasicSQLDialect {
         this.functionEncodingEnabled = functionEncodingEnabled;
     }
 
-    /**
-     * Returns the H2GIS version
-     *
-     * @param conn
-     * @return
-     * @throws java.sql.SQLException
-     */
+    /** Returns the H2GIS version */
     public Version getH2GISVersion(Connection conn) throws SQLException {
         if (h2gisVersion == null) {
             Statement st = null;
@@ -815,16 +797,7 @@ public class H2GISDialect extends BasicSQLDialect {
         return h2gisVersion;
     }
 
-    /**
-     * Get the srid of the table
-     *
-     * @param connection
-     * @param schema
-     * @param table
-     * @param geometryColumnName
-     * @return
-     * @throws SQLException
-     */
+    /** Get the srid of the table */
     public int getSRID(Connection connection, String schema, String table, String geometryColumnName)
             throws SQLException {
         int srid = 0;
@@ -959,7 +932,6 @@ public class H2GISDialect extends BasicSQLDialect {
      * This method is used to init the H2GIS spatial functions
      *
      * @param cx connection to the database
-     * @throws IOException
      */
     public static void initSpatialFunctions(Connection cx) throws SQLException {
         // Add the spatial function

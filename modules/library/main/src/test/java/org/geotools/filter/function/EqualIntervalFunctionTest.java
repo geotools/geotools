@@ -162,9 +162,8 @@ public class EqualIntervalFunctionTest extends FunctionTestSupport {
         SimpleFeatureType dataType = DataUtilities.createType("classification.test1", "id:0,foo:int,geom:Point");
 
         int[] iVal = {1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16};
-        FeatureCollection featureCollection = new ListFeatureCollection(dataType);
         GeometryFactory fac = new GeometryFactory();
-        featureCollection = new ListFeatureCollection(dataType);
+        FeatureCollection featureCollection = new ListFeatureCollection(dataType);
         for (int i = 0; i < iVal.length; i++) {
             SimpleFeature feature = SimpleFeatureBuilder.build(
                     dataType,

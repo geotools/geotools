@@ -550,7 +550,7 @@ public class DbaseFileHeader {
             // read the length of the header structure.
             // ahhh.. unsigned little-endian shorts
             // mask out the byte and or it with shifted 2nd byte
-            headerLength = in.get() & 0xff | (in.get() & 0xff) << 8;
+            headerLength = (in.get() & 0xff) | (in.get() & 0xff) << 8;
 
             // if the header is bigger than our 1K, reallocate
             if (headerLength > in.capacity()) {
@@ -567,7 +567,7 @@ public class DbaseFileHeader {
 
             // read the length of a record
             // ahhh.. unsigned little-endian shorts
-            recordLength = in.get() & 0xff | (in.get() & 0xff) << 8;
+            recordLength = (in.get() & 0xff) | (in.get() & 0xff) << 8;
 
             // skip the reserved bytes in the header.
             in.position(in.position() + 20);
@@ -672,7 +672,7 @@ public class DbaseFileHeader {
         // read the length of the header structure.
         // ahhh.. unsigned little-endian shorts
         // mask out the byte and or it with shifted 2nd byte
-        headerLength = in.get() & 0xff | (in.get() & 0xff) << 8;
+        headerLength = (in.get() & 0xff) | (in.get() & 0xff) << 8;
 
         // if the header is bigger than our 1K, reallocate
         if (headerLength > in.capacity()) {
@@ -682,7 +682,7 @@ public class DbaseFileHeader {
 
         // read the length of a record
         // ahhh.. unsigned little-endian shorts
-        recordLength = in.get() & 0xff | (in.get() & 0xff) << 8;
+        recordLength = (in.get() & 0xff) | (in.get() & 0xff) << 8;
 
         // skip the reserved bytes in the header.
         in.position(in.position() + 20);
@@ -884,6 +884,6 @@ public class DbaseFileHeader {
 
     /** Returns the expected file size for the given number of records in the file */
     public long getLengthForRecords(int records) {
-        return headerLength + records * recordLength;
+        return headerLength + (long) records * recordLength;
     }
 }

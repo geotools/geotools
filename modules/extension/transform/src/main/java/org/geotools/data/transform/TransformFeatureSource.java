@@ -16,7 +16,7 @@
  */
 package org.geotools.data.transform;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -252,9 +252,9 @@ public class TransformFeatureSource implements SimpleFeatureSource {
     }
 
     @Override
-    public Set<Key> getSupportedHints() {
+    public Set<RenderingHints.Key> getSupportedHints() {
         // set up hints
-        Set<Key> hints = new HashSet<>();
+        Set<RenderingHints.Key> hints = new HashSet<>();
         hints.addAll(source.getSupportedHints());
         hints.add(Hints.FEATURE_DETACHED);
 

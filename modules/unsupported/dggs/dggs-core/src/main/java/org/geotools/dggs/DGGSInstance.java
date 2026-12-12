@@ -53,8 +53,6 @@ public interface DGGSInstance<I> extends AutoCloseable {
     /**
      * Allows an instance to describe extra zone properties besides the usual id, geometry, and resolution. Extra
      * property values for a zone can be retrieved using Zone#getExtraPropertyValues()
-     *
-     * @return
      */
     List<AttributeDescriptor> getExtraProperties();
 
@@ -96,7 +94,6 @@ public interface DGGSInstance<I> extends AutoCloseable {
      *
      * @param id The zone id
      * @param radius The search radius
-     * @return
      */
     Iterator<Zone> neighbors(I id, int radius);
 
@@ -126,15 +123,12 @@ public interface DGGSInstance<I> extends AutoCloseable {
     /**
      * Returns all parents of a given zone, at all resolution levels TODO: normally it's a small number of zones, though
      * it could grow in a system where a cell can have multiple parents
-     *
-     * @param id
-     * @return
      */
     Iterator<Zone> parents(I id);
 
     /**
-     * Counts all the parents of a given zone, at all resolution levels. The default implementation just uses {@link *
-     * #parents(String)}, subclasses can provide a better optimized implementation
+     * Counts all the parents of a given zone, at all resolution levels. The default implementation just uses
+     * {@link #parents}, subclasses can provide a better optimized implementation
      */
     default long countParents(I id) {
         long count = 0;
@@ -237,7 +231,6 @@ public interface DGGSInstance<I> extends AutoCloseable {
      *
      * @param id The zone id
      * @param radius The search radius
-     * @return
      */
     default Iterator<Zone> neighborsFromString(String id, int radius) {
         return neighbors(parseId(id), radius);
@@ -287,7 +280,7 @@ public interface DGGSInstance<I> extends AutoCloseable {
     }
 
     @SuppressWarnings("unchecked")
-    /** Returns a {@link Zone} given its raw id object, converting to the proper type as needed */
+    /* Returns a {@link Zone} given its raw id object, converting to the proper type as needed */
     default Zone getZoneFromRawId(Object rawId) {
         if (rawId == null) {
             return null;

@@ -74,7 +74,8 @@ import org.xml.sax.EntityResolver;
 /**
  * This abstract class comprises a sort of compliance tests for {@link GetParser<SimpleFeature>} implementations.
  *
- * <p>Subclasses shall just provide an implementation for {@link #getParser(QName, SimpleFeatureType, String)}
+ * <p>Subclasses shall just provide an implementation for {@link #getParser(QName, URL, SimpleFeatureType, URL, String,
+ * Configuration)}
  *
  * <p>Note this test depends on {@link EmfAppSchemaParser} to function correctly in order to obtain the test
  * FeatureTypes from the DescribeFeatureType response samples under {@code test-data/}.
@@ -166,7 +167,7 @@ public abstract class AbstractGetFeatureParserTest {
      *
      * @param featureName the name of the Features produced for the target FeatureType (i.e. {@code topp:states} instead
      *     of {@code topp:states_Type})
-     * @param schemaLocation2 the location of the schema file under {@code org/geotools/data/wfs/impl/test-data/}
+     * @param schemaLocation the location of the schema file under {@code org/geotools/data/wfs/impl/test-data/}
      * @param epsgCrsId the EPSG identifier for the feature type CRS (eg. {@code "EPSG:4326"})
      * @param properties the property names to include from the original schema in the one to be returned
      * @return a subset of the original featuretype containing only the required {@code properties}
@@ -186,7 +187,7 @@ public abstract class AbstractGetFeatureParserTest {
      *
      * @param featureName the name of the Features produced for the target FeatureType (i.e. {@code topp:states} instead
      *     of {@code topp:states_Type})
-     * @param schemaLocation2 the location of the schema file under {@code org/geotools/data/wfs/impl/test-data/}
+     * @param schemaLocation the location of the schema file under {@code org/geotools/data/wfs/impl/test-data/}
      * @param epsgCrsId the EPSG identifier for the feature type CRS (eg. {@code "EPSG:4326"})
      * @param properties the property names to include from the original schema in the one to be returned
      * @param wfsConfig The WFSConfiguration to be used
@@ -214,19 +215,12 @@ public abstract class AbstractGetFeatureParserTest {
      * {@code wfs:FeatureCollection} document; {@code assertor} is a visitor provided by the actual unit test calling
      * this method, every feature fetched is passed to the visitor who contains the specific assertions.
      *
-     * @param featureName the name of the features (not the feature type) expected
-     * @param getFeatureResultTestFile the name of the test file name to load in order to simulate the response of a
-     *     GetFeature request
      * @param assertor a FeatureVisitor to assert the contents or structure of the features
      * @param expectedFeatureCount the number of features there should be on the feature collection, an assertion is
      *     made at the end of the method.
      */
     private void testParseGetFeatures(
-            final QName featureName,
-            final SimpleFeatureType queryFeatureType,
-            final GetParser<SimpleFeature> parser,
-            final FeatureVisitor assertor,
-            final int expectedFeatureCount)
+            final GetParser<SimpleFeature> parser, final FeatureVisitor assertor, final int expectedFeatureCount)
             throws Exception {
 
         int featureCount = 0;
@@ -314,7 +308,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     /**
@@ -345,7 +339,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -431,7 +425,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -483,7 +477,7 @@ public abstract class AbstractGetFeatureParserTest {
         int nof = parser.getNumberOfFeatures();
         assertEquals(-1, nof);
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -504,7 +498,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -523,7 +517,7 @@ public abstract class AbstractGetFeatureParserTest {
         int nof = parser.getNumberOfFeatures();
         assertEquals(-1, nof);
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -546,7 +540,7 @@ public abstract class AbstractGetFeatureParserTest {
             assertEquals(expectedCount, nof);
         }
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     /** Verifies correctness on parsing a sample CubeWerx WFS 1.1.0 GetFeature response. */
@@ -568,7 +562,7 @@ public abstract class AbstractGetFeatureParserTest {
                 getParser(featureName, schemaLocation, featureType, CUBEWERX_GOVUNITCE.DATA, null);
         int nof = parser.getNumberOfFeatures();
         assertEquals(-1, nof);
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 
     @Test
@@ -597,7 +591,7 @@ public abstract class AbstractGetFeatureParserTest {
             new Coordinate(-160.224406, 21.86724603)
         }));
         assertor.setExpectedGeometries(geometries);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -630,7 +624,7 @@ public abstract class AbstractGetFeatureParserTest {
             new Coordinate(-160.224406, 21.86724603)
         }));
         assertor.setExpectedGeometries(geometries);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -663,7 +657,7 @@ public abstract class AbstractGetFeatureParserTest {
             new Coordinate(21.86724603, -160.224406)
         }));
         assertor.setExpectedGeometries(geometries);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -681,14 +675,12 @@ public abstract class AbstractGetFeatureParserTest {
         assertEquals(-1, nof);
 
         FeatureVisitor assertor = new FeatureAssertor(featureType);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 2);
+        testParseGetFeatures(parser, assertor, 2);
     }
 
     /**
      * Tests parsing of a typical WFS 2.0.0/GML 3.2 GetFeature response containing a "wfs:boundedyBy" element nested
      * into "wfs:FeatureCollection".
-     *
-     * @throws Exception
      */
     @Test
     public void testParseWfs200Gml32() throws Exception {
@@ -734,7 +726,7 @@ public abstract class AbstractGetFeatureParserTest {
         assertEquals(-1, nof);
 
         FeatureVisitor assertor = new FeatureAssertor(featureType);
-        testParseGetFeatures(featureName, featureType, parser, assertor, 3);
+        testParseGetFeatures(parser, assertor, 3);
     }
 
     @Test
@@ -750,6 +742,6 @@ public abstract class AbstractGetFeatureParserTest {
 
         GetParser<SimpleFeature> parser = getParser(featureName, schemaLocation, featureType, ARCGIS_CURVE.DATA, null);
 
-        testParseGetFeatures(featureName, featureType, parser, assertor, expectedCount);
+        testParseGetFeatures(parser, assertor, expectedCount);
     }
 }

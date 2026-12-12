@@ -430,12 +430,7 @@ public class ZMHandlersTest {
         store.dispose();
     }
 
-    /**
-     * GeoServer can't display PolygonZ shapefile
-     *
-     * @throws ShapefileException
-     * @throws IOException
-     */
+    /** GeoServer can't display PolygonZ shapefile */
     @Test
     public void testGeot6599() throws ShapefileException, IOException {
         URL url = TestData.url(ShapefileDataStore.class, "mzvalues/building.shp");

@@ -67,8 +67,8 @@ public class GraphFuserTest {
             String id0 = (String) e.getNodeA().getObject();
             String id1 = (String) e.getNodeB().getObject();
 
-            Assert.assertTrue(id0.equals("0") && id1.equals(String.valueOf(nnodes - 1))
-                    || id0.equals(String.valueOf(nnodes - 1)) && id1.equals("0"));
+            Assert.assertTrue((id0.equals("0") && id1.equals(String.valueOf(nnodes - 1)))
+                    || (id0.equals(String.valueOf(nnodes - 1)) && id1.equals("0")));
 
             return 0;
         };
@@ -111,12 +111,12 @@ public class GraphFuserTest {
             String id0 = (String) e.getNodeA().getObject();
             String id1 = (String) e.getNodeB().getObject();
 
-            Assert.assertTrue(id0.equals("0") && id1.equals(String.valueOf(cyc))
-                    || id0.equals(String.valueOf(cyc)) && id1.equals("0")
-                    || id0.equals(String.valueOf(cyc)) && id1.equals(String.valueOf(cyc + 1))
-                    || id0.equals(String.valueOf(cyc + 1)) && id1.equals(String.valueOf(cyc))
-                    || id0.equals(String.valueOf(cyc + 1)) && id1.equals(String.valueOf(nnodes - 1))
-                    || id0.equals(String.valueOf(nnodes - 1)) && id1.equals(String.valueOf(cyc + 1)));
+            Assert.assertTrue((id0.equals("0") && id1.equals(String.valueOf(cyc)))
+                    || (id0.equals(String.valueOf(cyc)) && id1.equals("0"))
+                    || (id0.equals(String.valueOf(cyc)) && id1.equals(String.valueOf(cyc + 1)))
+                    || (id0.equals(String.valueOf(cyc + 1)) && id1.equals(String.valueOf(cyc)))
+                    || (id0.equals(String.valueOf(cyc + 1)) && id1.equals(String.valueOf(nnodes - 1)))
+                    || (id0.equals(String.valueOf(nnodes - 1)) && id1.equals(String.valueOf(cyc + 1))));
 
             return 0;
         };
@@ -159,12 +159,12 @@ public class GraphFuserTest {
             String id0 = (String) e.getNodeA().getObject();
             String id1 = (String) e.getNodeB().getObject();
 
-            Assert.assertTrue(id0.equals("0") && id1.equals(String.valueOf(cyc))
-                    || id0.equals(String.valueOf(cyc)) && id1.equals("0")
-                    || id0.equals(String.valueOf(cyc)) && id1.equals(String.valueOf(cyc + 2))
-                    || id0.equals(String.valueOf(cyc + 2)) && id1.equals(String.valueOf(cyc))
-                    || id0.equals(String.valueOf(cyc + 2)) && id1.equals(String.valueOf(nnodes - 1))
-                    || id0.equals(String.valueOf(nnodes - 1)) && id1.equals(String.valueOf(cyc + 2)));
+            Assert.assertTrue((id0.equals("0") && id1.equals(String.valueOf(cyc)))
+                    || (id0.equals(String.valueOf(cyc)) && id1.equals("0"))
+                    || (id0.equals(String.valueOf(cyc)) && id1.equals(String.valueOf(cyc + 2)))
+                    || (id0.equals(String.valueOf(cyc + 2)) && id1.equals(String.valueOf(cyc)))
+                    || (id0.equals(String.valueOf(cyc + 2)) && id1.equals(String.valueOf(nnodes - 1)))
+                    || (id0.equals(String.valueOf(nnodes - 1)) && id1.equals(String.valueOf(cyc + 2))));
 
             return 0;
         };

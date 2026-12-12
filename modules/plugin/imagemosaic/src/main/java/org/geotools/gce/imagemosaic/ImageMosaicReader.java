@@ -205,7 +205,7 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
         // Check source
         //
         if (source instanceof ImageMosaicDescriptor descriptor) {
-            initReaderFromDescriptor(descriptor, uHints);
+            initReaderFromDescriptor(descriptor);
         } else {
             try {
 
@@ -222,7 +222,7 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
     }
 
     /** Init this {@link ImageMosaicReader} using the provided {@link ImageMosaicDescriptor} as source. */
-    private void initReaderFromDescriptor(final ImageMosaicDescriptor source, final Hints uHints) throws IOException {
+    private void initReaderFromDescriptor(final ImageMosaicDescriptor source) throws IOException {
         Utilities.ensureNonNull("source", source);
         final MosaicConfigurationBean configuration = source.getConfiguration();
         if (configuration == null) {
@@ -652,7 +652,6 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
         return super.highestRes;
     }
 
-    /** @return */
     double[][] getOverviewsResolution() {
         return super.overViewResolutions;
     }
@@ -1002,8 +1001,8 @@ public class ImageMosaicReader extends AbstractGridCoverage2DReader implements S
         if (resource == null) {
             result.add(new DefaultHarvestedSource(source, false, "Unrecognized source type"));
             return result;
-        } else if (source instanceof File file && !file.exists()
-                || HarvestedResource.FILE_COLLECTION == resource && singleFileList(source)) {
+        } else if ((source instanceof File file && !file.exists())
+                || (HarvestedResource.FILE_COLLECTION == resource && singleFileList(source))) {
             result.add(new DefaultHarvestedSource(source, false, "Specified file path does not exist"));
             return result;
         }

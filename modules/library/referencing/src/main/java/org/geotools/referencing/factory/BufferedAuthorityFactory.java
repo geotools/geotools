@@ -118,7 +118,7 @@ public class BufferedAuthorityFactory extends AbstractAuthorityFactory implement
      */
     private final int maxStrongReferences;
 
-    /** The pool of objects identified by {@link #find}. */
+    /** The pool of objects identified by {@link Finder#find}. */
     private final Map<IdentifiedObject, IdentifiedObject> findPool = new WeakHashMap<>();
 
     /**
@@ -319,7 +319,7 @@ public class BufferedAuthorityFactory extends AbstractAuthorityFactory implement
      * @param type The spatial reference objects type.
      * @return The set of authority codes for spatial reference objects of the given type. If this factory doesn't
      *     contains any object of the given type, then this method returns an
-     *     {@linkplain java.util.Collections.emptySet() empty set}.
+     *     {@linkplain java.util.Collections#emptySet() empty set}.
      * @throws FactoryException if access to the underlying database failed.
      */
     @Override

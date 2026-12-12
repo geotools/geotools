@@ -47,7 +47,7 @@ public class SimpleFeaturePropertyAccessorFactory implements PropertyAccessorFac
 
     /**
      * Conventional property name used to indicate the "efault gedometry" of a feature, that is, the one returned by
-     * {@link Feature#getDefaultGeometryProperty()} or {@link SimpleFeature.getDefaultGeometry()}.
+     * {@link Feature#getDefaultGeometryProperty()} or {@link SimpleFeature#getDefaultGeometry()}.
      */
     public static final String DEFAULT_GEOMETRY_NAME = "";
 

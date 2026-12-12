@@ -35,7 +35,7 @@ public interface URLChecker {
     /**
      * Used to confirm location is allowed for use.
      *
-     * <p>URLChecker is used to confirm if a location is allowed for use, returning {@true} when they recognize a
+     * <p>URLChecker is used to confirm if a location is allowed for use, returning {@code true} when they recognize a
      * location as permitted. Several URLChecker instances are expected to be available, the location will be allowed if
      * at least one URLChecker can confirm it is permitted for use.
      *

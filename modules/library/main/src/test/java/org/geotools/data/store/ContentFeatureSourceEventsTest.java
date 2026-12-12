@@ -54,13 +54,7 @@ public class ContentFeatureSourceEventsTest extends AbstractContentTest {
     private DefaultTransaction anotherTransaction;
 
     private static class Listener implements FeatureListener {
-        String name;
-
         List<FeatureEvent> events = new ArrayList<>();
-
-        public Listener(String name) {
-            this.name = name;
-        }
 
         @Override
         public void changed(FeatureEvent featureEvent) {
@@ -90,8 +84,8 @@ public class ContentFeatureSourceEventsTest extends AbstractContentTest {
         SimpleFeatureStore store1 = (SimpleFeatureStore) store.getFeatureSource(TYPENAME);
         SimpleFeatureStore store2 = (SimpleFeatureStore) store.getFeatureSource(TYPENAME);
 
-        Listener listener1 = new Listener("one");
-        Listener listener2 = new Listener("two");
+        Listener listener1 = new Listener();
+        Listener listener2 = new Listener();
         store1.addFeatureListener(listener1);
         store2.addFeatureListener(listener2);
 
@@ -157,8 +151,8 @@ public class ContentFeatureSourceEventsTest extends AbstractContentTest {
         store1.setTransaction(defaultTransaction);
         store2.setTransaction(anotherTransaction);
 
-        Listener listener1 = new Listener("one");
-        Listener listener2 = new Listener("two");
+        Listener listener1 = new Listener();
+        Listener listener2 = new Listener();
         store1.addFeatureListener(listener1);
         store2.addFeatureListener(listener2);
 
@@ -259,8 +253,8 @@ public class ContentFeatureSourceEventsTest extends AbstractContentTest {
         SimpleFeatureStore store2 = (SimpleFeatureStore) store.getFeatureSource(TYPENAME);
         store1.setTransaction(defaultTransaction);
 
-        Listener listener1 = new Listener("one");
-        Listener listener2 = new Listener("two");
+        Listener listener1 = new Listener();
+        Listener listener2 = new Listener();
         store1.addFeatureListener(listener1);
         store2.addFeatureListener(listener2);
 

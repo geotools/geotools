@@ -192,7 +192,6 @@ abstract class AuthorityFactoryProxy {
      * Returns the set of authority codes.
      *
      * @throws FactoryException if access to the underlying database failed.
-     * @return
      */
     public final Set<String> getAuthorityCodes() throws FactoryException {
         return getAuthorityFactory().getAuthorityCodes(getType());

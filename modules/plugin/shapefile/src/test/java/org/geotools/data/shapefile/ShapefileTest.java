@@ -166,14 +166,13 @@ public class ShapefileTest extends TestCaseSupport {
         // write features
         DataStore s = new ShapefileDataStore(tmpFile.toURI().toURL());
         s.createSchema(type);
-        String typeName = type.getTypeName();
         SimpleFeatureStore store = (SimpleFeatureStore) s.getFeatureSource(s.getTypeNames()[0]);
 
         store.addFeatures(features);
         s.dispose();
 
         s = new ShapefileDataStore(tmpFile.toURI().toURL());
-        typeName = s.getTypeNames()[0];
+        String typeName = s.getTypeNames()[0];
         SimpleFeatureSource source = s.getFeatureSource(typeName);
         SimpleFeatureCollection fc = source.getFeatures();
 

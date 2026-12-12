@@ -158,11 +158,9 @@ public class DuckDBDialect extends BasicSQLDialect {
     }
 
     /**
-     * It is called before the mappings registered in
-     * {@link #registerSqlTypeToClassMappings(Map)} and
-     * {@link #registerSqlTypeNameToClassMappings(Map) are used to determine the
-     * mapping. Subclasses should implement as needed, the default implementation
-     * returns {@code null}.
+     * It is called before the mappings registered in {@link #registerSqlTypeToClassMappings(Map)} and
+     * {@link #registerSqlTypeNameToClassMappings(Map)} are used to determine the mapping. Subclasses should implement
+     * as needed, the default implementation returns {@code null}.
      */
     @Override
     public Class<?> getMapping(ResultSet columnMetaData, Connection cx) throws SQLException {

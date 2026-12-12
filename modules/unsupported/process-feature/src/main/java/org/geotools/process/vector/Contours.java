@@ -150,11 +150,6 @@ public class Contours {
         return DataUtilities.collection(feats);
     }
 
-    /**
-     * @param primaryEdges
-     * @param contourValue
-     * @return
-     */
     public ArrayList<LineString> extractContour(Collection<QuadEdge> primaryEdges, double contourValue) {
         ArrayList<LineString> lines = new ArrayList<>();
         for (QuadEdge edge : primaryEdges) {
@@ -219,17 +214,14 @@ public class Contours {
         this.levels = levels;
     }
 
-    /** @param booleanValue */
     public void setSmooth(boolean booleanValue) {
         smooth = booleanValue;
     }
 
-    /** @param booleanValue */
     public void setSimplify(boolean booleanValue) {
         simplify = booleanValue;
     }
 
-    /** @param progressListener */
     public void setProgressListener(ProgressListener progressListener) {
         this.progressListener = progressListener;
     }

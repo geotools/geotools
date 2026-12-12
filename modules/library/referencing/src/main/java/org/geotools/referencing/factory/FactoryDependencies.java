@@ -54,7 +54,7 @@ import org.geotools.util.factory.OptionalFactory;
 public class FactoryDependencies {
     /**
      * A list of interfaces that may be implemented by this class. Used for the properties printed between parenthesis
-     * by {@link #createTree()}.
+     * by {@link #createTree(Factory, Set)}.
      */
     private static final Class[] TYPES = {
         CRSFactory.class,

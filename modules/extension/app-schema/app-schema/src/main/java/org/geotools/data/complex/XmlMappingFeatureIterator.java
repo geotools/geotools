@@ -200,7 +200,7 @@ public class XmlMappingFeatureIterator extends DataAccessMappingFeatureIterator 
                     // find the root attribute mapping from the xpath
                     // get the full xpath query including
                     StepList xpath = attMapping.getTargetXPath().clone();
-                    Object value = getValue(parentPair.getXpath(), sourceExpression, target);
+                    Object value = getValue(parentPair.getXpath(), sourceExpression);
 
                     xpath.get(0).setIndex(i + 1);
 
@@ -270,7 +270,7 @@ public class XmlMappingFeatureIterator extends DataAccessMappingFeatureIterator 
             Object propExpr = entry.getValue();
             Object propValue;
             if (propExpr instanceof Expression expression) {
-                propValue = getValue(xpathPrefix == null ? "" : xpathPrefix.toString(), expression, target);
+                propValue = getValue(xpathPrefix == null ? "" : xpathPrefix.toString(), expression);
             } else {
                 propValue = propExpr;
             }
@@ -472,7 +472,7 @@ public class XmlMappingFeatureIterator extends DataAccessMappingFeatureIterator 
         return indexCounter > count;
     }
 
-    private Object getValue(String xpathPrefix, Expression node, Attribute target) {
+    private Object getValue(String xpathPrefix, Expression node) {
         final String EMPTY_STRING = "";
         String expressionString = node.toString();
         boolean isUnsetNode = Expression.NIL.equals(node) || expressionString.equals("''");

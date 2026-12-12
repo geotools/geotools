@@ -81,7 +81,7 @@ public class TPKZoomLevelV1 implements TPKZoomLevel {
         maxRow = Long.MIN_VALUE;
 
         // maximum value for row and column at this zoom level
-        max_row_column = (long) (Math.pow(2, zoomLevel) - 1);
+        max_row_column = (1L << zoomLevel) - 1;
 
         bundles = new ArrayList<>();
         init(bundleNames, indexNames);
@@ -341,7 +341,7 @@ public class TPKZoomLevelV1 implements TPKZoomLevel {
         byte[] tileIndex = bundle.bundleIndx.read(indexReadOffset, INDEX_ENTRY_LENGTH);
 
         // convert 5-byte value into a byte-offset
-        return (long) tileIndex[0] & 0xff
+        return ((long) tileIndex[0] & 0xff)
                 | (long) (tileIndex[1] & 0xff) << 8
                 | (long) (tileIndex[2] & 0xff) << 16
                 | (long) (tileIndex[3] & 0xff) << 24
@@ -382,7 +382,7 @@ public class TPKZoomLevelV1 implements TPKZoomLevel {
         byte[] dataLen = bundle.bundleData.read(tileDataOffset, DATA_LENGTH_LENGTH);
 
         // convert to an integer value
-        return dataLen[0] & 0xff | (dataLen[1] & 0xff) << 8 | (dataLen[2] & 0xff) << 16 | (dataLen[3] & 0xff) << 24;
+        return (dataLen[0] & 0xff) | (dataLen[1] & 0xff) << 8 | (dataLen[2] & 0xff) << 16 | (dataLen[3] & 0xff) << 24;
     }
 
     /**

@@ -16,7 +16,7 @@
  */
 package org.geotools.filter.function;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNotNull;
 
 import org.geotools.api.filter.expression.Function;
 import org.geotools.filter.FilterFactoryImpl;
@@ -27,13 +27,13 @@ public class ArrayFunctionTest {
     public void testArrayOfStrings() throws Exception {
         FilterFactoryImpl ff = new FilterFactoryImpl();
         Function func = ff.function("array", ff.literal("string1"), ff.literal("string2"));
-        assertTrue(func.evaluate(new Object(), String[].class) instanceof String[]);
+        assertNotNull(func.evaluate(new Object(), String[].class));
     }
 
     @Test
     public void testArrayOfIntegers() throws Exception {
         FilterFactoryImpl ff = new FilterFactoryImpl();
         Function func = ff.function("array", ff.literal(1), ff.literal(2));
-        assertTrue(func.evaluate(new Object(), Integer[].class) instanceof Integer[]);
+        assertNotNull(func.evaluate(new Object(), Integer[].class));
     }
 }

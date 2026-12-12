@@ -16,7 +16,7 @@
  */
 package org.geotools.coverage.io.netcdf.auxiliary;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
@@ -82,7 +82,7 @@ public class NetCDFAuxiliaryStoreFactory implements DataStoreFactorySpi {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

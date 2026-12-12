@@ -249,7 +249,6 @@ public class FileSystemIndexStore implements FileReader, IndexStore {
         return tree;
     }
 
-    /** @param order */
     private static ByteOrder byteToOrder(byte order) {
         ByteOrder ret = null;
 

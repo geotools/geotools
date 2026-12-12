@@ -49,11 +49,7 @@ public class ScaleRange {
         this.maxDenom = maxDenom;
     }
 
-    /**
-     * Applies this scale range to the given rule.
-     *
-     * @param r
-     */
+    /** Applies this scale range to the given rule. */
     public void applyTo(Rule r) {
         r.setMaxScaleDenominator(maxDenom);
         r.setMinScaleDenominator(minDenom);

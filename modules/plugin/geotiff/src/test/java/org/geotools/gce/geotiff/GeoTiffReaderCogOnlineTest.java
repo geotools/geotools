@@ -17,6 +17,10 @@
  */
 package org.geotools.gce.geotiff;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageio.core.BasicAuthURI;
 import it.geosolutions.imageio.plugins.cog.CogImageReadParam;
 import it.geosolutions.imageioimpl.plugins.cog.CogImageInputStreamSpi;
@@ -38,12 +42,11 @@ import org.geotools.coverage.grid.GridEnvelope2D;
 import org.geotools.coverage.grid.GridGeometry2D;
 import org.geotools.coverage.grid.io.AbstractGridFormat;
 import org.geotools.geometry.GeneralBounds;
-import org.junit.Assert;
 import org.junit.Ignore;
 import org.junit.Test;
 
 /** Testing {@link GeoTiffReader} with COG data */
-public class GeoTiffReaderCogOnlineTest extends Assert {
+public class GeoTiffReaderCogOnlineTest {
 
     private CogSourceSPIProvider getInputProvider() {
         String url =

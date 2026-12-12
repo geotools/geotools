@@ -72,7 +72,7 @@ import ucar.nc2.util.cache.FileFactory;
 import ucar.unidata.util.StringUtil2;
 
 @ThreadSafe
-/**
+/*
  * {@link FileCacheIF} implementation based on {@link ucar.nc2.util.cache.FileCache} from Unidata, using
  * MemoryMappedRandomAccessFile instead of standard RandomAccessFile. FileCache cannot be subclassed since some fields
  * are private and are needed by implementation.

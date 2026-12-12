@@ -57,8 +57,8 @@ public class HanaWKBWriter {
     private static final int COORD_SIZE = 8;
 
     private static int computeSize(Geometry geometry, int dimension) throws HanaWKBWriterException {
-        if (geometry instanceof Point point1) {
-            return computeSize(point1, dimension);
+        if (geometry instanceof Point) {
+            return HEADER_SIZE + dimension * COORD_SIZE;
         } else if (geometry instanceof LineString string1) {
             return computeSize(string1, dimension);
         } else if (geometry instanceof Polygon polygon1) {
@@ -75,10 +75,6 @@ public class HanaWKBWriter {
             throw new HanaWKBWriterException(
                     MessageFormat.format("Unsupported geometry type {0}", geometry.getGeometryType()));
         }
-    }
-
-    private static int computeSize(Point point, int dimension) {
-        return HEADER_SIZE + dimension * COORD_SIZE;
     }
 
     private static int computeSize(LineString lineString, int dimension) {

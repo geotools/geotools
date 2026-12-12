@@ -106,7 +106,6 @@ public abstract class AbstractWPS<C extends WPSCapabilitiesType, R> {
         }
     }
 
-    /** @param capabilities */
     private void setupSpecification(final C capabilities) {
         for (Specification spec : specs) {
             if (spec.getVersion().equals(capabilities.getVersion())) {

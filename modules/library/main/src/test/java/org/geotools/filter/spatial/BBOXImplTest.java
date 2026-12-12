@@ -4,7 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import java.util.ArrayList;
 import org.geotools.api.feature.Feature;
 import org.geotools.api.feature.simple.SimpleFeatureType;
 import org.geotools.api.filter.FilterFactory;
@@ -48,9 +47,6 @@ public class BBOXImplTest {
             // TODO Auto-generated catch block
             java.util.logging.Logger.getGlobal().log(java.util.logging.Level.INFO, "", e);
         }
-        ArrayList<Object> attributes = new ArrayList<>();
-        attributes.add("testFeature");
-        attributes.add(p);
         Feature f = SimpleFeatureBuilder.build(type, new Object[] {"testFeature", p}, null);
         Envelope e1 = new Envelope(3, 6, 0, 2);
         Envelope e2 = new Envelope(3.25, 3.75, 1.25, 1.75);

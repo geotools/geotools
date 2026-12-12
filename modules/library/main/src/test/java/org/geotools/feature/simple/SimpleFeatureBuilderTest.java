@@ -288,11 +288,7 @@ public class SimpleFeatureBuilderTest {
         }
     }
 
-    /**
-     * Same as {@link #testCreateFeatureWithOptions()} but using an AttributeTypeBuilder directly
-     *
-     * @throws Exception
-     */
+    /** Same as {@link #testCreateFeatureWithOptions()} but using an AttributeTypeBuilder directly */
     @Test
     public void testCreateFeatureWithOptionsOnAttributeTypeBuilder() throws Exception {
         SimpleFeatureTypeBuilder builder = new SimpleFeatureTypeBuilder();
@@ -339,11 +335,7 @@ public class SimpleFeatureBuilderTest {
         }
     }
 
-    /**
-     * Same as {@link #testCreateFeatureWithRange()} but using an AttributeTypeBuilder directly
-     *
-     * @throws Exception
-     */
+    /** Same as {@link #testCreateFeatureWithRange()} but using an AttributeTypeBuilder directly */
     @Test
     public void testCreateFeatureWithRangeOnAttributeTypeBuilder() throws Exception {
         SimpleFeatureTypeBuilder builder = new SimpleFeatureTypeBuilder();

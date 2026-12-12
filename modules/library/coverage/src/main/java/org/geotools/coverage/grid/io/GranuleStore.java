@@ -16,7 +16,6 @@
  */
 package org.geotools.coverage.grid.io;
 
-import java.io.IOException;
 import org.geotools.api.data.Transaction;
 import org.geotools.api.filter.Filter;
 import org.geotools.data.simple.SimpleFeatureCollection;
@@ -42,7 +41,6 @@ public interface GranuleStore extends GranuleSource {
      * Removes granules selected by the given filter.
      *
      * @param filter an OpenGIS filter
-     * @throws IOException if an error occurs modifying the data source
      */
     int removeGranules(Filter filter);
 
@@ -52,7 +50,6 @@ public interface GranuleStore extends GranuleSource {
      *
      * @param filter an OpenGIS filter
      * @param hints a set of hints to control how the removal is performed
-     * @throws IOException if an error occurs modifying the data source
      */
     default int removeGranules(Filter filter, Hints hints) {
         // the default implementation just delegates to the hint-less version of the method
@@ -65,8 +62,6 @@ public interface GranuleStore extends GranuleSource {
      * @param attributeNames the attributes to modify
      * @param attributeValues the new values for the attributes
      * @param filter an OpenGIS filter
-     * @throws IOException if the attribute and object arrays are not equal in length; if the value types do not match
-     *     the attribute types; if modification is not supported; or if there errors accessing the data source
      */
     void updateGranules(String[] attributeNames, Object[] attributeValues, Filter filter);
 

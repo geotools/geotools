@@ -388,10 +388,8 @@ public class GeoPackageTest {
             // now we open the same geopackage without setting readonly.
             // this should fail, which serves to show that there is a problem and also ensures that
             // the test geopackage has not had the incomplete transation fixed
-            IOException ex = Assert.assertThrows(IOException.class, () -> {
-                GeoPackage gpkg = new GeoPackage(hasIncompleteTransaction.toFile());
-                gpkg.features();
-            });
+            IOException ex = Assert.assertThrows(
+                    IOException.class, () -> new GeoPackage(hasIncompleteTransaction.toFile()).features());
             assertThat(ex.getCause(), instanceOf(SQLException.class));
         } finally {
             // we need to restore owner write or CI agents might not be able to unlink these files
@@ -602,7 +600,7 @@ public class GeoPackageTest {
 
     @Test
     public void testDoubleFloatPrecision() throws Exception {
-        double pi = 3.1415926535897932;
+        double pi = 3.141592653589793;
         SimpleFeatureType featureType = createFeatureTypeWithAttribute("double-pi", "pie", Double.class);
         SimpleFeatureBuilder featureBuilder = new SimpleFeatureBuilder(featureType);
         SimpleFeature simpleFeature = createSimpleFeatureWithValue(featureBuilder, pi);
@@ -621,7 +619,7 @@ public class GeoPackageTest {
 
     @Test
     public void testSingleFloatPrecision() throws Exception {
-        float pi = 3.14159265f;
+        float pi = 3.1415927f;
         SimpleFeatureType featureType = createFeatureTypeWithAttribute("single-pi", "pie", Float.class);
         SimpleFeatureBuilder featureBuilder = new SimpleFeatureBuilder(featureType);
         SimpleFeature simpleFeature = createSimpleFeatureWithValue(featureBuilder, pi);

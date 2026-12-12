@@ -63,7 +63,6 @@ public class GeoPkgDatetimeTest {
     private static final NullProgressListener NULL_LISTENER = new NullProgressListener();
     private DataStore gpkg;
 
-    /** @throws java.lang.Exception */
     @Before
     public void setUp() throws Exception {
         URL url = TestData.url(this.getClass(), "datetime_date.gpkg");
@@ -76,11 +75,7 @@ public class GeoPkgDatetimeTest {
         assertNotNull(gpkg);
     }
 
-    /**
-     * Test for GEOS-9392 - recognition of DATETIME and DATE.
-     *
-     * @throws IOException
-     */
+    /** Test for GEOS-9392 - recognition of DATETIME and DATE. */
     @Test
     public void testGetContents() throws IOException {
         String[] typeNamesArr = gpkg.getTypeNames();
@@ -110,8 +105,6 @@ public class GeoPkgDatetimeTest {
     /**
      * Test avoidance of aggregate UniqueVisitor optimization (as they do not respect dialect type mapping for Date and
      * Timestamp at this time.
-     *
-     * @throws IOException
      */
     @Test
     public void testUnique() throws IOException {
@@ -128,11 +121,7 @@ public class GeoPkgDatetimeTest {
         }
     }
 
-    /**
-     * Tests attribute "time" (timestamp) as is used by LIST in WMS time dimension GetCapabilities CF. testUnique()
-     *
-     * @throws IOException
-     */
+    /** Tests attribute "time" (timestamp) as is used by LIST in WMS time dimension GetCapabilities CF. testUnique() */
     @Test
     public void testUnique_timestamp() throws IOException {
         UniqueVisitor highlander = new UniqueVisitor("time");
@@ -155,7 +144,7 @@ public class GeoPkgDatetimeTest {
     public void testMax_Timezone() throws IOException {
         TimeZone originalTZ = TimeZone.getDefault();
         try {
-            TimeZone.setDefault(TimeZone.getTimeZone("EST")); // UTC-5
+            TimeZone.setDefault(TimeZone.getTimeZone("Etc/GMT+5")); // UTC-5
             testMax();
             testMax_timestamp();
             TimeZone.setDefault(TimeZone.getTimeZone("GMT")); // UTC
@@ -247,11 +236,7 @@ public class GeoPkgDatetimeTest {
         assertEquals(java.sql.Timestamp.valueOf("2020-02-20 02:00:00.0"), results.get(singletonList("5")));
     }
 
-    /**
-     * Test avoidance of aggregate between filter (as this needed some help to respect date and timestamp)
-     *
-     * @throws IOException
-     */
+    /** Test avoidance of aggregate between filter (as this needed some help to respect date and timestamp) */
     @Test
     public void testBetween() throws IOException, CQLException {
         Filter between = ECQL.toFilter("date BETWEEN '2020-02-20' AND '2020-02-22'");

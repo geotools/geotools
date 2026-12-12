@@ -69,7 +69,7 @@ public class ClientPropertyIdentifierTest {
     /** Load all the data accesses. */
     @Before
     public void loadDataAccess() throws Exception {
-        /** Load observation data access */
+        /* Load observation data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = SweValuesTest.class.getResource(SWE_VALUES_MAPPING);
         assertNotNull(url);

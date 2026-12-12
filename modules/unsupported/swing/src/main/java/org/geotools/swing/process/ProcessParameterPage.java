@@ -113,9 +113,9 @@ public class ProcessParameterPage extends JPage {
                 }
                 paramMap.put(key, values);
             } else { // only a single value/widget
-                ParamField ParamField = pws.get(0);
-                if (ParamField.getValue() != null) {
-                    paramMap.put(key, ParamField.getValue());
+                ParamField field = pws.get(0);
+                if (field.getValue() != null) {
+                    paramMap.put(key, field.getValue());
                 }
             }
         }

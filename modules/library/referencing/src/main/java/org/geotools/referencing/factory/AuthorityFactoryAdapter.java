@@ -986,7 +986,7 @@ public class AuthorityFactoryAdapter extends AbstractAuthorityFactory implements
      *   <li>{@link #getCRSAuthorityFactory} if {@code type} is {@code CRSAuthorityFactory.class};
      *   <li>{@link #getCSAuthorityFactory} if {@code type} is {@code CSAuthorityFactory.class};
      *   <li>{@link #getDatumAuthorityFactory} if {@code type} is {@code DatumAuthorityFactory.class};
-     *   <li>{@link #CoordinateOperationAuthorityFactory} if {@code type} is
+     *   <li>{@link #getCoordinateOperationAuthorityFactory} if {@code type} is
      *       {@code CoordinateOperationAuthorityFactory.class};
      * </ul>
      *

@@ -201,7 +201,7 @@ public class CircularArc {
 
         // check if clockwise
 
-        boolean clockwise = sa > ma && ma > ea || sa > ma && sa < ea || ma > ea && sa < ea;
+        boolean clockwise = (sa > ma && ma > ea) || (sa > ma && sa < ea) || (ma > ea && sa < ea);
         if (clockwise) {
             // we need to walk all arcs the same way, or we incur in the risk of having
             // two close but concentric arcs to touch each other
@@ -531,7 +531,7 @@ public class CircularArc {
         double ma = atan2(my - centerY, mx - centerX);
         double ea = atan2(ey - centerY, ex - centerX);
 
-        boolean clockwise = sa > ma && ma > ea || sa < ma && sa > ea || ma < ea && sa > ea;
+        boolean clockwise = (sa > ma && ma > ea) || (sa < ma && sa > ea) || (ma < ea && sa > ea);
         if (clockwise) {
             // we want to go counter-clock wise to simplify the rest of the algorithm
             double tx = sx;

@@ -127,13 +127,11 @@ public class ImageLevelsMapperTest extends AbstractPyramidTest {
         dim.setSize(doubleRange.getSpan(0) * 2, doubleRange.getSpan(1) * 2);
         rasterArea = (GridEnvelope2D) doubleRange;
         rasterArea.setSize(dim);
-        range = new GridEnvelope2D(rasterArea);
         gg.setValue(new GridGeometry2D(doubleRange, doubleEnvelope));
 
         coverage = reader.read(coverageNames[1], gg);
 
         assertNotNull(coverage);
-        renderedImage = coverage.getRenderedImage();
 
         gridEnvelope = coverage.getGridGeometry().getGridRange();
         assertEquals(64, gridEnvelope.getSpan(0), DELTA);

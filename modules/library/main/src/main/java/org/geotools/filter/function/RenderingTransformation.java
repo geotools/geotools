@@ -56,8 +56,6 @@ public interface RenderingTransformation extends Function {
      * Returns true if the code should be given a raster input that is clipped to the rendering area, false if the input
      * can also contain data outside the rendering area (e.g., for interpolation). Applies only to transformations
      * taking a raster input. Default implementation return false.
-     *
-     * @return
      */
     default boolean clipOnRenderingArea() {
         return false;

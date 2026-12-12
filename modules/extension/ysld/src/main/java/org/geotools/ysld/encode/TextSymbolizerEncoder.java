@@ -38,9 +38,7 @@ public class TextSymbolizerEncoder extends SymbolizerEncoder<TextSymbolizer> {
         inline(new HaloEncoder(text.getHalo()));
         inline(new FontEncoder(text.getFont()));
         inline(new PlacementEncoder(text.getLabelPlacement()));
-        if (text instanceof TextSymbolizer) {
-            inline(new GraphicEncoder(text.getGraphic(), false));
-        }
+        inline(new GraphicEncoder(text.getGraphic(), false));
         super.encode(text);
     }
 

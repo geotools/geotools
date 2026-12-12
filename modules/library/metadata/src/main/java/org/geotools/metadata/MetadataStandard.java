@@ -160,7 +160,7 @@ public final class MetadataStandard {
      * {@linkplain #getInterface metadata interface}.
      *
      * <p>The map supports the {@link Map#put put} operations if the underlying metadata object contains
-     * {@link #set*(...)} methods.
+     * {@code set*(...)} methods.
      *
      * @param metadata The metadata object to view as a map.
      * @return A map view over the metadata object.

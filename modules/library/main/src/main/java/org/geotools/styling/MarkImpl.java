@@ -180,7 +180,7 @@ public class MarkImpl implements Mark, Cloneable, Symbol {
             if (fill != null) {
                 clone.fill = (FillImpl) fill.clone();
             }
-            if (stroke != null && stroke instanceof Cloneable) {
+            if (stroke != null) {
                 clone.stroke = (StrokeImpl) stroke.clone();
             }
 

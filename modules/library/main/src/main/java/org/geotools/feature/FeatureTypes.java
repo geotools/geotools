@@ -206,12 +206,7 @@ public class FeatureTypes {
         return length != null ? length : ANY_LENGTH;
     }
 
-    /**
-     * Returns the eventual list of possible values accepted by this
-     *
-     * @param descriptor
-     * @return
-     */
+    /** Returns the eventual list of possible values accepted by this */
     public static List<?> getFieldOptions(PropertyDescriptor descriptor) {
         PropertyType type = descriptor.getType();
         List<Object> options = null;
@@ -298,7 +293,6 @@ public class FeatureTypes {
     /**
      * Creates a restriction limiting an attribute to a range.
      *
-     * @param range
      * @return A filter restricting the attribute to the given range
      */
     public static Filter createFieldRange(NumberRange<? extends Number> range) {
@@ -591,8 +585,8 @@ public class FeatureTypes {
      */
     public static boolean matches(FeatureType featureType, Name name) {
         if (featureType.getName().equals(name)
-                || name.getNamespaceURI() == null
-                        && featureType.getName().getLocalPart().equalsIgnoreCase(name.getLocalPart())) {
+                || (name.getNamespaceURI() == null
+                        && featureType.getName().getLocalPart().equalsIgnoreCase(name.getLocalPart()))) {
             return true;
         }
 

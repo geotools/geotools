@@ -71,19 +71,16 @@ import org.picocontainer.defaults.DuplicateComponentKeyRegistrationException;
  * <h3>Binding Configuration</h3>
  *
  * <p>To enable a particular binding to be found during a parse, the configuration must first populate a container with
- * said binding. This can be done by returning the appropriate instance of {@link org.geotools.xml.BindingConfiguration}
- * in {@link #getBindingConfiguration()}:
+ * said binding. This is done by overriding {@link #registerBindings(Map)}, which maps the qualified name of each type,
+ * element and attribute of the schema to its binding:
  *
  * <pre>
  *          <code>
- *  BindingConfiguration getBindingConfiguration() {
- *      return new MyBindingConfiguration();
+ *  protected void registerBindings(Map&lt;QName, Object&gt; bindings) {
+ *      bindings.put(MY.MyType, MyTypeBinding.class);
  *  }
  *          </code>
  *  </pre>
- *
- * Instances of type {@link org.geotools.xml.BindingConfiguration} are used to populate a container with all the
- * bindings from a particular schema.
  *
  * <h3>Context Configuration</h3>
  *
@@ -183,7 +180,6 @@ import org.picocontainer.defaults.DuplicateComponentKeyRegistrationException;
  * override. If not found they are resolved directly.
  *
  * @author Justin Deoliveira,Refractions Research Inc.,jdeolive@refractions.net
- * @see org.geotools.xml.BindingConfiguration
  */
 public abstract class Configuration {
     /** XSD instance */

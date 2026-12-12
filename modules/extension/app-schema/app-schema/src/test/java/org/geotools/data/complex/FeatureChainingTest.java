@@ -98,7 +98,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
 
     static final Name CONTROLLED_CONCEPT = Types.typeName(GSMLNS, "ControlledConcept");
 
-    static FilterFactory ff;
+    FilterFactory ff;
 
     private NamespaceSupport namespaces = new NamespaceSupport();
 
@@ -210,7 +210,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
 
                         Feature nestedGuFeature =
                                 (Feature) ((Collection) value).iterator().next();
-                        /** Test geological unit */
+                        /* Test geological unit */
                         // make sure each of the nested geologic unit is valid
                         guId = nestedGuFeature.getIdentifier().toString();
                         assertTrue(guMap.containsKey(guId));
@@ -222,7 +222,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
                         Collection<Property> guProperties = guFeature.getProperties();
                         assertEquals(nestedGuFeature.getProperties(), guProperties);
 
-                        /** Test compositional part */
+                        /* Test compositional part */
                         // make sure the right number of nested features are there
                         String[] cpIds = this.guToCpMap.get(guId).split(";");
                         nestedCpFeatures = guFeature.getProperties("composition");
@@ -327,7 +327,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
                 String guId = guFeature.getIdentifier().toString();
                 List<Object> realValues = new ArrayList<>();
 
-                /** Test exposure color */
+                /* Test exposure color */
                 Collection<Property> nestedTermValues = guFeature.getProperties(EXPOSURE_COLOR);
                 // get exposure color property values from geological unit feature
                 for (Property property : nestedTermValues) {
@@ -350,7 +350,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
                 assertEquals(realValues.size(), values.length);
                 assertTrue(realValues.containsAll(Arrays.asList(values)));
 
-                /** Test outcrop character */
+                /* Test outcrop character */
                 nestedTermValues = guFeature.getProperties(OUTCROP_CHARACTER);
                 realValues.clear();
                 // get nested outcrop character values from geological unit feature
@@ -423,7 +423,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
             assertEquals("mf3", feature.getIdentifier().toString());
         }
 
-        /** Test filtering on multi valued properties */
+        /* Test filtering on multi valued properties */
         FeatureSource<FeatureType, Feature> guSource = AppSchemaDataAccessRegistry.getFeatureSource(GEOLOGIC_UNIT_NAME);
         // composition part is a multi valued property
         // we're testing that we can get a geologic unit which has a composition part with a
@@ -440,7 +440,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
             assertEquals("gu.25682", feature.getIdentifier().toString());
         }
 
-        /** Test filtering client properties on chained features */
+        /* Test filtering client properties on chained features */
         property = ff.property("gsml:specification/gsml:GeologicUnit/gsml:occurrence/@xlink:href", namespaces);
         filter = ff.like(property, "urn:cgi:feature:MappedFeature:mf1");
         filteredResults = mfSource.getFeatures(filter);
@@ -448,7 +448,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
         Feature feature = DataUtilities.first(filteredResults);
         assertEquals("mf1", feature.getIdentifier().toString());
 
-        /** Test filtering on denormalised view, see GEOT-2927 */
+        /* Test filtering on denormalised view, see GEOT-2927 */
         property = ff.property("gml:name");
         filter = ff.equals(property, ff.literal("Yaugher Volcanic Group 2"));
         filteredResults = guSource.getFeatures(filter);
@@ -478,7 +478,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
         values = complexAttribute.getValue();
         assertEquals(1, values.size());
         assertEquals("-Py", GML3EncodingUtils.getSimpleContent(complexAttribute));
-        /** Same case as above, but the multi-valued property is feature chained */
+        /* Same case as above, but the multi-valued property is feature chained */
         property = ff.property("gsml:exposureColor/gsml:CGI_TermValue/gsml:value", namespaces);
         filter = ff.equals(property, ff.literal("Yellow"));
         filteredResults = guSource.getFeatures(filter);
@@ -694,7 +694,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
 
     /** Load all the data accesses. */
     private static void loadDataAccesses() throws Exception {
-        /** Load mapped feature data access */
+        /* Load mapped feature data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = FeatureChainingTest.class.getResource(schemaBase + "MappedFeaturePropertyfile.xml");
         assertNotNull(url);
@@ -710,7 +710,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
         mfSource = mfDataAccess.getFeatureSource(MAPPED_FEATURE);
         mfFeatures = mfSource.getFeatures();
 
-        /** Load geologic unit data access */
+        /* Load geologic unit data access */
         url = FeatureChainingTest.class.getResource(schemaBase + "GeologicUnit.xml");
         assertNotNull(url);
 
@@ -724,7 +724,7 @@ public class FeatureChainingTest extends AppSchemaTestSupport {
         FeatureSource<FeatureType, Feature> guSource = guDataAccess.getFeatureSource(GEOLOGIC_UNIT);
         guFeatures = guSource.getFeatures();
 
-        /**
+        /*
          * Non-feature types that are included in geologicUnit.xml should be loaded when geologic unit data access is
          * created
          */

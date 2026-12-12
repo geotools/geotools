@@ -59,7 +59,7 @@ public final class JP2KFormat extends AbstractGridFormat implements Format {
     }
 
     /** Sets the metadata information. */
-    protected void setInfo() {
+    void setInfo() {
         HashMap<String, String> info = new HashMap<>();
         info.put("name", "JP2K (Direct) ");
         info.put("description", "JP2K (Direct) Coverage Format");

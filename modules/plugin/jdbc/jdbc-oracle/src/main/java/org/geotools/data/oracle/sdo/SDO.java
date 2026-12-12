@@ -269,12 +269,12 @@ public final class SDO {
 
         switch (tt) {
             case TT.POINT:
-                addElemInfo(elemInfoList, (Point) geom, STARTING_OFFSET);
+                addPointElemInfo(elemInfoList, STARTING_OFFSET);
 
                 return;
 
             case TT.LINE:
-                addElemInfo(elemInfoList, (LineString) geom, STARTING_OFFSET);
+                addLineElemInfo(elemInfoList, STARTING_OFFSET);
 
                 return;
 
@@ -317,16 +317,15 @@ public final class SDO {
      * <p>This method is included to allow for multigeometry encoding.
      *
      * @param elemInfoList List containing ELEM_INFO array
-     * @param point Point to encode
      * @param STARTING_OFFSET Starting offset in SDO_ORDINATE array
      */
-    private static void addElemInfo(List<Integer> elemInfoList, Point point, final int STARTING_OFFSET) {
+    private static void addPointElemInfo(List<Integer> elemInfoList, final int STARTING_OFFSET) {
         addInt(elemInfoList, STARTING_OFFSET);
         addInt(elemInfoList, ETYPE.POINT);
         addInt(elemInfoList, 1); // INTERPRETATION single point
     }
 
-    private static void addElemInfo(List<Integer> elemInfoList, LineString line, final int STARTING_OFFSET) {
+    private static void addLineElemInfo(List<Integer> elemInfoList, final int STARTING_OFFSET) {
         addInt(elemInfoList, STARTING_OFFSET);
         addInt(elemInfoList, ETYPE.LINE);
         addInt(elemInfoList, 1); // INTERPRETATION straight edges
@@ -377,7 +376,7 @@ public final class SDO {
 
         for (int i = 0; i < lines.getNumGeometries(); i++) {
             line = (LineString) lines.getGeometryN(i);
-            addElemInfo(elemInfoList, line, offset);
+            addLineElemInfo(elemInfoList, offset);
             offset += line.getNumPoints() * LEN;
         }
     }
@@ -487,7 +486,7 @@ public final class SDO {
      * @param geom Geometry being represented
      * @return Descriptionof Ordinates representation
      */
-    protected static int elemInfoEType(Geometry geom) {
+    static int elemInfoEType(Geometry geom) {
         switch (TT(geom)) {
             case TT.UNKNOWN:
                 return ETYPE.CUSTOM;
@@ -499,9 +498,7 @@ public final class SDO {
                 return ETYPE.LINE;
 
             case TT.POLYGON:
-                return isExterior((Polygon) geom)
-                        ? ETYPE.POLYGON_EXTERIOR // cc order
-                        : ETYPE.POLYGON_INTERIOR; // ccw order
+                return ETYPE.POLYGON_EXTERIOR; // cc order
 
             default:
 
@@ -577,10 +574,6 @@ public final class SDO {
                 break;
 
             case ETYPE.LINE:
-                if (isCurve((LineString) geom)) {
-                    return 2;
-                }
-
                 return 1;
 
             case ETYPE.POLYGON:
@@ -588,16 +581,8 @@ public final class SDO {
             case ETYPE.POLYGON_INTERIOR:
                 if (geom instanceof Polygon polygon) {
 
-                    if (isCurve(polygon)) {
-                        return 2;
-                    }
-
                     if (isRectangle(polygon)) {
                         return 3;
-                    }
-
-                    if (isCircle(polygon)) {
-                        return 4;
                     }
                 }
 
@@ -1253,25 +1238,6 @@ public final class SDO {
     //
 
     /**
-     * Will need to tell if we are encoding a Polygon Exterior or Interior so we can produce the correct encoding.
-     *
-     * @param poly Polygon to check
-     * @return <code>true</code> as we expect PolygonExteriors to be passed in
-     */
-    private static boolean isExterior(Polygon poly) {
-        return true; // JTS polygons are always exterior
-    }
-
-    /**
-     * We need to check if a <code>polygon</code> a cicle so we can produce the correct encoding.
-     *
-     * @return <code>true</code> if polygon is a circle
-     */
-    private static boolean isCircle(Polygon polygon) {
-        return false; // JTS does not do cicles
-    }
-
-    /**
      * We need to check if a <code>polygon</code> a rectangle so we can produce the correct encoding.
      *
      * <p>Rectangles are only supported without a SRID!
@@ -1328,28 +1294,6 @@ public final class SDO {
             return true;
         }
 
-        return false;
-    }
-
-    /**
-     * We need to check if a <code>polygon</code> is defined with curves so we can produce the correct encoding.
-     *
-     * <p>
-     *
-     * @return <code>false</code> as JTS does not support curves
-     */
-    private static boolean isCurve(Polygon polygon) {
-        return false;
-    }
-
-    /**
-     * We need to check if a <code>lineString</code> is defined with curves so we can produce the correct encoding.
-     *
-     * <p>
-     *
-     * @return <code>false</code> as JTS does not support curves
-     */
-    private static boolean isCurve(LineString lineString) {
         return false;
     }
 
@@ -1871,13 +1815,13 @@ public final class SDO {
                 return createMultiLine(curvedFactory, GTYPE, SRID, elemInfo, triplet, coords, N);
 
             case TT.MULTIPOLYGON:
-                return createMultiPolygon(curvedFactory, GTYPE, SRID, elemInfo, triplet, coords, N, false);
+                return createMultiPolygon(curvedFactory, GTYPE, SRID, elemInfo, triplet, coords, N);
 
             case TT.COLLECTION:
                 return createCollection(curvedFactory, GTYPE, SRID, elemInfo, triplet, coords, N);
 
             case TT.SOLID:
-                return createMultiPolygon(curvedFactory, GTYPE, SRID, elemInfo, triplet, coords, N, true);
+                return createMultiPolygon(curvedFactory, GTYPE, SRID, elemInfo, triplet, coords, N);
 
             case TT.UNKNOWN:
             default:
@@ -2387,8 +2331,7 @@ public final class SDO {
             final int[] elemInfo,
             final int triplet,
             CoordinateSequence coords,
-            final int N,
-            boolean threeDimensional) {
+            final int N) {
         final int STARTING_OFFSET = STARTING_OFFSET(elemInfo, triplet);
         final int eTYPE = ETYPE(elemInfo, triplet);
         final int INTERPRETATION = INTERPRETATION(elemInfo, triplet);

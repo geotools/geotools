@@ -177,7 +177,7 @@ public final class GeoTools {
 
     /**
      * The {@linkplain System#getProperty(String) system property} key for the default value to be assigned to the
-     * {@link Hints# FORCE_SRS_STYLE} hint.
+     * {@link Hints#FORCE_SRS_STYLE} hint.
      *
      * <p>GML Encoding in geotools forces http://www.opengis.net/gml/srs/epsg.xml# syntax on CRS that are East\North
      * oriented or have no orientation (such as 1D CRS). This property prevents this behaviour.
@@ -197,7 +197,7 @@ public final class GeoTools {
 
     /**
      * The {@linkplain System#getProperty(String) system property} key for the default value to be assigned to the
-     * {@link Hints# ENTITY_RESOLVER} hint.
+     * {@link Hints#ENTITY_RESOLVER} hint.
      *
      * <p>This setting specifies the XML Entity resolver to be used when configuring a SAXParser
      *
@@ -208,7 +208,7 @@ public final class GeoTools {
 
     /**
      * The {@linkplain System#getProperty(String) system property} key for the default value to be assigned to the
-     * {@link Hints# RESAMPLE_TOLERANCE} hint.
+     * {@link Hints#RESAMPLE_TOLERANCE} hint.
      *
      * <p>This setting specifies the tolerance used when linearizing warp transformation into piecewise linear ones, by
      * default it is 0.333 pixels
@@ -866,7 +866,7 @@ public final class GeoTools {
      * <p>
      *
      * <ul>
-     *   <li>The {@linplain System#getProperties system properties} available. Some property keys are enumerated in the
+     *   <li>The {@linkplain System#getProperties system properties} available. Some property keys are enumerated in the
      *       {@link GeoTools} class.
      *   <li>Any hints added by call to the {@link Hints#putSystemDefault} or {@link #init} method.
      * </ul>
@@ -1027,10 +1027,6 @@ public final class GeoTools {
     /**
      * Looks up an object from the JNDI {@link InitialContext}. By default, it only allows lookups with no scheme, or
      * inside the <code>java</code> scheme. One can set up a custom name validation routine using
-     *
-     * @param name
-     * @return
-     * @throws NamingException
      */
     public static Object jndiLookup(String name) throws NamingException {
         if (!jndiValidator.test(name)) return null;
@@ -1112,7 +1108,7 @@ public final class GeoTools {
      *     null.
      * @since 2.4
      * @deprecated With no replacement, GeoTools now uses JNDI lookups as instructed in {@link #jndiLookup(String)}, but
-     *     does not put any object in the contex, the downstream application should do it if necessary instead.
+     *     does not put any object in the context, the downstream application should do it if necessary instead.
      */
     @Deprecated
     public static String fixName(final String name) {
@@ -1128,8 +1124,8 @@ public final class GeoTools {
      * @return Name fixed up with {@link Context#composeName(String,String)}, or {@code null} if the given name was
      *     null.
      * @since 2.4
-     * @deprecated With no replacement, GeoTools now uses JNDI lookups as instructed in {@link * #jndiLookup(String)},
-     *     but does not put any object in the contex, the downstream * application should do it if necessary instead.
+     * @deprecated With no replacement, GeoTools now uses JNDI lookups as instructed in {@link #jndiLookup(String)}, but
+     *     does not put any object in the context, the downstream application should do it if necessary instead.
      */
     @Deprecated
     public static String fixName(final Context context, final String name) {
@@ -1140,8 +1136,8 @@ public final class GeoTools {
      * Implementation of {@code fixName} method. If the context is {@code null}, then the {@linkplain #getInitialContext
      * GeoTools initial context} will be fetch only when first needed.
      *
-     * @deprecated With no replacement, GeoTools now uses JNDI lookups as instructed in {@link * #jndiLookup(String)},
-     *     but does not put any object in the contex, the downstream * application should do it if necessary instead.
+     * @deprecated With no replacement, GeoTools now uses JNDI lookups as instructed in {@link #jndiLookup(String)}, but
+     *     does not put any object in the context, the downstream application should do it if necessary instead.
      */
     @Deprecated
     @SuppressWarnings("UnusedVariable") // hints
@@ -1196,7 +1192,7 @@ public final class GeoTools {
      * Adds the specified listener to the list of objects to inform when system-wide configuration changed.
      *
      * @param listener The listener to add.
-     * @deprecated Use {@link #addConfigurationListener(FactoryChangeListener)} instead, which provdes details of
+     * @deprecated Use {@link #addConfigurationListener(FactoryChangeListener)} instead, which provides details of
      *     configuration change to listeners.
      */
     @Deprecated
@@ -1218,7 +1214,7 @@ public final class GeoTools {
      * Removes the specified listener from the list of objects to inform when system-wide configuration changed.
      *
      * @param listener The listener to remove.
-     * @deprecated Use {@link #removeConfigurationListener(FactoryChangeListener)} instead, which provdes details of
+     * @deprecated Use {@link #removeChangeListener(FactoryChangeListener)} instead, which provides details of
      *     configuration change to listeners.
      */
     @Deprecated

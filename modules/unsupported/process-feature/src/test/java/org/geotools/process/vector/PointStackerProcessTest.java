@@ -186,7 +186,7 @@ public class PointStackerProcessTest {
     }
 
     @Test
-    /**
+    /*
      * check that values are returned for single points.
      *
      * @throws ProcessException
@@ -232,7 +232,7 @@ public class PointStackerProcessTest {
     }
 
     @Test
-    /**
+    /*
      * check that values to be clustered can be filtered
      *
      * @throws ProcessException
@@ -398,7 +398,7 @@ public class PointStackerProcessTest {
 
     /** Get the stacked point closest to the provided coordinate */
     private SimpleFeature getResultPoint(SimpleFeatureCollection result, Coordinate testPt) {
-        /** Find closest point to loc pt, then check that the attributes match */
+        /* Find closest point to loc pt, then check that the attributes match */
         double minDist = Double.MAX_VALUE;
 
         // find nearest result to testPt
@@ -433,7 +433,7 @@ public class PointStackerProcessTest {
         SimpleFeature f = getResultPoint(result, testPt);
         assertNotNull(f);
 
-        /** Find closest point to loc pt, then check that the attributes match */
+        /* Find closest point to loc pt, then check that the attributes match */
         int count = (Integer) f.getAttribute(PointStackerProcess.ATTR_COUNT);
         int countunique = (Integer) f.getAttribute(PointStackerProcess.ATTR_COUNT_UNIQUE);
         double normCount = Double.NaN;

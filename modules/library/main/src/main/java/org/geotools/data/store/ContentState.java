@@ -24,7 +24,6 @@ import java.util.Set;
 import java.util.logging.Level;
 import org.geotools.api.data.BatchFeatureEvent;
 import org.geotools.api.data.FeatureEvent;
-import org.geotools.api.data.FeatureEvent.Type;
 import org.geotools.api.data.FeatureListener;
 import org.geotools.api.data.FeatureSource;
 import org.geotools.api.data.Transaction;
@@ -270,7 +269,7 @@ public class ContentState {
             bounds.expandToInclude(before);
         }
 
-        FeatureEvent event = new FeatureEvent(source, Type.CHANGED, bounds, filter);
+        FeatureEvent event = new FeatureEvent(source, FeatureEvent.Type.CHANGED, bounds, filter);
         fireFeatureEvent(event);
     }
 
@@ -281,7 +280,7 @@ public class ContentState {
         Filter filter = idFilter(feature);
         ReferencedEnvelope bounds = ReferencedEnvelope.reference(feature.getBounds());
 
-        FeatureEvent event = new FeatureEvent(source, Type.ADDED, bounds, filter);
+        FeatureEvent event = new FeatureEvent(source, FeatureEvent.Type.ADDED, bounds, filter);
 
         fireFeatureEvent(event);
     }
@@ -292,7 +291,7 @@ public class ContentState {
         Filter filter = idFilter(feature);
         ReferencedEnvelope bounds = ReferencedEnvelope.reference(feature.getBounds());
 
-        FeatureEvent event = new FeatureEvent(source, Type.REMOVED, bounds, filter);
+        FeatureEvent event = new FeatureEvent(source, FeatureEvent.Type.REMOVED, bounds, filter);
 
         fireFeatureEvent(event);
     }
@@ -343,12 +342,12 @@ public class ContentState {
             return;
         }
         if (isCommit) {
-            batchFeatureEvent.setType(Type.COMMIT);
+            batchFeatureEvent.setType(FeatureEvent.Type.COMMIT);
 
             // This state already knows about the changes, let others know a modifications was made
             this.entry.notifiyFeatureEvent(this, batchFeatureEvent);
         } else {
-            batchFeatureEvent.setType(Type.ROLLBACK);
+            batchFeatureEvent.setType(FeatureEvent.Type.ROLLBACK);
 
             // Notify this state about the rollback, other transactions see no change
             for (FeatureListener listener : listeners) {

@@ -219,7 +219,6 @@ public class ImageMosaicDirectoryWalker extends ImageMosaicWalker {
         }
     }
 
-    /** @return */
     private IOFileFilter createDefaultGranuleExclusionFilter() {
         final IOFileFilter specialWildCardFileFilter = WildcardFileFilter.builder()
                 .setWildcards(configHandler.getRunConfiguration().getParameter(Prop.WILDCARD))
@@ -307,7 +306,6 @@ public class ImageMosaicDirectoryWalker extends ImageMosaicWalker {
         this.fileFilter = filter;
     }
 
-    /** */
     public ImageMosaicDirectoryWalker(ImageMosaicConfigHandler catalogHandler, ImageMosaicEventHandlers eventHandler) {
         this(catalogHandler, eventHandler, null);
     }

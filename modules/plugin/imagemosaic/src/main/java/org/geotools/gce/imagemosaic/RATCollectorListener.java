@@ -78,11 +78,7 @@ class RATCollectorListener extends ImageMosaicEventHandlers.ProcessingEventListe
         }
     }
 
-    /**
-     * Collects a specific RAT from a file.
-     *
-     * @param file
-     */
+    /** Collects a specific RAT from a file. */
     public void collectRAT(File file) {
         File pamFile = new File(file.getParent(), file.getName() + ".aux.xml");
         if (pamFile.exists() && pamFile.isFile() && pamFile.canRead()) {

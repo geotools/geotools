@@ -486,10 +486,7 @@ public class OperationFactoryTest {
             assertNotNull(op.getMathTransform());
         }
     }
-    /**
-     * @param expected
-     * @param output
-     */
+
     private void assertPointsEqual(Position expected, Position output) {
         Assert.assertEquals(expected.getOrdinate(0), output.getOrdinate(0), 1e-6);
         Assert.assertEquals(expected.getOrdinate(1), output.getOrdinate(1), 1e-6);

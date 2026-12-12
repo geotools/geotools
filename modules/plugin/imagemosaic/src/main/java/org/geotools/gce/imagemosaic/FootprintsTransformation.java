@@ -93,7 +93,7 @@ public class FootprintsTransformation extends FunctionImpl implements CoverageRe
         if (reader instanceof StructuredGridCoverage2DReader) {
             return readStructured(rap);
         }
-        return readSimple(reader, rap.getReadParameters());
+        return readSimple(reader);
     }
 
     private SimpleFeatureCollection readStructured(ReaderAndParams rap) {
@@ -215,7 +215,7 @@ public class FootprintsTransformation extends FunctionImpl implements CoverageRe
     }
 
     /** Not a structured reader... we'll return the footprint of the reader */
-    private SimpleFeatureCollection readSimple(GridCoverage2DReader reader, GeneralParameterValue[] readParameters) {
+    private SimpleFeatureCollection readSimple(GridCoverage2DReader reader) {
         ReferencedEnvelope bbox = ReferencedEnvelope.reference(reader.getOriginalEnvelope());
         Polygon polygon = JTS.toGeometry(bbox);
 

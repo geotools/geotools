@@ -18,17 +18,9 @@
  */
 package org.geotools.styling;
 
-import org.geotools.api.feature.simple.SimpleFeature;
-import org.geotools.api.feature.simple.SimpleFeatureType;
 import org.geotools.api.style.FeatureTypeStyle;
 import org.geotools.api.style.Mark;
-import org.geotools.data.collection.ListFeatureCollection;
 import org.geotools.feature.NameImpl;
-import org.geotools.feature.simple.SimpleFeatureBuilder;
-import org.geotools.feature.simple.SimpleFeatureTypeBuilder;
-import org.locationtech.jts.geom.Coordinate;
-import org.locationtech.jts.geom.GeometryFactory;
-import org.locationtech.jts.geom.Point;
 
 /**
  * Test for text symbols.
@@ -52,42 +44,6 @@ public class TextSymbolTest {
     @org.junit.Test
     public void testRender() throws Exception {
         // System.out.println("\n\nTextSymbolTest\n");
-
-        // Request extent
-        GeometryFactory geomFac = new GeometryFactory();
-        SimpleFeatureTypeBuilder ftb = new SimpleFeatureTypeBuilder();
-        ftb.setCRS(null);
-        ftb.add("centre", org.locationtech.jts.geom.Point.class);
-        ftb.add("size", Double.class);
-        ftb.add("rotation", Double.class);
-        ftb.add("symbol", String.class);
-        ftb.setName("test");
-        SimpleFeatureType pointType = ftb.buildFeatureType();
-        ListFeatureCollection data = new ListFeatureCollection(pointType);
-
-        // FlatFeatureFactory pointFac = feaTypeFactory.(pointType);
-        Point point;
-        SimpleFeature pointFeature;
-
-        // load font
-        String[] symbol = {"\uF04A", "\uF04B", "\uF059", "\uF05A", "\uF06B", "\uF06C", "\uF06E"};
-        double size = 16;
-        double rotation = 0.0;
-        int rows = 8;
-
-        for (int j = 0; j < rows; j++) {
-            for (int i = 0; i < symbol.length; i++) {
-                point = makeSamplePoint(geomFac, i * 5.0 + 5.0, 5.0 + j * 5);
-                pointFeature = SimpleFeatureBuilder.build(
-                        pointType,
-                        new Object[] {point, Double.valueOf(size), Double.valueOf(rotation), symbol[i]},
-                        null);
-                data.add(pointFeature);
-            }
-
-            size += 2;
-            rotation += 45;
-        }
 
         // REVISIT: Removed since it is deprecated, not sure what this test is
         // is doing, what should replace it.  If someone with more knowledge of
@@ -140,12 +96,5 @@ public class TextSymbolTest {
         ImageIO.write(image, "JPEG", out);
         Thread.sleep(5000);
         frame.dispose();*/
-    }
-
-    private Point makeSamplePoint(final GeometryFactory geomFac, double x, double y) {
-        Coordinate c = new Coordinate(x, y);
-        Point point = geomFac.createPoint(c);
-
-        return point;
     }
 }

@@ -219,20 +219,6 @@ public class GrassCoverageReader extends AbstractGridCoverage2DReader implements
 
         int subSamplingX = 1;
         int subSamplingY = 1;
-        // These variable are difference,in N-E coordinate, between the
-        // requested region and the
-        // image region.
-        double xDeltaW = 0;
-        double xDeltaE = 0;
-        double yDeltaN = 0;
-        double yDeltaS = 0;
-        // this is a difference used to compute the exact region in the world in
-        // order to transform
-        // the SR.
-        double tmpDxW = 0.0;
-        double tmpDyS = 0.0;
-        double tmpDyN = 0.0;
-        double tmpDxE = 0.0;
         int xPaddingSx = 0;
         int yPaddingTop = 0;
 
@@ -285,22 +271,6 @@ public class GrassCoverageReader extends AbstractGridCoverage2DReader implements
             requestedRegionEnvelope = ReferencedEnvelope.rect(
                     requestedWest, requestedSouth, requestedEast - requestedWest, requestedNorth - requestedSouth, crs);
 
-            /*
-             * the real world deltas
-             */
-            xDeltaW = requestedWest - fileWest;
-            yDeltaS = requestedSouth - fileSouth;
-            xDeltaE = requestedEast - fileEast;
-            yDeltaN = requestedNorth - fileNorth;
-            // yDelta = requestedNorth - north;
-
-            /*
-             * the real world envelope covering the read map part.
-             */
-            tmpDxW = xDeltaW > 0.0 ? 0.0 : xDeltaW;
-            tmpDyS = yDeltaS > 0.0 ? 0.0 : yDeltaS;
-            tmpDyN = yDeltaN < 0.0 ? 0.0 : yDeltaN;
-            tmpDxE = xDeltaE < 0.0 ? 0.0 : xDeltaE;
             // set the region to the requestedRegion, this value is passed to
             // the coverage to
             // transform the ImageN space into the real space.
@@ -411,18 +381,7 @@ public class GrassCoverageReader extends AbstractGridCoverage2DReader implements
                 || requestedWest < fileWest
                 || requestedEast > fileEast
                 || requestedNorth > fileNorth) {
-            double totalHeigth = requestedNorth - tmpDyN - (requestedSouth - tmpDyS);
-
-            int xPaddingDx = 0;
-            if (xDeltaE > 0) {
-                xPaddingDx =
-                        (int) Math.round(xDeltaE * imageWidth / (requestedEast - tmpDxE - (requestedWest - tmpDxW)));
-            }
-            int yPaddingBottom = 0;
-            if (yDeltaS < 0) {
-                yPaddingBottom = (int) Math.round(yDeltaS * imageHeight / totalHeigth);
-            }
-            RenderedImage translatedImage = setPadding(xPaddingSx, xPaddingDx, yPaddingTop, yPaddingBottom, image);
+            RenderedImage translatedImage = setPadding(xPaddingSx, yPaddingTop, image);
 
             if (requestedRows != imageHeight || requestedCols != imageWidth) {
                 finalImage =
@@ -483,8 +442,7 @@ public class GrassCoverageReader extends AbstractGridCoverage2DReader implements
         return coverage2D;
     }
 
-    private RenderedImage setPadding(
-            int xPaddingSx, int xPaddingDx, int yPaddingTop, int yPaddingBottom, RenderedImage image) {
+    private RenderedImage setPadding(int xPaddingSx, int yPaddingTop, RenderedImage image) {
         ImageWorker worker = new ImageWorker(image);
         worker.border(
                 Math.abs(xPaddingSx),

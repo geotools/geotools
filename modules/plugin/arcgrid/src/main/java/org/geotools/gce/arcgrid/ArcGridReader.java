@@ -126,7 +126,7 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
             //
             // Source management
             //
-            checkSource(input, hints);
+            checkSource(input);
 
             //
             // CRS
@@ -186,10 +186,9 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
      * Checks the input provided to this {@link ArcGridReader} and sets all the other objects and flags accordingly.
      *
      * @param input provided to this {@link ArcGridReader}.
-     * @param hints Hints to be used by this reader throughout his life.
      */
     @SuppressWarnings("PMD.CloseResource")
-    private void checkSource(Object input, final Hints hints)
+    private void checkSource(Object input)
             throws UnsupportedEncodingException, DataSourceException, IOException, FileNotFoundException {
 
         closeMe = true;
@@ -341,7 +340,6 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
      * This method creates the GridCoverage2D from the underlying file.
      *
      * @return a GridCoverage
-     * @throws java.io.IOException
      */
     private GridCoverage2D createCoverage(
             GeneralBounds requestedEnvelope, Rectangle requestedDim, OverviewPolicy overviewPolicy) throws IOException {
@@ -536,7 +534,7 @@ public final class ArcGridReader extends AbstractGridCoverage2DReader implements
     private void initCoordinateReferenceSystem() throws FileNotFoundException, IOException {
 
         // check to see if there is a projection file
-        if (source instanceof File || source instanceof URL rL && rL.getProtocol() == "file") {
+        if (source instanceof File || (source instanceof URL rL && rL.getProtocol() == "file")) {
             // getting name for the prj file
             final String sourceAsString;
 

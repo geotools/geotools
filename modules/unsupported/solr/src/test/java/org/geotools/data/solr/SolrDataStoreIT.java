@@ -37,7 +37,7 @@ public class SolrDataStoreIT extends SolrTestSupport {
         SolrDataStoreFactory factory = new SolrDataStoreFactory();
         DataStore dataStore = factory.createDataStore(params);
         String[] typeNames = dataStore.getTypeNames();
-        assertTrue(new HashSet<>(Arrays.asList(typeNames)).contains(("active")));
+        assertTrue(new HashSet<>(Arrays.asList(typeNames)).contains("active"));
     }
 
     @Override

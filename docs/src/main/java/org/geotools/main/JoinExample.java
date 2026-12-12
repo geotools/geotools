@@ -63,8 +63,8 @@ public class JoinExample {
         SimpleFeatureSource shapes = shapefile.getFeatureSource(typeName);
 
         Map<String, Object> connect2 = new HashMap<>();
-        connect.put("url", file2.toURI().toURL());
-        DataStore shapefile2 = DataStoreFinder.getDataStore(connect);
+        connect2.put("url", file2.toURI().toURL());
+        DataStore shapefile2 = DataStoreFinder.getDataStore(connect2);
         String typeName2 = shapefile2.getTypeNames()[0];
         SimpleFeatureSource shapes2 = shapefile2.getFeatureSource(typeName2);
 

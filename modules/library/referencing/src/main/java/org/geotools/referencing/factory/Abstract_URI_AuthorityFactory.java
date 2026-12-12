@@ -258,8 +258,8 @@ public abstract class Abstract_URI_AuthorityFactory extends AuthorityFactoryAdap
     /**
      * Invoked when a factory is requested for a specific version. This method should create a factory for the exact
      * version specified by the argument, or return {@code null} if no such factory is available. In the later case,
-     * this class will fallback on the factory specified at {@linkplain #URI_AuthorityFactory(AuthorityFactory, String,
-     * Citation) construction time}.
+     * this class will fallback on the factory specified at
+     * {@linkplain #Abstract_URI_AuthorityFactory(AllAuthoritiesFactory) construction time}.
      *
      * @param version The version for the factory to create.
      * @return The factory, of {@code null} if there is none for the specified version.

@@ -154,9 +154,6 @@ public abstract class AbstractWFSStrategy extends WFSStrategy {
     /**
      * If needed, expands the set of requested property names to include the ones needed to evaluate the unsupported
      * filter.
-     *
-     * @param request
-     * @param unsupportedFilter
      */
     protected void updatePropertyNames(GetFeatureRequest request, Filter unsupportedFilter) {
         if (Filter.INCLUDE.equals(unsupportedFilter)) return;

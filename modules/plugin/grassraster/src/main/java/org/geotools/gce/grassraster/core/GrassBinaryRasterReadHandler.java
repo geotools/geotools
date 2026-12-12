@@ -714,7 +714,7 @@ public class GrassBinaryRasterReadHandler implements Closeable {
                     rowBuffer.putDouble(Double.NaN);
                 }
             } else {
-                rowCache.position((int) x * numberOfBytesPerValue);
+                rowCache.position(((int) x) * numberOfBytesPerValue);
                 if (readerMapType > 0) {
                     /* Integers */
                     int cell = rowCache.getInt();

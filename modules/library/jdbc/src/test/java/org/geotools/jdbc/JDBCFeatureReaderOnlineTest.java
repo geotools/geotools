@@ -19,7 +19,6 @@ package org.geotools.jdbc;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import java.util.List;
 import org.geotools.api.data.FeatureReader;
@@ -51,12 +50,8 @@ public abstract class JDBCFeatureReaderOnlineTest extends JDBCTestSupport {
             }
             // test set
             List<Object> attrs = feature.getAttributes();
-            try {
-                attrs.set(2, 1.1D);
-                feature.setAttributes(attrs);
-            } catch (Exception e) {
-                fail();
-            }
+            attrs.set(2, 1.1D);
+            feature.setAttributes(attrs);
             assertEquals(attrs.get(2), feature.getAttribute(2));
 
             Geometry g = (Geometry) feature.getDefaultGeometry();

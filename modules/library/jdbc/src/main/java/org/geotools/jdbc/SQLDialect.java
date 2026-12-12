@@ -38,7 +38,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import org.geotools.api.data.Join.Type;
+import org.geotools.api.data.Join;
 import org.geotools.api.data.Query;
 import org.geotools.api.feature.FeatureVisitor;
 import org.geotools.api.feature.simple.SimpleFeatureType;
@@ -256,18 +256,16 @@ public abstract class SQLDialect {
 
     /**
      * Determines the class mapping for a particular column of a table.
-     * <p>
-     * Implementing this method is optional. It is used to allow database to
-     * perform custom type mappings based on various column metadata. It is called
-     * before the mappings registered in {@link #registerSqlTypeToClassMappings(Map)}
-     * and {@link #registerSqlTypeNameToClassMappings(Map) are used to determine
-     * the mapping. Subclasses should implement as needed, this default implementation
-     * returns <code>null</code>.
-     * </p>
-     * <p>
-     * The <tt>columnMetaData</tt> argument is provided from
-     * {@link DatabaseMetaData#getColumns(String, String, String, String)}.
-     * </p>
+     *
+     * <p>Implementing this method is optional. It is used to allow database to perform custom type mappings based on
+     * various column metadata. It is called before the mappings registered in
+     * {@link #registerSqlTypeToClassMappings(Map)} and {@link #registerSqlTypeNameToClassMappings(Map)} are used to
+     * determine the mapping. Subclasses should implement as needed, this default implementation returns <code>null
+     * </code>.
+     *
+     * <p>The <tt>columnMetaData</tt> argument is provided from {@link DatabaseMetaData#getColumns(String, String,
+     * String, String)}.
+     *
      * @param columnMetaData The column metadata
      * @param cx The connection used to retrieve the metadata
      * @return The class mapped to the to column, or <code>null</code>.
@@ -672,7 +670,7 @@ public abstract class SQLDialect {
      * Encodes the spatial extent function of a geometry column in a SELECT statement.
      *
      * <p>This method must also be sure to properly encode the name of the column with the
-     * {@link #encodeColumnName(String, StringBuffer)} function.
+     * {@link #encodeColumnName(String, String, StringBuffer)} function.
      */
     public abstract void encodeGeometryEnvelope(String tableName, String geometryColumn, StringBuffer sql);
 
@@ -758,10 +756,10 @@ public abstract class SQLDialect {
     /**
      * Decodes a geometry value from the result of a query specifying the column as an index.
      *
-     * <p>See {@link #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory)} for a more in depth
-     * description.
+     * <p>See {@link #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory, Connection, Hints)}
+     * for a more in depth description.
      *
-     * @see {@link #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory)}.
+     * @see #decodeGeometryValue(GeometryDescriptor, ResultSet, String, GeometryFactory, Connection, Hints)
      */
     public Geometry decodeGeometryValue(
             GeometryDescriptor descriptor,
@@ -794,7 +792,7 @@ public abstract class SQLDialect {
     }
 
     /** Encodes the syntax for a join between two tables. */
-    public void encodeJoin(Type joinType, StringBuffer sql) {
+    public void encodeJoin(Join.Type joinType, StringBuffer sql) {
         switch (joinType) {
             case INNER:
                 sql.append("INNER");
@@ -1319,10 +1317,6 @@ public abstract class SQLDialect {
      * the result to the desired type. Implementations overriding this method might use
      * {@link #getResultTypes(FeatureVisitor, SimpleFeatureType)} to compute the expected result type of the aggregation
      * expressions.
-     *
-     * @param visitor
-     * @param featureType
-     * @return
      */
     public Function<Object, Object> getAggregateConverter(FeatureVisitor visitor, SimpleFeatureType featureType) {
         return Function.identity();

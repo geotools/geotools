@@ -78,7 +78,7 @@ public class RangeSet<T extends Comparable<? super T>> extends AbstractSet<Range
         throw new IllegalArgumentException("Unordered ranges");
     };
 
-    /** The {@linkplain #getElementClass element class} of ranges. */
+    /** The {@linkplain Range#getElementClass element class} of ranges. */
     private final Class<T> elementClass;
 
     /**
@@ -642,8 +642,8 @@ public class RangeSet<T extends Comparable<? super T>> extends AbstractSet<Range
      * {@code array} comme un tableau d'un des types intrinsèques du Java, et appelle la méthode
      * {@code Arrays.binarySearch} appropriée.
      *
-     * @param value The value to search. This value must have been converted with {@link #toNumber} prior to call this
-     *     method.
+     * @param value The value to search. This value must have been converted with {@link ClassChanger#toNumber} prior to
+     *     call this method.
      */
     private int binarySearch(final Comparable value) {
         switch (arrayElementCode) {

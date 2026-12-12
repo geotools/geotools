@@ -261,7 +261,6 @@ public class SLDTransformer extends TransformerBase {
             return false;
         }
 
-        /** @param exportDefaultValues */
         public void setExportDefaultValues(boolean exportDefaultValues) {
             this.exportDefaultValues = exportDefaultValues;
         }
@@ -694,7 +693,7 @@ public class SLDTransformer extends TransformerBase {
             }
             final boolean extended = colorMap.getExtendedColors();
             if (extended) {
-                atts.addAttribute("", "extended", "extended", "", "" + extended);
+                atts.addAttribute("", "extended", "extended", "", "true");
             }
 
             start("ColorMap", atts);

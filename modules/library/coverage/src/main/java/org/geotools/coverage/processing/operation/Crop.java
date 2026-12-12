@@ -259,8 +259,6 @@ public class Crop extends Operation2D {
 
         final Geometry cropRoi; // extracted from parameters
         GeneralBounds cropEnvelope = null; // extracted from parameters
-        final double roiTolerance =
-                parameters.parameter(Crop.PARAMNAME_ROITOLERANCE).doubleValue();
         final boolean forceMosaic =
                 parameters.parameter(Crop.PARAMNAME_FORCEMOSAIC).booleanValue();
         Range nodata = (Range) parameters.parameter(Crop.PARAMNAME_NODATA).getValue();
@@ -411,9 +409,8 @@ public class Crop extends Operation2D {
                     destnodata,
                     cropEnvelope,
                     cropRoi,
-                    roiTolerance,
                     forceMosaic,
-                    hints instanceof Hints ? hints : new Hints(hints),
+                    hints != null ? hints : new Hints(),
                     source,
                     sourceCornerGridToWorld);
         } else {
@@ -441,7 +438,6 @@ public class Crop extends Operation2D {
      * @param destnodata value used for defining NoData
      * @param cropEnvelope the target envelope; always not null
      * @param cropROI the target ROI shape; nullable
-     * @param roiTolerance tolerance as read from op's params
      * @param sourceCoverage is the source {@link GridCoverage2D} that we want to crop.
      * @param hints A set of rendering hints, or {@code null} if none.
      * @param sourceGridToWorldTransform is the 2d grid-to-world transform for the source coverage.
@@ -453,7 +449,6 @@ public class Crop extends Operation2D {
             double[] destnodata,
             final GeneralBounds cropEnvelope,
             final Geometry cropROI,
-            final double roiTolerance,
             final boolean forceMosaic,
             final Hints hints,
             final GridCoverage2D sourceCoverage,

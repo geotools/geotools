@@ -466,7 +466,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
     /**
      * Check if provided bounds are contained by this ReferencedEnvelope.
      *
-     * @param bounds
      * @return {@code true} if bounds are contained by this ReferencedEnvelope
      */
     public boolean contains(final ReferencedEnvelope bounds) {
@@ -477,7 +476,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
     /**
      * Check if provided bbox is contained by this ReferencedEnvelope.
      *
-     * @param bbox
      * @return {@code true} if bbox is contained by this ReferencedEnvelope
      * @since 2.4
      */
@@ -828,7 +826,7 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * @param yDim The dimension of {@code that} envelope to compare to the <var>y</var> dimension of {@code this}
      *     envelope.
      * @param eps A small tolerance number for floating point number comparaisons. This value will be scaled according
-     *     this envelope {@linkplain #width width} and {@linkplain #height height}.
+     *     this envelope {@linkplain #getWidth() width} and {@linkplain #getHeight() height}.
      * @return {@code true} if the envelope bounds are the same (up to the specified tolerance level) in the specified
      *     dimensions, or {@code false} otherwise.
      */
@@ -923,7 +921,7 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * @param bounds The opgenis Envelope object
      * @return ReferencedEnvelope, ReferencedEnvelope3D if it is 3d,<br>
      *     results in a null/an empty envelope, if input envelope was a null/an empty envelope
-     * @see {@link #reference(Bounds)}
+     * @see #reference(Bounds)
      */
     public static ReferencedEnvelope create(Bounds bounds) {
         if (bounds == null) {
@@ -948,7 +946,7 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * @param crs CRS
      * @return ReferencedEnvelope, ReferencedEnvelope3D if crs is 3d,<br>
      *     results in a null/an empty envelope, if input envelope was a null/an empty envelope.
-     * @see {@link #reference(Bounds)}
+     * @see #reference(Bounds)
      */
     public static ReferencedEnvelope create(Bounds env, CoordinateReferenceSystem crs) {
 
@@ -1013,11 +1011,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      * Construct 2D WGS84 referenced envelope using rectangle conventions using width and height.
      *
      * <p>Migration method, previously {@code new Envelope2D(crs,x,y,w,h)}.
-     *
-     * @param x
-     * @param y
-     * @param width
-     * @param height
      */
     public static ReferencedEnvelope rect(double x, double y, double width, double height) {
         return new ReferencedEnvelope(x, x + width, y, y + height, DefaultGeographicCRS.WGS84);
@@ -1028,10 +1021,6 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      *
      * <p>Migration method, previously {@code new Envelope2D(crs,x,y,w,h)}.
      *
-     * @param x
-     * @param y
-     * @param width
-     * @param height
      * @return ReferencedEnvelope WGS84
      */
     public static ReferencedEnvelope rect(

@@ -373,7 +373,6 @@ public class TimeSeriesTest extends AppSchemaTestSupport {
         }
 
         Feature feature;
-        int count = 0;
 
         FilterFactory ffac;
         {
@@ -394,7 +393,6 @@ public class TimeSeriesTest extends AppSchemaTestSupport {
         try (FeatureIterator it = features.features()) {
             while (it.hasNext()) {
                 feature = it.next();
-                count++;
                 {
                     PropertyName gmlName = ffac.property("gml:name");
                     PropertyName phenomName = ffac.property(phenomNamePath);
@@ -434,7 +432,7 @@ public class TimeSeriesTest extends AppSchemaTestSupport {
             }
         }
 
-        count = 0;
+        int count = 0;
         try (FeatureIterator<? extends Feature> simpleIterator =
                 ((AbstractMappingFeatureIterator) features.features()).getSourceFeatureIterator()) {
             while (simpleIterator.hasNext()) {

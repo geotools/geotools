@@ -1,16 +1,17 @@
 package org.geotools.process.vector;
 
+import static org.junit.Assert.assertEquals;
+
 import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.data.property.PropertyDataStore;
 import org.geotools.data.simple.SimpleFeatureCollection;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.CRS;
 import org.geotools.test.TestData;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
-public class RectangularClipProcessTest extends Assert {
+public class RectangularClipProcessTest {
 
     private SimpleFeatureSource fsPolylines;
 

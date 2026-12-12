@@ -850,7 +850,7 @@ public class HanaDialect extends PreparedStatementSQLDialect {
     @Override
     protected void addSupportedHints(Set<org.geotools.util.factory.Hints.Key> hints) {
         if (!simplifyDisabled) {
-            if (hanaVersion.getVersion() > 2 || hanaVersion.getVersion() == 2 && hanaVersion.getRevision() >= 40) {
+            if (hanaVersion.getVersion() > 2 || (hanaVersion.getVersion() == 2 && hanaVersion.getRevision() >= 40)) {
                 hints.add(Hints.GEOMETRY_SIMPLIFICATION);
             }
         }

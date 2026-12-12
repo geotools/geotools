@@ -130,7 +130,6 @@ public final class FilteredSubsampleTest extends GridProcessingTestBase {
             final GridCoverage2D coverage, final Interpolation interp, final float[] filter, final Hints hints) {
         // Caching initial properties.
         RenderedImage originalImage = coverage.getRenderedImage();
-        boolean isIndexed = originalImage.getColorModel() instanceof IndexColorModel;
         int w = originalImage.getWidth();
         int h = originalImage.getHeight();
 
@@ -153,7 +152,7 @@ public final class FilteredSubsampleTest extends GridProcessingTestBase {
         assertEquals(h / 2.0, scaledImage.getHeight(), EPS);
         assertTrue(interp instanceof InterpolationNearest || !(scaledImage.getColorModel() instanceof IndexColorModel));
 
-        isIndexed = scaledImage.getColorModel() instanceof IndexColorModel;
+        boolean isIndexed = scaledImage.getColorModel() instanceof IndexColorModel;
         w = scaledImage.getWidth();
         h = scaledImage.getHeight();
         assertEnvelopeEquals(coverage, scaled);

@@ -250,8 +250,6 @@ public abstract class ClassificationFunction extends DefaultExpression implement
      * @param totalSize the totalSize of the collection
      * @param min the min attribute value in the collection
      * @param classWidth the classWidth
-     * @return
-     * @throws IOException
      */
     protected double[] computeGroupByPercentages(
             FeatureCollection collection, double[] percentages, int totalSize, double min, double classWidth)

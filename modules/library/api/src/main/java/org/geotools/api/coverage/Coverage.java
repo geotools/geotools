@@ -91,7 +91,6 @@ public interface Coverage {
      * points for the envelope will be empty sequences.
      *
      * @return The bounding box for the coverage domain in coordinate system coordinates.
-     * @todo We need to explain the relationship with {@link #getDomainExtents}, if any.
      */
     Bounds getEnvelope();
 

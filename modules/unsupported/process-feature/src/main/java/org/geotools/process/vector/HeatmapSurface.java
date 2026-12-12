@@ -68,7 +68,7 @@ public class HeatmapSurface {
 
     private void init() {
         gridTrans = new GridTransform(srcEnv, xSize, ySize);
-        /**
+        /*
          * Do NOT clamp transform output, since the actual target grid is larger than the source Envelope, due to the
          * required buffering. This means that transform outputs MUST be checked for validity.
          */
@@ -88,14 +88,14 @@ public class HeatmapSurface {
      * @param value the data value of the point
      */
     public void addPoint(double x, double y, double value) {
-        /** Input points are converted to grid space, and offset by the grid expansion offset */
+        /* Input points are converted to grid space, and offset by the grid expansion offset */
         int gi = gridTrans.i(x) + kernelRadiusGrid;
         int gj = gridTrans.j(y) + kernelRadiusGrid;
 
         // check if point falls outside grid - skip it if so
         if (gi < 0 || gi > grid.length || gj < 0 || gj > grid[0].length) return;
 
-        grid[gi][gj] += value;
+        grid[gi][gj] = (float) (grid[gi][gj] + value);
         // System.out.println("data[" + gi + ", " + gj + "] <- " + value);
     }
 
@@ -131,7 +131,7 @@ public class HeatmapSurface {
         int baseBoxKernelRadius = kernelRadius / GAUSSIAN_APPROX_ITER;
         int radiusIncBreak = kernelRadius - baseBoxKernelRadius * GAUSSIAN_APPROX_ITER;
 
-        /**
+        /*
          * Since Box Blur is linearly separable, can implement it by doing 2 1-D box blurs in different directions.
          * Using a flipped buffer grid allows the same code to compute each direction, as well as preserving input grid
          * values.
@@ -140,7 +140,7 @@ public class HeatmapSurface {
         float[][] grid2 = new float[ySize][xSize];
         for (int count = 0; count < GAUSSIAN_APPROX_ITER; count++) {
             int boxKernelRadius = baseBoxKernelRadius;
-            /** If required, increment radius to ensure sum of radii equals total kernel radius */
+            /* If required, increment radius to ensure sum of radii equals total kernel radius */
             if (count < radiusIncBreak) boxKernelRadius++;
             // System.out.println(boxKernelRadius);
 

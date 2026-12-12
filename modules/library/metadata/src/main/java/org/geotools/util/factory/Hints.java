@@ -243,8 +243,8 @@ public class Hints extends RenderingHints {
      * Tells if the {@linkplain org.geotools.api.referencing.cs.CoordinateSystem coordinate systems} created by an
      * {@linkplain org.geotools.api.referencing.cs.CSAuthorityFactory authority factory} should be forced to
      * (<var>longitude</var>,<var>latitude</var>) axis order. This hint is especially useful for creating
-     * {@linkplan org.geotools.api.referencing.crs.CoordinateReferenceSystem coordinate reference system} objects from
-     * <A HREF="http://www.epsg.org">EPSG</A> codes. Most {@linkplan org.geotools.api.referencing.crs.GeographicCRS
+     * {@linkplain org.geotools.api.referencing.crs.CoordinateReferenceSystem coordinate reference system} objects from
+     * <A HREF="http://www.epsg.org">EPSG</A> codes. Most {@linkplain org.geotools.api.referencing.crs.GeographicCRS
      * geographic CRS} defined in the EPSG database use (<var>latitude</var>,<var>longitude</var>) axis order.
      * Unfortunatly, many data sources available in the world uses the opposite axis order and still claim to use a CRS
      * described by an EPSG code. This hint allows to handle such data.
@@ -777,9 +777,10 @@ public class Hints extends RenderingHints {
      *   <li>{@code "weak"} for holding values through {@linkplain java.lang.ref.WeakReference weak references}. This
      *       option does not actually cache the objects since the garbage collector cleans weak references aggressively,
      *       but it allows sharing the instances already created and still in use.
-     *   <li>{@code "fixed") for holding a fixed number of values specified by {@link #CACHE_LIMIT}. <li>{@code "all"}
-     *       for holding values through strong references.</li> <li>{@code "none"} for disabling the cache.</li>
-     *       <li>{@code "soft"} for holding the value throuhg(@linkplain java.lang.ref.SoftReference soft references}.
+     *   <li>{@code "fixed"} for holding a fixed number of values specified by {@link #CACHE_LIMIT}.
+     *   <li>{@code "all"} for holding values through strong references.
+     *   <li>{@code "none"} for disabling the cache.
+     *   <li>{@code "soft"} for holding the value through {@linkplain java.lang.ref.SoftReference soft references}.
      * </ul>
      *
      * @since 2.5

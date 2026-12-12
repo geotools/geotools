@@ -22,7 +22,7 @@ import static org.easymock.EasyMock.replay;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.HashMap;
@@ -266,7 +266,7 @@ public class DataAccessFinderTest {
         }
 
         @Override
-        public Map<Key, ?> getImplementationHints() {
+        public Map<RenderingHints.Key, ?> getImplementationHints() {
             return null;
         }
     }
@@ -319,7 +319,7 @@ public class DataAccessFinderTest {
         }
 
         @Override
-        public Map<Key, ?> getImplementationHints() {
+        public Map<RenderingHints.Key, ?> getImplementationHints() {
             return null;
         }
     }

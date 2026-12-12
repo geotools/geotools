@@ -65,7 +65,7 @@ public class ElasticAggregationReaderTest {
 
     @Test
     public void testNoAggregations() {
-        assertFalse((new ElasticFeatureReader(state, hits, aggregations, 0)).hasNext());
+        assertFalse(new ElasticFeatureReader(state, hits, aggregations, 0).hasNext());
     }
 
     @Test
@@ -73,7 +73,7 @@ public class ElasticAggregationReaderTest {
         ElasticAggregation aggregation = new ElasticAggregation();
         aggregation.setBuckets(new ArrayList<>());
         aggregations.put("test", aggregation);
-        assertFalse((new ElasticFeatureReader(state, hits, aggregations, 0)).hasNext());
+        assertFalse(new ElasticFeatureReader(state, hits, aggregations, 0).hasNext());
 
         aggregation.setBuckets(ImmutableList.of(ImmutableMap.of("key1", "value1"), ImmutableMap.of("key2", "value2")));
         reader = new ElasticFeatureReader(state, hits, aggregations, 0);

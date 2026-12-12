@@ -85,7 +85,10 @@ public enum Geometries {
     /** Representing {@link Point} */
     POINT(Point.class, 2001),
 
-    /** Representing {@lin LinearRing}, {@link SingleCurvedGeometry} and {@link CompoundCurvedGeometry} */
+    /**
+     * Representing {@link org.locationtech.jts.geom.LinearRing}, {@link SingleCurvedGeometry} and
+     * {@link CompoundCurvedGeometry}
+     */
     LINESTRING(LineString.class, 2002),
 
     /** Represent {@link Polygon} */

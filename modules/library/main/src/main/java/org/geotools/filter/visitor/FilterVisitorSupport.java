@@ -56,24 +56,22 @@ import org.geotools.api.filter.temporal.TEquals;
 import org.geotools.api.filter.temporal.TOverlaps;
 
 /**
- * Base filter visitor class that aggregates the individual visit methods based on filter
- * hierarchy.
- * <p>
- * Methods are grouped by the {@link BinaryLogicOperator}, {@link BinaryComparisonOperator},
- *  {@link BinarySpatialOperator}, and {@link BinaryTemporalOperator} and subclasses should
- *  implement:
- *  <ul>
- *    <li>{@link #visit(BinaryLogicOperator, Object)}
- *    <li>{@link #visit(BinaryComparisonOperator, Object)}
- *    <li>{@link #visit(BinarySpatialOperator, Object)}
- *    <li>{@link #visit(BinaryTemporalOperator, Object)
- *  </ul>
- *  For visitors looking for a base class that simply stubs out the various visit methods should use
- *  {@link DefaultFilterVisitor} instead.
- * </p>
+ * Base filter visitor class that aggregates the individual visit methods based on filter hierarchy.
+ *
+ * <p>Methods are grouped by the {@link BinaryLogicOperator}, {@link BinaryComparisonOperator},
+ * {@link BinarySpatialOperator}, and {@link BinaryTemporalOperator} and subclasses should implement:
+ *
+ * <ul>
+ *   <li>{@link #visit(BinaryLogicOperator, Object)}
+ *   <li>{@link #visit(BinaryComparisonOperator, Object)}
+ *   <li>{@link #visit(BinarySpatialOperator, Object)}
+ *   <li>{@link #visit(BinaryTemporalOperator, Object)}
+ * </ul>
+ *
+ * For visitors looking for a base class that simply stubs out the various visit methods should use
+ * {@link DefaultFilterVisitor} instead.
  *
  * @author Justin Deoliveira, OpenGeo
- *
  */
 public abstract class FilterVisitorSupport implements FilterVisitor {
 

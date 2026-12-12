@@ -325,7 +325,7 @@ public class PropertyDataStoreTest {
     }
 
     private int count(String typeName) throws Exception {
-        Query query = new Query("road");
+        Query query = new Query(typeName);
         try (FeatureReader<SimpleFeatureType, SimpleFeature> reader =
                 store.getFeatureReader(query, Transaction.AUTO_COMMIT)) {
             return count(reader);

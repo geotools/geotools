@@ -39,7 +39,6 @@ public class LockManager {
         this.notify();
     }
 
-    /** */
     public synchronized Lock aquireExclusive() throws LockTimeoutException {
         int cnt = 0;
 
@@ -62,7 +61,6 @@ public class LockManager {
         return this.exclusiveLock;
     }
 
-    /** */
     public synchronized Lock aquireShared() throws LockTimeoutException {
         int cnt = 0;
 
@@ -89,7 +87,6 @@ public class LockManager {
     private static class LockImpl implements Lock {
         private short type;
 
-        /** @param type */
         public LockImpl(short type) {
             this.type = type;
         }

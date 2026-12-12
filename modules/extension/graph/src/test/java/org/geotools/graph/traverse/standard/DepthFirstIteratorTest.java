@@ -326,7 +326,7 @@ public class DepthFirstIteratorTest {
 
         // ensure that only root and one of children is visited
         Assert.assertTrue(root.isVisited());
-        Assert.assertTrue(rn.isVisited() && !ln.isVisited() || !rn.isVisited() && ln.isVisited());
+        Assert.assertTrue((rn.isVisited() && !ln.isVisited()) || (!rn.isVisited() && ln.isVisited()));
         Assert.assertEquals(2, walker.getCount());
 
         GraphVisitor visitor = component -> {
@@ -382,7 +382,7 @@ public class DepthFirstIteratorTest {
                         return GraphTraversal.KILL_BRANCH;
                     }
                 } else if (m_mode == 1) {
-                    Assert.assertTrue(ln.isVisited() && element == rn || rn.isVisited() && element == ln);
+                    Assert.assertTrue((ln.isVisited() && element == rn) || (rn.isVisited() && element == ln));
                     m_mode++;
                 }
 

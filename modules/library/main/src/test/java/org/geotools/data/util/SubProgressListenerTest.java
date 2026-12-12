@@ -133,8 +133,6 @@ public class SubProgressListenerTest {
         @Override
         public void setCanceled(boolean cancel) {}
 
-        public void setDescription(String description) {}
-
         @Override
         public void setTask(InternationalString task) {}
 

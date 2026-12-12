@@ -238,7 +238,7 @@ public class FileSystemNode extends Node {
             // if the new position is already in the buffer, just move the
             // buffer position
             // otherwise we have to reload it
-            if (useMemoryMapping || newPosition >= bufferStart && newPosition <= bufferStart + buffer.limit()) {
+            if (useMemoryMapping || (newPosition >= bufferStart && newPosition <= bufferStart + buffer.limit())) {
                 buffer.position((int) (newPosition - bufferStart));
             } else {
                 readBuffer(newPosition);

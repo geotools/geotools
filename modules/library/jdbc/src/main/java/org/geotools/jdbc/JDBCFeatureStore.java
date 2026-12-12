@@ -24,7 +24,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import org.geotools.api.data.FeatureEvent;
-import org.geotools.api.data.FeatureEvent.Type;
 import org.geotools.api.data.FeatureReader;
 import org.geotools.api.data.FeatureWriter;
 import org.geotools.api.data.Query;
@@ -378,7 +377,7 @@ public final class JDBCFeatureStore extends ContentFeatureStore {
                         }
                     }
                     // issue notificaiton
-                    FeatureEvent event = new FeatureEvent(this, Type.CHANGED, bounds, preFilter);
+                    FeatureEvent event = new FeatureEvent(this, FeatureEvent.Type.CHANGED, bounds, preFilter);
                     state.fireFeatureEvent(event);
                 }
             } finally {
@@ -428,7 +427,7 @@ public final class JDBCFeatureStore extends ContentFeatureStore {
                 getDataStore().delete(featureType, preFilter, cx);
                 if (state.hasListener()) {
                     // issue notification
-                    FeatureEvent event = new FeatureEvent(this, Type.REMOVED, bounds, preFilter);
+                    FeatureEvent event = new FeatureEvent(this, FeatureEvent.Type.REMOVED, bounds, preFilter);
                     state.fireFeatureEvent(event);
                 }
             } finally {

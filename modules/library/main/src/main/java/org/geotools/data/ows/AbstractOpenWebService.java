@@ -142,10 +142,7 @@ public abstract class AbstractOpenWebService<C extends Capabilities, R> {
         }
     }
 
-    /**
-     * @deprecated httpClient should be treated as a final
-     * @param httpClient
-     */
+    /** @deprecated httpClient should be treated as a final */
     @Deprecated
     public void setHttpClient(HTTPClient httpClient) {
         this.httpClient = httpClient;

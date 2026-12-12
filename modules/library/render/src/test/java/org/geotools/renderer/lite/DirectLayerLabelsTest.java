@@ -21,7 +21,6 @@ import java.awt.Graphics2D;
 import java.io.IOException;
 import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.feature.simple.SimpleFeatureType;
-import org.geotools.api.feature.type.AttributeDescriptor;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.api.style.Style;
 import org.geotools.api.style.StyleFactory;
@@ -50,7 +49,7 @@ import org.locationtech.jts.geom.Point;
 public class DirectLayerLabelsTest {
 
     private long timout = 3000;
-    /** @throws java.lang.Exception */
+
     @Before
     public void setUp() throws Exception {
         // System.setProperty(TestData.INTERACTIVE_TEST_KEY, "true");
@@ -103,29 +102,21 @@ public class DirectLayerLabelsTest {
     }
 
     private SimpleFeatureCollection createPointFeatureCollection() throws Exception {
-        AttributeDescriptor[] types = new AttributeDescriptor[2];
-
         GeometryFactory geomFac = new GeometryFactory();
         CoordinateReferenceSystem crs = DefaultGeographicCRS.WGS84;
 
         MemoryDataStore data = new MemoryDataStore();
-        data.addFeature(createPointFeature(2, 2, "LongLabel1", crs, geomFac, types));
-        data.addFeature(createPointFeature(4, 4, "LongLabel2", crs, geomFac, types));
-        data.addFeature(createPointFeature(0, 4, "LongLabel3", crs, geomFac, types));
+        data.addFeature(createPointFeature(2, 2, "LongLabel1", crs, geomFac));
+        data.addFeature(createPointFeature(4, 4, "LongLabel2", crs, geomFac));
+        data.addFeature(createPointFeature(0, 4, "LongLabel3", crs, geomFac));
         // data.addFeature(createPointFeature(2,0,"Label4",crs, geomFac, types));
-        data.addFeature(createPointFeature(2, 6, "LongLabel6", crs, geomFac, types));
+        data.addFeature(createPointFeature(2, 6, "LongLabel6", crs, geomFac));
 
         return data.getFeatureSource(Rendering2DTest.POINT).getFeatures();
     }
 
     private SimpleFeature createPointFeature(
-            int x,
-            int y,
-            String name,
-            CoordinateReferenceSystem crs,
-            GeometryFactory geomFac,
-            AttributeDescriptor[] types)
-            throws Exception {
+            int x, int y, String name, CoordinateReferenceSystem crs, GeometryFactory geomFac) throws Exception {
         Coordinate c = new Coordinate(x, y);
         Point point = geomFac.createPoint(c);
         SimpleFeatureTypeBuilder builder = new SimpleFeatureTypeBuilder();

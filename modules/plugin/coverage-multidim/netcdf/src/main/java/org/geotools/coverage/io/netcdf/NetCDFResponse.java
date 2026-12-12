@@ -149,8 +149,6 @@ class NetCDFResponse extends CoverageResponse {
     /**
      * This method creates the GridCoverage2D from the underlying file given a specified envelope, and a requested
      * dimension.
-     *
-     * @throws java.io.IOException
      */
     private void processRequest() throws IOException {
 
@@ -299,7 +297,6 @@ class NetCDFResponse extends CoverageResponse {
         setStatus(Status.SUCCESS);
     }
 
-    /** */
     private void additionalParamsManagement(
             Query query, Map<String, Set<?>> domainsSubset, List<DimensionDescriptor> dimensionDescriptors)
             throws IOException {

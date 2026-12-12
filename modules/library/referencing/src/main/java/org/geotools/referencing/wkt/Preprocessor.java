@@ -70,9 +70,9 @@ public class Preprocessor extends Format {
     private transient Set names;
 
     /**
-     * A linked list of informations about the replacements performed by {@link #substitutes}. Those informations are
-     * used by {@link #parseObject(String,Class)} in order to adjust {@linkplain ParseException#getErrorOffset error
-     * offset} in case of failure.
+     * A linked list of information about the replacements performed by {@link #substitute}. This information is used by
+     * {@link #parseObject(String,Class)} in order to adjust {@linkplain ParseException#getErrorOffset error offset} in
+     * case of failure.
      */
     private transient Replacement replacements;
 

@@ -191,8 +191,8 @@ public abstract class CompareFilterImpl extends BinaryComparisonAbstract {
             //
             final Expression cfe1 = cFilter.getExpression1();
             final Expression cfe2 = cFilter.getExpression2();
-            return (expression1 == cfe1 || expression1 != null && expression1.equals(cfe1))
-                    && (expression2 == cfe2 || expression2 != null && expression2.equals(cfe2));
+            return (expression1 == cfe1 || (expression1 != null && expression1.equals(cfe1)))
+                    && (expression2 == cfe2 || (expression2 != null && expression2.equals(cfe2)));
         } else {
             return false;
         }

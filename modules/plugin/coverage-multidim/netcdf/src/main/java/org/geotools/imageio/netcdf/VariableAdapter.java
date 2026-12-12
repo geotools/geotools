@@ -213,7 +213,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
 
     public static class UnidataTemporalDomain extends TemporalDomain {
 
-        /** @param adaptee */
         UnidataTemporalDomain(CoordinateVariable<?> adaptee) {
             if (!Date.class.isAssignableFrom(adaptee.getType())) {
                 throw new IllegalArgumentException(
@@ -271,7 +270,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
 
         final CoordinateVariable<? extends Number> adaptee;
 
-        /** @param cv */
         UnidataVerticalDomain(CoordinateVariable<?> cv) {
             if (!Number.class.isAssignableFrom(cv.getType())) {
                 throw new IllegalArgumentException("Unable to wrap a non Number CoordinateVariable:" + cv.toString());
@@ -483,7 +481,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
         }
     }
 
-    /** @throws IOException */
     private void initSpatialElements() throws Exception {
 
         final List<DimensionDescriptor> dimensions = new ArrayList<>();
@@ -643,7 +640,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
         return false;
     }
 
-    /** */
     private void initCRS(List<DimensionDescriptor> dimensions)
             throws IllegalArgumentException, RuntimeException, IOException, IllegalStateException {
         // from UnidataVariableAdapter
@@ -719,7 +715,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
         coordinateReferenceSystem = bbox.getCoordinateReferenceSystem();
     }
 
-    /** */
     private void initVerticalDomain(CoordinateVariable<?> cv, List<DimensionDescriptor> dimensions) throws IOException {
         this.setHasVerticalDomain(true);
         final UnidataVerticalDomain verticalDomain = new UnidataVerticalDomain(cv);
@@ -734,7 +729,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
                 null));
     }
 
-    /** */
     private void initTemporalDomain(CoordinateVariable<?> cv, List<DimensionDescriptor> dimensions) throws IOException {
         if (!cv.getType().equals(Date.class)) {
             throw new IllegalArgumentException(
@@ -757,7 +751,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
                 null));
     }
 
-    /** */
     private void initAdditionalDomain(CoordinateVariable<?> cv, List<DimensionDescriptor> dimensions)
             throws IOException {
         UnidataAdditionalDomain domain;
@@ -793,7 +786,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
         this.setHasAdditionalDomains(true);
     }
 
-    /** */
     private void initSpatialDomain() throws Exception {
         // SPATIAL DOMAIN
         final UnidataSpatialDomain spatialDomain = new UnidataSpatialDomain();
@@ -840,7 +832,6 @@ public class VariableAdapter extends CoverageSourceDescriptor {
         List<Category> catArray = new ArrayList<>();
         Category noDataCategory = null;
         Category dataCategory = null;
-        Category[] categories = null;
         if (noData != null) {
             NumberRange<Double> noDataRange =
                     NumberRange.create(noData.doubleValue(), true, noData.doubleValue(), true);
@@ -852,7 +843,7 @@ public class VariableAdapter extends CoverageSourceDescriptor {
             dataCategory = new Category("RANGE", (Color) null, validRange);
             catArray.add(dataCategory);
         }
-        categories = new Category[catArray.size()];
+        Category[] categories = new Category[catArray.size()];
         categories = catArray.toArray(categories);
 
         // range type
@@ -1049,12 +1040,10 @@ public class VariableAdapter extends CoverageSourceDescriptor {
         return (UnidataVerticalDomain) super.getVerticalDomain();
     }
 
-    /** @return */
     public int getWidth() {
         return width;
     }
 
-    /** @return */
     public int getHeight() {
         return height;
     }

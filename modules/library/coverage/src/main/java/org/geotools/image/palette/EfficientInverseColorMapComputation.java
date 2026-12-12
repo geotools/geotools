@@ -26,21 +26,21 @@ package org.geotools.image.palette;
  */
 public final class EfficientInverseColorMapComputation {
     /** Number of most significant bits we are going to use from the input color in order to quantize them. */
-    protected final int bits;
+    final int bits;
 
-    protected final int truncationBits;
+    final int truncationBits;
 
-    protected final int blueQuantizationMask;
+    final int blueQuantizationMask;
 
-    protected final int greenQuantizationMask;
+    final int greenQuantizationMask;
 
-    protected final int redQuantizationMask;
+    final int redQuantizationMask;
 
     /** Forward color map. Is a 3*numcolors array. */
-    protected final byte[][] colorMap;
+    final byte[][] colorMap;
 
     /** inverse rgb color map */
-    protected final byte[] mapBuf;
+    final byte[] mapBuf;
 
     /**
      * {@link EfficientInverseColorMapComputation} that allows us to specify the number of bits we are going to save
@@ -130,8 +130,8 @@ public final class EfficientInverseColorMapComputation {
      */
     public int getIndexNearest(int red, int green, int blue) {
         return mapBuf[
-                        (red << 2 * bits - truncationBits & redQuantizationMask)
-                                + (green << 1 * bits - truncationBits & greenQuantizationMask)
+                        ((red << (2 * bits - truncationBits)) & redQuantizationMask)
+                                + ((green << (1 * bits - truncationBits)) & greenQuantizationMask)
                                 + (blue >> truncationBits & blueQuantizationMask)]
                 & 0xFF;
     }

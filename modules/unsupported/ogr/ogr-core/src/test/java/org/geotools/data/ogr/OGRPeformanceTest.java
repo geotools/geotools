@@ -48,16 +48,14 @@ public abstract class OGRPeformanceTest extends TestCaseSupport {
     @Test
     public void testOGRShapePerformance() throws Exception {
         OGRDataStore ods = new OGRDataStore(getAbsolutePath(STATE_POP), null, null, ogr);
-        long start = System.currentTimeMillis();
         ods.getSchema(ods.getTypeNames()[0]);
-        long end = System.currentTimeMillis();
         // System.out.println("OGR schema: " + (end - start) / 1000.0);
         Query query = new Query(ods.getTypeNames()[0]);
-        start = System.currentTimeMillis();
+        long start = System.currentTimeMillis();
         try (FeatureReader ofr = ods.getFeatureReader(query, Transaction.AUTO_COMMIT)) {
             while (ofr.hasNext()) ofr.next();
         }
-        end = System.currentTimeMillis();
+        long end = System.currentTimeMillis();
         LOGGER.info("OGR: " + (end - start) / 1000.0);
     }
 

@@ -33,10 +33,10 @@ import org.geotools.util.factory.Hints;
  *
  * <ul>
  *   <li>{@link java.util.Date} to {@link String}
- *   <li>{@link java.sql.Time} to {@link to {@link String}}
- *   <li>{@link java.util.Date} to {@link to {@link String}}
- *   <li>{@link java.util.Calendar} to {@link to {@link String}}
- *   <li>{@link XMLGregorianCalendar} to {@link to {@link String}}
+ *   <li>{@link java.sql.Time} to {@link String}
+ *   <li>{@link java.util.Date} to {@link String}
+ *   <li>{@link java.util.Calendar} to {@link String}
+ *   <li>{@link XMLGregorianCalendar} to {@link String}
  * </ul>
  *
  * <p>The hint {@link ConverterFactory#SAFE_CONVERSION} is used to control which conversions will be applied.

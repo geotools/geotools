@@ -45,7 +45,7 @@ public class HiddenDataAccessDisposalPolymorphicTest extends AbstractHiddenDataA
     /** Load all the data accesses. */
     @Before
     public void loadDataAccesses() throws Exception {
-        /** Load artifact data access using polymorphic mappings */
+        /* Load artifact data access using polymorphic mappings */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = getClass().getResource(schemaBase + "artifact_mapping_recode.xml");
         assertNotNull(url);
@@ -57,7 +57,7 @@ public class HiddenDataAccessDisposalPolymorphicTest extends AbstractHiddenDataA
         assertNotNull(artifactDataAccess.getSchema(ARTIFACT));
         assertFalse(artifactDataAccess.hidden);
 
-        /** Load geologic unit data access */
+        /* Load geologic unit data access */
         loadGeologicUnit();
 
         // 2 accessible data accesses + 4 hidden data accesses = 6

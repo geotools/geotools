@@ -16,6 +16,13 @@
  */
 package org.geotools.coverage.io.netcdf;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
 import jakarta.xml.bind.JAXBException;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -24,10 +31,9 @@ import java.util.Set;
 import org.geotools.coverage.io.netcdf.cf.Entry;
 import org.geotools.coverage.io.netcdf.cf.NetCDFCFParser;
 import org.geotools.test.TestData;
-import org.junit.Assert;
 import org.junit.Test;
 
-public final class NetCDFCFTest extends Assert {
+public final class NetCDFCFTest {
 
     @Test
     public void testCFParsing() throws FileNotFoundException, IOException, JAXBException {

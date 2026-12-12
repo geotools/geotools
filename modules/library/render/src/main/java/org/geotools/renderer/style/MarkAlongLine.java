@@ -220,7 +220,7 @@ public class MarkAlongLine implements Stroke {
                                     LOGGER.finer("is linear " + isLinear);
                                 }
 
-                                if (projFactor < 1 || insideTurn && !isLinear) {
+                                if (projFactor < 1 || (insideTurn && !isLinear)) {
 
                                     if (LOGGER.isLoggable(Level.FINER)) {
                                         LOGGER.finer("shapes will overlap");

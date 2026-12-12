@@ -199,7 +199,7 @@ public class Encoder {
      * Creates an encoder from a configuration.
      *
      * <p>This constructor calls through to {@link #Encoder(Configuration, XSDSchema)} obtaining the schema instance
-     * from {@link Configuration#getXSD()#getSchema()}).
+     * from {@link Configuration#getXSD()}{@code .getSchema()}).
      *
      * @param configuration The encoder configuration.
      */
@@ -1248,24 +1248,6 @@ public class Encoder {
         }
 
         serializer.endElement(uri, local, qName);
-    }
-
-    private static class NullIterator implements Iterator {
-        @Override
-        public void remove() {
-            // do nothing
-        }
-
-        @Override
-        public boolean hasNext() {
-            return false;
-        }
-
-        @Override
-        public Object next() {
-            // TODO Auto-generated method stub
-            return null;
-        }
     }
 
     private static class SingleIterator implements Iterator {

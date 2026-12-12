@@ -72,12 +72,6 @@ public class OptDirectedGraphSerializerTest {
             };
             Assert.assertEquals(2, after.queryNodes(visitor).size());
 
-            visitor = component -> {
-                DirectedNode node = (DirectedNode) component;
-                if (node.getInDegree() == 1 || node.getOutDegree() == 1) return Graph.PASS_AND_CONTINUE;
-                return Graph.FAIL_QUERY;
-            };
-
             Assert.assertEquals(after.getNodesOfDegree(2).size(), nnodes - 2);
 
         } catch (Exception e) {

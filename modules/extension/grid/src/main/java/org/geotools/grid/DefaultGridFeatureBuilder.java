@@ -58,7 +58,7 @@ public final class DefaultGridFeatureBuilder extends GridFeatureBuilder {
      * @param crs coordinate reference system (may be {@code null})
      * @return the feature TYPE
      */
-    protected static SimpleFeatureType createType(String typeName, CoordinateReferenceSystem crs) {
+    static SimpleFeatureType createType(String typeName, CoordinateReferenceSystem crs) {
         final String finalName;
         if (typeName != null && typeName.trim().length() > 0) {
             finalName = typeName;

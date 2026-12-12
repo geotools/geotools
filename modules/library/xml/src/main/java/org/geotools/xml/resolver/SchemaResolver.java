@@ -103,11 +103,7 @@ public class SchemaResolver {
         this(null, cache);
     }
 
-    /**
-     * Set the entity resolver used to verify xsd locations.
-     *
-     * @param entityResolver
-     */
+    /** Set the entity resolver used to verify xsd locations. */
     public void setEntityResolver(EntityResolver entityResolver) {
         this.entityResolver = entityResolver;
     }

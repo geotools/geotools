@@ -660,13 +660,13 @@ public class LabelCacheImpl implements LabelCache {
             Geometry geom = labelItem.getGeometry();
             if (geom instanceof Point || geom instanceof MultiPoint)
                 paintPointLabel(painter, tempTransform, displayArea, glyphs);
-            else if (geom instanceof LineString && !(geom instanceof LinearRing) || geom instanceof MultiLineString) {
+            else if ((geom instanceof LineString && !(geom instanceof LinearRing)) || geom instanceof MultiLineString) {
                 // letter conflict should be used if not disabled, and if there is any letter to
                 // paint (not laying out a symbol with conflict resolution, with an empty label)
                 if (!DISABLE_LETTER_LEVEL_CONFLICT
                         && !painter.getLabel().getLabel().trim().isEmpty())
-                    painted = paintLineLabelsWithLetterConflict(painter, tempTransform, displayArea, glyphs);
-                else painted = paintLineLabels(painter, tempTransform, displayArea, glyphs);
+                    painted = paintLineLabelsWithLetterConflict(painter, displayArea, glyphs);
+                else painted = paintLineLabels(painter, displayArea, glyphs);
                 if (painted) {
                     paintedLineLabels++;
                 }
@@ -676,7 +676,7 @@ public class LabelCacheImpl implements LabelCache {
                     paintPolygonLabel(painter, tempTransform, displayArea, glyphs);
                 } else {
                     // labelling the polygon border(s)
-                    paintPolygonBorder(painter, tempTransform, displayArea, glyphs);
+                    paintPolygonBorder(painter, displayArea, glyphs);
                 }
         } catch (Exception e) {
             if (LOGGER.isLoggable(Level.FINE)) {
@@ -760,8 +760,7 @@ public class LabelCacheImpl implements LabelCache {
     // We compute the Bounding box for each letters instead of the whole label
     // then we check each letters for collisions
     private boolean paintLineLabelsWithLetterConflict(
-            LabelPainter painter, AffineTransform originalTransform, Rectangle displayArea, LabelIndex paintedBounds)
-            throws Exception {
+            LabelPainter painter, Rectangle displayArea, LabelIndex paintedBounds) throws Exception {
         final LabelCacheItem labelItem = painter.getLabel();
         List<LineString> lines = getLineSetRepresentativeLocation(
                 labelItem.getGeoms(), displayArea, labelItem.removeGroupOverlaps(), labelItem.isPartialsEnabled());
@@ -781,7 +780,7 @@ public class LabelCacheImpl implements LabelCache {
         // repetition distance, if any
         int labelDistance = labelItem.getRepeat();
         if (labelDistance > 0 && labelItem.isFollowLineEnabled()) {
-            labelDistance += textBounds.getWidth();
+            labelDistance += (int) textBounds.getWidth();
         }
         // min distance, if any
         LabelIndex groupLabels = new LabelIndex(displayArea, labelIndexMargin(labelItem));
@@ -900,7 +899,7 @@ public class LabelCacheImpl implements LabelCache {
                         } else {
                             // for straight labels, check overrun only if
                             // required
-                            if (allowOverruns || startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength()) {
+                            if (allowOverruns || (startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength())) {
                                 painter.paintStraightLabel(tx);
                                 painted = true;
                             }
@@ -965,8 +964,7 @@ public class LabelCacheImpl implements LabelCache {
         }
     }
 
-    private boolean paintLineLabels(
-            LabelPainter painter, AffineTransform originalTransform, Rectangle displayArea, LabelIndex paintedBounds)
+    private boolean paintLineLabels(LabelPainter painter, Rectangle displayArea, LabelIndex paintedBounds)
             throws Exception {
         final LabelCacheItem labelItem = painter.getLabel();
         List<LineString> lines = getLineSetRepresentativeLocation(
@@ -1106,7 +1104,7 @@ public class LabelCacheImpl implements LabelCache {
                         } else {
                             // for straight labels, check overrun only if
                             // required
-                            if (allowOverruns || startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength()) {
+                            if (allowOverruns || (startOrdinate > 0 && endOrdinate <= cursor.getLineStringLength())) {
                                 painter.paintStraightLabel(tx);
                                 painted = true;
                             }
@@ -1164,7 +1162,7 @@ public class LabelCacheImpl implements LabelCache {
         if (labelDistance > 0 && labelDistance < lineStringLength / 2) {
             // one label in the middle, plus all the labels we can fit before/after on the two half
             // lines
-            final int positionCount = (int) (lineStringLength / 2 / labelDistance) * 2 + 1;
+            final int positionCount = ((int) (lineStringLength / 2 / labelDistance)) * 2 + 1;
             labelPositions = new double[positionCount];
             labelPositions[0] = lineStringLength / 2;
             double offset = labelDistance;
@@ -1499,7 +1497,7 @@ public class LabelCacheImpl implements LabelCache {
         Rectangle2D iconBounds = independentGraphicBounds(labelItem, point);
         boolean conflict = labelItem.isConflictResolutionEnabled()
                 && (glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround())
-                        || iconBounds != null && glyphs.labelsWithinDistance(iconBounds, labelItem.getSpaceAround()));
+                        || (iconBounds != null && glyphs.labelsWithinDistance(iconBounds, labelItem.getSpaceAround())));
         boolean inside = displayArea.contains(transformed) && (iconBounds == null || encloses(displayArea, iconBounds));
         if (!(inside || labelItem.isPartialsEnabled()) || conflict) {
             return false;
@@ -1558,8 +1556,7 @@ public class LabelCacheImpl implements LabelCache {
     }
 
     /** Splits the polygon into its component lines and labels those, one by one */
-    private boolean paintPolygonBorder(
-            LabelPainter painter, AffineTransform tempTransform, Rectangle displayArea, LabelIndex glyphs)
+    private boolean paintPolygonBorder(LabelPainter painter, Rectangle displayArea, LabelIndex glyphs)
             throws Exception {
         // turn the polygon in its component lines
         Geometry geometry = painter.getLabel().getGeometry();
@@ -1585,9 +1582,9 @@ public class LabelCacheImpl implements LabelCache {
             itemCopy.geoms.add(ls);
             painter.setLabel(itemCopy);
             if (!DISABLE_LETTER_LEVEL_CONFLICT) {
-                painted |= paintLineLabelsWithLetterConflict(painter, tempTransform, displayArea, glyphs);
+                painted |= paintLineLabelsWithLetterConflict(painter, displayArea, glyphs);
             } else {
-                painted |= paintLineLabels(painter, tempTransform, displayArea, glyphs);
+                painted |= paintLineLabels(painter, displayArea, glyphs);
             }
         }
 
@@ -1727,8 +1724,8 @@ public class LabelCacheImpl implements LabelCache {
 
         Rectangle2D transformed = transformBounds(tempTransform, painter.getFullLabelBounds());
         if (!(displayArea.contains(transformed) || labelItem.isPartialsEnabled())
-                || labelItem.isConflictResolutionEnabled()
-                        && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround())
+                || (labelItem.isConflictResolutionEnabled()
+                        && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround()))
                 || goodnessOfFit(painter, tempTransform, pg)
                         < painter.getLabel().getGoodnessOfFit()) {
             // try the alternate rotation if possible
@@ -1738,8 +1735,8 @@ public class LabelCacheImpl implements LabelCache {
 
                 transformed = transformBounds(tempTransform, painter.getFullLabelBounds());
                 if (!(displayArea.contains(transformed) || labelItem.isPartialsEnabled())
-                        || labelItem.isConflictResolutionEnabled()
-                                && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround())
+                        || (labelItem.isConflictResolutionEnabled()
+                                && glyphs.labelsWithinDistance(transformed, labelItem.getSpaceAround()))
                         || goodnessOfFit(painter, tempTransform, pg)
                                 < painter.getLabel().getGoodnessOfFit()) {
                     textStyle.flipRotation(pg.getGeometry());

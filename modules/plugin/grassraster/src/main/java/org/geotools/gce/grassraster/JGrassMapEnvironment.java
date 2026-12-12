@@ -48,8 +48,8 @@ import org.geotools.referencing.CRS;
  *
  * @author Andrea Antonello (www.hydrologis.com)
  * @since 3.0
- * @see {@link JGrassConstants}
- * @see {@link JGrassRegion}
+ * @see JGrassConstants
+ * @see JGrassRegion
  */
 public class JGrassMapEnvironment {
 

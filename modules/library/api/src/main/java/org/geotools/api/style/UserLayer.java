@@ -48,11 +48,7 @@ import org.geotools.api.feature.simple.SimpleFeatureType;
 public interface UserLayer extends StyledLayer {
     public RemoteOWS getRemoteOWS();
 
-    /**
-     * This Object must be a DataStore, but the interface can't see that from here!
-     *
-     * @return
-     */
+    /** This Object must be a DataStore, but the interface can't see that from here! */
     public Object getInlineFeatureDatastore();
 
     public SimpleFeatureType getInlineFeatureType();
@@ -61,8 +57,6 @@ public interface UserLayer extends StyledLayer {
      * DataStore used to hold parsed feature collection content for use during rendering
      *
      * <p>* This Object must be a DataStore, but the interface can't see that from here!
-     *
-     * @param store
      */
     public void setInlineFeatureDatastore(Object store);
 

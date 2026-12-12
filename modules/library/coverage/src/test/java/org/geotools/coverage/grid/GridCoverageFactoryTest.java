@@ -17,7 +17,6 @@
 package org.geotools.coverage.grid;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
 
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
@@ -61,12 +60,8 @@ public final class GridCoverageFactoryTest {
         CoordinateReferenceSystem crs = CRS.decode("EPSG:4326");
         env.setCoordinateReferenceSystem(crs);
 
-        GridCoverage2D coverage = null;
-        try {
-            coverage = new GridCoverageFactory().create(name, raster, env, null);
-        } catch (NullPointerException e) {
-            fail("NullPointerException was thrown despite the javadocs indicating that 'bands' is nullable");
-        }
+        // the javadocs say that 'bands' is nullable
+        GridCoverage2D coverage = new GridCoverageFactory().create(name, raster, env, null);
 
         // And check that the GridCoverage actually contains data that matches what we put into it.
         int[] dest = new int[1];
@@ -78,11 +73,7 @@ public final class GridCoverageFactoryTest {
         AffineTransform tx = AffineTransform.getTranslateInstance(10, 10);
         MathTransform mathTx = ProjectiveTransform.create(new GeneralMatrix(tx));
 
-        try {
-            coverage = new GridCoverageFactory().create(name, raster, crs, mathTx, null);
-        } catch (NullPointerException e) {
-            fail("NullPointerException was thrown despite the javadocs indicating that 'bands' is nullable");
-        }
+        coverage = new GridCoverageFactory().create(name, raster, crs, mathTx, null);
 
         coverage.evaluate(new Point2D.Double(15, 14), dest);
 

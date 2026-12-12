@@ -265,7 +265,7 @@ public abstract class AbstractCoverage extends PropertySourceImpl implements Cov
      * return a value for each field included in {@code list}. If the direct position passed is not in the domain of the
      * coverage, then an exception is thrown. If the input direct position falls within two or more geometric objects
      * within the domain, the operation shall return records of feature attribute values computed according to the
-     * {@linkplain #getCommonPointRule common point rule}.
+     * common point rule.
      *
      * <p><B>NOTE:</B> Normally, the operation will return a single record of feature attribute values.
      *

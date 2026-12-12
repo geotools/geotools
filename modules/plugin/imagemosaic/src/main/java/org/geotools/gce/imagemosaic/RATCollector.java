@@ -154,12 +154,7 @@ public class RATCollector {
         }
     }
 
-    /**
-     * Sets the collected rows into the pam dataset
-     *
-     * @param dataset
-     * @param band
-     */
+    /** Sets the collected rows into the pam dataset */
     public void replaceRows(PAMDataset dataset, int band) {
         List<PAMDataset.PAMRasterBand> bands = dataset.getPAMRasterBand();
         GDALRasterAttributeTable rat = bands.get(band).getGdalRasterAttributeTable();

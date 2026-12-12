@@ -241,7 +241,6 @@ class MBtilesCache {
      */
     private static class GeometryProcessor {
         final AffineTransformation at;
-        MBTilesTileLocation tile;
         int extent;
 
         GeometryProcessor(MBTilesTileLocation tile, int extent) {
@@ -258,8 +257,7 @@ class MBtilesCache {
             // The upper left corner of the tile (as displayed by default) is the origin of the
             // coordinate system.
             // The X axis is positive to the right, and the Y axis is positive downward.
-            long numberOfTiles = Math.round(Math.pow(2, tile.getZoomLevel())); // number of tile columns/rows for chosen
-            // zoom level
+            long numberOfTiles = 1L << tile.getZoomLevel(); // number of tile columns/rows for chosen zoom level
             double resX = WORLD_ENVELOPE.getSpan(0) / numberOfTiles; // points per tile
             double resY = WORLD_ENVELOPE.getSpan(1) / numberOfTiles; // points per tile
             double offsetX = WORLD_ENVELOPE.getMinimum(0);
@@ -277,8 +275,7 @@ class MBtilesCache {
                     // java-vector-tile uses the exact same Coordinate object for first and
                     // last
                     // element of a ring, but we don't want to transform it twice
-                    if (seq instanceof CoordinateSequence
-                            && i > 0 // don't consider points
+                    if (i > 0 // don't consider points
                             && i == seq.size() - 1
                             && seq.getCoordinate(0) == seq.getCoordinate(i)) {
                         return;

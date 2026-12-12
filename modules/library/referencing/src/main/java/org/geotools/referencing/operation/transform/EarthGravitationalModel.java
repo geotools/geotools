@@ -173,7 +173,7 @@ public final class EarthGravitationalModel extends VerticalTransform {
      * <p>Tip (used in some place in this class): {@code locatingArray(n+1)} == {@code locatingArray(n) + n + 1}.
      */
     private static int locatingArray(final int n) {
-        return (n + 1) * n >> 1;
+        return ((n + 1) * n) >> 1;
     }
 
     /**
@@ -238,7 +238,7 @@ public final class EarthGravitationalModel extends VerticalTransform {
 
     /**
      * Computes the <cite>clenshaw arrays</cite> after all coefficients have been read. We performs this step in a
-     * separated method than {@link #from} in case we wish to read the coefficient from an other source than an ASCII
+     * separated method than {@link #load} in case we wish to read the coefficient from an other source than an ASCII
      * file in some future version.
      */
     private final void initialize() {

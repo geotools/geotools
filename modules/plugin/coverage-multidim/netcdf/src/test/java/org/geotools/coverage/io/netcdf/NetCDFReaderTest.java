@@ -16,6 +16,12 @@
  */
 package org.geotools.coverage.io.netcdf;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
 import java.awt.Dimension;
 import java.awt.Rectangle;
 import java.io.File;
@@ -899,7 +905,7 @@ public class NetCDFReaderTest extends NetCDFBaseTest {
                 assertEquals(3, keys.size());
 
                 // Check time
-                final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.sss'Z'");
+                final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
                 sdf.setTimeZone(TimeZone.getTimeZone("GMT+0"));
                 Date start = sdf.parse("2012-04-01T00:00:00.000Z");
                 Date end = sdf.parse("2012-04-01T01:00:00.000Z");
@@ -1001,8 +1007,6 @@ public class NetCDFReaderTest extends NetCDFBaseTest {
 
         assertNotNull(format);
         try {
-            String[] names = reader.getGridCoverageNames();
-            names = new String[] {names[0]};
             GridCoverage2D gc = reader.read();
             Object noData = CoverageUtilities.getNoDataProperty(gc);
             assertNotNull(noData);
@@ -1135,8 +1139,6 @@ public class NetCDFReaderTest extends NetCDFBaseTest {
         assertNotNull(format);
         GridCoverage2D gc = null;
         try {
-            String[] names = reader.getGridCoverageNames();
-            names = new String[] {names[0]};
             gc = reader.read();
         } catch (Throwable t) {
             throw new RuntimeException(t);

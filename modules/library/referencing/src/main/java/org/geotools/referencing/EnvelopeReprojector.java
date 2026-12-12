@@ -162,10 +162,6 @@ class EnvelopeReprojector {
     /**
      * Recursively split by 4 the envelope, and transform each quadrant. If the transformed envelope is not valid, then
      * the envelope is split again. The process is repeated until the envelope is not growing any longer.
-     *
-     * @param mt
-     * @param envelope
-     * @return
      */
     @SuppressWarnings(
             "OperatorPrecedence") // revisit: Use grouping parenthesis to make the operator precedence explicit (see

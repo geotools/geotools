@@ -60,9 +60,9 @@ public abstract class CoverageRequest {
      *
      * <p>Hints examples can be the GeometryFactory to be used, a generalization distance to be applied right in the
      * data store, to data store specific things such as the fetch size to be used in JDBC queries. The set of hints
-     * supported can be fetched by calling {@links FeatureSource#getSupportedHints()} . Depending on the actual values
-     * of the hints, the data store is free to ignore them. No mechanism is in place, at the moment, to figure out which
-     * hints where actually used during the query execution.
+     * supported can be fetched by calling {@link org.geotools.api.data.FeatureSource#getSupportedHints()} . Depending
+     * on the actual values of the hints, the data store is free to ignore them. No mechanism is in place, at the
+     * moment, to figure out which hints where actually used during the query execution.
      *
      * @return the Hints the data store should try to use when executing the query (eventually empty but never null).
      * @uml.property name="hints"

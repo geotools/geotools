@@ -21,7 +21,6 @@ import static org.geotools.api.metadata.spatial.PixelOrientation.LOWER_LEFT;
 import static org.geotools.api.metadata.spatial.PixelOrientation.LOWER_RIGHT;
 import static org.geotools.api.metadata.spatial.PixelOrientation.UPPER_LEFT;
 import static org.geotools.api.metadata.spatial.PixelOrientation.UPPER_RIGHT;
-import static org.geotools.api.metadata.spatial.PixelOrientation.valueOf;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -104,7 +103,7 @@ public final class PixelTranslation implements Serializable {
      * behavior would need to be revisited if this method was public).
      */
     private PixelTranslation(final String orientation, final double dx, final double dy) {
-        this(valueOf(orientation), dx, dy);
+        this(PixelOrientation.valueOf(orientation), dx, dy);
     }
 
     /**

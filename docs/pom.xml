@@ -52,6 +52,8 @@
     <checkstyle.file>checkstyle-cc0.xml</checkstyle.file>
     <!-- Disable PMD in this module, the code is a set of examples, too many System.out -->
     <pmd.skip>true</pmd.skip>
+    <!-- the example variables are user guide snippets, used only by the manual -->
+    <errorProneFlags>-Xep:UnusedVariable:OFF</errorProneFlags>
   </properties>
 
   <!-- =========================================================== -->

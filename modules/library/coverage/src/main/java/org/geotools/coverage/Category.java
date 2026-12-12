@@ -312,8 +312,7 @@ public class Category implements Serializable {
      * Returns a linear transform with the supplied scale and offset values.
      *
      * @param scale The scale factor. May be 0 for a constant transform.
-     * @param offset The offset value. May be NaN if this method is invoked from a constructor for initializing
-     *     {@link #transform} for a qualitative category.
+     * @param offset The offset value.
      */
     static MathTransform1D createLinearTransform(final double scale, final double offset) {
         return LinearTransform1D.create(scale, offset);

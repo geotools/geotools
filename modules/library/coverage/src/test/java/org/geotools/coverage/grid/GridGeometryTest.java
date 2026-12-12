@@ -295,11 +295,7 @@ public final class GridGeometryTest extends GridCoverageTestBase {
         GridEnvelope2D gridRange = new GridEnvelope2D(new Rectangle(100, 100));
         GridGeometry2D gg1 = new GridGeometry2D(gridRange, userRange);
         Assert.assertTrue(gg1.isDefined(GridGeometry2D.CRS_BITMASK));
-        try {
-            Assert.assertNotNull(gg1.getCoordinateReferenceSystem());
-        } catch (InvalidGridGeometryException e) {
-            Assert.fail("crs should be set.");
-        }
+        Assert.assertNotNull(gg1.getCoordinateReferenceSystem());
 
         GridGeometry2D gg2 = new GridGeometry2D(new Rectangle(100, 100), new Rectangle2D.Double(-180, -90, 360, 180));
         Assert.assertFalse(gg2.isDefined(GridGeometry2D.CRS_BITMASK));

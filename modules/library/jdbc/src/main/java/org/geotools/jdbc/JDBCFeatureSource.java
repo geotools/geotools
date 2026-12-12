@@ -61,7 +61,6 @@ import org.geotools.filter.visitor.SimplifyingFilterVisitor;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.referencing.CRS;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.geotools.util.logging.Logging;
 import org.locationtech.jts.geom.Geometry;
 
@@ -111,7 +110,7 @@ public class JDBCFeatureSource extends ContentFeatureSource {
     }
 
     @Override
-    protected void addHints(Set<Key> hints) {
+    protected void addHints(Set<Hints.Key> hints) {
         // mark the features as detached, that is, the user can directly alter them
         // without altering the state of the datastore
         hints.add(Hints.FEATURE_DETACHED);
@@ -504,9 +503,9 @@ public class JDBCFeatureSource extends ContentFeatureSource {
 
         try {
 
-            if (postFilter != null && postFilter != Filter.INCLUDE
-                    || query.getMaxFeatures() < Integer.MAX_VALUE && !canLimit(query)
-                    || query.getStartIndex() != null && query.getStartIndex() > 0 && !canOffset(query)) {
+            if ((postFilter != null && postFilter != Filter.INCLUDE)
+                    || (query.getMaxFeatures() < Integer.MAX_VALUE && !canLimit(query))
+                    || (query.getStartIndex() != null && query.getStartIndex() > 0 && !canOffset(query))) {
                 // calculate manually, don't use datastore optimization
                 getDataStore().getLogger().fine("Calculating bounds manually");
 

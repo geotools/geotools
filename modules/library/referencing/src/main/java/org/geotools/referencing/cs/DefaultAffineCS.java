@@ -119,7 +119,7 @@ public class DefaultAffineCS extends AbstractCS implements AffineCS {
         super(properties, axis0, axis1, axis2);
     }
 
-    /** For {@link #usingUnit} and {@link PredefinedCS#rightHanded} usage only. */
+    /** For {@link PredefinedCS#rightHanded} usage only. */
     DefaultAffineCS(final Map<String, ?> properties, final CoordinateSystemAxis... axis) {
         super(properties, axis);
     }

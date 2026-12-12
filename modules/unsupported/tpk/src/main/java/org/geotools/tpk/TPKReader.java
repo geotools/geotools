@@ -105,7 +105,7 @@ public class TPKReader extends AbstractGridCoverage2DReader {
 
         long maxZoom = file.getMaxZoomLevel();
 
-        long size = Math.round(Math.pow(ZOOM_LEVEL_BASE, maxZoom)) * DEFAULT_TILE_SIZE;
+        long size = (1L << maxZoom) * DEFAULT_TILE_SIZE;
 
         highestRes = new double[] {WORLD_ENVELOPE.getSpan(0) / size, WORLD_ENVELOPE.getSpan(1) / size};
 
@@ -177,8 +177,7 @@ public class TPKReader extends AbstractGridCoverage2DReader {
         // now take a zoom level that is available in the TPK file
         zoomLevel = file.getClosestZoom(zoomLevel);
 
-        long numberOfTiles =
-                Math.round(Math.pow(ZOOM_LEVEL_BASE, zoomLevel)); // number of tile columns/rows for chosen zoom level
+        long numberOfTiles = 1L << zoomLevel; // number of tile columns/rows for chosen zoom level
         double resX = WORLD_ENVELOPE.getSpan(0) / numberOfTiles; // points per tile
         double resY = WORLD_ENVELOPE.getSpan(1) / numberOfTiles; // points per tile
         double offsetX = WORLD_ENVELOPE.getMinimum(0);

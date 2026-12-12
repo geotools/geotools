@@ -200,12 +200,7 @@ class SpatialOperationBuilder {
         return minLon > maxLon && validLongitude(minLon) && validLongitude(maxLon);
     }
 
-    /**
-     * Check if the given value is a valid longitude value
-     *
-     * @param x
-     * @return
-     */
+    /** Check if the given value is a valid longitude value */
     static boolean validLongitude(double x) {
         return x >= -180 && x <= 180;
     }

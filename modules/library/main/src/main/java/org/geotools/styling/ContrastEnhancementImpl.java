@@ -22,7 +22,6 @@ import java.util.HashMap;
 import java.util.Map;
 import org.geotools.api.filter.FilterFactory;
 import org.geotools.api.filter.expression.Expression;
-import org.geotools.api.style.ContrastEnhancement;
 import org.geotools.api.style.ContrastMethod;
 import org.geotools.api.style.ContrastMethodStrategy;
 import org.geotools.api.style.StyleVisitor;
@@ -96,12 +95,9 @@ public class ContrastEnhancementImpl implements org.geotools.api.style.ContrastE
             this.method = ContrastMethod.valueOf(meth.name());
         }
         this.gamma = contrastEnhancement.getGammaValue();
-        if (contrastEnhancement instanceof ContrastEnhancement) {
-            ContrastEnhancement other = contrastEnhancement;
-            if (other.getOptions() != null) {
-                this.options = new HashMap<>();
-                this.options.putAll(other.getOptions());
-            }
+        if (contrastEnhancement.getOptions() != null) {
+            this.options = new HashMap<>();
+            this.options.putAll(contrastEnhancement.getOptions());
         }
     }
 

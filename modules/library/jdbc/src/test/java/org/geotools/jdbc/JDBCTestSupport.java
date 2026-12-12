@@ -99,11 +99,7 @@ public abstract class JDBCTestSupport extends OnlineTestSupport {
         COORDINATE_EPS = 0;
     }
 
-    /**
-     * Constructs the test with a target coordinate precision for geometry comparisons
-     *
-     * @param coordinateEps
-     */
+    /** Constructs the test with a target coordinate precision for geometry comparisons */
     protected JDBCTestSupport(double coordinateEps) {
         COORDINATE_EPS = coordinateEps;
     }

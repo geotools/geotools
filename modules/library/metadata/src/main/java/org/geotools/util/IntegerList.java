@@ -201,7 +201,7 @@ public class IntegerList extends AbstractList<Integer> implements RandomAccess, 
                 case 16:
                     value |= value << 16; // Fall through
                 case 32:
-                    p = value & 0xFFFFFFFFL | (long) value << 32;
+                    p = (value & 0xFFFFFFFFL) | (long) value << 32;
                     break;
                 default: { // General case (unoptimized)
                     for (int i = 0; i < size; i++) {

@@ -140,7 +140,7 @@ public class RecyclingTileFactory extends java.util.Observable
                 maxIndex = bankIndex;
             }
         }
-        return maxIndex + 1;
+        return maxIndex + 1L;
     }
 
     /** Tile cache I observe. */
@@ -198,7 +198,7 @@ public class RecyclingTileFactory extends java.util.Observable
                 throw new UnsupportedOperationException("");
         }
 
-        return numBanks * size * bytesPerElement;
+        return (long) numBanks * size * bytesPerElement;
     }
 
     /** Constructs a <code>RecyclingTileFactory</code>. */
@@ -256,11 +256,11 @@ public class RecyclingTileFactory extends java.util.Observable
         } else if (sampleModel instanceof MultiPixelPackedSampleModel mppsm) {
             numBanks = 1;
             int dataTypeSize = DataBuffer.getDataTypeSize(type);
-            size = mppsm.getScanlineStride() * mppsm.getHeight()
+            size = (long) mppsm.getScanlineStride() * mppsm.getHeight()
                     + (mppsm.getDataBitOffset() + dataTypeSize - 1) / dataTypeSize;
         } else if (sampleModel instanceof SinglePixelPackedSampleModel sppsm) {
             numBanks = 1;
-            size = sppsm.getScanlineStride() * (sppsm.getHeight() - 1) + sppsm.getWidth();
+            size = (long) sppsm.getScanlineStride() * (sppsm.getHeight() - 1) + sppsm.getWidth();
         }
 
         if (size != 0) {

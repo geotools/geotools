@@ -51,7 +51,7 @@ public class MultiLevelROIProviderFactory {
      * Builds a footprint provider from file location
      *
      * @param referenceFile the reference file.
-     * @see {@link #createFootprintProvider(File, Geometry)}
+     * @see #createFootprintProvider(File, Geometry)
      */
     public static MultiLevelROIProvider createFootprintProvider(File referenceFile) {
         return createFootprintProvider(referenceFile, null);

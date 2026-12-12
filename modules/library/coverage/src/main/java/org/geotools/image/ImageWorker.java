@@ -198,7 +198,7 @@ public class ImageWorker {
     /** The logger to use for this class. */
     private static final Logger LOGGER = Logging.getLogger(ImageWorker.class);
 
-    /** Registration of the JAI-EXT operations */
+    /* Registration of the JAI-EXT operations */
     static {
         USE_JAI_SCALE2 = Boolean.getBoolean(USE_JAI_SCALE2_KEY);
         SCALE_OP_NAME = USE_JAI_SCALE2 ? SCALE2_NAME : SCALE_NAME;
@@ -383,7 +383,7 @@ public class ImageWorker {
     /** The image property name reporting the Mean stats. */
     private static final String MEAN = "mean";
 
-    /** Register manually the GTCrop operation, in web containers ImageN registration may fails */
+    /* Register manually the GTCrop operation, in web containers ImageN registration may fails */
     static {
         if (WARP_REDUCTION_ENABLED) {
             GTWarpPropertyGenerator.register(false);
@@ -1357,9 +1357,9 @@ public class ImageWorker {
         boolean computeRescale = false;
         for (int i = 0; i < length; i++) {
             final double delta = extrema[1][i] - extrema[0][i];
-            if (Math.abs(delta) > 1E-6 // maximum and minimum does not coincide
+            if ((Math.abs(delta) > 1E-6 // maximum and minimum does not coincide
                             && (extrema[1][i] - 255 > 1E-6 // the maximum is greater than 255
-                                    || extrema[0][i] < -1E-6) // the minimum is smaller than 0
+                                    || extrema[0][i] < -1E-6)) // the minimum is smaller than 0
                     || offsetAdjustment > 0) // noData has been remapped to byte
             {
                 // we need to rescale
@@ -3579,11 +3579,9 @@ public class ImageWorker {
         ColorModel cm = image.getColorModel();
         final boolean hasAlpha = cm.hasAlpha();
         forceComponentColorModel(false, true, true);
-        cm = image.getColorModel();
 
         // rescale to 8 bit
         rescaleToBytes();
-        cm = image.getColorModel();
 
         // remove transparent band
         final int numBands = image.getSampleModel().getNumBands();
@@ -3834,10 +3832,10 @@ public class ImageWorker {
                             LOGGER.log(Level.SEVERE, e.getMessage(), e);
                         }
                         hasSameNodata = nodata == null
-                                || sBgValues != null
+                                || (sBgValues != null
                                         && this.nodata != null
                                         && sBgValues.length > 0
-                                        && sBgValues[0] == this.nodata.getMin().doubleValue();
+                                        && sBgValues[0] == this.nodata.getMin().doubleValue());
                     }
                 }
 
@@ -3891,10 +3889,10 @@ public class ImageWorker {
                         }
                     }
                     hasSameNodata = nodata == null
-                            || sBgValues != null
+                            || (sBgValues != null
                                     && this.nodata != null
                                     && sBgValues.length > 0
-                                    && sBgValues[0] == this.nodata.getMin().doubleValue();
+                                    && sBgValues[0] == this.nodata.getMin().doubleValue());
                 }
 
                 if (sInterp == interpolation && (nodata == null || hasSameNodata) && (r == null || similarROI)) {
@@ -4147,7 +4145,7 @@ public class ImageWorker {
                 float sHeight = paramBlock.getFloatParameter(3);
 
                 Rectangle2D.Float sourceBounds = new Rectangle2D.Float(sx, sy, sWidth, sHeight);
-                Rectangle2D.Float bounds = new Rectangle.Float(x, y, width, height);
+                Rectangle2D.Float bounds = new Rectangle2D.Float(x, y, width, height);
                 Rectangle2D intersection = bounds.createIntersection(sourceBounds);
 
                 x = (float) intersection.getMinX();
@@ -5269,7 +5267,7 @@ public class ImageWorker {
                 Range oldNoData = (Range)
                         (sourceParamBlock.getNumParameters() > 3 ? sourceParamBlock.getObjectParameter(4) : null);
                 boolean hasSameNodata =
-                        oldNoData == null && nodata == null || oldNoData != null && oldNoData.equals(nodata);
+                        (oldNoData == null && nodata == null) || (oldNoData != null && oldNoData.equals(nodata));
                 if (property == null || property.equals(Image.UndefinedProperty) || !(property instanceof ROI)) {
                     paramBlk.setParameter("warp", warp)
                             .setParameter("interpolation", interpolation)

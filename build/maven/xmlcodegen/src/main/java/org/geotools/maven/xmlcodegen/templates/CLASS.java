@@ -101,7 +101,6 @@ public class CLASS
 		desc = "attribute";
 	}
 	
-	String ns = schema.getTargetNamespace();
 	String prefix = Schemas.getTargetPrefix( schema );
 
     stringBuffer.append(TEXT_1);

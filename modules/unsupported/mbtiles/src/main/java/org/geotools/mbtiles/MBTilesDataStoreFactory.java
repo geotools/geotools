@@ -27,11 +27,15 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Properties;
 import javax.sql.DataSource;
+import org.apache.commons.dbcp.BasicDataSource;
 import org.geotools.api.data.DataStore;
 import org.geotools.api.data.DataStoreFactorySpi;
 import org.geotools.api.data.Parameter;
 import org.geotools.data.DataUtilities;
+import org.geotools.data.jdbc.datasource.DBCPDataSource;
+import org.geotools.data.jdbc.datasource.LeakFreeStartBasicDataSource;
 import org.geotools.jdbc.JDBCDataStoreFactory;
 import org.sqlite.SQLiteConfig;
 import org.sqlite.javax.SQLiteConnectionPoolDataSource;
@@ -39,6 +43,11 @@ import org.sqlite.javax.SQLiteConnectionPoolDataSource;
 public class MBTilesDataStoreFactory implements DataStoreFactorySpi {
 
     private static final String MBTILES_DBTYPE = "mbtiles";
+
+    private static final long IDLE_TIMEOUT_MS = 60_000;
+
+    /** Each idle connection keeps a file handle open, so idle connections are capped. */
+    private static final int MAX_IDLE = 32;
 
     /** parameter for database type */
     public static final Param DBTYPE = new Param(
@@ -103,18 +112,57 @@ public class MBTilesDataStoreFactory implements DataStoreFactorySpi {
         // datasource
         // check if the DATASOURCE parameter was supplied, it takes precendence
         DataSource ds = (DataSource) DATASOURCE.lookUp(params);
-        if (ds == null) {
-            ds = createDataSource(params, true);
-        }
         String namespace = (String) NAMESPACE.lookUp(params);
-        return new MBTilesDataStore(namespace, new MBTilesFile(ds));
+        if (ds != null) {
+            return new MBTilesDataStore(namespace, new MBTilesFile(ds));
+        }
+
+        // the factory owns this pool: it closes it on dispose, or at once when the file is not a vector tiles MBTiles
+        MBTilesFile file = new MBTilesFile(createPooledDataSource(params));
+        try {
+            return new MBTilesDataStore(namespace, file) {
+                @Override
+                public void dispose() {
+                    super.dispose();
+                    file.close();
+                }
+            };
+        } catch (IOException | RuntimeException e) {
+            file.close();
+            throw e;
+        }
+    }
+
+    /** Uses the same SQLite settings as the GeoPackage data store. A change here probably belongs there too. */
+    protected DataSource createDataSource(Map<String, ?> params, boolean readOnly) throws IOException {
+        // callers open MBTilesFile(File) for one read or write and then close it, so a pool would only add cost
+        SQLiteConnectionPoolDataSource ds = new SQLiteConnectionPoolDataSource(createConfig(readOnly));
+        ds.setUrl(getJDBCUrl(params));
+
+        return ds;
     }
 
     /**
-     * Same as the GeoPackage data store, if you modify this, probably want to check if modifications make sense there
-     * too
+     * Creates a read-only pool with the same pool settings as the GeoPackage data store. Reusing connections saves the
+     * file open and the schema parse. Idle connections close 60 to 90 seconds after their last use.
      */
-    protected DataSource createDataSource(Map<String, ?> params, boolean readOnly) throws IOException {
+    private DataSource createPooledDataSource(Map<String, ?> params) throws IOException {
+        BasicDataSource ds = new LeakFreeStartBasicDataSource();
+        ds.setDriverClassName("org.sqlite.JDBC");
+        ds.setUrl(getJDBCUrl(params));
+        Properties properties = createConfig(true).toProperties();
+        for (String name : properties.stringPropertyNames()) {
+            ds.addConnectionProperty(name, properties.getProperty(name));
+        }
+        ds.setMaxActive(-1); // no limit, threads never wait for a connection
+        ds.setMaxIdle(MAX_IDLE);
+        ds.setMinEvictableIdleTimeMillis(IDLE_TIMEOUT_MS);
+        ds.setTimeBetweenEvictionRunsMillis(IDLE_TIMEOUT_MS / 2);
+        ds.setNumTestsPerEvictionRun(-1); // check all idle connections on each run
+        return new DBCPDataSource(ds);
+    }
+
+    private static SQLiteConfig createConfig(boolean readOnly) {
         SQLiteConfig config = new SQLiteConfig();
         config.setSharedCache(true);
         config.enableLoadExtension(true);
@@ -122,13 +170,7 @@ public class MBTilesDataStoreFactory implements DataStoreFactorySpi {
             config.setReadOnly(true);
             config.setPragma(SQLiteConfig.Pragma.SYNCHRONOUS, "OFF");
         }
-
-        // use native "pool", which is actually not pooling anything (that's fast and
-        // has less scalability overhead than DBCP)
-        SQLiteConnectionPoolDataSource ds = new SQLiteConnectionPoolDataSource(config);
-        ds.setUrl(getJDBCUrl(params));
-
-        return ds;
+        return config;
     }
 
     private String getJDBCUrl(Map<String, ?> params) throws IOException {

@@ -56,6 +56,13 @@ Connection Parameters
 
 Use ``read-only`` for best performance, allowing SQLite to ignore the complexity of transactions.
 
+The data store keeps used connections open and hands them out again, so each use skips opening the file and parsing its schema.
+A connection closes 60 to 90 seconds after its last use, or when the data store is disposed.
+
+To replace a GeoPackage file, dispose of the data store, replace the file, then create the data store again.
+Depending on the platform, open connections either keep reading the old file or block the replacement.
+Overwriting the file in place while the data store reads it gives wrong results or errors.
+
 The ``database`` parameter above is specified as a path to the GeoPackage database. If using a relative path a base directory can be provided to the ``GeoPkgDataStoreFactory`` instance prior to use:
 
 .. code-block:: java

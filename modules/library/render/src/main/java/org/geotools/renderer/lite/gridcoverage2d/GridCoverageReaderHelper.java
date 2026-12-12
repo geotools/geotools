@@ -18,6 +18,7 @@ package org.geotools.renderer.lite.gridcoverage2d;
 
 import java.awt.Dimension;
 import java.awt.Rectangle;
+import java.awt.geom.Rectangle2D;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -50,6 +51,7 @@ import org.geotools.coverage.grid.io.ReadPaddingCalculator;
 import org.geotools.coverage.grid.io.ReadResolutionCalculator;
 import org.geotools.coverage.processing.CoverageProcessor;
 import org.geotools.coverage.processing.EmptyIntersectionException;
+import org.geotools.geometry.GeneralBounds;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.parameter.Parameter;
@@ -348,17 +350,19 @@ public class GridCoverageReaderHelper {
         return null;
     }
 
-    private GridGeometry2D applyReadGutter(GridGeometry2D gg) {
+    GridGeometry2D applyReadGutter(GridGeometry2D gg) {
         MathTransform gridToCRS = gg.getGridToCRS();
         GridEnvelope2D range = new GridEnvelope2D(gg.getGridRange2D());
         range.setBounds(
-                range.x - this.padding,
-                range.y - this.padding,
-                range.width + this.padding * 2,
-                range.height + this.padding * 2);
+                range.x - this.padding, range.y - this.padding, addGutter(range.width), addGutter(range.height));
         CoordinateReferenceSystem crs = gg.getEnvelope2D().getCoordinateReferenceSystem();
 
         return new GridGeometry2D(range, PixelInCell.CELL_CORNER, gridToCRS, crs, null);
+    }
+
+    /** Adds the gutter on both sides of a grid size, stopping at {@link Integer#MAX_VALUE} */
+    private int addGutter(int size) {
+        return (int) Math.min(Integer.MAX_VALUE, size + 2L * this.padding);
     }
 
     private List<GridCoverage2D> singleton(GridCoverage2D coverage) {
@@ -420,13 +424,23 @@ public class GridCoverageReaderHelper {
             }
             ReferencedEnvelope reducedEnvelopeInRequestedCRS =
                     reducedEnvelope.transform(requestedGridGeometry.getCoordinateReferenceSystem(), true);
-            ReferencedEnvelope gridEnvelope =
-                    ReferencedEnvelope.reference(CRS.transform(crsToGrid2D, reducedEnvelopeInRequestedCRS));
-            GridEnvelope2D readingGridRange = new GridEnvelope2D(
-                    (int) gridEnvelope.getMinX(), (int) gridEnvelope.getMinY(), (int) gridEnvelope.getWidth(), (int)
-                            gridEnvelope.getHeight());
-            GridGeometry2D localGridGeometry =
-                    new GridGeometry2D(readingGridRange, gridToCRS2D, mapExtent.getCoordinateReferenceSystem());
+            GeneralBounds gridEnvelope = CRS.transform(crsToGrid2D, reducedEnvelopeInRequestedCRS);
+            Rectangle2D gridArea = gridEnvelope.toRectangle2D();
+            GridGeometry2D localGridGeometry = new GridGeometry2D(
+                    new GridEnvelope2D(gridArea.getBounds()), gridToCRS2D, mapExtent.getCoordinateReferenceSystem());
+            // The classic resolution divides the area span by its pixel count, at least one per axis.
+            // An area thinner than one pixel would give a much finer resolution, so use its whole pixels instead.
+            ReferencedEnvelope resolutionEnvelope = reducedEnvelope;
+            if (gridArea.getWidth() < 1 || gridArea.getHeight() < 1) {
+                ReferencedEnvelope wholePixels = ReferencedEnvelope.reference(localGridGeometry.getEnvelope2D());
+                try {
+                    resolutionEnvelope = wholePixels.transform(readerCRS, true);
+                } catch (TransformException e) {
+                    // The reader projection cannot handle the whole pixels, e.g. a map pixel thousands of
+                    // degrees wide. Keep the reduced envelope.
+                    LOGGER.log(Level.FINE, e, () -> "Cannot transform to the reader CRS, pixels=" + wholePixels);
+                }
+            }
 
             double[][] resolutionLevels = reader.getResolutionLevels();
             ReadResolutionCalculator calculator = new ReadResolutionCalculator(
@@ -449,13 +463,24 @@ public class GridCoverageReaderHelper {
                 }
             }
             calculator.setAccurateResolution(accurateResolution && isAccurateResolutionComputationSafe(readEnvelope));
-            double[] readResolution = calculator.computeRequestedResolution(reducedEnvelope);
-            int width = (int) Math.max(1, Math.round(readEnvelope.getWidth() / Math.abs(readResolution[0])));
-            int height = (int) Math.max(1, Math.round(readEnvelope.getHeight() / Math.abs(readResolution[1])));
-            GridEnvelope2D gridRange = new GridEnvelope2D(0, 0, width, height);
-            readingGridGeometry = new GridGeometry2D(gridRange, readEnvelope);
+            double[] readResolution = calculator.computeRequestedResolution(resolutionEnvelope);
+            GridEnvelope2D readGridRange = toGridRange(readEnvelope, readResolution);
+            readingGridGeometry = new GridGeometry2D(readGridRange, readEnvelope);
         }
         return readingGridGeometry;
+    }
+
+    /**
+     * Returns the grid range covering the envelope at the given resolution, rounded to whole pixels, at least 1 and at
+     * most {@link Integer#MAX_VALUE} on each axis.
+     */
+    static GridEnvelope2D toGridRange(ReferencedEnvelope envelope, double[] resolution) {
+        return new GridEnvelope2D(
+                0, 0, toPixels(envelope.getWidth(), resolution[0]), toPixels(envelope.getHeight(), resolution[1]));
+    }
+
+    private static int toPixels(double span, double resolution) {
+        return (int) Math.max(1, Math.min(Integer.MAX_VALUE, Math.round(span / Math.abs(resolution))));
     }
 
     boolean isAccurateResolutionComputationSafe(ReferencedEnvelope readEnvelope)
@@ -485,24 +510,45 @@ public class GridCoverageReaderHelper {
         }
     }
 
-    private ReferencedEnvelope reduceEnvelope(ReferencedEnvelope envelope, ProjectionHandler handler)
+    /**
+     * Returns the area used to compute the read resolution: the envelope cut by the projection handler and by the
+     * reader envelope, keeping the largest resulting polygon. When the reader envelope is missing, in another CRS, or
+     * outside the cut, only the projection handler cut applies.
+     */
+    ReferencedEnvelope reduceEnvelope(ReferencedEnvelope envelope, ProjectionHandler handler)
             throws TransformException, FactoryException {
         Polygon polygon = JTS.toGeometry(envelope);
         Geometry geom = handler.preProcess(polygon);
         if (geom == null) {
             return null;
         }
-        PolygonExtractor pe = new PolygonExtractor();
+
+        // keep the part where the reader has data; a resolution computed far from it can be much finer than needed
+        CoordinateReferenceSystem crs = envelope.getCoordinateReferenceSystem();
+        Envelope dataArea = readerEnvelopeIn(crs);
         Polygon largest = null;
-        for (Polygon p : pe.getPolygons(geom)) {
-            if (largest == null || largest.getArea() > p.getArea()) {
+        Envelope largestWithData = new Envelope();
+        for (Polygon p : PolygonExtractor.INSTANCE.getPolygons(geom)) {
+            if (largest == null || largest.getArea() < p.getArea()) {
                 largest = p;
+            }
+            Envelope withData = p.getEnvelopeInternal().intersection(dataArea);
+            if (largestWithData.getArea() < withData.getArea()) {
+                largestWithData = withData;
             }
         }
 
-        ReferencedEnvelope reduced =
-                new ReferencedEnvelope(largest.getEnvelopeInternal(), envelope.getCoordinateReferenceSystem());
-        return reduced;
+        Envelope reduced = largestWithData.getArea() > 0 ? largestWithData : largest.getEnvelopeInternal();
+        return new ReferencedEnvelope(reduced, crs);
+    }
+
+    /** Returns the reader envelope when it is in the given CRS, an empty envelope otherwise */
+    private Envelope readerEnvelopeIn(CoordinateReferenceSystem crs) {
+        GeneralBounds readerEnvelope = reader.getOriginalEnvelope();
+        if (readerEnvelope == null || !CRS.equalsIgnoreMetadata(crs, readerEnvelope.getCoordinateReferenceSystem())) {
+            return new Envelope();
+        }
+        return ReferencedEnvelope.reference(readerEnvelope);
     }
 
     /**

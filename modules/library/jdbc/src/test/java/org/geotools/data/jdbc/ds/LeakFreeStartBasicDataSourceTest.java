@@ -27,7 +27,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import org.apache.commons.dbcp.BasicDataSource;
 import org.geotools.data.jdbc.datasource.LeakFreeStartBasicDataSource;
-import org.h2.api.ErrorCode;
+import org.h2.constant.ErrorCode;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
@@ -45,7 +45,7 @@ public class LeakFreeStartBasicDataSourceTest {
         try {
             SQLException e = assertThrows(SQLException.class, ds::getConnection);
             SQLException cause = (SQLException) e.getCause();
-            assertEquals(ErrorCode.DATABASE_NOT_FOUND_WITH_IF_EXISTS_1, cause.getErrorCode());
+            assertEquals(ErrorCode.DATABASE_NOT_FOUND_1, cause.getErrorCode());
             assertEquals(evictorsBefore, scheduledEvictors());
         } finally {
             ds.close();

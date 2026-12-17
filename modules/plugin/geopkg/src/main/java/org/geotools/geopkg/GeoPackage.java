@@ -154,6 +154,8 @@ public class GeoPackage implements Closeable {
     protected static final int GENERIC_PROJECTED_SRID = -1;
     /** The application id for GeoPackage 1.0 (GP10) */
     static final int GPKG_100_APPID = 0x47503130;
+    /** The application id for GeoPackage 1.1 (GP11) */
+    static final int GPKG_110_APPID = 0x47503131;
     /** The application id for GeoPackage 1.2 onwards (GPKG) */
     static final int GPKG_120_APPID = 0x47504B47;
     /** The user version for GeoPackage 1.2 onwards */
@@ -332,8 +334,14 @@ public class GeoPackage implements Closeable {
             if (rs.next()) {
                 int applicationId = rs.getInt(1);
                 // support legacy application id (before 1.2) as well as newer one (from 1.2)
-                initialized = GPKG_100_APPID == applicationId || GPKG_120_APPID == applicationId;
+                initialized = GPKG_100_APPID == applicationId
+                        || GPKG_110_APPID == applicationId
+                        || GPKG_120_APPID == applicationId;
             }
+        }
+        // a read only file cannot be upgraded: use it as is if the tables the reader needs are there
+        if (!initialized && liteCx.isReadOnly() && hasGeoPackageTables(cx)) {
+            initialized = true;
         }
         boolean wasAutoCommit = cx.getAutoCommit();
         if (!initialized) {
@@ -356,6 +364,19 @@ public class GeoPackage implements Closeable {
                 cx.commit();
             } finally {
                 if (wasAutoCommit) cx.setAutoCommit(wasAutoCommit);
+            }
+        }
+    }
+
+    static boolean hasGeoPackageTables(Connection cx) throws SQLException {
+        String sql = "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name IN (?, ?, ?, ?)";
+        try (PreparedStatement ps = cx.prepareStatement(sql)) {
+            ps.setString(1, GEOPACKAGE_CONTENTS);
+            ps.setString(2, GEOMETRY_COLUMNS);
+            ps.setString(3, SPATIAL_REF_SYS);
+            ps.setString(4, EXTENSIONS);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() && rs.getInt(1) == 4;
             }
         }
     }

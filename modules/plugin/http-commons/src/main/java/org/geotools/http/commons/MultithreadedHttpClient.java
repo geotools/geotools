@@ -121,7 +121,6 @@ public class MultithreadedHttpClient extends AbstractHttpClient implements HTTPC
         HttpClientBuilder builder = HttpClientBuilder.create()
                 .setUserAgent("GeoTools/%s (%s)"
                         .formatted(GeoTools.getVersion(), this.getClass().getSimpleName()))
-                .useSystemProperties()
                 .setConnectionManager(connectionManager);
         if (credsProvider != null) {
             builder.setDefaultCredentialsProvider(credsProvider);

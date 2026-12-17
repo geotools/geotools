@@ -2176,6 +2176,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
                     cx.setAutoCommit(true);
                 }
             } catch (SQLException e) {
+                closeSafe(cx);
                 throw (IOException) new IOException().initCause(e);
             }
             return cx;
@@ -2189,6 +2190,7 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
             try {
                 cx.setAutoCommit(false);
             } catch (SQLException e) {
+                closeSafe(cx);
                 throw (IOException) new IOException().initCause(e);
             }
 
@@ -2217,8 +2219,13 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
             // isolation level is not set in the datastore, see
             // http://jira.codehaus.org/browse/GEOT-2021
 
-            // call dialect callback to initialize the connection
-            dialect.initializeConnection(cx);
+            // the caller never receives a connection that fails initialization, so close it here
+            try {
+                dialect.initializeConnection(cx);
+            } catch (SQLException | RuntimeException e) {
+                closeSafe(cx);
+                throw e;
+            }
 
             // if there is any lifecycle listener use it
             if (!connectionLifecycleListeners.isEmpty()) {

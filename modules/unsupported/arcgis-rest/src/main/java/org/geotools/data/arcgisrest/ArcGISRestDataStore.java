@@ -50,8 +50,8 @@ import org.apache.hc.client5.http.config.RequestConfig;
 import org.apache.hc.client5.http.entity.UrlEncodedFormEntity;
 import org.apache.hc.client5.http.impl.auth.BasicCredentialsProvider;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
-import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.core5.http.ClassicHttpResponse;
 import org.apache.hc.core5.http.Header;
 import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.NameValuePair;
@@ -455,7 +455,7 @@ public class ArcGISRestDataStore extends ContentDataStore {
             while (true) {
 
                 // Executes the request (a POST, since the URL may get too long)
-                try (CloseableHttpResponse httpResponse = client.execute(httpRequest)) {
+                try (ClassicHttpResponse httpResponse = client.executeOpen(null, httpRequest, null)) {
 
                     // If HTTP error, throws an exception
                     if (httpResponse.getCode() != HttpStatus.SC_OK) {

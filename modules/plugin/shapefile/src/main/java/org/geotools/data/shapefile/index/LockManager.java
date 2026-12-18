@@ -90,7 +90,7 @@ public class LockManager {
         private short type;
 
         /** @param type */
-        public LockImpl(short type) {
+        LockImpl(short type) {
             this.type = type;
         }
 

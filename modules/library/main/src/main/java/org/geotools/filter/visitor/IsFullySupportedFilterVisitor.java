@@ -136,6 +136,7 @@ public class IsFullySupportedFilterVisitor implements FilterVisitor, ExpressionV
     }
 
     @Override
+    @SuppressWarnings("RedundantControlFlow")
     public Object visit(Id filter, Object extraData) {
         IdCapabilities idCapabilities = capabilities.getIdCapabilities();
         if (idCapabilities == null) return false;

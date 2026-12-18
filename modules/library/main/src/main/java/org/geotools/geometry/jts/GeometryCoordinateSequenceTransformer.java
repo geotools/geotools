@@ -184,11 +184,10 @@ public class GeometryCoordinateSequenceTransformer {
     }
 
     private boolean isCurveCompatible(MathTransform mt) {
-        if (!(mt instanceof AffineTransform2D)) {
+        if (!(mt instanceof AffineTransform2D at)) {
             return false;
         }
 
-        AffineTransform2D at = (AffineTransform2D) mt;
         // return true if we are scaling by the same amount, and the rotational
         // elements are equal in absolute value
         return at.getScaleX() == at.getScaleY() && Math.abs(at.getShearX()) == Math.abs(at.getShearY());

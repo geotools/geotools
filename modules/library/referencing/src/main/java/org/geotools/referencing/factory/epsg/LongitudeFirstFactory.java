@@ -81,7 +81,7 @@ public class LongitudeFirstFactory extends DeferredAuthorityFactory
     public LongitudeFirstFactory(final Hints userHints) {
         super(userHints, ThreadedEpsgFactory.PRIORITY + relativePriority());
         // See comment in createBackingStore() method body.
-        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
         put(userHints, Hints.FORCE_STANDARD_AXIS_DIRECTIONS);
         put(userHints, Hints.FORCE_STANDARD_AXIS_UNITS);
     }
@@ -93,7 +93,7 @@ public class LongitudeFirstFactory extends DeferredAuthorityFactory
             value = userHints.get(key);
         }
         if (value == null) {
-            value = Boolean.FALSE;
+            value = false;
         }
         hints.put(key, value);
     }
@@ -147,9 +147,9 @@ public class LongitudeFirstFactory extends DeferredAuthorityFactory
          * and we don't want the backing store to interfer with that.
          */
         final Hints backingStoreHints = new Hints(Hints.CRS_AUTHORITY_FACTORY, ThreadedEpsgFactory.class);
-        backingStoreHints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
-        backingStoreHints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.FALSE);
-        backingStoreHints.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.FALSE);
+        backingStoreHints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
+        backingStoreHints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, false);
+        backingStoreHints.put(Hints.FORCE_STANDARD_AXIS_UNITS, false);
         final AbstractAuthorityFactory factory;
         try {
             factory = (AbstractAuthorityFactory)

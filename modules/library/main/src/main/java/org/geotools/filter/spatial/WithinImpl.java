@@ -35,22 +35,17 @@ public class WithinImpl extends AbstractPreparedGeometryFilter implements Within
     @Override
     public boolean evaluateInternal(Geometry left, Geometry right) {
 
-        switch (literals) {
-            case BOTH:
-                return cacheValue;
-            case RIGHT: {
+        return switch (literals) {
+            case BOTH -> cacheValue;
+            case RIGHT ->
                 // if the right contains left then left is within right
-                return rightPreppedGeom.contains(left);
-            }
-            case LEFT: {
+                rightPreppedGeom.contains(left);
+            case LEFT ->
                 // since within does not have an optimization with prepared geometries
                 // there is nothing to be gained in this case so use the normal check
-                return basicEvaluate(leftPreppedGeom.getGeometry(), right);
-            }
-            default: {
-                return basicEvaluate(left, right);
-            }
-        }
+                basicEvaluate(leftPreppedGeom.getGeometry(), right);
+            default -> basicEvaluate(left, right);
+        };
     }
 
     @Override

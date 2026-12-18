@@ -238,6 +238,7 @@ public class PropertyFeatureReader implements FeatureReader<SimpleFeatureType, S
         return next != null;
     }
 
+    @SuppressWarnings("RedundantControlFlow")
     String readLine() throws IOException {
         StringBuilder buffer = new StringBuilder();
         while (true) {
@@ -252,7 +253,6 @@ public class PropertyFeatureReader implements FeatureReader<SimpleFeatureType, S
             if (txt.endsWith("\\")) {
                 buffer.append(txt.substring(0, txt.length() - 1));
                 buffer.append("\n");
-                continue;
             } else {
                 buffer.append(txt);
                 break;
@@ -274,6 +274,7 @@ public class PropertyFeatureReader implements FeatureReader<SimpleFeatureType, S
      * @see Properties#load(java.io.Reader)
      * @return txt leading whitespace removed
      */
+    @SuppressWarnings("RedundantControlFlow")
     String trimLeft(String txt) {
         // trim
         int start = 0;

@@ -25,6 +25,7 @@ import java.util.Comparator;
 import javax.measure.Unit;
 import org.geotools.api.referencing.crs.CRSAuthorityFactory;
 import org.geotools.api.referencing.cs.AxisDirection;
+import org.geotools.api.referencing.cs.CoordinateSystem;
 import org.geotools.api.referencing.cs.CoordinateSystemAxis;
 import org.geotools.metadata.i18n.ErrorKeys;
 import org.geotools.referencing.ReferencingFactoryFinder;
@@ -258,7 +259,7 @@ public class OrderedAxisCRSAuthorityFactory extends TransformedAuthorityFactory
         // The following hint has no effect on this class behaviour,
         // but tells to the user what this factory do about axis order.
         if (compare(EASTING, NORTHING) < 0) {
-            hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
         }
     }
 

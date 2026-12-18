@@ -239,11 +239,9 @@ public class AffineTransform2D extends XAffineTransform
     @Override
     @SuppressWarnings("PMD.OverrideBothEqualsAndHashcode")
     public boolean equals(Object obj) {
-        if (!(obj instanceof AffineTransform)) {
+        if (!(obj instanceof AffineTransform a)) {
             return false;
         }
-
-        AffineTransform a = (AffineTransform) obj;
 
         return Utilities.equals(getScaleX(), a.getScaleX())
                 && Utilities.equals(getScaleY(), a.getScaleY())

@@ -58,7 +58,17 @@ public class DefaultCompoundCS extends AbstractCS {
      * @param cs The set of coordinate syztem.
      */
     public DefaultCompoundCS(CoordinateSystem... cs) {
-        super(getName(cs = clone(cs)), getAxis(cs));
+        this(clone(cs), true);
+    }
+
+    /**
+     * Constructs a compound coordinate system from an array which has already been cloned and validated.
+     *
+     * @param cs The set of coordinate system, already cloned.
+     * @param cloned Ignored; only used to distinguish this constructor from the public one.
+     */
+    private DefaultCompoundCS(final CoordinateSystem[] cs, final boolean cloned) {
+        super(getName(cs), getAxis(cs));
         this.cs = cs;
     }
 

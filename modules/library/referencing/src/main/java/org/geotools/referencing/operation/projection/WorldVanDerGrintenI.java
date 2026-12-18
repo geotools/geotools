@@ -156,7 +156,9 @@ public class WorldVanDerGrintenI extends MapProjection {
         double m = 2. * sqrt(-THIRD * al);
         double d = C2_27 * c2 * c2 * c2 + (c0 * c0 - THIRD * c2 * c1) / c3;
 
-        if ((t = abs(d = 3. * d / (al * m))) - TOL <= 1.) {
+        d = 3. * d / (al * m);
+        t = abs(d);
+        if (t - TOL <= 1.) {
             d = t > 1. ? d > 0. ? 0. : PI : acos(d);
             phi = PI * (m * cos(d * THIRD + PI4_3) - THIRD * c2);
             if (y < 0.) phi = -phi;

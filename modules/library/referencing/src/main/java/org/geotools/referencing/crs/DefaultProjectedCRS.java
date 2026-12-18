@@ -255,19 +255,16 @@ public class DefaultProjectedCRS extends AbstractDerivedCRS implements Projected
         for (final GeneralParameterValue param :
                 conversionFromBase.getParameterValues().values()) {
             final GeneralParameterDescriptor desc = param.getDescriptor();
-            String name;
-            if (nameMatches(desc, name = SEMI_MAJOR) || nameMatches(desc, name = SEMI_MINOR)) {
+            final boolean isSemiMajor = nameMatches(desc, SEMI_MAJOR);
+            if (isSemiMajor || nameMatches(desc, SEMI_MINOR)) {
                 /*
-                 * Do not format semi-major and semi-minor axis length in most cases,  since those
-                 * informations are provided in the ellipsoid. An exception to this rule occurs if
+                 * Do not format semi-major and semi-minor axis length in most cases,  since this
+                 * information is provided in the ellipsoid. An exception to this rule occurs if
                  * the lengths are different from the ones declared in the datum.
                  */
                 if (param instanceof ParameterValue<?> parameterValue) {
                     final double value = parameterValue.doubleValue(axisUnit);
-                    final double expected = name == SEMI_MINOR
-                            ? // using '==' is okay here.
-                            ellipsoid.getSemiMinorAxis()
-                            : ellipsoid.getSemiMajorAxis();
+                    final double expected = isSemiMajor ? ellipsoid.getSemiMajorAxis() : ellipsoid.getSemiMinorAxis();
                     if (value == expected) {
                         continue;
                     }
@@ -295,16 +292,16 @@ public class DefaultProjectedCRS extends AbstractDerivedCRS implements Projected
         final Unit<Length> unit = (Unit<Length>) getUnit();
         final Unit<Length> axisUnit = ellipsoid.getAxisUnit();
         OperationMethod method = conversionFromBase.getMethod();
-        if (!(method instanceof PROJFormattable)) {
+        if (!(method instanceof PROJFormattable projFormattable)) {
             throw new IllegalArgumentException("Conversion Operation Method is not PROJFormattable:" + method);
         }
-        formatter.append((PROJFormattable) method);
+        formatter.append(projFormattable);
         if (baseCRS instanceof PROJFormattable formattable) formatter.append(formattable);
         for (final GeneralParameterValue param :
                 conversionFromBase.getParameterValues().values()) {
             final GeneralParameterDescriptor desc = param.getDescriptor();
-            String name;
-            if (nameMatches(desc, name = SEMI_MAJOR) || nameMatches(desc, name = SEMI_MINOR)) {
+            final boolean isSemiMajor = nameMatches(desc, SEMI_MAJOR);
+            if (isSemiMajor || nameMatches(desc, SEMI_MINOR)) {
                 /*
                  * Do not format semi-major and semi-minor axis length in most cases, since this
                  * information is provided in the ellipsoid. An exception to this rule occurs if
@@ -312,10 +309,7 @@ public class DefaultProjectedCRS extends AbstractDerivedCRS implements Projected
                  */
                 if (param instanceof ParameterValue<?> parameterValue) {
                     final double value = parameterValue.doubleValue(axisUnit);
-                    final double expected = SEMI_MINOR.equalsIgnoreCase(name)
-                            ? // using '==' is okay here.
-                            ellipsoid.getSemiMinorAxis()
-                            : ellipsoid.getSemiMajorAxis();
+                    final double expected = isSemiMajor ? ellipsoid.getSemiMajorAxis() : ellipsoid.getSemiMinorAxis();
                     if (value == expected) {
                         continue;
                     }

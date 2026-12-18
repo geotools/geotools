@@ -452,7 +452,7 @@ public class GeocentricTransform extends AbstractMathTransform implements Serial
         private static final long serialVersionUID = 6942084702259211803L;
 
         /** Default constructor. */
-        public Inverse() {
+        Inverse() {
             GeocentricTransform.this.super();
         }
 

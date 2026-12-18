@@ -526,13 +526,13 @@ public class DefaultCoordinateOperationFactory extends AbstractCoordinateOperati
         private final GeodeticDatum datum;
 
         /** Wrap the specified datum. */
-        public TemporaryDatum(final GeodeticDatum datum) {
+        TemporaryDatum(final GeodeticDatum datum) {
             super(getTemporaryName(datum), datum.getEllipsoid(), DefaultPrimeMeridian.GREENWICH);
             this.datum = datum;
         }
 
         /** Unwrap the datum. */
-        public static GeodeticDatum unwrap(GeodeticDatum datum) {
+        static GeodeticDatum unwrap(GeodeticDatum datum) {
             while (datum instanceof TemporaryDatum) {
                 datum = ((TemporaryDatum) datum).datum;
             }

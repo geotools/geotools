@@ -106,7 +106,7 @@ public abstract class BinaryComparisonAbstract extends AbstractFilter implements
             }
 
             // try safe conversions
-            Hints hints = new Hints(ConverterFactory.SAFE_CONVERSION, Boolean.TRUE);
+            Hints hints = new Hints(ConverterFactory.SAFE_CONVERSION, true);
             Object o = Converters.convert(v2, v1.getClass(), hints);
             if (o != null) {
                 return new Object[] {v1, o};
@@ -118,7 +118,7 @@ public abstract class BinaryComparisonAbstract extends AbstractFilter implements
             }
 
             // unsafe conversions
-            hints.put(ConverterFactory.SAFE_CONVERSION, Boolean.FALSE);
+            hints.put(ConverterFactory.SAFE_CONVERSION, false);
             o = Converters.convert(v2, v1.getClass(), hints);
             if (o != null) {
                 return new Object[] {v1, o};

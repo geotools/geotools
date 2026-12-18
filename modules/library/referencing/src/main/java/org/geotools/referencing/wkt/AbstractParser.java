@@ -278,7 +278,8 @@ public abstract class AbstractParser extends Format {
         String line = null;
         try {
             while ((line = in.readLine()) != null) {
-                if ((line = line.trim()).length() != 0) {
+                line = line.trim();
+                if (!line.isEmpty()) {
                     out.write(lineSeparator);
                     out.write(format(parseObject(line)));
                     out.write(lineSeparator);

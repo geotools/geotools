@@ -314,7 +314,8 @@ class ShapefileFeatureWriter implements FeatureWriter<SimpleFeatureType, SimpleF
 
         // is there another? If so, return it
         if (featureReader.hasNext()) {
-            return currentFeature = featureReader.next();
+            currentFeature = featureReader.next();
+            return currentFeature;
         }
 
         // reader has no more (no were are adding to the file)

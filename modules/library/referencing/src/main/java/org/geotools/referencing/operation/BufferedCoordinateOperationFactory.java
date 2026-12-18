@@ -60,7 +60,7 @@ public class BufferedCoordinateOperationFactory extends AbstractCoordinateOperat
         private final CoordinateReferenceSystem sourceCRS, targetCRS;
 
         /** Creates a {@code CRSPair} for the specified source and target CRS. */
-        public CRSPair(final CoordinateReferenceSystem sourceCRS, final CoordinateReferenceSystem targetCRS) {
+        CRSPair(final CoordinateReferenceSystem sourceCRS, final CoordinateReferenceSystem targetCRS) {
             this.sourceCRS = sourceCRS;
             this.targetCRS = targetCRS;
             this.hash = 37 * sourceCRS.hashCode() + targetCRS.hashCode();

@@ -62,6 +62,7 @@ public class FileDataStoreFinder {
      * @throws IOException If a suitable loader can be found, but it can not be attached to the specified resource
      *     without errors.
      */
+    @SuppressWarnings("RedundantControlFlow")
     public static FileDataStore getDataStore(URL url) throws IOException {
         Iterator<FileDataStoreFactorySpi> ps = getAvailableDataStores();
 
@@ -143,6 +144,7 @@ public class FileDataStoreFinder {
      *
      * @return Set of supported file extensions
      */
+    @SuppressWarnings("RedundantControlFlow")
     public static Set<String> getAvailableFileExtentions() {
         Set<String> extentions = new HashSet<>();
 

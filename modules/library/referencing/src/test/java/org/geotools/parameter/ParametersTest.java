@@ -435,7 +435,9 @@ public final class ParametersTest {
         assertEquals("values.size()", 3, content.size());
 
         // Tests equality
-        assertEquals("new", group, group = new ParameterGroup(descriptor, new Parameter[] {v1b, v2b, v3b}));
+        final ParameterGroup oldGroup = group;
+        group = new ParameterGroup(descriptor, new Parameter[] {v1b, v2b, v3b});
+        assertEquals("new", oldGroup, group);
 
         /* --------------------------------------------- *
          * Case (v1, v2) where:

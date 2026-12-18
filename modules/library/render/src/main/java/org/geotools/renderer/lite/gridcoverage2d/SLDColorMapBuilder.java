@@ -19,7 +19,9 @@ package org.geotools.renderer.lite.gridcoverage2d;
 import java.awt.Color;
 import java.text.MessageFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.MissingResourceException;
 import org.eclipse.imagen.media.classifier.ColorMapTransform;
 import org.eclipse.imagen.media.classifier.ColorMapTransformElement;
@@ -55,6 +57,9 @@ public class SLDColorMapBuilder {
 
     /** List of {@link LinearColorMapElement} we are putting together to create the final {@link LinearColorMap}* */
     private final List<LinearColorMapElement> colormapElements = new ArrayList<>();
+
+    /** Gives the colors of a values or intervals map their palette indexes. */
+    private final Palette palette = new Palette();
 
     /**
      * {@link LinearColorMapType} *
@@ -239,6 +244,12 @@ public class SLDColorMapBuilder {
         newColorValue = new Color(newColorValue.getRed(), newColorValue.getGreen(), newColorValue.getBlue(), (int)
                 (opacityValue * 255 + 0.5));
 
+        if (usesPalette()) {
+            addPaletteEntry(label, newColorValue, q);
+            lastColorValue = newColorValue;
+            return this;
+        }
+
         ////
         //
         // Create a specific domain for it
@@ -258,13 +269,6 @@ public class SLDColorMapBuilder {
 
             switch (linearColorMapType) {
                 case org.geotools.api.style.ColorMap.TYPE_RAMP:
-                    colormapElements.add(LinearColorMapElement.create(
-                            label, newColorValue, RangeFactory.create(Double.NEGATIVE_INFINITY, false, q, false), 0));
-                    break;
-                case org.geotools.api.style.ColorMap.TYPE_VALUES:
-                    colormapElements.add(LinearColorMapElement.create(label, newColorValue, q, 0));
-                    break;
-                case org.geotools.api.style.ColorMap.TYPE_INTERVALS:
                     colormapElements.add(LinearColorMapElement.create(
                             label, newColorValue, RangeFactory.create(Double.NEGATIVE_INFINITY, false, q, false), 0));
                     break;
@@ -314,14 +318,6 @@ public class SLDColorMapBuilder {
                         Range sampleRange = RangeFactory.create(
                                 previousMaximum, minIncluded, colorsPerColorMapElement + previousMaximum, false);
                         colormapElements.add(LinearColorMapElement.create(label, colors, valueRange, sampleRange));
-                        break;
-                    case org.geotools.api.style.ColorMap.TYPE_VALUES:
-                        colormapElements.add(
-                                LinearColorMapElement.create(label, newColorValue, q, newColorMapElementIndex));
-                        break;
-                    case org.geotools.api.style.ColorMap.TYPE_INTERVALS:
-                        colormapElements.add(LinearColorMapElement.create(
-                                label, newColorValue, valueRange, newColorMapElementIndex));
                         break;
                     default:
                         final Object arg1 = Double.toString(opacityValue);
@@ -556,7 +552,9 @@ public class SLDColorMapBuilder {
     public SLDColorMapBuilder setNumberColorMapEntries(final int numberColorMapEntries) {
         checkIfColorMapCreated();
         if (this.numberColorMapEntries != -1) throw new IllegalStateException(ErrorKeys.ILLEGAL_STATE);
-        if (numberColorMapEntries <= 0 || numberColorMapEntries > (extendedColors ? 65536 : 256))
+        // A values or intervals map can have any number of entries. Its limit is on the colors, checked as the
+        // entries come in.
+        if (numberColorMapEntries <= 0 || (!usesPalette() && numberColorMapEntries > maxColors()))
             throw new IllegalArgumentException(MessageFormat.format(
                     ErrorKeys.ILLEGAL_ARGUMENT_$2, "numberColorMapEntries", Integer.toString(numberColorMapEntries)));
         this.numberColorMapEntries = numberColorMapEntries;
@@ -577,6 +575,69 @@ public class SLDColorMapBuilder {
      */
     public int getNumberOfColorMapElements() {
         return numberOfColorMapElements;
+    }
+
+    /** True for values and intervals maps, whose entries get their index from the {@link Palette}. */
+    private boolean usesPalette() {
+        return linearColorMapType == org.geotools.api.style.ColorMap.TYPE_VALUES
+                || linearColorMapType == org.geotools.api.style.ColorMap.TYPE_INTERVALS;
+    }
+
+    /**
+     * Adds an entry of a values or intervals map. The palette index comes from the color alone, so a map can have many
+     * more entries than colors. An entry that repeats the quantity of the previous one is skipped.
+     */
+    private void addPaletteEntry(String label, Color color, double q) {
+        // The first interval is open towards minus infinity, each later one starts where the previous one ended.
+        boolean first = colormapElements.isEmpty();
+        double previousMax = first
+                ? Double.NEGATIVE_INFINITY
+                : colormapElements
+                        .get(colormapElements.size() - 1)
+                        .getRange()
+                        .getMax()
+                        .doubleValue();
+        if (!first && PiecewiseUtilities.compare(previousMax, q) == 0) return;
+        Range range = linearColorMapType == org.geotools.api.style.ColorMap.TYPE_VALUES
+                ? RangeFactory.create(q, q)
+                : RangeFactory.create(previousMax, !first, q, false);
+        colormapElements.add(LinearColorMapElement.create(label, color, range, palette.indexOf(color)));
+    }
+
+    private int maxColors() {
+        return extendedColors ? 65536 : 256;
+    }
+
+    /**
+     * How many different colors the entries of a values or intervals map can use. Without extended colors that is 256.
+     * An extended palette has 65536 indexes: the gaps use one of them, and the preserved values use another when they
+     * have a color.
+     */
+    private int maxEntryColors() {
+        if (!extendedColors) return 256;
+        return 65536 - 1 - (preservedValuesColor != null ? 1 : 0);
+    }
+
+    /** Maps each color to a palette index, so that entries of the same color end up on the same one. */
+    private class Palette {
+
+        private final Map<Color, Integer> indexes = new HashMap<>();
+
+        /** Returns the palette index of the color. A color not seen before gets the next free index. */
+        int indexOf(Color color) {
+            Integer index = indexes.get(color);
+            if (index != null) return index;
+            if (indexes.size() == maxEntryColors())
+                throw new IllegalArgumentException(
+                        "Color map has more distinct colors than the palette allows, max colors: " + maxEntryColors()
+                                + ", entries: " + numberColorMapEntries + ", extended colors: " + extendedColors);
+            indexes.put(color, indexes.size());
+            return indexes.size() - 1;
+        }
+
+        int size() {
+            return indexes.size();
+        }
     }
 
     /** */
@@ -626,7 +687,9 @@ public class SLDColorMapBuilder {
         //
         // /////////////////////////////////////////////////////////////////////
         final LinearColorMapElement[] preservedValuesElement = new LinearColorMapElement[preservedValues.size()];
-        final int value = (int) last.getOutputMaximum() + 1;
+        // The preserved values go right after the colors of the palette. The index of the last element can't be
+        // used for that, since entries of the same color share theirs.
+        final int value = palette.size() == 0 ? (int) last.getOutputMaximum() + 1 : palette.size();
         for (int i = 0; i < preservedValuesElement.length; i++) {
             preservedValuesElement[i] = LinearColorMapElement.create(
                     org.geotools.metadata.i18n.Vocabulary.format(org.geotools.metadata.i18n.VocabularyKeys.NODATA)

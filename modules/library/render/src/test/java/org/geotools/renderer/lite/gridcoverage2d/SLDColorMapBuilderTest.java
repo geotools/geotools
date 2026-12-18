@@ -16,8 +16,13 @@
  */
 package org.geotools.renderer.lite.gridcoverage2d;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
+import java.awt.Color;
+import java.awt.image.IndexColorModel;
 import java.util.HashMap;
 import java.util.Map;
 import org.eclipse.imagen.media.classifier.LinearColorMap;
@@ -36,6 +41,16 @@ public class SLDColorMapBuilderTest {
     private ColorMapEntry entry;
     FilterFactory ff = CommonFactoryFinder.getFilterFactory();
     Map<String, Object> envValues;
+
+    /** More entries than a 16 bit palette has indexes. */
+    private static final int LARGE_MAP_ENTRIES = 70000;
+
+    /** The colors the entries of an extended palette can use: its 65536 indexes, minus one for the gaps. */
+    private static final int MAX_COLORS = 65535;
+
+    // Fully opaque colors, as ARGB values.
+    private static final int OPAQUE_RED = 0xFFFF0000;
+    private static final int OPAQUE_BLUE = 0xFF0000FF;
 
     @Before
     public void setUp() {
@@ -141,5 +156,90 @@ public class SLDColorMapBuilderTest {
         assertEquals(1, domainElements.length);
         assertEquals(1, domainElements[0].getColors().length);
         assertEquals(128, domainElements[0].getColors()[0].getAlpha());
+    }
+
+    /** A map of 70000 entries in two colors builds a palette of two indexes, one per color. */
+    @Test
+    public void testSharedPaletteIndexes() {
+        SLDColorMapBuilder largeBuilder = new SLDColorMapBuilder();
+        largeBuilder
+                .setExtendedColors(true)
+                .setLinearColorMapType(LinearColorMapType.TYPE_VALUES)
+                .setNumberColorMapEntries(LARGE_MAP_ENTRIES);
+        for (int i = 0; i < LARGE_MAP_ENTRIES; i++) {
+            largeBuilder.addColorMapEntry(entry(i, i % 2 == 0 ? "#FF0000" : "#0000FF"));
+        }
+
+        LinearColorMap colorMap = largeBuilder.buildLinearColorMap();
+
+        LinearColorMapElement[] elements = colorMap.getDomainElements();
+        assertEquals(LARGE_MAP_ENTRIES, elements.length);
+        assertEquals(0, elements[0].getOutputMinimum(), 0);
+        assertEquals(1, elements[1].getOutputMinimum(), 0);
+        assertEquals(0, elements[LARGE_MAP_ENTRIES - 2].getOutputMinimum(), 0);
+        assertEquals(1, elements[LARGE_MAP_ENTRIES - 1].getOutputMinimum(), 0);
+        IndexColorModel palette = colorMap.getColorModel();
+        assertEquals(2, palette.getMapSize());
+        assertEquals(OPAQUE_RED, palette.getRGB(0));
+        assertEquals(OPAQUE_BLUE, palette.getRGB(1));
+    }
+
+    @Test
+    public void testTooManyColors() {
+        SLDColorMapBuilder byteBuilder = new SLDColorMapBuilder();
+        byteBuilder.setLinearColorMapType(LinearColorMapType.TYPE_VALUES).setNumberColorMapEntries(257);
+        for (int i = 0; i < 256; i++) {
+            byteBuilder.addColorMapEntry(entry(i, String.format("#%06X", i)));
+        }
+
+        IllegalArgumentException e =
+                assertThrows(IllegalArgumentException.class, () -> byteBuilder.addColorMapEntry(entry(256, "#FFFFFF")));
+        assertThat(e.getMessage(), containsString("max colors: 256, entries: 257"));
+    }
+
+    /** An extended map takes {@link #MAX_COLORS} colors and refuses one more. */
+    @Test
+    public void testTooManyExtendedColors() {
+        SLDColorMapBuilder extendedBuilder = new SLDColorMapBuilder();
+        extendedBuilder
+                .setExtendedColors(true)
+                .setLinearColorMapType(LinearColorMapType.TYPE_VALUES)
+                .setNumberColorMapEntries(MAX_COLORS + 1);
+        for (int i = 0; i < MAX_COLORS; i++) {
+            extendedBuilder.addColorMapEntry(entry(i, String.format("#%06X", i)));
+        }
+
+        IllegalArgumentException e = assertThrows(
+                IllegalArgumentException.class, () -> extendedBuilder.addColorMapEntry(entry(MAX_COLORS, "#FFFFFF")));
+        assertThat(e.getMessage(), containsString("max colors: " + MAX_COLORS + ", entries: " + (MAX_COLORS + 1)));
+    }
+
+    /** The preserved values get the index right after the last color, however many entries share the colors. */
+    @Test
+    public void testPreservedValueAfterSharedColors() {
+        SLDColorMapBuilder sharedBuilder = new SLDColorMapBuilder();
+        sharedBuilder
+                .setLinearColorMapType(LinearColorMapType.TYPE_VALUES)
+                .setNumberColorMapEntries(3)
+                .setColorForValuesToPreserve(Color.GREEN)
+                .addValueToPreserve(-1);
+        sharedBuilder.addColorMapEntry(entry(0, "#FF0000"));
+        sharedBuilder.addColorMapEntry(entry(1, "#0000FF"));
+        sharedBuilder.addColorMapEntry(entry(2, "#FF0000"));
+
+        LinearColorMap colorMap = sharedBuilder.buildLinearColorMap();
+
+        IndexColorModel palette = colorMap.getColorModel();
+        assertEquals(3, palette.getMapSize());
+        assertEquals(OPAQUE_RED, palette.getRGB(0));
+        assertEquals(OPAQUE_BLUE, palette.getRGB(1));
+        assertEquals(Color.GREEN.getRGB(), palette.getRGB(2));
+    }
+
+    private ColorMapEntry entry(double quantity, String color) {
+        ColorMapEntry result = new ColorMapEntryImpl();
+        result.setColor(ff.literal(color));
+        result.setQuantity(ff.literal(quantity));
+        return result;
     }
 }

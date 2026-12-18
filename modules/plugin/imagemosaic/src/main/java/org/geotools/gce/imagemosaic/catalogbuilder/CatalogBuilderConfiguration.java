@@ -244,7 +244,7 @@ public class CatalogBuilderConfiguration implements Cloneable {
         if (rootMosaicDirectory == null || rootMosaicDirectory.length() == 0)
             throw new IllegalStateException("RootMosaicDirectory name cannot be empty");
 
-        rootMosaicDirectory = Utils.checkDirectory(rootMosaicDirectory, true);
+        Utils.checkDirectory(rootMosaicDirectory, true);
         String wildcard = getParameter(Prop.WILDCARD);
         if (wildcard == null || wildcard.length() == 0)
             throw new IllegalStateException("WildcardString name cannot be empty");

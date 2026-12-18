@@ -40,7 +40,7 @@ public interface FootprintLoader {
      * Returns the footprint file used to load the footprint, or none if there was no file involved
      *
      * @param pathNoExtension The base path plus the file name, but no extension
-     * @return @return The files used to load the footprints, or an empty list otherwise
+     * @return The files used to load the footprints, or an empty list otherwise
      */
     default List<File> getFootprintFiles(String pathNoExtension) throws IOException {
         return null;

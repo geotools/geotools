@@ -25,7 +25,7 @@ import org.locationtech.jts.geom.LineString;
 import org.locationtech.jts.geom.MultiLineString;
 
 /**
- * Builds a {@link #MultiLineString} using the {@link LineString} made in the parsing process.
+ * Builds a {@link MultiLineString} using the {@link LineString} made in the parsing process.
  *
  * @author Mauricio Pazos (Axios Engineering)
  * @since
@@ -37,7 +37,7 @@ final class MultiLineStringBuilder extends GeometryBuilder {
         super(statement, resultStack);
     }
 
-    /** Makes a {@link #MultiLineString} geometry using the {@link LineString} presents in the result stack. */
+    /** Makes a {@link MultiLineString} geometry using the {@link LineString} presents in the result stack. */
     @Override
     public Geometry build(int linestringtextNode) throws CQLException {
 

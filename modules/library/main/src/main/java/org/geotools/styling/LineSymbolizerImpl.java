@@ -110,7 +110,7 @@ public class LineSymbolizerImpl extends AbstractSymbolizer implements LineSymbol
         try {
             clone = (LineSymbolizerImpl) super.clone();
 
-            if (stroke != null && stroke instanceof Cloneable) {
+            if (stroke != null) {
                 clone.stroke = (StrokeImpl) stroke.clone();
             }
 

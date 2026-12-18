@@ -86,7 +86,7 @@ public abstract class AbstractStationsTest {
 
     static final Name MEASUREMENT_MANY_TO_ONE_MAPPING = Types.typeName("measurementsManyToOne");
 
-    static FilterFactory ff;
+    FilterFactory ff;
 
     WKTWriter writer = new WKTWriter();
 
@@ -119,10 +119,10 @@ public abstract class AbstractStationsTest {
 
     /** Load all the data accesses. */
     protected static void loadDataAccesses() throws Exception {
-        /** Load measurements data access */
+        /* Load measurements data access */
         measurementsDataAccess = loadDataAccess("measurementsDefaultGeometry.xml");
 
-        /** Load stations data access */
+        /* Load stations data access */
         stationsDataAccess = loadDataAccess("stationsDefaultGeometry.xml");
 
         FeatureType ft = stationsDataAccess.getSchema(STATION_FEATURE);
@@ -183,7 +183,7 @@ public abstract class AbstractStationsTest {
 
     protected static XPath buildXPath() {
         XPath xpath = XPathFactory.newInstance().newXPath();
-        xpath.setNamespaceContext(new DefaultGeometryTest.SimpleNamespaceContext());
+        xpath.setNamespaceContext(new SimpleNamespaceContext());
         return xpath;
     }
 

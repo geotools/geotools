@@ -68,7 +68,7 @@ public class GeometryHeaderFlags {
     }
 
     public void setEnvelopeIndicator(EnvelopeType e) {
-        b |= e.getValue() << 1 & MASK_ENVELOPE_IND;
+        b |= (byte) ((e.getValue() << 1) & MASK_ENVELOPE_IND);
     }
 
     public int getEndianess() {
@@ -77,7 +77,7 @@ public class GeometryHeaderFlags {
 
     public void setEndianess(int endian) {
         byte e = (byte) (endian == ByteOrderValues.LITTLE_ENDIAN ? 1 : 0);
-        b |= e & MASK_ENDIANESS;
+        b |= (byte) (e & MASK_ENDIANESS);
     }
 
     public boolean isEmpty() {
@@ -88,7 +88,7 @@ public class GeometryHeaderFlags {
         if (empty) {
             b |= MASK_EMPTY;
         } else {
-            b &= ~MASK_EMPTY;
+            b &= (byte) ~MASK_EMPTY;
         }
     }
 
@@ -97,7 +97,7 @@ public class GeometryHeaderFlags {
     }
 
     public void setBinaryType(GeopackageBinaryType binaryType) {
-        b |= binaryType.getValue() << 1 & MASK_BINARY_TYPE;
+        b |= (byte) ((binaryType.getValue() << 1) & MASK_BINARY_TYPE);
     }
 
     public byte toByte() {

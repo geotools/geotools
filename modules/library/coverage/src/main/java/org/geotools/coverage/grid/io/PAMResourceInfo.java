@@ -22,11 +22,7 @@ import java.io.IOException;
 /** A {@link org.geotools.data.ResourceInfo} that can return a {@link it.geosolutions.imageio.pam.PAMDataset} */
 public interface PAMResourceInfo {
 
-    /**
-     * Returns a PAMDataset for the resource, if available, or null, otherwise
-     *
-     * @return
-     */
+    /** Returns a PAMDataset for the resource, if available, or null, otherwise */
     PAMDataset getPAMDataset();
 
     /**

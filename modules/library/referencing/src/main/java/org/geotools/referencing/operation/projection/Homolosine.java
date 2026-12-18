@@ -89,7 +89,6 @@ public class Homolosine extends MapProjection {
      * Computes the Northing difference between Sinusoidal and Mollweide at the threshold latitude.
      *
      * @return Northing offset between Sinusoidal and Mollweide at threshold latitude.
-     * @throws ProjectionException
      */
     protected double computeOffset() throws ProjectionException {
         Point2D moll_tresh = moll.transformNormalized(0, LAT_THRESH, null);
@@ -101,7 +100,6 @@ public class Homolosine extends MapProjection {
      *
      * @param lam A longitude angle in radians .
      * @return Longitude angle within the [-PI, PI] interval.
-     * @throws ProjectionException
      */
     protected double wrapLongitude(double lam) throws ProjectionException {
 
@@ -119,7 +117,6 @@ public class Homolosine extends MapProjection {
      *
      * @param phi A latitude angle in radians.
      * @return Latitude angle within the [-PI/2, PI/2] interval.
-     * @throws ProjectionException
      */
     protected double wrapLatitude(double phi) throws ProjectionException {
 

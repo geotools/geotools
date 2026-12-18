@@ -144,11 +144,7 @@ public class STACClientOfflineTest extends STACOfflineTest {
         assertNotNull(sre_b2.get("href"));
     }
 
-    /**
-     * Hits a very specific instant, only one item in it
-     *
-     * @throws IOException
-     */
+    /** Hits a very specific instant, only one item in it */
     @Test
     public void testSearchItemGet() throws IOException {
         SearchQuery search = new SearchQuery();

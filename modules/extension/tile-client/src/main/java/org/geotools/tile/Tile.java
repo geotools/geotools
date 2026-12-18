@@ -176,8 +176,7 @@ public abstract class Tile implements ImageLoader {
     }
 
     /**
-     * Implementation of ImageLoader. Has been moved to {@link
-     * @see org.geotools.tile.TileService#loadImageTileImage(Tile)}
+     * Implementation of ImageLoader. Has been moved to {@link org.geotools.tile.TileService#loadImageTileImage(Tile)}
      */
     @Override
     public BufferedImage loadImageTileImage(Tile tile) throws IOException {

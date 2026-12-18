@@ -65,7 +65,7 @@ public interface CoverageSource {
          * <code>false</code> we can request additional bounding boxes in case the area covered by the mentioned
          * coverage is poorly approximated by a single coverage, like it could happen for a mosaic which has some holes.
          *
-         * @see {@link BoundingBox}
+         * @see BoundingBox
          */
         public abstract Set<? extends BoundingBox> getSpatialElements(
                 final boolean overall, final ProgressListener listener) throws IOException;
@@ -87,7 +87,9 @@ public interface CoverageSource {
          * which has some holes.
          *
          * @todo should we consider {@link GridEnvelope}?? or RasterLayout which also contains tiling information???
-         *     This has also an impact on the {@link #getOptimalDataBlockSizes()} method, which may become useless
+         *     This has also an impact on the
+         *     {@link org.geotools.api.coverage.grid.GridCoverage#getOptimalDataBlockSizes()} method, which may become
+         *     useless
          */
         public abstract Set<? extends RasterLayout> getRasterElements(
                 final boolean overall, final ProgressListener listener) throws IOException;

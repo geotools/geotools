@@ -125,7 +125,6 @@ public class GeoJSONFeatureStore extends ContentFeatureStore {
         return delegate.getQueryCapabilities();
     }
 
-    /** @param writeBounds */
     public void setWriteBounds(boolean writeBounds) {
         this.writeBounds = writeBounds;
     }

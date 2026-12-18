@@ -83,7 +83,6 @@ import org.geotools.renderer.crs.ProjectionHandlerFinder;
 import org.geotools.renderer.crs.WrappingProjectionHandler;
 import org.geotools.styling.SelectedChannelTypeImpl;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.locationtech.jts.geom.Envelope;
 
 /**
@@ -161,7 +160,7 @@ public final class GridCoverageRenderer {
     public static final String PARENT_COVERAGE_PROPERTY = "ParentCoverage";
 
     /** Hint's KEY specifying a custom padding */
-    public static final Key PADDING = new Key(Integer.class);
+    public static final Hints.Key PADDING = new Hints.Key(Integer.class);
 
     public static final String KEY_COMPOSITING = "Compositing";
 
@@ -689,7 +688,7 @@ public final class GridCoverageRenderer {
         // symbolizer channel definition
         RasterSymbolizer finalSymbolizer = symbolizer;
         if (symbolizer != null && isBandsSelectionApplicable(reader, symbolizer)) {
-            readParams = applyBandsSelectionParameter(reader, readParams, symbolizer);
+            readParams = applyBandsSelectionParameter(readParams, symbolizer);
             finalSymbolizer = setupSymbolizerForBandsSelection(symbolizer);
         }
 
@@ -780,8 +779,8 @@ public final class GridCoverageRenderer {
                     symbolizedCoverages.add(symbolized);
                 }
             }
-        } else if (!coverages.isEmpty()
-                        && !CRS.isEquivalent(coverages.get(0).getCoordinateReferenceSystem2D(), destinationCRS)
+        } else if ((!coverages.isEmpty()
+                        && !CRS.isEquivalent(coverages.get(0).getCoordinateReferenceSystem2D(), destinationCRS))
                 || oversample) {
             // do the affine step to allow warp/affine merging, in order to best preserve rotations
             // in the warp in case of oversampling
@@ -881,7 +880,7 @@ public final class GridCoverageRenderer {
 
     /**
      * Paint this grid coverage. The caller must ensure that <code>graphics</code> has an affine transform mapping "real
-     * world" coordinates in the coordinate system given by {@link #getCoordinateSystem}.
+     * world" coordinates in the destination CRS given to the constructor.
      *
      * @param graphics the {@link Graphics2D} context in which to paint.
      * @throws UnsupportedOperationException if the transformation from grid to coordinate system in the GridCoverage is
@@ -916,8 +915,8 @@ public final class GridCoverageRenderer {
 
     /**
      * Paint the coverage read from the reader (using advanced projection handling). The caller must ensure that <code>
-     * graphics</code> has an affine transform mapping "real world" coordinates in the coordinate system given by
-     * {@link #getCoordinateSystem}.
+     * graphics</code> has an affine transform mapping "real world" coordinates in the destination CRS given to the
+     * constructor.
      *
      * @param graphics the {@link Graphics2D} context in which to paint.
      * @throws UnsupportedOperationException if the transformation from grid to coordinate system in the GridCoverage is
@@ -1084,7 +1083,7 @@ public final class GridCoverageRenderer {
     }
 
     private GeneralParameterValue[] applyBandsSelectionParameter(
-            GridCoverageReader reader, GeneralParameterValue[] readParams, RasterSymbolizer symbolizer) {
+            GeneralParameterValue[] readParams, RasterSymbolizer symbolizer) {
         int[] bandIndices = ChannelSelectionUpdateStyleVisitor.getBandIndicesFromSelectionChannels(symbolizer);
         Parameter<int[]> bandIndicesParam = (Parameter<int[]>) AbstractGridFormat.BANDS.createValue();
         bandIndicesParam.setValue(bandIndices);

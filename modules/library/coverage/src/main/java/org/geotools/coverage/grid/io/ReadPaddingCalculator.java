@@ -77,7 +77,6 @@ public class ReadPaddingCalculator {
      *
      * @param requestedGridGeometry the requested grid geometry
      * @return the padded grid geometry
-     * @throws IOException
      */
     public GridGeometry2D padGridGeometry(GridGeometry2D requestedGridGeometry) throws IOException {
         int[] paddings = computeRenderingPaddings(requestedGridGeometry);

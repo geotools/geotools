@@ -168,11 +168,7 @@ public class ProjectionHandlerTest {
         assertEquals(44, densified.getCoordinates().length);
     }
 
-    /**
-     * Test that the densification can defend itself against OOMs
-     *
-     * @throws Exception
-     */
+    /** Test that the densification can defend itself against OOMs */
     @Test
     public void testDensificationOOM() throws Exception {
         ReferencedEnvelope wgs84Envelope = new ReferencedEnvelope(-190, 60, -90, 45, WGS84);

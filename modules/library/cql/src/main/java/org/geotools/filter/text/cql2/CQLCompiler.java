@@ -143,7 +143,7 @@ public class CQLCompiler extends CQLParser implements ICompiler {
     }
 
     /**
-     * Returns the list of Filters built as the result of calling {@link #MultipleCompilationUnit()}
+     * Returns the list of Filters built as the result of calling {@link #FilterListCompilationUnit()}
      *
      * @return List<Filter>
      * @throws CQLException if a ClassCastException occurs while casting a built item to a Filter.

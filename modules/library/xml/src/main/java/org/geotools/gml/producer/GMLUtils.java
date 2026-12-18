@@ -28,11 +28,11 @@ import org.locationtech.jts.geom.Polygon;
 
 // import org.geotools.feature.*;
 
-/*
-* Utilities for gml and xml;
-* @author Chris Holmes, TOPP
-
-*/
+/**
+ * Utilities for gml and xml;
+ *
+ * @author Chris Holmes, TOPP
+ */
 final class GMLUtils {
     /** The logger for the filter module. */
     private static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(GMLUtils.class);
@@ -41,25 +41,25 @@ final class GMLUtils {
     public static final String GML_URL = "http://www.opengis.net/gml";
 
     /** Internal representation of OGC SF Point */
-    protected static final int POINT = 1;
+    static final int POINT = 1;
 
     /** Internal representation of OGC SF LineString */
-    protected static final int LINESTRING = 2;
+    static final int LINESTRING = 2;
 
     /** Internal representation of OGC SF Polygon */
-    protected static final int POLYGON = 3;
+    static final int POLYGON = 3;
 
     /** Internal representation of OGC SF MultiPoint */
-    protected static final int MULTIPOINT = 4;
+    static final int MULTIPOINT = 4;
 
     /** Internal representation of OGC SF MultiLineString */
-    protected static final int MULTILINESTRING = 5;
+    static final int MULTILINESTRING = 5;
 
     /** Internal representation of OGC SF MultiPolygon */
-    protected static final int MULTIPOLYGON = 6;
+    static final int MULTIPOLYGON = 6;
 
     /** Internal representation of OGC SF MultiGeometry */
-    protected static final int MULTIGEOMETRY = 7;
+    static final int MULTIGEOMETRY = 7;
 
     /** private constructor so default is not used. */
     private GMLUtils() {}

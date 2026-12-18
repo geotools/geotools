@@ -60,10 +60,7 @@ public class Symbols {
     /** The character used for closing brace. Usually {@code ']'}, but {@code ')'} is legal as well. */
     char close = ']';
 
-    /**
-     * The character used for opening an array or enumeration.
-     * Usually {@code '{'}.
-     */
+    /** The character used for opening an array or enumeration. Usually <code>'&#123;'</code>. */
     final char openArray = '{';
 
     /** The character used for closing an array or enumeration. Usually {@code '}'}. */

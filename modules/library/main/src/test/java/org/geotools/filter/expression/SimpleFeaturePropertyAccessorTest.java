@@ -112,18 +112,10 @@ public class SimpleFeaturePropertyAccessorTest {
 
     @Test
     public void testSet() {
-        try {
-            accessor.set(feature, "foo", Integer.valueOf(2), null);
-        } catch (IllegalAttributeException e) {
-            Assert.fail();
-        }
+        accessor.set(feature, "foo", Integer.valueOf(2), null);
         assertEquals(Integer.valueOf(2), accessor.get(feature, "foo", null));
 
-        try {
-            accessor.set(feature, "bar", Double.valueOf(1.0), null);
-        } catch (IllegalAttributeException e) {
-            Assert.fail();
-        }
+        accessor.set(feature, "bar", Double.valueOf(1.0), null);
         assertEquals(Double.valueOf(1.0), accessor.get(feature, "bar", null));
         try {
             accessor.set(feature, "@id", "fid2", null);

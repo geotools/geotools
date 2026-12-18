@@ -16,7 +16,6 @@
  */
 package org.geotools.data.hana.metadata;
 
-import org.geotools.data.hana.metadata.Srs.Type;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -38,7 +37,7 @@ public class SrsTest {
                 WGS84_PROJ4,
                 "meter",
                 "degree",
-                Type.GEOGRAPHIC,
+                Srs.Type.GEOGRAPHIC,
                 6378137.0,
                 null,
                 298.257223563,
@@ -54,7 +53,7 @@ public class SrsTest {
         Assert.assertEquals(WGS84_PROJ4, srs.getProj4());
         Assert.assertEquals("meter", srs.getLinearUom());
         Assert.assertEquals("degree", srs.getAngularUom());
-        Assert.assertEquals(Type.GEOGRAPHIC, srs.getType());
+        Assert.assertEquals(Srs.Type.GEOGRAPHIC, srs.getType());
         Assert.assertEquals(6378137.0, srs.getMajorAxis(), 0d);
         Assert.assertNull(srs.getMinorAxis());
         Assert.assertEquals(298.257223563, srs.getInverseFlattening(), 0d);
@@ -75,7 +74,7 @@ public class SrsTest {
                 WGS84_PROJ4,
                 "meter",
                 "degree",
-                Type.GEOGRAPHIC,
+                Srs.Type.GEOGRAPHIC,
                 6378137.0,
                 null,
                 298.257223563,
@@ -91,7 +90,7 @@ public class SrsTest {
         Assert.assertEquals(WGS84_PROJ4, srs.getProj4());
         Assert.assertEquals("meter", srs.getLinearUom());
         Assert.assertEquals("degree", srs.getAngularUom());
-        Assert.assertEquals(Type.GEOGRAPHIC, srs.getType());
+        Assert.assertEquals(Srs.Type.GEOGRAPHIC, srs.getType());
         Assert.assertEquals(6378137.0, srs.getMajorAxis(), 0d);
         Assert.assertNull(srs.getMinorAxis());
         Assert.assertEquals(298.257223563, srs.getInverseFlattening(), 0d);
@@ -117,7 +116,7 @@ public class SrsTest {
                 proj4,
                 "meter",
                 null,
-                Type.PROJECTED,
+                Srs.Type.PROJECTED,
                 6378137.0,
                 null,
                 298.257223563,
@@ -133,7 +132,7 @@ public class SrsTest {
         Assert.assertEquals(proj4, srs.getProj4());
         Assert.assertEquals("meter", srs.getLinearUom());
         Assert.assertNull(srs.getAngularUom());
-        Assert.assertEquals(Type.PROJECTED, srs.getType());
+        Assert.assertEquals(Srs.Type.PROJECTED, srs.getType());
         Assert.assertEquals(6378137.0, srs.getMajorAxis(), 0d);
         Assert.assertNull(srs.getMinorAxis());
         Assert.assertEquals(298.257223563, srs.getInverseFlattening(), 0d);
@@ -155,7 +154,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     298.257223563,
@@ -176,7 +175,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     298.257223563,
@@ -201,7 +200,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     298.257223563,
@@ -226,7 +225,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     298.257223563,
@@ -276,7 +275,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     null,
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     298.257223563,
@@ -297,7 +296,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     298.257223563,
@@ -322,7 +321,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     null,
                     null,
                     298.257223563,
@@ -347,7 +346,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     null,
@@ -372,7 +371,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     6356752.31425,
                     298.257223563,
@@ -397,7 +396,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     0.0,
                     null,
                     298.257223563,
@@ -418,7 +417,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     0.0,
                     null,
@@ -439,7 +438,7 @@ public class SrsTest {
                     WGS84_PROJ4,
                     "meter",
                     "degree",
-                    Type.GEOGRAPHIC,
+                    Srs.Type.GEOGRAPHIC,
                     6378137.0,
                     null,
                     0.0,
@@ -469,7 +468,7 @@ public class SrsTest {
                     proj4,
                     "meter",
                     null,
-                    Type.PROJECTED,
+                    Srs.Type.PROJECTED,
                     null,
                     null,
                     298.257223563,

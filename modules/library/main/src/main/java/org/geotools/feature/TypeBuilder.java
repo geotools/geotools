@@ -320,12 +320,11 @@ import org.geotools.referencing.CRS;
  * <p>For examples of using this class please see the following type creation methods:
  *
  * <ul>
- *   <li>{@link attribute()}
- *   <li>{@link geometry()}
- *   <li>{@link association()}
- *   <li>{@link complex()}
- *   <li>{@link feature()}
- *   <li>{@link collection()}
+ *   <li>{@link #attribute()}
+ *   <li>{@link #geometry()}
+ *   <li>{@link #association()}
+ *   <li>{@link #complex()}
+ *   <li>{@link #feature()}
  * </ul>
  *
  * <p>

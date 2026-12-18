@@ -19,7 +19,6 @@ package org.geotools.data.wfs;
 import java.io.IOException;
 import javax.xml.namespace.QName;
 import org.geotools.api.data.FeatureEvent;
-import org.geotools.api.data.FeatureEvent.Type;
 import org.geotools.api.data.FeatureReader;
 import org.geotools.api.data.Query;
 import org.geotools.api.data.QueryCapabilities;
@@ -245,7 +244,7 @@ class WFSFeatureStore extends ContentFeatureStore {
 
             if (contentState.hasListener()) {
                 // issue notificaiton
-                FeatureEvent event = new FeatureEvent(this, Type.CHANGED, affectedBounds, filter);
+                FeatureEvent event = new FeatureEvent(this, FeatureEvent.Type.CHANGED, affectedBounds, filter);
                 contentState.fireFeatureEvent(event);
             }
         }

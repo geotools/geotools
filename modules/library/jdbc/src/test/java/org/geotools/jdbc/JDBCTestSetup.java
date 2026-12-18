@@ -56,12 +56,12 @@ public abstract class JDBCTestSetup {
         this.fixture = fixture;
     }
 
-    /** @see {@link OnlineTestCase#createOfflineFixture} */
+    /** @see OnlineTestCase#createOfflineFixture */
     protected Properties createOfflineFixture() {
         return null;
     }
 
-    /** @see {@link OnlineTestCase#createExampleFixture} */
+    /** @see OnlineTestCase#createExampleFixture */
     protected Properties createExampleFixture() {
         return null;
     }

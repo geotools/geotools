@@ -193,16 +193,11 @@ public class WKTMarkFactoryTest {
     }
 
     @Test
-    public void testWellKnownTextFromFile() {
+    public void testWellKnownTextFromFile() throws Exception {
         WKTMarkFactory wmf = new WKTMarkFactory();
         wmf.setRoot(rootDir);
         Literal exp = ff.literal(WKTMarkFactory.WKTLIB_PREFIX + "wkt.properties#ls");
-        try {
-            wmf.getShape(null, exp, feature);
-            Assert.assertTrue(true);
-        } catch (Exception e) {
-            Assert.fail();
-        }
+        wmf.getShape(null, exp, feature);
     }
 
     @Test
@@ -211,23 +206,17 @@ public class WKTMarkFactoryTest {
         WKTMarkFactoryPublic wmfp = new WKTMarkFactoryPublic();
         wmfp.setRoot(rootDir);
 
-        try {
-            // Adds library to cache
-            Literal exp = ff.literal("wkt.properties");
-            wmfp.addToCachePublic(exp.evaluate(feature, String.class));
+        // Adds library to cache
+        Literal exp = ff.literal("wkt.properties");
+        wmfp.addToCachePublic(exp.evaluate(feature, String.class));
 
-            // Check "ls" has been loaded
-            Assert.assertEquals(
-                    wmfp.getFromCachePublic("wkt.properties", "ls"),
-                    "LINESTRING(0.0 0.25, 0.25 0.25, 0.5 0.75, 0.75 0.25, 1.00 0.25)");
+        // Check "ls" has been loaded
+        Assert.assertEquals(
+                wmfp.getFromCachePublic("wkt.properties", "ls"),
+                "LINESTRING(0.0 0.25, 0.25 0.25, 0.5 0.75, 0.75 0.25, 1.00 0.25)");
 
-            // Check "xx" has not been loaded
-            Assert.assertNull(wmfp.getFromCachePublic("wkt.properties", "xx"));
-
-            Assert.assertTrue(true);
-        } catch (Exception e) {
-            Assert.fail();
-        }
+        // Check "xx" has not been loaded
+        Assert.assertNull(wmfp.getFromCachePublic("wkt.properties", "xx"));
     }
 
     @Test
@@ -236,28 +225,22 @@ public class WKTMarkFactoryTest {
         WKTMarkFactoryPublic wmfp = new WKTMarkFactoryPublic();
         wmfp.setRoot(rootDir);
 
-        try {
-            // Adds 1st library to cache
-            Literal exp = ff.literal("wkt.properties");
-            wmfp.addToCachePublic(exp.evaluate(feature, String.class));
+        // Adds 1st library to cache
+        Literal exp = ff.literal("wkt.properties");
+        wmfp.addToCachePublic(exp.evaluate(feature, String.class));
 
-            // Adds 2nd library to cache
-            exp = ff.literal("wkt2.properties");
-            wmfp.addToCachePublic(exp.evaluate(feature, String.class));
+        // Adds 2nd library to cache
+        exp = ff.literal("wkt2.properties");
+        wmfp.addToCachePublic(exp.evaluate(feature, String.class));
 
-            // Check "ls" has been loaded
-            Assert.assertEquals(
-                    wmfp.getFromCachePublic("wkt.properties", "ls"),
-                    "LINESTRING(0.0 0.25, 0.25 0.25, 0.5 0.75, 0.75 0.25, 1.00 0.25)");
+        // Check "ls" has been loaded
+        Assert.assertEquals(
+                wmfp.getFromCachePublic("wkt.properties", "ls"),
+                "LINESTRING(0.0 0.25, 0.25 0.25, 0.5 0.75, 0.75 0.25, 1.00 0.25)");
 
-            // Check "ls2" has been loaded
-            Assert.assertEquals(
-                    wmfp.getFromCachePublic("wkt2.properties", "ls2"),
-                    "LINESTRING(0.0 0.5, 0.5 0.5, 0.75 1.0, 1.0 0.5, 1.25 0.5)");
-
-            Assert.assertTrue(true);
-        } catch (Exception e) {
-            Assert.fail();
-        }
+        // Check "ls2" has been loaded
+        Assert.assertEquals(
+                wmfp.getFromCachePublic("wkt2.properties", "ls2"),
+                "LINESTRING(0.0 0.5, 0.5 0.5, 0.75 1.0, 1.0 0.5, 1.25 0.5)");
     }
 }

@@ -26,32 +26,31 @@ import com.github.erosb.jsonsKema.ValidationFailure;
 import com.github.erosb.jsonsKema.Validator;
 import com.github.erosb.jsonsKema.ValidatorConfig;
 
+/**
+ * About the empty JSON filters and TODOs in the test classes from this package.
+ *
+ * <p>in the current state of the cql2-text module, we are not able to translate the text filters into JSON, hence
+ * leaving an empty JSON object here.
+ *
+ * <p>If in the need to generate the JSON version, see the
+ * org.geotools.filter.text.cql_2.conformance.ConformanceTest17OnlineTest test class and add a new test to translate the
+ * filter into JSON, then replace the empty object by the output, e.g.: <code>
+ *    String textCriteria ;
+ *    [...]
+ *
+ *    &#64;Test
+ *    public void toJsonText() throws CQLException {
+ *        Filter f = CQL2.toFilter(textCriteria);
+ *
+ *        System.out.println(CQL2Json.toCQL2(f));
+ *    }
+ *    </code>
+ */
 public class ConformanceUtils {
-
-    /*
-     * About the empty JSON filters and TODOs in the test classes from this package.
-     *
-     * in the current state of the cql2-text module, we are not able to translate
-     * the text filters into JSON, hence leaving an empty JSON object here.
-     *
-     * If in the need to generate the JSON version, see the org.geotools.filter.text.cql_2.conformance.ConformanceTest17OnlineTest
-     * test class and add a new test to translate the filter into JSON, then replace the empty object by the output, e.g.:
-     *
-     *   <code>
-     *    String textCriteria ;
-     *    [...]
-     *
-     *    @Test
-     *    public void toJsonText() throws CQLException {
-     *        Filter f = CQL2.toFilter(textCriteria);
-     *
-     *        System.out.println(CQL2Json.toCQL2(f));
-     *    }
-     *    </code>
-     */
 
     private static Schema schema =
             SchemaLoader.forURL("classpath:/cql2-schema.json").load();
+
     private static Validator validator = Validator.create(schema, new ValidatorConfig(FormatValidationPolicy.ALWAYS));
 
     public static ValidationFailure jsonSchemaValidate(String criteria) {

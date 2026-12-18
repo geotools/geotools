@@ -65,7 +65,7 @@ public class STACClient implements Closeable {
     private static final Map<String, String> ACCEPTS_JSON = singletonMap("Accepts", JSON_MIME);
     static ObjectMapper OBJECT_MAPPER;
 
-    /** Initialize an ObjectMapper that's tolerant, won't generate missing fields, and can parse GeoJSON geometries */
+    /* Initialize an ObjectMapper that's tolerant, won't generate missing fields, and can parse GeoJSON geometries */
     static {
         OBJECT_MAPPER = JsonMapper.builder()
                 .addModule(new JtsModule())
@@ -98,11 +98,7 @@ public class STACClient implements Closeable {
             throw new IllegalArgumentException("Was expecting a GeoJSON response, got a different mime type: " + mime);
     }
 
-    /**
-     * Returns the landing page of the STAC service
-     *
-     * @return
-     */
+    /** Returns the landing page of the STAC service */
     public STACLandingPage getLandingPage() {
         return this.landingPage;
     }
@@ -115,12 +111,7 @@ public class STACClient implements Closeable {
         }
     }
 
-    /**
-     * Returns the collection description, if a "data" link is available in the home page
-     *
-     * @return
-     * @throws IOException
-     */
+    /** Returns the collection description, if a "data" link is available in the home page */
     public List<Collection> getCollections() throws IOException {
         Optional<Link> maybeData =
                 landingPage.getLinks().stream().filter(this::isDataJSONLink).findFirst();
@@ -156,7 +147,6 @@ public class STACClient implements Closeable {
      *
      * @param search The search request
      * @param mode The search mode
-     * @throws IOException
      */
     public SimpleFeatureCollection search(SearchQuery search, SearchMode mode) throws IOException {
         return this.search(search, mode, null);
@@ -168,7 +158,6 @@ public class STACClient implements Closeable {
      * @param search The search request
      * @param mode The search mode
      * @param schema An optional base schema, can be used to ensure at least those properties are present
-     * @throws IOException
      */
     public SimpleFeatureCollection search(SearchQuery search, SearchMode mode, SimpleFeatureType schema)
             throws IOException {

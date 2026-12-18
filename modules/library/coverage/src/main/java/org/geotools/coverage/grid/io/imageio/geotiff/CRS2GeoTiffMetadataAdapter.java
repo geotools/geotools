@@ -17,7 +17,6 @@
 package org.geotools.coverage.grid.io.imageio.geotiff;
 
 import java.text.MessageFormat;
-import java.text.ParseException;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
@@ -199,7 +198,6 @@ public final class CRS2GeoTiffMetadataAdapter {
      * </blockquote>
      *
      * @param projectedCRS The parent element.
-     * @throws ParseException if the "GEOGCS" element can't be parsed.
      */
     private void parseProjCRS(final ProjectedCRS projectedCRS, GeoTiffIIOMetadataEncoder metadata) {
 
@@ -841,7 +839,7 @@ public final class CRS2GeoTiffMetadataAdapter {
             return;
         }
 
-        /** user defined datum */
+        /* user defined datum */
         // set the datum as user defined
         metadata.addGeoShortParam(GeoTiffGCSCodes.GeogGeodeticDatumGeoKey, GeoTiffConstants.GTUserDefinedGeoKey);
 

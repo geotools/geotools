@@ -164,8 +164,7 @@ public abstract class AbstractGenerator {
     /**
      * Writes out a string to a file.
      * <p>
-     * THe file written out is located under {@link #location}, with the path
-     * generated from {@link #packageBase} appended.
+     * The file written out is located under {@link #outputLocation(String)}.
      * </p>
      *
      * @param result Result to write to the files.
@@ -202,8 +201,7 @@ public abstract class AbstractGenerator {
     /**
      * Copies a file to the output location.
      * <p>
-     * THe file written out is located under {@link #location}, with the path
-     * generated from {@link #packageBase} appended.
+     * The file written out is located under {@link #outputLocation(String)}.
      * </p>
      *
      * @param file The file to copy.
@@ -272,8 +270,9 @@ public abstract class AbstractGenerator {
     }
 
     /**
-     * Convenience method for generating the output location of generated files based on
-     * {@link #getLocation()}
+     * Convenience method for generating the output location of generated files: {@code baseLocation}, or
+     * {@link #sourceLocation} when it is null, or the current directory when both are null, with the path
+     * generated from {@link #packageBase} appended.
      */
     protected File outputLocation( String baseLocation ) {
         File location = null;

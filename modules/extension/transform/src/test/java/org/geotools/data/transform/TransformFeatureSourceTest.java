@@ -23,7 +23,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -111,7 +111,7 @@ public class TransformFeatureSourceTest extends AbstractTransformTest {
     @Test
     public void testSupportedHints() throws Exception {
         SimpleFeatureSource transformed = transformWithSelection();
-        Set<Key> hints = transformed.getSupportedHints();
+        Set<RenderingHints.Key> hints = transformed.getSupportedHints();
         assertTrue(hints.contains(Hints.FEATURE_DETACHED));
     }
 

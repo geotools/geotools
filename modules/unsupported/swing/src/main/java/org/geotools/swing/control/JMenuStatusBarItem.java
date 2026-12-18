@@ -61,7 +61,7 @@ public class JMenuStatusBarItem extends StatusBarItem {
      * @param name the item name
      * @param icon the icon to display
      * @param menuProvider an object to provide a (possibly dynamic) pop-up menu
-     * @throws IllegalArgumentException if {@code icon} or {@code menuPRovider} are {@code null}
+     * @throws IllegalArgumentException if {@code icon} or {@code menuProvider} are {@code null}
      */
     public JMenuStatusBarItem(String name, final ImageIcon icon, String toolTip, final PopupMenuProvider menuProvider) {
 

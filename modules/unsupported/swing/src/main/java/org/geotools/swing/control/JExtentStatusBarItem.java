@@ -107,7 +107,7 @@ public class JExtentStatusBarItem extends StatusBarItem {
         displayExtent(lastExtent, false);
     }
 
-    /** Private helper for {@linkplain #setPrecision(int)} that can be called safely from the constructor. */
+    /** Private helper for {@linkplain #setNumDecimals(int)} that can be called safely from the constructor. */
     private void setLabelFormat() {
         StringBuilder sb = new StringBuilder();
         sb.append("x=[%.").append(decLen).append("f, ");

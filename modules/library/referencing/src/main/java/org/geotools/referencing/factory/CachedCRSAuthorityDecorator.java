@@ -54,8 +54,8 @@ import org.geotools.util.factory.Hints;
  * object exists, it is returned directly. The testing of the cache is synchronized and may block if the referencing
  * object is under construction.
  *
- * <p>If the object is not yet created, the definition is delegated to the appropriate the {@linkplain an
- * AuthorityFactory authority factory} and the result is cached for next time.
+ * <p>If the object is not yet created, the definition is delegated to the appropriate {@linkplain AuthorityFactory
+ * authority factory} and the result is cached for next time.
  *
  * <p>This object is responsible for owning a {{ReferencingObjectCache}}; there are several implementations to choose
  * from on construction.

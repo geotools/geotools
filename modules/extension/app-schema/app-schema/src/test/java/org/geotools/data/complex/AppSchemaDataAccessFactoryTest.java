@@ -43,9 +43,9 @@ import java.util.HashMap;
 import java.util.Map;
 import org.geotools.RepositoryResolvingDataAccess;
 import org.geotools.api.data.DataAccess;
+import org.geotools.api.data.DataAccessFactory.Param;
 import org.geotools.api.data.DataAccessFinder;
 import org.geotools.api.data.DataStore;
-import org.geotools.api.data.DataStoreFactorySpi;
 import org.geotools.api.data.FeatureSource;
 import org.geotools.api.data.Repository;
 import org.geotools.api.data.SimpleFeatureSource;
@@ -123,7 +123,6 @@ public class AppSchemaDataAccessFactoryTest extends AppSchemaTestSupport {
         }
     }
 
-    /** @throws IOException */
     @Test
     public void testCreateDataStore() throws IOException {
         DataAccess<FeatureType, Feature> ds = factory.createDataStore(params);
@@ -134,7 +133,6 @@ public class AppSchemaDataAccessFactoryTest extends AppSchemaTestSupport {
         ds.dispose();
     }
 
-    /** @throws IOException */
     @Test
     public void testFactoryLookup() throws IOException {
         DataAccess<FeatureType, Feature> ds = DataAccessFinder.getDataStore(params);
@@ -161,7 +159,7 @@ public class AppSchemaDataAccessFactoryTest extends AppSchemaTestSupport {
     /** Test method for 'org.geotools.data.complex.AppSchemaDataAccessFactory.getParametersInfo()' */
     @Test
     public void testGetParametersInfo() {
-        DataStoreFactorySpi.Param[] params = factory.getParametersInfo();
+        Param[] params = factory.getParametersInfo();
         assertNotNull(params);
         assertEquals(4, params.length);
         assertEquals(String.class, params[0].type);
@@ -244,8 +242,6 @@ public class AppSchemaDataAccessFactoryTest extends AppSchemaTestSupport {
     /**
      * Test that a mapping file with include can be loaded twice without throwing a duplicate mapping error (meaning
      * that the registry must dispose of it properly)
-     *
-     * @throws IOException
      */
     @Test
     public void testCreateFeatureChainedTwice() throws IOException {

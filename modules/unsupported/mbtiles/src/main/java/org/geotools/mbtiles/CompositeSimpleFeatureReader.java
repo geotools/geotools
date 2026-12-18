@@ -32,11 +32,7 @@ import org.geotools.api.feature.simple.SimpleFeatureType;
  */
 class CompositeSimpleFeatureReader implements SimpleFeatureReader {
 
-    /**
-     * Same as {@link Supplier}, but throwing IOException, and cannot return null.
-     *
-     * @param <T>
-     */
+    /** Same as {@link Supplier}, but throwing IOException, and cannot return null. */
     @FunctionalInterface
     public interface ReaderSupplier {
 

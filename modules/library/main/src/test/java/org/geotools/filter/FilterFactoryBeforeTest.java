@@ -37,6 +37,5 @@ public class FilterFactoryBeforeTest {
         PropertyIsGreaterThan filter = ff.greater(left, right);
 
         Assert.assertTrue(filter.evaluate(null));
-        Assert.assertTrue(filter instanceof PropertyIsGreaterThan);
     }
 }

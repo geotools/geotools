@@ -39,7 +39,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 /**
- * Tests the {@link testCoordinateOperationFactoryUsingWKT} public methods.
+ * Tests the {@link CoordinateOperationFactoryUsingWKT} public methods.
  *
  * @author Oscar Fonts
  */
@@ -59,7 +59,6 @@ public class CoordinateOperationFactoryUsingWKTTest {
     private static final double[] SRC_TEST_POINT = {3.084896111, 39.592654167};
     private static final double[] DST_TEST_POINT = {3.0844689951999427, 39.594235744481225};
 
-    /** @throws java.lang.Exception */
     @Before
     public void setUp() throws Exception {
         ReferencingFactoryFinder.addAuthorityFactory(new FactoryUsingWKT(null, AbstractFactory.MAXIMUM_PRIORITY));
@@ -73,7 +72,6 @@ public class CoordinateOperationFactoryUsingWKTTest {
         properties.load(this.getClass().getResourceAsStream(DEFINITIONS_FILE_NAME));
     }
 
-    /** @throws Exception */
     @Test
     public void testExtraDirectoryHint() throws Exception {
         Hints hints = new Hints(Hints.COORDINATE_OPERATION_AUTHORITY_FACTORY, CoordinateOperationFactoryUsingWKT.class);

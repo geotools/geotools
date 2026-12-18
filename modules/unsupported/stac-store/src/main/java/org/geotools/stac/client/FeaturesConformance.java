@@ -29,11 +29,7 @@ public enum FeaturesConformance {
         this.conformance = PREFIX + suffix;
     }
 
-    /**
-     * Checks if this Features conformance class has an exact match
-     *
-     * @param conformance
-     */
+    /** Checks if this Features conformance class has an exact match */
     public boolean matches(List<String> conformance) {
         return conformance.stream().anyMatch(c -> this.conformance.equals(c));
     }

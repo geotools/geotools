@@ -25,17 +25,9 @@ import java.io.Closeable;
  */
 public interface HTTPConnectionPooling extends HTTPBehavior, Closeable {
 
-    /**
-     * Max connections kept in the pool
-     *
-     * @return
-     */
+    /** Max connections kept in the pool */
     int getMaxConnections();
 
-    /**
-     * Sets max connections kept in the pool
-     *
-     * @param maxConnections
-     */
+    /** Sets max connections kept in the pool */
     void setMaxConnections(int maxConnections);
 }

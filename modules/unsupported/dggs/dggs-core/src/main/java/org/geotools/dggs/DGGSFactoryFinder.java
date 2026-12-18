@@ -45,21 +45,12 @@ public class DGGSFactoryFinder {
         return getServiceRegistry().getFactories(DGGSFactory.class, null, null).filter(DGGSFactory::isAvailable);
     }
 
-    /**
-     * Returns a DGGSFactory by the given identifier, if present and available
-     *
-     * @param factoryId
-     * @return
-     */
+    /** Returns a DGGSFactory by the given identifier, if present and available */
     public static synchronized Optional<DGGSFactory> getFactory(String factoryId) {
         return getExtensionFactories().filter(f -> factoryId.equals(f.getId())).findFirst();
     }
 
-    /**
-     * Returns the identifiers of all available factories
-     *
-     * @return
-     */
+    /** Returns the identifiers of all available factories */
     public static synchronized Stream<String> getFactoryIdentifiers() {
         return getExtensionFactories().map(f -> f.getId());
     }
@@ -86,14 +77,7 @@ public class DGGSFactoryFinder {
         getServiceRegistry().scanForPlugins();
     }
 
-    /**
-     * Returns a factory instance based on the factory id and its configuration parameters.
-     *
-     * @param factoryId
-     * @param params
-     * @return
-     * @throws IOException
-     */
+    /** Returns a factory instance based on the factory id and its configuration parameters. */
     public static DGGSInstance<?> createInstance(String factoryId, Map<String, ?> params) throws IOException {
         if (factoryId == null) throw new IllegalArgumentException("Cannot create a store with a missing factory id");
 

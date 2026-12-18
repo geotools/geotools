@@ -19,11 +19,7 @@ package org.geotools.dggs;
 import org.geotools.api.data.CloseableIterator;
 import org.geotools.feature.visitor.CalcResult;
 
-/**
- * A CalcResult that can return a {@link CloseableIterator}, providing a streaming option to get large result sets
- *
- * @param <T>
- */
+/** A CalcResult that can return a {@link CloseableIterator}, providing a streaming option to get large result sets */
 public interface IterableCalcResult<T> extends CalcResult {
 
     CloseableIterator<T> getIterator();

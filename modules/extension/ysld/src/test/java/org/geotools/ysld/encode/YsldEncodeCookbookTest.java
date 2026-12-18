@@ -1776,7 +1776,6 @@ public class YsldEncodeCookbookTest {
         assertThat(rule, yHasEntry("scale", yTuple(numEqualTo(2.0E8, 0.1), equalTo("max"))));
 
         poly = rule.seq("symbolizers").map(0).map("polygon");
-        poly = rule.seq("symbolizers").map(0).map("polygon");
         assertThat(poly.get("fill-color"), isColor("0000CC"));
         assertThat(poly.get("stroke-color"), isColor("000000"));
         assertEquals(1, poly.integer("stroke-width").intValue());

@@ -27,8 +27,8 @@ import org.geotools.feature.simple.SimpleFeatureTypeImpl;
  * Defines required attributes for Annotations.
  *
  * <p>Annotations represent a text based geographic feature. The geometry stored in the feature indicates where the text
- * should be drawn and the attribute indicated by the {@link #ANNOTATION_ATTRIBUTE_NAME} attribute holds the text to be
- * displayed for the feature.
+ * should be drawn and the attribute indicated by the {@link AnnotationFeatureType#ANNOTATION_ATTRIBUTE_NAME} attribute
+ * holds the text to be displayed for the feature.
  *
  * <p>Example:
  *

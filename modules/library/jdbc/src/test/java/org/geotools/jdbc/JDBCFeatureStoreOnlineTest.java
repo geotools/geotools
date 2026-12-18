@@ -31,7 +31,7 @@ import java.util.concurrent.CompletionService;
 import java.util.concurrent.ExecutorCompletionService;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import org.geotools.api.data.FeatureEvent.Type;
+import org.geotools.api.data.FeatureEvent;
 import org.geotools.api.data.FeatureReader;
 import org.geotools.api.data.Transaction;
 import org.geotools.api.feature.simple.SimpleFeature;
@@ -320,7 +320,7 @@ public abstract class JDBCFeatureStoreOnlineTest extends JDBCTestSupport {
                 new Name[] {new NameImpl(aname("stringProperty"))}, new Object[] {"foo"}, Filter.INCLUDE);
 
         assertTrue("check that at least one event was issued", watcher.count > 0);
-        assertEquals("Should be an update event", Type.CHANGED, watcher.type);
+        assertEquals("Should be an update event", FeatureEvent.Type.CHANGED, watcher.type);
         assertEquals(Filter.INCLUDE, watcher.filter);
 
         SimpleFeatureCollection features = featureStore.getFeatures();

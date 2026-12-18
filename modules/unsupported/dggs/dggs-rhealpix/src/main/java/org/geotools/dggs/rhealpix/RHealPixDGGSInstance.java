@@ -185,8 +185,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
             return new RHealPixZoneIterator<>(
                     this,
                     zone -> {
-                        return zone.getResolution() < targetResolution
-                                && (overlaps(zone.getBoundary(), envelope, true));
+                        return zone.getResolution() < targetResolution && overlaps(zone.getBoundary(), envelope, true);
                     },
                     zone -> {
                         return zone.getResolution() == targetResolution
@@ -248,18 +247,17 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
     private boolean overlaps(Polygon polygon, Envelope envelope, boolean testAcrossDateline) {
         // use a specialized rectangle intersection, should be faster
         RectangleIntersects tester = new RectangleIntersects(JTS.toGeometry(envelope));
-        return testRelation(polygon, envelope, p -> tester.intersects(p), testAcrossDateline);
+        return testRelation(polygon, p -> tester.intersects(p), testAcrossDateline);
     }
 
     private boolean contained(Polygon polygon, Envelope envelope, boolean testAcrossDateline) {
         // use a specialized rectangle operation, should be faster
         RectangleContains tester = new RectangleContains(JTS.toGeometry(envelope));
-        return testRelation(polygon, envelope, p -> tester.contains(p), testAcrossDateline);
+        return testRelation(polygon, p -> tester.contains(p), testAcrossDateline);
     }
 
     /** Won't quite work with every type of relation, but does with contains/intersects */
-    private boolean testRelation(
-            Polygon polygon, Envelope envelope, Function<Polygon, Boolean> relation, boolean testAcrossDateline) {
+    private boolean testRelation(Polygon polygon, Function<Polygon, Boolean> relation, boolean testAcrossDateline) {
         if (relation.apply(polygon)) {
             return true;
         } else if (!testAcrossDateline) {
@@ -290,7 +288,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
 
     private boolean testDisjoint(PreparedPolygon reference, Geometry test) {
         boolean disjoint = reference.disjoint(test);
-        if (!disjoint) return disjoint;
+        if (!disjoint) return false;
 
         // check the potential representation at the other end of the dateline
         Geometry otherSide = flipDatelineSide(test);
@@ -300,7 +298,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
 
     private boolean testContains(PreparedPolygon reference, Geometry test) {
         boolean contains = reference.contains(test);
-        if (contains) return contains;
+        if (contains) return true;
 
         // check the potential representation at the other end of the dateline
         Geometry otherSide = flipDatelineSide(test);
@@ -380,7 +378,7 @@ public class RHealPixDGGSInstance implements DGGSInstance<String> {
                     @SuppressWarnings("unchecked")
                     List<String> neighbors = (List<String>)
                             interpreter.getValue("list(Cell(dggs, id).neighbors(False).values())", List.class).stream()
-                                    .map(o -> String.valueOf((o)))
+                                    .map(o -> String.valueOf(o))
                                     .collect(Collectors.toList());
                     // compute the zones that we haven't hit yet
                     List<String> newZones = new ArrayList<>(neighbors);

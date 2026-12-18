@@ -74,7 +74,7 @@ public class FunctionFactoryTest {
                             if ("foo".equals(name.getLocalPart())) {
                                 return new FunctionImpl() {
                                     @Override
-                                    public <T> T evaluate(Object object, Class<T> context) {
+                                    public <V> V evaluate(Object object, Class<V> context) {
                                         return context.cast("theResult");
                                     }
                                 };

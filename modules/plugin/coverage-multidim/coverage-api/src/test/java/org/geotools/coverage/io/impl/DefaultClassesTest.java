@@ -112,8 +112,6 @@ public class DefaultClassesTest {
         } catch (UnsupportedOperationException e) {
         }
         assertFalse(notThrown);
-        // Reset the boolean
-        notThrown = false;
     }
 
     @Test

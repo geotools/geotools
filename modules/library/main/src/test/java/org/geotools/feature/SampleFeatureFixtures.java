@@ -156,7 +156,6 @@ public class SampleFeatureFixtures {
         //        return tb.buildFeatureType();
     }
 
-    /** @throws SchemaException */
     public static SimpleFeatureType createTestType() throws SchemaException {
         SimpleFeatureTypeBuilder tb = new SimpleFeatureTypeBuilder();
         tb.setName("test");

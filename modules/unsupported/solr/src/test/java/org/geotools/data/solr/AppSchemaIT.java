@@ -143,7 +143,7 @@ public final class AppSchemaIT extends OnlineTestCase {
         super.tearDownInternal();
     }
 
-    protected void setupDataStore() throws Exception {
+    void setupDataStore() throws Exception {
         final Map<String, Object> dsParams = new HashMap<>();
         dsParams.put("dbtype", "app-schema");
         final URL url = new URL(new URL("file:"), "./" + testDirStr + "/" + xmlFileName);
@@ -151,23 +151,23 @@ public final class AppSchemaIT extends OnlineTestCase {
         mappingDataStore = DataAccessFinder.getDataStore(dsParams);
     }
 
-    protected String getSolrCoreURL() {
+    String getSolrCoreURL() {
         return fixture.getProperty(SOLR_URL_KEY) + "/" + CORE_NAME;
     }
 
-    protected void solrDataSetup() throws Exception {
+    void solrDataSetup() throws Exception {
         TestsSolrUtils.cleanIndex(client);
         typeSetup();
         fieldsSetup();
         indexSetup();
     }
 
-    protected void typeSetup() {
+    void typeSetup() {
         // create geometry type
         TestsSolrUtils.createGeometryFieldType(client);
     }
 
-    protected void fieldsSetup() throws Exception {
+    void fieldsSetup() throws Exception {
         File inFile = new File(
                 AppSchemaIT.class.getResource(testData + "solr_types.xml").toURI());
         JAXBContext jcontext = JAXBContext.newInstance(SolrTypes.class);
@@ -178,7 +178,7 @@ public final class AppSchemaIT extends OnlineTestCase {
         }
     }
 
-    protected void indexSetup() throws Exception {
+    void indexSetup() throws Exception {
         File inFile = new File(
                 AppSchemaIT.class.getResource(testData + "stationsData.xml").toURI());
         JAXBContext jcontext = JAXBContext.newInstance(Stations.class);
@@ -190,11 +190,11 @@ public final class AppSchemaIT extends OnlineTestCase {
         client.commit();
     }
 
-    protected void createField(String name, String type, boolean multiValued) {
+    void createField(String name, String type, boolean multiValued) {
         TestsSolrUtils.createField(client, name, type, multiValued);
     }
 
-    protected void prepareFiles() throws Exception {
+    void prepareFiles() throws Exception {
         // copy meteo.xsd
         copyTestData("meteo.xsd", testDir);
         // stationsData.xml

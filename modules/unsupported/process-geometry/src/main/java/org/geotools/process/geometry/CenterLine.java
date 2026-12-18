@@ -81,11 +81,7 @@ public class CenterLine {
     public static Geometry getCenterLine(Geometry geom) {
         return getCenterLine(geom, 5.0);
     }
-    /**
-     * @param geom
-     * @param perc_density TODO
-     * @return
-     */
+    /** @param perc_density TODO */
     public static Geometry getCenterLine(Geometry geom, double perc_density) {
         Geometry skel = Skeletonize.getSkeleton(geom, perc_density);
         // System.out.println(skel);

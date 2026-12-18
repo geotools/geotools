@@ -55,7 +55,6 @@ public class EsriExtensionTest {
         Citation authority = factory.getAuthority();
         Assert.assertNotNull(authority);
         Assert.assertEquals("ESRI", authority.getTitle().toString());
-        Assert.assertTrue(factory instanceof EsriExtension);
     }
 
     /** Tests the vendor. */

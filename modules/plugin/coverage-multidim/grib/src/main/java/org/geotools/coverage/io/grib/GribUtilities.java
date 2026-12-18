@@ -35,7 +35,7 @@ public class GribUtilities {
     /** String associated to the grib cache directory property */
     public static final String GRIB_CACHE_DIR = "GRIB_CACHE_DIR";
 
-    /** Static initialization of the GRIB cache directory if set as JAVA argument */
+    /* Static initialization of the GRIB cache directory if set as JAVA argument */
     static {
         final Object cacheDir = System.getProperty(GRIB_CACHE_DIR);
         if (cacheDir != null) {

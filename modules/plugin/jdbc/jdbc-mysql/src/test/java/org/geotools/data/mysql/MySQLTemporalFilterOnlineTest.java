@@ -37,8 +37,8 @@ public class MySQLTemporalFilterOnlineTest extends JDBCTemporalFilterOnlineTest 
 
     /**
      * Override to use a {@code java.time.LocalDateTime} instead of a {@code java.util.Date} because that is what the
-     * MySQL JDBC driver always returns since 8.0.23 and there is no automatic conversion from {@LocalDateTime} to
-     * {@Date}.
+     * MySQL JDBC driver always returns since 8.0.23 and there is no automatic conversion from {@code LocalDateTime} to
+     * {@code Date}.
      *
      * @param query actual query
      * @param dates expected dates

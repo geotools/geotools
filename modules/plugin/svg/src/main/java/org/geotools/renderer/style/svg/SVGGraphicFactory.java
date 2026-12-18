@@ -19,7 +19,7 @@ package org.geotools.renderer.style.svg;
 import java.awt.Component;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.awt.geom.Rectangle2D;
 import java.io.IOException;
 import java.net.URL;
@@ -78,18 +78,18 @@ public class SVGGraphicFactory implements Factory, ExternalGraphicFactory, Graph
     }
 
     /** Hints we care about */
-    private final Map<Key, Object> implementationHints = new HashMap<>();
+    private final Map<RenderingHints.Key, Object> implementationHints = new HashMap<>();
 
     public SVGGraphicFactory() {
         this(null);
     }
 
-    public SVGGraphicFactory(Map<Key, Object> hints) {
+    public SVGGraphicFactory(Map<RenderingHints.Key, Object> hints) {
         this.glyphCache = new RenderableSVGCache(hints);
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return implementationHints;
     }
 

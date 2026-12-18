@@ -55,7 +55,7 @@ public interface DimensionFilter {
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})
-    /** A filter that matches if the coordinate value on the given dimension is contained in the expected range. */
+    /* A filter that matches if the coordinate value on the given dimension is contained in the expected range. */
     final class RangeFilter implements DimensionFilter {
         private final Comparable lower;
         private final boolean lowerInclusive;

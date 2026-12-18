@@ -25,7 +25,7 @@ import org.geotools.geometry.Position2D;
 import org.junit.Test;
 
 public final class TriangulationFactoryTest {
-    /** Test (@link TringulationFactory). */
+    /** Test {@link TriangulationFactory}. */
     @Test
     public void testTringulationFactory() {
         Position sp1 = new Position2D(10, 10);
@@ -60,7 +60,7 @@ public final class TriangulationFactoryTest {
         }
     }
 
-    /** Test (@link TriangulationFactory). Triangles are tested with delaunay test. */
+    /** Test {@link TriangulationFactory}. Triangles are tested with delaunay test. */
     @Test
     public void testDelaunay() throws TriangulationException {
         // coordinates of quadrilateral for triangulation

@@ -1381,11 +1381,7 @@ public class HeterogenousCRSTest {
         assertThat(dataQuery.getFilter(), Matchers.instanceOf(And.class));
     }
 
-    /**
-     * Checks heteroCRS mosaic composition works even with property selection (e.g., the crs property is preserved)
-     *
-     * @throws Exception
-     */
+    /** Checks heteroCRS mosaic composition works even with property selection (e.g., the crs property is preserved) */
     @Test
     public void testHeteroPropertySelection() throws Exception {
         String testLocation = "hetero_utm";

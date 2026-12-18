@@ -67,8 +67,8 @@ public class Range<T extends Comparable<? super T>> implements Serializable {
     private final boolean isMinIncluded, isMaxIncluded;
 
     /**
-     * Creates a new range bounded by a single inclusive value. The {@linkplain #getMinimum minimum} and
-     * {@linkplain #getMaximum maximum} values are set to the given one.
+     * Creates a new range bounded by a single inclusive value. The {@linkplain #getMinValue minimum} and
+     * {@linkplain #getMaxValue maximum} values are set to the given one.
      *
      * @param elementClass The class of the range elements.
      * @param value The minimal and maximum value (inclusive), or {@code null} for an unbounded range.

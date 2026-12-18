@@ -112,13 +112,7 @@ public class GeoPkgSchemaExtension extends GeoPkgExtension {
         return result;
     }
 
-    /**
-     * Returns the constraint by name, or sets to null if missing
-     *
-     * @param contraintName
-     * @return
-     * @throws IOException
-     */
+    /** Returns the constraint by name, or sets to null if missing */
     public DataColumnConstraint getConstraint(String contraintName) throws IOException {
         try (Connection cx = geoPackage.connPool.getConnection()) {
             return getConstraint(contraintName, cx);

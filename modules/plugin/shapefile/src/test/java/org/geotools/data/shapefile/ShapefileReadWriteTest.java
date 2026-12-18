@@ -16,8 +16,6 @@
  */
 package org.geotools.data.shapefile;
 
-import static org.junit.Assert.fail;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -122,8 +120,8 @@ public class ShapefileReadWriteTest extends TestCaseSupport {
                             }
                         }
                     }
-                } catch (Exception e) {
-                    fail();
+                } catch (IOException e) {
+                    exception = e;
                 }
             }
         };

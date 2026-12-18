@@ -191,12 +191,10 @@ public class GeoJSONReaderTest {
                 + "}";
         geojson1 = geojson1.replace('\'', '"');
 
-        SimpleFeature f = null;
-
         SimpleFeatureCollection features = GeoJSONReader.parseFeatureCollection(geojson1);
         assertNotNull(features);
         assertFalse(features.isEmpty());
-        f = DataUtilities.first(features);
+        SimpleFeature f = DataUtilities.first(features);
 
         assertNotNull(f);
         assertEquals("features.0", f.getID());

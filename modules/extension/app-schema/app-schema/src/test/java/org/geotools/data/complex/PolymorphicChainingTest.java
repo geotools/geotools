@@ -51,7 +51,7 @@ public class PolymorphicChainingTest extends AppSchemaTestSupport {
 
     static final Name ARTIFACT = Types.typeName(EX_NS, "Artifact");
 
-    static FilterFactory ff;
+    FilterFactory ff;
 
     private static final String schemaBase = "/test-data/";
 
@@ -126,7 +126,7 @@ public class PolymorphicChainingTest extends AppSchemaTestSupport {
 
     /** Load all the data accesses. */
     private static void loadDataAccesses() throws Exception {
-        /** Load mapped feature data access */
+        /* Load mapped feature data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = PolymorphicChainingTest.class.getResource(schemaBase + "artifact_mapping.xml");
         assertNotNull(url);

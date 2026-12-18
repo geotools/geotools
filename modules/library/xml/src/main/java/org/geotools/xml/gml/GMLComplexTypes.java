@@ -3769,7 +3769,7 @@ public class GMLComplexTypes {
                         featureTypeMappings.get(element.getType().getNamespace() + "#" + element.getName());
 
             if (ft == null) {
-                ft = loadFeatureType(element, value, attrs);
+                ft = loadFeatureType(element);
             }
 
             Object[] values = new Object[ft.getAttributeCount()];
@@ -3847,27 +3847,27 @@ public class GMLComplexTypes {
         }
 
         private boolean isMatch(ElementValue[] value, SimpleFeatureType ft, int i, int k) {
-            AttributeDescriptor AttributeDescriptor = ft.getDescriptor(k);
+            AttributeDescriptor descriptor = ft.getDescriptor(k);
             String typeName = ft.getTypeName();
 
-            if (!AttributeDescriptor.getLocalName().equals(typeName)) return false;
+            if (!descriptor.getLocalName().equals(typeName)) return false;
 
             Class<?> instanceClass = value[i].getValue().getClass();
 
-            if (AttributeDescriptor instanceof ChoiceAttributeType choiceAT) {
+            if (descriptor instanceof ChoiceAttributeType choiceAT) {
                 Class<?>[] choices = choiceAT.getChoices();
                 for (Class<?> choice : choices) {
                     if (choice.isAssignableFrom(instanceClass)) return true;
                 }
             }
-            return AttributeDescriptor.getType().getBinding().isAssignableFrom(instanceClass);
+            return descriptor.getType().getBinding().isAssignableFrom(instanceClass);
         }
 
         private int searchByName(ElementValue[] value, SimpleFeatureType ft, int i, int j) {
             for (int k = 0; k < ft.getAttributeCount() && j == -1; k++) {
                 // TODO use equals
-                if (ft.getDescriptor(k).getLocalName() == null
-                                && value[i].getElement().getName() == null
+                if ((ft.getDescriptor(k).getLocalName() == null
+                                && value[i].getElement().getName() == null)
                         || ft.getDescriptor(k)
                                 .getLocalName()
                                 .equals(value[i].getElement().getName())) j = k;
@@ -3924,8 +3924,7 @@ public class GMLComplexTypes {
         /*
          * Creates a FT from the information provided
          */
-        private SimpleFeatureType loadFeatureType(Element element, ElementValue[] value, Attributes attrs)
-                throws SAXException {
+        private SimpleFeatureType loadFeatureType(Element element) throws SAXException {
 
             SimpleFeatureType ft = createFeatureType(element);
             featureTypeMappings.put(element.getType().getNamespace() + "#" + element.getName(), ft);

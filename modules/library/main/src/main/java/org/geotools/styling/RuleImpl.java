@@ -87,7 +87,7 @@ public class RuleImpl implements Rule, Cloneable {
     public RuleImpl(Rule rule) {
         this.symbolizers = new ArrayList<>();
         for (org.geotools.api.style.Symbolizer sym : rule.symbolizers()) {
-            if (sym instanceof Symbolizer) {
+            if (sym != null) {
                 this.symbolizers.add(sym);
             }
         }
@@ -97,9 +97,7 @@ public class RuleImpl implements Rule, Cloneable {
         if (rule.getDescription() != null && rule.getDescription().getAbstract() != null) {
             this.description.setTitle(rule.getDescription().getAbstract());
         }
-        if (rule.getLegend() instanceof Graphic) {
-            this.legend = rule.getLegend();
-        }
+        this.legend = rule.getLegend();
         this.name = rule.getName();
         this.filter = rule.getFilter();
         this.hasElseFilter = rule.isElseFilter();

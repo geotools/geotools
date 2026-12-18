@@ -1054,7 +1054,7 @@ public abstract class DateUtil {
             boolean isNormalLeapYear = year % 4 == 0;
             boolean is400LeapYear = year % 400 == 0;
             boolean is100NotLeapYear = year % 100 == 0;
-            int dcnt = is400LeapYear || isNormalLeapYear && !is100NotLeapYear ? 366 : 365;
+            int dcnt = is400LeapYear || (isNormalLeapYear && !is100NotLeapYear) ? 366 : 365;
 
             if (!bce) {
                 year--;
@@ -1383,7 +1383,7 @@ public abstract class DateUtil {
         int limit = enums.length - 1;
 
         while (base <= limit) {
-            int cur = base + limit >> 1;
+            int cur = (base + limit) >> 1;
             int diff = target.compareTo(enums[cur]);
 
             if (diff < 0) {

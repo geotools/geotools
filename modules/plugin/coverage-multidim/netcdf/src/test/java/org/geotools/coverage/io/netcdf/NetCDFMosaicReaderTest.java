@@ -581,7 +581,7 @@ public class NetCDFMosaicReaderTest {
             // close the reader and re-open it
             reader.dispose();
             reader = format.getReader(mosaic);
-            source = reader.getGranules("O3", true);
+            reader.getGranules("O3", true);
 
             // wait a bit, we have to make sure the old indexes are recognized as old
             Thread.sleep(1000);

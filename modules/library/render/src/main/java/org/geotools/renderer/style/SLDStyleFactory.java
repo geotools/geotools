@@ -742,13 +742,10 @@ public class SLDStyleFactory {
             ts2d.setHaloRadius(evalToFloat(halo.getRadius(), feature, 1));
         }
 
-        Graphic graphicShield = null;
-        if (symbolizer instanceof TextSymbolizer) {
-            graphicShield = symbolizer.getGraphic();
-            if (graphicShield != null) {
-                Style2D shieldStyle = createPointStyle(feature, symbolizer, graphicShield, scaleRange, true);
-                ts2d.setGraphic(shieldStyle);
-            }
+        Graphic graphicShield = symbolizer.getGraphic();
+        if (graphicShield != null) {
+            Style2D shieldStyle = createPointStyle(feature, symbolizer, graphicShield, scaleRange, true);
+            ts2d.setGraphic(shieldStyle);
         }
 
         return ts2d;

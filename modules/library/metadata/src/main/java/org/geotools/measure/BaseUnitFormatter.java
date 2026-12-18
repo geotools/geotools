@@ -266,7 +266,7 @@ public class BaseUnitFormatter implements UnitFormatter {
 
     protected static boolean isUnitIdentifierPart(char ch) {
         return Character.isLetter(ch)
-                || !Character.isWhitespace(ch)
+                || (!Character.isWhitespace(ch)
                         && !Character.isDigit(ch)
                         && ch != MIDDLE_DOT
                         && ch != '*'
@@ -280,7 +280,7 @@ public class BaseUnitFormatter implements UnitFormatter {
                         && ch != '\u00b3'
                         && ch != '^'
                         && ch != '+'
-                        && ch != '-';
+                        && ch != '-');
     }
 
     // Returns the name for the specified unit or null if product unit.

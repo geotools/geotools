@@ -32,7 +32,6 @@ import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.jdbc.BasicSQLDialect;
 import org.geotools.jdbc.JDBCDataStore;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.locationtech.jts.geom.Envelope;
 import org.locationtech.jts.geom.Geometry;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -46,10 +45,6 @@ public class DB2SQLDialectBasic extends BasicSQLDialect {
         delegate = new DB2SQLDialect(dataStore, info);
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.jdbc.SQLDialect#createCRS(int, java.sql.Connection)
-     *
-     */
     @Override
     public CoordinateReferenceSystem createCRS(int srid, Connection cx) throws SQLException {
         return delegate.createCRS(srid, cx);
@@ -202,7 +197,7 @@ public class DB2SQLDialectBasic extends BasicSQLDialect {
     }
 
     @Override
-    protected void addSupportedHints(Set<Key> hints) {
+    protected void addSupportedHints(Set<Hints.Key> hints) {
         delegate.addSupportedHints(hints);
     }
 

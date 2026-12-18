@@ -25,7 +25,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import org.geotools.api.feature.Feature;
 import org.geotools.api.feature.simple.SimpleFeature;
@@ -61,7 +60,6 @@ import org.geotools.process.factory.DescribeResult;
 import org.geotools.util.Converter;
 import org.geotools.util.ConverterFactory;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.logging.Logging;
 
 /**
  * Computes various attribute statistics over vector data sets.
@@ -73,8 +71,6 @@ import org.geotools.util.logging.Logging;
         description =
                 "Computes one or more aggregation functions on a feature attribute. Functions include Count, Average, Max, Median, Min, StdDev, and Sum.")
 public class AggregateProcess implements VectorProcess {
-
-    private static final Logger LOGGER = Logging.getLogger(AggregateProcess.class);
 
     // the functions this process can handle
     public enum AggregationFunction {

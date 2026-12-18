@@ -43,32 +43,17 @@ public class XmlComplexFeatureParserTest {
      * @param resourceName The name of the file whose stream you want. (Must be in test-data folder).
      * @return A FileInputStream of the file you requested.
      */
-    private FileInputStream getResourceAsFileInputStream(String resourceName) {
+    private FileInputStream getResourceAsFileInputStream(String resourceName) throws FileNotFoundException {
         final URL url = getClass().getResource("/org/geotools/data/wfs/internal/parsers/test-data/" + resourceName);
 
-        try {
-            return new FileInputStream(new File(url.getPath().replaceAll("%20", " ")));
-        } catch (FileNotFoundException fnfe) {
-            Assert.fail("Could not find the file '" + resourceName + "'.");
-        }
-
-        // I don't think this is actually reachable because the Assert.fail()
-        // should cause the method to terminate but it has to be here to
-        // compile.
-        return null;
+        return new FileInputStream(new File(url.getPath().replaceAll("%20", " ")));
     }
 
-    private XmlComplexFeatureParser getParser(String inputFileName) {
-        try {
-            return new XmlComplexFeatureParser(
-                    /* getFeatureResponseStream: */ getResourceAsFileInputStream(inputFileName),
-                    /* targetType: */ FakeTypes.Mine.MINETYPE_TYPE,
-                    /* featureDescriptorName: */ FakeTypes.Mine.NAME_Mine);
-        } catch (IOException ioe) {
-            Assert.fail("Can't find " + inputFileName);
-        }
-
-        return null;
+    private XmlComplexFeatureParser getParser(String inputFileName) throws IOException {
+        return new XmlComplexFeatureParser(
+                /* getFeatureResponseStream: */ getResourceAsFileInputStream(inputFileName),
+                /* targetType: */ FakeTypes.Mine.MINETYPE_TYPE,
+                /* featureDescriptorName: */ FakeTypes.Mine.NAME_Mine);
     }
 
     @Test

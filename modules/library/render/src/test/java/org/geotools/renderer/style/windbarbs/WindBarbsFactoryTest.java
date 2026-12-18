@@ -16,6 +16,12 @@
  */
 package org.geotools.renderer.style.windbarbs;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -35,7 +41,6 @@ import org.geotools.feature.simple.SimpleFeatureTypeBuilder;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.referencing.crs.DefaultGeographicCRS;
 import org.geotools.util.factory.GeoTools;
-import org.junit.Assert;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.locationtech.jts.geom.LineString;
@@ -46,7 +51,7 @@ import org.locationtech.jts.io.WKTWriter;
  *
  * @author Daniele Romagnoli, GeoSolutions SAS
  */
-public class WindBarbsFactoryTest extends Assert {
+public class WindBarbsFactoryTest {
 
     /** WKT_WRITER */
     private static final WKTWriter WKT_WRITER = new WKTWriter(2);

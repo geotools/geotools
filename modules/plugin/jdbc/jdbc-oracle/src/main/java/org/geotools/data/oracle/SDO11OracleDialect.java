@@ -43,16 +43,16 @@ class SDO11OracleDialect extends OracleDialect {
     @Override
     Geometry readGeometry(ResultSet rs, String column, GeometryFactory factory, Connection cx)
             throws IOException, SQLException {
-        return readGeometry(rs.getBytes(column), factory, cx);
+        return readGeometry(rs.getBytes(column));
     }
 
     @Override
     Geometry readGeometry(ResultSet rs, int column, GeometryFactory factory, Connection cx)
             throws IOException, SQLException {
-        return readGeometry(rs.getBytes(column), factory, cx);
+        return readGeometry(rs.getBytes(column));
     }
 
-    private Geometry readGeometry(byte[] rawGeometry, GeometryFactory factory, Connection cx) throws SQLException {
+    private Geometry readGeometry(byte[] rawGeometry) throws SQLException {
         if (rawGeometry == null) return null;
 
         throw new UnsupportedOperationException(

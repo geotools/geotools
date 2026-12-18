@@ -504,11 +504,7 @@ public abstract class AbstractPreGeneralizedFeatureSourceTest {
                 catIds.add(catid);
             };
 
-            try {
-                fCollection.accepts(checkSortVisitor, null);
-            } catch (Throwable e) {
-                Assert.fail();
-            }
+            fCollection.accepts(checkSortVisitor, null);
             Assert.assertEquals(catIds.size(), fCollection.size());
             ds.dispose();
 

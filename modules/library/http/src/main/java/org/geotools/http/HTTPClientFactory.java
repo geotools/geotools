@@ -47,7 +47,6 @@ public interface HTTPClientFactory {
      * <p>Takes care of any delegation
      *
      * @param hints Merged with system defaults
-     * @return
      */
     HTTPClient createClient(Hints hints, List<Class<? extends HTTPBehavior>> behaviors);
 }

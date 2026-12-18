@@ -54,11 +54,10 @@ public final class Interpolator2D extends GridCoverage2D {
      * The source grid coverage which was specified at construction time (never {@code null}).
      *
      * @serial This field duplicate the value obtained by <code>{@linkplain #getSources()}(0)</code> except if this
-     *     coverage has been deserialized. The source is required in order to get the {@link #view} method to work.
-     *     Because the {@linkplain GridCoverage2D#image image} contained in the source is the same one than in this
-     *     {@link Calculator2D}, there is few cost in keeping it.
+     *     coverage has been deserialized. Because the {@linkplain GridCoverage2D#image image} contained in the source
+     *     is the same one than in this {@link Calculator2D}, there is few cost in keeping it.
      */
-    protected final GridCoverage2D source;
+    final GridCoverage2D source;
 
     /** For cross-version compatibility. */
     @Serial
@@ -188,7 +187,8 @@ public final class Interpolator2D extends GridCoverage2D {
         boolean hasROI = roiProp != null;
         Object noDataProp = CoverageUtilities.getNoDataProperty(coverage);
         boolean hasNoData = noDataProp != null;
-        if (interpolations.length == 0 || interpolations[0] instanceof InterpolationNearest && !hasROI && !hasNoData) {
+        if (interpolations.length == 0
+                || (interpolations[0] instanceof InterpolationNearest && !hasROI && !hasNoData)) {
             return coverage;
         }
         return new Interpolator2D(coverage, interpolations, 0, be);

@@ -124,7 +124,7 @@ public class RangeLookupProcess implements RasterProcess {
                 throw new ProcessException(MessageFormat.format(ErrorKeys.ILLEGAL_ARGUMENT_$2, "band", band));
             }
 
-            if (band == 0 && numbands > 0 || band > 0) {
+            if ((band == 0 && numbands > 0) || band > 0) {
                 worker.retainBands(new int[] {band});
             }
         }

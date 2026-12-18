@@ -66,10 +66,8 @@ public class NetCDFTimeUtilities {
         SECOND_SET.add("seconds");
     }
 
-    /** */
     private NetCDFTimeUtilities() {}
 
-    /** @param origin */
     public static String checkDateDigits(String origin) {
         String digitsCheckedOrigin = "";
         if (origin.indexOf("-") > 0) {
@@ -130,7 +128,6 @@ public class NetCDFTimeUtilities {
         return new GregorianCalendar(year, month - 1, day);
     }
 
-    /** */
     public static int getTimeSubUnitsValue(String units, Double vd) {
         if (units == null || units.isEmpty()) {
             return 0;
@@ -276,7 +273,6 @@ public class NetCDFTimeUtilities {
         return -1;
     }
 
-    /** */
     public static String trimFractionalPart(String value) {
         value = value.trim();
         for (int i = value.length(); --i >= 0; ) {

@@ -259,12 +259,10 @@ public class LiteCoordinateSequence extends PackedCoordinateSequence implements 
         return env;
     }
 
-    /** */
     public double[] getArray() {
         return coords;
     }
 
-    /** @param coords2 */
     public void setArray(double[] coords2) {
         init(coords2, dimension);
         coordRef = null;

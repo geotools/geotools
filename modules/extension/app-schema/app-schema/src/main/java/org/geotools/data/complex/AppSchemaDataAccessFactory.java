@@ -33,7 +33,6 @@ import org.geotools.RepositoryResolvingDataAccess;
 import org.geotools.api.data.DataAccess;
 import org.geotools.api.data.DataAccessFactory;
 import org.geotools.api.data.DataStore;
-import org.geotools.api.data.DataStoreFactorySpi;
 import org.geotools.api.data.Parameter;
 import org.geotools.api.data.Repository;
 import org.geotools.api.feature.Feature;
@@ -232,8 +231,8 @@ public class AppSchemaDataAccessFactory implements DataAccessFactory {
     }
 
     @Override
-    public DataStoreFactorySpi.Param[] getParametersInfo() {
-        return new DataStoreFactorySpi.Param[] {
+    public Param[] getParametersInfo() {
+        return new Param[] {
             AppSchemaDataAccessFactory.DBTYPE,
             AppSchemaDataAccessFactory.URL,
             AppSchemaDataAccessFactory.DELEGATE_STORE_NAME,

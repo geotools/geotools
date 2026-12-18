@@ -267,12 +267,7 @@ public class GeoParquetTestSupport extends ExternalResource {
         return null;
     }
 
-    /**
-     * Generates the test files for GeoParquet testing.
-     *
-     * @throws IOException
-     * @throws SQLException
-     */
+    /** Generates the test files for GeoParquet testing. */
     private void generateTestFiles() throws IOException, SQLException {
         if (filesGenerated) {
             return;

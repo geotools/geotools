@@ -461,7 +461,7 @@ class RasterLayerRequest {
     /**
      * Return a crop region from a specified envelope, leveraging on the grid to world transformation.
      *
-     * @throws TransformException in case a problem occurs when going back to raster space.
+     * @throws DataSourceException in case a problem occurs when going back to raster space.
      */
     private void computeCropRasterArea() throws DataSourceException {
 
@@ -567,7 +567,7 @@ class RasterLayerRequest {
         // on.
         //
         computeCropBBOX();
-        if (empty || cropBBox != null && cropBBox.isEmpty()) {
+        if (empty || (cropBBox != null && cropBBox.isEmpty())) {
             if (LOGGER.isLoggable(Level.FINE)) LOGGER.log(Level.FINE, "RequestedBBox empty or null");
             // this means that we do not have anything to load at all!
             empty = true;
@@ -578,7 +578,7 @@ class RasterLayerRequest {
         // CROP SOURCE REGION using the refined requested envelope
         //
         computeCropRasterArea();
-        if (empty || destinationRasterArea != null && destinationRasterArea.isEmpty()) {
+        if (empty || (destinationRasterArea != null && destinationRasterArea.isEmpty())) {
             if (LOGGER.isLoggable(Level.FINE)) LOGGER.log(Level.FINE, "CropRasterArea empty or null");
             // this means that we do not have anything to load at all!
             return;

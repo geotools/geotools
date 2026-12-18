@@ -167,7 +167,7 @@ public class ExponentialFunction extends FunctionImpl {
         double value1 = lower.value.evaluate(object, Double.class);
         double stop2 = upper.stop.evaluate(object, Double.class);
         double value2 = upper.value.evaluate(object, Double.class);
-        double t = exponentialInterpolationRatio(object, inputValue, base, stop1, stop2);
+        double t = exponentialInterpolationRatio(inputValue, base, stop1, stop2);
 
         return value1 * (1 - t) + value2 * t;
     }
@@ -199,8 +199,7 @@ public class ExponentialFunction extends FunctionImpl {
      * <p>(Note: a slightly different form for `ratio`, `(base^(x-x0) - 1) / (base^(x1-x0) - 1) `, is equivalent, but
      * requires fewer expensive `Math.pow()` operations.)
      */
-    private double exponentialInterpolationRatio(
-            Object object, double inputValue, double base, double stop1, double stop2) {
+    private double exponentialInterpolationRatio(double inputValue, double base, double stop1, double stop2) {
         double difference = stop2 - stop1;
         double progress = inputValue - stop1;
 

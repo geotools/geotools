@@ -94,11 +94,7 @@ public class STACDataStore extends ContentDataStore {
         }
     }
 
-    /**
-     * Maximum number of STAC items a collection will ever provide (set to zero or negative not to have this limit).
-     *
-     * @param hardLimit
-     */
+    /** Maximum number of STAC items a collection will ever provide (set to zero or negative not to have this limit). */
     public void setHardLimit(int hardLimit) {
         this.hardLimit = hardLimit;
     }

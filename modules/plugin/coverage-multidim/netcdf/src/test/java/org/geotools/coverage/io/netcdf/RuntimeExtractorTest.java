@@ -16,6 +16,8 @@
  */
 package org.geotools.coverage.io.netcdf;
 
+import static org.junit.Assert.assertEquals;
+
 import java.io.File;
 import java.util.Arrays;
 import java.util.Date;
@@ -26,11 +28,10 @@ import org.geotools.feature.simple.SimpleFeatureTypeBuilder;
 import org.geotools.gce.imagemosaic.properties.PropertiesCollector;
 import org.geotools.imageio.netcdf.utilities.RuntimeExtractorSPI;
 import org.geotools.test.TestData;
-import org.junit.Assert;
 import org.junit.Test;
 
 /** @author Daniele Romagnoli, GeoSolutions SAS */
-public class RuntimeExtractorTest extends Assert {
+public class RuntimeExtractorTest {
 
     @Test
     public void runtimeTest() throws Exception {

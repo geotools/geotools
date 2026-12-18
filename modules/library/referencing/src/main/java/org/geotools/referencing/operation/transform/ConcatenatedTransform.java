@@ -56,8 +56,8 @@ public class ConcatenatedTransform extends AbstractMathTransform implements Seri
     private static final double EPSILON = 1E-10;
 
     /**
-     * Maximum length of temporary {@double[]} arrays to be created, used for performing transformations in batch. A
-     * value of 256 will consumes 2 kilobytes of memory. It is better to avoid too high values since allocating and
+     * Maximum length of temporary {@code double[]} arrays to be created, used for performing transformations in batch.
+     * A value of 256 will consumes 2 kilobytes of memory. It is better to avoid too high values since allocating and
      * initializing the array elements to zero have a cost.
      */
     private static final int TEMPORARY_ARRAY_LENGTH = 256;

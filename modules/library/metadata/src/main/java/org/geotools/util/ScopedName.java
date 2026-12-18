@@ -29,8 +29,8 @@ import org.geotools.api.util.LocalName;
 import org.geotools.api.util.NameSpace;
 
 /**
- * Fully qualified identifier for an object. A {@code ScopedName} contains a {@link LocalName} as
- * {@linkplain #asLocalName head} and a {@linkplain GenericName}, which may be a {@link LocalName} or an other
+ * Fully qualified identifier for an object. A {@code ScopedName} contains a {@link LocalName} as {@linkplain #head
+ * head} and a {@linkplain GenericName}, which may be a {@link LocalName} or an other
  * {@link org.geotools.api.util.ScopedName}.
  *
  * @since 2.1

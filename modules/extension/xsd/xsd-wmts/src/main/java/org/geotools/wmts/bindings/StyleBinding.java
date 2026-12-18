@@ -74,11 +74,11 @@ import org.geotools.xsd.Node;
  */
 public class StyleBinding extends DescriptionTypeBinding {
 
-    wmtsv_1Factory wmtsv_1Factory;
+    wmtsv_1Factory factory;
 
     public StyleBinding(wmtsv_1Factory factory) {
         super(Ows10Factory.eINSTANCE);
-        this.wmtsv_1Factory = factory;
+        this.factory = factory;
     }
 
     /** @generated */
@@ -110,7 +110,7 @@ public class StyleBinding extends DescriptionTypeBinding {
     public Object parse(ElementInstance instance, Node node, Object value) throws Exception {
 
         if (!(value instanceof StyleType)) {
-            value = wmtsv_1Factory.createStyleType();
+            value = factory.createStyleType();
         }
 
         // Call DescriptionType parser to load the object with the DescriptionType values

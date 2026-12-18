@@ -242,7 +242,7 @@ public class OracleFilterToSQL extends PreparedFilterToSQL {
             }
         } else if (function instanceof JsonPointerFunction) {
             try {
-                out.write(encodeJsonPointer(function, extraData));
+                out.write(encodeJsonPointer(function));
                 return extraData;
             } catch (IOException ioe) {
                 throw new RuntimeException(IO_ERROR, ioe);
@@ -252,7 +252,7 @@ public class OracleFilterToSQL extends PreparedFilterToSQL {
         return super.visit(function, extraData);
     }
 
-    private String encodeJsonPointer(Function jsonPointer, Object extraData) {
+    private String encodeJsonPointer(Function jsonPointer) {
         Expression json = getParameter(jsonPointer, 0, true);
         Expression pointer = getParameter(jsonPointer, 1, true);
         if (json instanceof PropertyName propertyName && pointer instanceof Literal literal) {

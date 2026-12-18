@@ -53,7 +53,7 @@ public class GeometryColumnEncoder {
         if (distance == null) {
             encodeNotSimplified(gatt, prefix, sql, force2D);
         } else {
-            encodeSimplified(gatt, prefix, sql, force2D, distance);
+            encodeSimplified(gatt, prefix, sql, distance);
         }
 
         if (encodeBase64) {
@@ -85,8 +85,7 @@ public class GeometryColumnEncoder {
         sql.append(")");
     }
 
-    private void encodeSimplified(
-            GeometryDescriptor gatt, String prefix, StringBuffer sql, boolean force2D, double distance) {
+    private void encodeSimplified(GeometryDescriptor gatt, String prefix, StringBuffer sql, double distance) {
         boolean geography = "geography".equals(gatt.getUserData().get(JDBCDataStore.JDBC_NATIVE_TYPENAME));
 
         if (geography) {

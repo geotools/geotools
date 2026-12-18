@@ -134,8 +134,6 @@ public class GTWarpPropertyGenerator extends PropertyGeneratorImpl {
             final PlanarImage constantImage =
                     ConstantDescriptor.create(Float.valueOf(w), Float.valueOf(h), new Byte[] {(byte) 255}, hints);
 
-            PlanarImage roiImage = null;
-
             // Make sure to specify tileCache, tileScheduler, tileRecyclier, by cloning hints.
             RenderingHints warpingHints = op.getRenderingHints();
             warpingHints.remove(ImageN.KEY_IMAGE_LAYOUT);
@@ -163,7 +161,7 @@ public class GTWarpPropertyGenerator extends PropertyGeneratorImpl {
             il.setTileHeight(op.getTileHeight());
             localHints.put(ImageN.KEY_IMAGE_LAYOUT, il);
             // we need to use JAI-EXT own warp, the ImageN one ignores the ROI
-            roiImage = ImageN.create("Warp", paramBlk, localHints);
+            PlanarImage roiImage = ImageN.create("Warp", paramBlk, localHints);
             ROI dstROI = new ROI(roiImage, 1);
 
             // If necessary, clip the warped ROI to the destination bounds.

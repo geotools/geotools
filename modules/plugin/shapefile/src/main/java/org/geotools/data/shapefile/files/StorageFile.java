@@ -121,7 +121,7 @@ public final class StorageFile implements Comparable<StorageFile>, FileWriter {
                         LOGGER.fine("Unable to rename temporary file to the file: "
                                 + dest
                                 + " when attempting to replace with temporary copy");
-                        copyFile(storage, url, dest);
+                        copyFile(storage, dest);
                     }
                 } catch (IOException e) {
                     LOGGER.log(Level.SEVERE, "Unable to replace original file with temporary.", e);
@@ -149,7 +149,7 @@ public final class StorageFile implements Comparable<StorageFile>, FileWriter {
     }
 
     @SuppressWarnings("resource")
-    private static void copyFile(File storage, URL url, File dest) throws FileNotFoundException, IOException {
+    private static void copyFile(File storage, File dest) throws FileNotFoundException, IOException {
         try (FileChannel in = new FileInputStream(storage).getChannel();
                 FileChannel out = new FileOutputStream(dest).getChannel()) {
 

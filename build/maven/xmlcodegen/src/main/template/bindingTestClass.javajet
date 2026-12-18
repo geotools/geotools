@@ -5,9 +5,6 @@
     XSDNamedComponent named = (XSDNamedComponent)arguments[0];
     
     XSDSchema schema = named.getSchema();
-    XSDTypeDefinition type = null;
-   
-    String ns = schema.getTargetNamespace();
     String prefix = Schemas.getTargetPrefix( schema );
 %>
 

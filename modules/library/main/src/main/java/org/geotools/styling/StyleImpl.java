@@ -154,7 +154,7 @@ public class StyleImpl implements Style, Cloneable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(featureTypeStyles, description, name, defaultB, background, defaultSymbolizer);
+        return Objects.hash(featureTypeStyles, description, name, background);
     }
 
     /**

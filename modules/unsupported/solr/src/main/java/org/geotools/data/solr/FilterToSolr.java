@@ -527,7 +527,7 @@ public class FilterToSolr implements FilterVisitor {
     /**
      * Escape with "\\" the phrase according to Lucene special characters and other characters passed as input
      *
-     * @see {@link FilterToSolr#LUCENE_SPECIAL_CHARACTERS}
+     * @see FilterToSolr#LUCENE_SPECIAL_CHARACTERS
      * @param searchPhrase the phrase to escape
      * @param otherEscapes additional parameters to escape other than {@link FilterToSolr#LUCENE_SPECIAL_CHARACTERS}
      * @return the escaped string

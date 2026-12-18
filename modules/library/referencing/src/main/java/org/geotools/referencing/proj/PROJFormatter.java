@@ -383,7 +383,6 @@ public class PROJFormatter {
      * That's the main method to get the PROJ String out of a {@link PROJFormattable}.
      *
      * @param formattable the identified object to be formatted
-     * @return
      */
     public String toPROJ(PROJFormattable formattable) {
         if (formattable instanceof IdentifiedObject identifiedObject) {

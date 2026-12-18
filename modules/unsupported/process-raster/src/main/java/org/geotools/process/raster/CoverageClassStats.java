@@ -60,14 +60,6 @@ import org.geotools.process.factory.DescribeResult;
         description = "Calculates statistics from coverage" + " values classified into bins/classes.")
 public class CoverageClassStats implements RasterProcess {
 
-    private GridCoverage2D coverage;
-    private List<StatsType> stats;
-    private Integer band;
-    private Integer classes;
-    private ClassificationMethod method;
-    private Double noData;
-    private ProgressListener progressListener;
-
     @DescribeResult(name = "results", description = "The classified results")
     public Results execute(
             @DescribeParameter(name = "coverage", description = "The coverage to analyze") GridCoverage2D coverage,
@@ -89,14 +81,6 @@ public class CoverageClassStats implements RasterProcess {
                     Double noData,
             ProgressListener progressListener)
             throws ProcessException, IOException {
-        this.coverage = coverage;
-        this.stats = stats;
-        this.band = band;
-        this.classes = classes;
-        this.method = method;
-        this.noData = noData;
-        this.progressListener = progressListener;
-
         //
         // initial checks/defaults
         //

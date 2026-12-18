@@ -254,8 +254,6 @@ public class StyleBuilderTest {
         ExtentBuilder b = new ExtentBuilder<>();
         assertNull(b.unset().build());
         assertNotNull(b.reset().build());
-
-        b = new ExtentBuilder<>(this);
     }
 
     @Test
@@ -326,8 +324,6 @@ public class StyleBuilderTest {
         LayerFeatureConstraintsBuilder b = new LayerFeatureConstraintsBuilder<>();
         assertNull(b.unset().build());
         assertNotNull(b.reset().build());
-
-        b = new LayerFeatureConstraintsBuilder<>(this);
     }
 
     @Test
@@ -400,11 +396,7 @@ public class StyleBuilderTest {
         assertNotNull(b.reset().build());
     }
 
-    /**
-     * Testing if the ExternalGraphic within LegendGraphic is kept after a call to RuleBuilder.reset(Rule)
-     *
-     * @throws Exception
-     */
+    /** Testing if the ExternalGraphic within LegendGraphic is kept after a call to RuleBuilder.reset(Rule) */
     @Test
     public void testRuleBuilderWithLegendGraphicClone() throws Exception {
         org.geotools.styling.StyleBuilder builder = new org.geotools.styling.StyleBuilder();

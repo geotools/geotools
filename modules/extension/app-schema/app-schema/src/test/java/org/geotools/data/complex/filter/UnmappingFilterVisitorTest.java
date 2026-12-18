@@ -355,7 +355,7 @@ public class UnmappingFilterVisitorTest extends AppSchemaTestSupport {
         List<Expression> unrolled = (List) propNameExpression.accept(visitor, null);
         assertNotNull(unrolled);
         assertEquals(1, unrolled.size());
-        assertTrue(unrolled.get(0) instanceof Expression);
+        assertNotNull(unrolled.get(0));
     }
 
     /**
@@ -387,7 +387,7 @@ public class UnmappingFilterVisitorTest extends AppSchemaTestSupport {
             List<Expression> unrolled = (List) propNameExpression.accept(visitor, null);
             assertNotNull(unrolled);
             assertEquals(1, unrolled.size());
-            assertTrue(unrolled.get(0) instanceof Expression);
+            assertNotNull(unrolled.get(0));
             assertEquals(unrolled.get(0).toString(), "strConcat([bh.], [BGS_ID])");
         }
 
@@ -410,7 +410,7 @@ public class UnmappingFilterVisitorTest extends AppSchemaTestSupport {
             List<Expression> unrolled = (List) propNameExpression.accept(visitor, null);
             assertNotNull(unrolled);
             assertEquals(1, unrolled.size());
-            assertTrue(unrolled.get(0) instanceof Expression);
+            assertNotNull(unrolled.get(0));
             assertEquals(unrolled.get(0).toString(), "strConcat([bh.], [BGS_ID])");
         }
     }

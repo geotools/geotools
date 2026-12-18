@@ -413,7 +413,7 @@ public final class CRSUtilities {
      * @todo Move this method as a static method in {@link org.geotools.referencing.CRS}. Or yet better: move formatting
      *     code in {@code GeographicBoundingBox.toString()} method, and move the transformation code into
      *     {@code GeographicBoundingBox} constructor.
-     * @todo Do not requires specifically WGS 84, using {@link #getStandardGeographicCRS}.
+     * @todo Do not requires specifically WGS 84, using {@link #getStandardGeographicCRS2D}.
      */
     public static String toWGS84String(CoordinateReferenceSystem crs, Rectangle2D bounds) {
         Exception exception;

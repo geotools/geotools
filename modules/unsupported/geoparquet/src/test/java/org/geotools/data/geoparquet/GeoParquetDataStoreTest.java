@@ -483,8 +483,6 @@ public class GeoParquetDataStoreTest {
      * @param typeName The feature type name to test
      * @param geomType The expected geometry class
      * @throws IOException If there's an error accessing the schema
-     * @throws FactoryException
-     * @throws NoSuchAuthorityCodeException
      */
     private void testGeometryAttribute(GeoparquetDataStore store, String typeName, Class<? extends Geometry> geomType)
             throws Exception {

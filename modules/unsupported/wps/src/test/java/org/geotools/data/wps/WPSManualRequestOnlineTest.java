@@ -189,8 +189,6 @@ public class WPSManualRequestOnlineTest extends OnlineTestCase {
 
                 assertTrue(postText.toString().contains("wps:Reference"));
             }
-        } catch (Exception e) {
-            fail();
         }
     }
 

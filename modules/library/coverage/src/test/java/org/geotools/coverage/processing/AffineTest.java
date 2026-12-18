@@ -28,8 +28,6 @@ import org.eclipse.imagen.Interpolation;
 import org.eclipse.imagen.PlanarImage;
 import org.eclipse.imagen.ROI;
 import org.eclipse.imagen.ROIShape;
-import org.eclipse.imagen.media.range.Range;
-import org.eclipse.imagen.media.range.RangeFactory;
 import org.geotools.api.parameter.ParameterValueGroup;
 import org.geotools.coverage.grid.GridCoverage2D;
 import org.geotools.coverage.grid.Viewer;
@@ -71,9 +69,9 @@ public class AffineTest extends GridProcessingTestBase {
         //
         ///////////////////////////////////////////////////////////////////////
         Interpolation interp = Interpolation.getInstance(Interpolation.INTERP_NEAREST);
-        affine(originallyIndexedCoverage, interp, null, null);
-        affine(indexedCoverage, interp, null, null);
-        affine(indexedCoverageWithTransparency, interp, null, null);
+        affine(originallyIndexedCoverage, interp, null);
+        affine(indexedCoverage, interp, null);
+        affine(indexedCoverageWithTransparency, interp, null);
 
         ///////////////////////////////////////////////////////////////////////
         //
@@ -83,9 +81,7 @@ public class AffineTest extends GridProcessingTestBase {
         RenderedImage src = originallyIndexedCoverage.getRenderedImage();
         ROI roi = new ROIShape(
                 new Rectangle(src.getMinX() + 1, src.getMinY() + 1, src.getWidth() / 2, src.getHeight() / 2));
-        Range nodata = RangeFactory.create(12, 12);
-        affine(originallyIndexedCoverage, interp, roi, null);
-        affine(originallyIndexedCoverage, interp, null, nodata);
+        affine(originallyIndexedCoverage, interp, roi);
 
         ///////////////////////////////////////////////////////////////////////
         //
@@ -93,8 +89,8 @@ public class AffineTest extends GridProcessingTestBase {
         //
         ///////////////////////////////////////////////////////////////////////
         interp = Interpolation.getInstance(Interpolation.INTERP_BILINEAR);
-        affine(indexedCoverage, interp, null, null);
-        affine(indexedCoverageWithTransparency, interp, null, null);
+        affine(indexedCoverage, interp, null);
+        affine(indexedCoverageWithTransparency, interp, null);
 
         ///////////////////////////////////////////////////////////////////////
         //
@@ -102,10 +98,10 @@ public class AffineTest extends GridProcessingTestBase {
         //
         ///////////////////////////////////////////////////////////////////////
         interp = Interpolation.getInstance(Interpolation.INTERP_NEAREST);
-        affine(floatCoverage, interp, null, null);
+        affine(floatCoverage, interp, null);
 
         // Play with a rotated coverage
-        affine(rotate(floatCoverage, Math.PI / 4), null, null, null);
+        affine(rotate(floatCoverage, Math.PI / 4), null, null);
     }
 
     /**
@@ -114,7 +110,7 @@ public class AffineTest extends GridProcessingTestBase {
      * @param coverage The coverage to transfor.
      * @param interp The interpolation to use.
      */
-    private void affine(final GridCoverage2D coverage, final Interpolation interp, final ROI roi, final Range nodata) {
+    private void affine(final GridCoverage2D coverage, final Interpolation interp, final ROI roi) {
         // Caching initial properties.
         final RenderedImage originalImage = coverage.getRenderedImage();
         final int w = originalImage.getWidth();

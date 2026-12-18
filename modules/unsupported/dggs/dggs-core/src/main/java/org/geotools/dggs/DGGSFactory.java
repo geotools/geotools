@@ -23,11 +23,7 @@ import org.geotools.api.data.Parameter;
 /** Factory creating DGGS intances */
 public interface DGGSFactory {
 
-    /**
-     * Identifier of the factory
-     *
-     * @return
-     */
+    /** Identifier of the factory */
     String getId();
 
     /**
@@ -37,12 +33,7 @@ public interface DGGSFactory {
      */
     Parameter[] getParametersInfo();
 
-    /**
-     * Creates an instance of
-     *
-     * @param params
-     * @return
-     */
+    /** Creates an instance of */
     DGGSInstance createInstance(Map<String, ?> params) throws IOException;
 
     /**

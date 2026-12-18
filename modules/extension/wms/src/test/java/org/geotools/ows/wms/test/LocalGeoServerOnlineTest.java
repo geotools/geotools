@@ -341,12 +341,6 @@ public class LocalGeoServerOnlineTest extends WMSOnlineTestSupport {
         }
     }
 
-    /**
-     * @param wms2
-     * @param layer
-     * @param crs
-     * @return
-     */
     private GetMapRequest generateGetMap(WebMapServer wms2, Layer layer, CoordinateReferenceSystem crs) {
         layer.clearCache();
         GeneralBounds envelope = wms2.getEnvelope(layer, crs);

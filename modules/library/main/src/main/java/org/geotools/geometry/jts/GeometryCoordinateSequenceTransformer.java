@@ -174,7 +174,6 @@ public class GeometryCoordinateSequenceTransformer {
         return transformed;
     }
 
-    /** @throws TransformException */
     public LineString transformLineString(LineString ls, GeometryFactory gf) throws TransformException {
         if (ls instanceof CurvedGeometry geometry && curveCompatible) {
             return transformCurvedLineString(geometry, gf);
@@ -230,7 +229,6 @@ public class GeometryCoordinateSequenceTransformer {
         }
     }
 
-    /** */
     public Point transformPoint(Point point, GeometryFactory gf) throws TransformException {
 
         // if required, init csTransformer using geometry's CSFactory
@@ -247,7 +245,6 @@ public class GeometryCoordinateSequenceTransformer {
         return csTransformer.transform(cs, transform);
     }
 
-    /** */
     public Polygon transformPolygon(Polygon polygon, GeometryFactory gf) throws TransformException {
         LinearRing exterior = (LinearRing) transformLineString(polygon.getExteriorRing(), gf);
         LinearRing[] interiors = new LinearRing[polygon.getNumInteriorRing()];

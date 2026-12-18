@@ -413,11 +413,11 @@ public class StrokeImpl implements Stroke, Cloneable {
                 clone.setDashArray(new ArrayList<>(dashArray));
             }
 
-            if (fillGraphic != null && fillGraphic instanceof Cloneable) {
+            if (fillGraphic != null) {
                 clone.fillGraphic = (GraphicImpl) fillGraphic.clone();
             }
 
-            if (strokeGraphic != null && fillGraphic instanceof Cloneable) {
+            if (strokeGraphic != null) {
                 clone.strokeGraphic = (GraphicImpl) strokeGraphic.clone();
             }
 

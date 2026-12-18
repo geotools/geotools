@@ -67,11 +67,7 @@ public abstract class JDBCDataStoreOnlineTest extends JDBCTestSupport {
         super();
     }
 
-    /**
-     * Constructs the test with a target coordinate precision for geometry comparisons
-     *
-     * @param coordinateEps
-     */
+    /** Constructs the test with a target coordinate precision for geometry comparisons */
     protected JDBCDataStoreOnlineTest(double coordinateEps) {
         super(coordinateEps);
     }

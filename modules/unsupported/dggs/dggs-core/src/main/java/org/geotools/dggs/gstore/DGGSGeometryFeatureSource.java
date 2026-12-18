@@ -221,12 +221,7 @@ class DGGSGeometryFeatureSource<I> extends ContentFeatureSource implements DGGSF
         return SimpleFeatureTypeBuilder.retype(getSchema(), new ArrayList<>(attributes));
     }
 
-    /**
-     * Injects the DGGS instance into the DGGS specific functions
-     *
-     * @param originalQuery
-     * @return
-     */
+    /** Injects the DGGS instance into the DGGS specific functions */
     private Query injectDGGS(Query originalQuery) {
         Filter originalFilter = originalQuery.getFilter();
         Filter filter = (Filter) originalFilter.accept(new DGGSFilterVisitor(store.dggs), null);

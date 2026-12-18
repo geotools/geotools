@@ -15,7 +15,6 @@ import org.geotools.api.util.InternationalString;
  * General parameter interface.
  *
  * @author Justin Deoliveira, OpenGeo
- * @param <T>
  */
 public interface Parameter<T> {
 

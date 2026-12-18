@@ -169,8 +169,7 @@ public class VectorMosaicFeatureSource extends ContentFeatureSource {
      */
     private ReferencedEnvelope getReferenceEnvelopeMaybeManually(FeatureSource source, Query boundsQuery)
             throws IOException {
-        ReferencedEnvelope bounds = null;
-        bounds = source.getBounds(boundsQuery);
+        ReferencedEnvelope bounds = source.getBounds(boundsQuery);
         if (bounds == null) {
             bounds = new ReferencedEnvelope(source.getSchema().getCoordinateReferenceSystem());
 
@@ -560,7 +559,7 @@ public class VectorMosaicFeatureSource extends ContentFeatureSource {
      * @throws IOException if data store can't be found
      */
     public DataStore initGranule(VectorMosaicGranule granule, boolean isSampleForType) throws IOException {
-        DataStore dataStore = null;
+        DataStore dataStore;
         setupGranuleStore(granule);
         Optional<DataStore> dataStoreOptional = finder.findDataStore(granule, isSampleForType);
         dataStore = dataStoreOptional.orElseThrow(() -> new IOException("No data store found for granule"));

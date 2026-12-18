@@ -309,7 +309,7 @@ public abstract class AbstractWfsDataStoreOnlineTest extends OnlineTestSupport {
     @Test
     public void testTypes() throws Exception {
 
-        assertTrue(wfs instanceof WFSDataStore);
+        assertNotNull(wfs);
 
         String[] types = wfs.getTypeNames();
         List<String> typeNames = Arrays.asList(types);
@@ -399,7 +399,7 @@ public abstract class AbstractWfsDataStoreOnlineTest extends OnlineTestSupport {
                         bounds.getMaxX(),
                         srsName);
 
-        /** This one does not implement the deprecated geotools filter interfaces */
+        /* This one does not implement the deprecated geotools filter interfaces */
         final BBOX strictBBox = new BBOX() {
 
             @Override

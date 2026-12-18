@@ -89,7 +89,7 @@ public class GMLCoordinatesTypeBinding extends AbstractComplexBinding {
     /**
      *
      * <!-- begin-user-doc -->
-     * Returns an object of type {@see org.locationtech.jts.geom.CoordinateSequence} TODO: this method should do more
+     * Returns an object of type {@link org.locationtech.jts.geom.CoordinateSequence} TODO: this method should do more
      * validation of the string
      * <!-- end-user-doc -->
      *

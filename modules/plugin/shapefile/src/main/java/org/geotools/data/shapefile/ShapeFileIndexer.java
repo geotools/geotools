@@ -375,7 +375,6 @@ class ShapeFileIndexer implements FileWriter {
         maxDepth = i;
     }
 
-    /** @param shpFiles */
     public void setShapeFileName(ShpFiles shpFiles) {
         this.shpFiles = shpFiles;
     }

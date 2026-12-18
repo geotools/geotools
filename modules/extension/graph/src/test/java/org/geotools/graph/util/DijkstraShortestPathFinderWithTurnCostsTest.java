@@ -16,9 +16,7 @@
  */
 package org.geotools.graph.util;
 
-import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.List;
 import org.geotools.graph.build.line.BasicLineGraphGenerator;
 import org.geotools.graph.path.DijkstraShortestPathFinder;
 import org.geotools.graph.structure.Graph;
@@ -64,8 +62,6 @@ public class DijkstraShortestPathFinderWithTurnCostsTest {
     @Test
     public void test1() {
 
-        List<Double> gotArray = new ArrayList<>(4);
-
         Iterator it = graph.getNodes().iterator();
 
         Node source = (Node) it.next();
@@ -74,14 +70,6 @@ public class DijkstraShortestPathFinderWithTurnCostsTest {
         DijkstraShortestPathFinder pf = new DijkstraShortestPathFinder(graph, source, costFunction(), tcostFunction());
 
         pf.calculate();
-
-        Iterator it1 = graph.getNodes().iterator();
-
-        while (it1.hasNext()) {
-            Node d = (Node) it1.next();
-
-            gotArray.add(pf.getCost(d));
-        }
     }
 
     protected DijkstraIterator.EdgeWeighter costFunction() {

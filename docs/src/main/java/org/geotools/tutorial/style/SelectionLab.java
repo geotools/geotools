@@ -158,7 +158,7 @@ public class SelectionLab {
             }
         }));
 
-        /** Finally, we display the map frame. When it is closed this application will exit. */
+        /* Finally, we display the map frame. When it is closed this application will exit. */
         mapFrame.setSize(600, 600);
         mapFrame.setVisible(true);
     }

@@ -662,7 +662,7 @@ public class DataAccessMappingFeatureIterator extends AbstractMappingFeatureIter
             if (mappingName != null) {
                 if (nestedMapping.isSameSource() && mappingName instanceof Name name) {
                     // data type polymorphism mapping
-                    return setPolymorphicValues(name, target, id, nestedMapping, source, xpath, clientPropsMappings);
+                    return setPolymorphicValues(name, target, id, source, xpath, clientPropsMappings);
                 } else if (mappingName instanceof String stringMappingName) {
                     // referential polymorphism mapping
                     if (attMapping instanceof JoiningNestedAttributeMapping) {
@@ -1057,7 +1057,6 @@ public class DataAccessMappingFeatureIterator extends AbstractMappingFeatureIter
      *
      * @param target The target feature to be encoded
      * @param id The target feature id
-     * @param nestedMapping The mapping that is polymorphic
      * @param source The source simple feature
      * @param xpath The xpath of polymorphic type
      * @param clientPropsMappings Client properties
@@ -1066,7 +1065,6 @@ public class DataAccessMappingFeatureIterator extends AbstractMappingFeatureIter
             Name mappingName,
             Attribute target,
             String id,
-            NestedAttributeMapping nestedMapping,
             Object source,
             StepList xpath,
             Map<Name, Expression> clientPropsMappings)

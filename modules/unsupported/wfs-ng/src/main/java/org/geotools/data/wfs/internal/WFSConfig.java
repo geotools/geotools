@@ -173,9 +173,7 @@ public class WFSConfig {
      * Extracts headers from parameters and 1) creates a defensive copy of the map, 2) makes sure no nulls are contained
      * and 3) only strings.
      *
-     * @param params
      * @return a new map of null
-     * @throws IOException
      */
     private static Map<String, String> extractAdditionalHeaders(Map<?, ?> params) throws IOException {
         Map<?, ?> headersRaw = WFSDataAccessFactory.ADDITIONAL_HEADERS.lookUp(params);

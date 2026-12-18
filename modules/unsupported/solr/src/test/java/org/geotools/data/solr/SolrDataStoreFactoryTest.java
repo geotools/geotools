@@ -20,7 +20,6 @@ import static org.geotools.data.solr.SolrDataStoreFactory.FIELD;
 import static org.geotools.data.solr.SolrDataStoreFactory.LAYER_MAPPER;
 import static org.geotools.data.solr.SolrDataStoreFactory.URL;
 
-import org.geotools.data.solr.SolrLayerMapper.Type;
 import org.geotools.util.KVP;
 import org.junit.Assert;
 import org.junit.Before;
@@ -44,8 +43,8 @@ public class SolrDataStoreFactoryTest {
 
     @Test
     public void testSingleLayerMapper() throws Exception {
-        SolrDataStore dataStore = (SolrDataStore) dataStoreFactory.createDataStore(
-                new KVP(URL.key, "http://localhost:8080/solr/geotools", LAYER_MAPPER.key, Type.SINGLE.name()));
+        SolrDataStore dataStore = (SolrDataStore) dataStoreFactory.createDataStore(new KVP(
+                URL.key, "http://localhost:8080/solr/geotools", LAYER_MAPPER.key, SolrLayerMapper.Type.SINGLE.name()));
         Assert.assertTrue(dataStore.getLayerMapper() instanceof SingleLayerMapper);
     }
 }

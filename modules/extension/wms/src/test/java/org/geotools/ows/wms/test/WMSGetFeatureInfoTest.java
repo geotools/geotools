@@ -21,7 +21,6 @@ import org.geotools.ows.wms.map.WMSCoverageReaderTest;
 import org.geotools.ows.wms.map.WMSLayer;
 import org.geotools.referencing.CRS;
 import org.geotools.util.logging.Logging;
-import org.junit.Assert;
 import org.junit.Test;
 import org.mockito.internal.util.collections.Sets;
 
@@ -45,7 +44,7 @@ public class WMSGetFeatureInfoTest {
                 if (url.getQuery().contains("GetCapabilities")) {
                     return new MockHttpResponse(brunar130, "text/xml");
                 } else if (url.getQuery().contains("GetFeatureInfo")) {
-                    Map<String, String> params = WMSTestUtils.parseParams((url.getQuery()));
+                    Map<String, String> params = WMSTestUtils.parseParams(url.getQuery());
 
                     // Expected position request
                     if (!Double.valueOf(params.get("I")).equals(107.0)
@@ -80,12 +79,8 @@ public class WMSGetFeatureInfoTest {
                 new WMSCoverageReader(serverWithMockedClient, getLayer(serverWithMockedClient, "GEOS9770")));
 
         // test trigger
-        try {
-            wmsCopy.getFeatureInfo(
-                    requestBBox, 512, 512, (int) pointInImage.x, (int) pointInImage.y, "application/vnd.ogc.gml", 1);
-        } catch (Exception e) {
-            Assert.fail("getFeatureInfo request with wrong I,J reprojected params ");
-        }
+        wmsCopy.getFeatureInfo(
+                requestBBox, 512, 512, (int) pointInImage.x, (int) pointInImage.y, "application/vnd.ogc.gml", 1);
     }
 
     private Layer getLayer(WebMapServer server, String layerName) {

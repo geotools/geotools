@@ -22,7 +22,6 @@ import java.io.File;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -219,11 +218,8 @@ public class BindingGeneratorMojo extends AbstractGeneratorMojo {
 		
 		ClassLoader cl = new URLClassLoader(urls.toArray( new URL[ urls.size() ] ));
 		if ( bindingConstructorArguments != null ) {
-			HashMap map = new HashMap();
-
             for (BindingConstructorArgument bindingConstructorArgument :
                     bindingConstructorArguments) {
-                String name = bindingConstructorArgument.getName();
                 String type = bindingConstructorArgument.getType();
 
                 try {

@@ -19,22 +19,18 @@ package org.geotools.data.shapefile.index;
 /** @author Tommaso Nolli */
 @SuppressWarnings("serial")
 public class LockTimeoutException extends Exception {
-    /** */
     public LockTimeoutException() {
         super();
     }
 
-    /** @param message */
     public LockTimeoutException(String message) {
         super(message);
     }
 
-    /** */
     public LockTimeoutException(String message, Throwable cause) {
         super(message, cause);
     }
 
-    /** @param cause */
     public LockTimeoutException(Throwable cause) {
         super(cause);
     }

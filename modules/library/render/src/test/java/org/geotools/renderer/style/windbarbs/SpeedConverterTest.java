@@ -16,12 +16,14 @@
  */
 package org.geotools.renderer.style.windbarbs;
 
-import org.junit.Assert;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
 import org.junit.Test;
 import systems.uom.common.USCustomary;
 
 /** @author Simone Giannecchini, GeoSolutions */
-public class SpeedConverterTest extends Assert {
+public class SpeedConverterTest {
 
     @Test
     public void test() {

@@ -20,12 +20,9 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.net.URL;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Random;
 import javax.imageio.ImageIO;
 import org.geotools.ows.ServiceException;
 import org.geotools.ows.wms.CRSEnvelope;
@@ -117,15 +114,8 @@ public class ServersTest {
         //    	servers[26] = new
         // URL("http://emandev.cciw.ca/cgi-bin/mapserver/mapserv.exe?REQUEST=GetCapabilities&MAP=C:/Inetpub/wwwroot/emanco/cgi-bin/mapserver/naturewatch.map&VERSION=1.1.1&SERVICE=WMS");
 
-        int total = 0;
-        int passedCount = 0;
-
         for (Object o : servers) {
             URL server = (URL) o;
-            total++;
-            Random random = new Random();
-            String dir = "tests";
-            String filename = URLEncoder.encode(server.getHost() + random.nextInt(10000), StandardCharsets.UTF_8);
             //            File file = new File("C:\\"+dir+"\\"+filename+".txt");
             //            file.createNewFile();
             //            PrintStream out = new PrintStream(new FileOutputStream(file));
@@ -136,7 +126,6 @@ public class ServersTest {
 
             if (passed) {
                 // System.out.println(server.toExternalForm() + " passed.");
-                passedCount++;
                 //                file.delete();
             } else {
                 // System.out.println(server.toExternalForm() + " failed.");

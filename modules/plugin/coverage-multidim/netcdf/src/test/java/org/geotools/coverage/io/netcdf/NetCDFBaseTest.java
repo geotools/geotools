@@ -20,10 +20,9 @@ import java.io.File;
 import java.io.IOException;
 import org.apache.commons.io.FileUtils;
 import org.geotools.imageio.netcdf.utilities.NetCDFUtilities;
-import org.junit.Assert;
 import org.junit.BeforeClass;
 
-public class NetCDFBaseTest extends Assert {
+public class NetCDFBaseTest {
 
     @BeforeClass
     public static void init() {

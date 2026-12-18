@@ -49,13 +49,7 @@ public class PropertyDumper {
         }
     }
 
-    /**
-     * Sorted version of the dump, for easier comparison of the differences
-     *
-     * @param writer
-     * @param diff
-     * @throws IOException
-     */
+    /** Sorted version of the dump, for easier comparison of the differences */
     @SuppressWarnings("PMD.SystemPrintln")
     private static void sortedDump(Writer writer, Properties diff) throws IOException {
         writer.write("#Generated from EPSG database version " + ThreadedHsqlEpsgFactory.VERSION + "\n");

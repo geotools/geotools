@@ -653,7 +653,7 @@ final class PropertyAccessor {
                 continue;
             }
             if (!Utilities.equals(value1, value2)) {
-                if (!skipNulls || !empty1 && !empty2) {
+                if (!skipNulls || (!empty1 && !empty2)) {
                     return false;
                 }
             }
@@ -770,8 +770,8 @@ final class PropertyAccessor {
     /** Returns {@code true} if the specified object is null or an empty collection, array or string. */
     static boolean isEmpty(final Object value) {
         return value == null
-                || value instanceof Collection c && c.isEmpty()
-                || value instanceof CharSequence && value.toString().trim().length() == 0
-                || value.getClass().isArray() && Array.getLength(value) == 0;
+                || (value instanceof Collection c && c.isEmpty())
+                || (value instanceof CharSequence && value.toString().trim().length() == 0)
+                || (value.getClass().isArray() && Array.getLength(value) == 0);
     }
 }

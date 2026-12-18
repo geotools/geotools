@@ -62,16 +62,12 @@ public class GetCapabilitiesRequestTest {
     }
 
     protected static class Request extends AbstractGetCapabilitiesRequest {
-        /** @param serverURL */
         public Request(URL serverURL) {
             super(serverURL);
 
             // TODO Auto-generated constructor stub
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.data.wms.request.AbstractGetCapabilitiesRequest#initVersion()
-         */
         @Override
         protected void initVersion() {
             setProperty(processKey("VERSION"), "1.1.1");

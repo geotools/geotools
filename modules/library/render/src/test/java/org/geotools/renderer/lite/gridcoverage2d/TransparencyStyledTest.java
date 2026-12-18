@@ -198,9 +198,8 @@ public class TransparencyStyledTest {
         GeoTiffReader reader = new GeoTiffReader(TestData.file(this, "map.tif"));
         GridCoverage2D gc = reader.read();
 
-        RenderedImage ri = gc.getRenderedImage();
         GridCoverage2D output = (GridCoverage2D) symbolizeRaster(gc, "ce_cs.sld");
-        ri = output.getRenderedImage();
+        RenderedImage ri = output.getRenderedImage();
 
         // Assert the alpha band has been preserved, even with a CS+CE SLD in place
         assertHasAlpha(ri);

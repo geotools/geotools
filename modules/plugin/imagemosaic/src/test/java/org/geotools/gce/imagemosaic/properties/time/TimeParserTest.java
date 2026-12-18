@@ -16,12 +16,14 @@
  */
 package org.geotools.gce.imagemosaic.properties.time;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.TimeZone;
-import org.junit.Assert;
 import org.junit.Test;
 
 /**
@@ -30,7 +32,7 @@ import org.junit.Test;
  *     TimeParserTest has been moved to gt-metadata testing the new DateTimeParser class
  */
 @Deprecated
-public class TimeParserTest extends Assert {
+public class TimeParserTest {
 
     private static final TimeParser PARSER = new TimeParser();
 

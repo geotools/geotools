@@ -126,9 +126,6 @@ public enum SrsSyntax {
     /**
      * Expects either an identifier in the form of "authority:code", or just a code. If just a code then the "EPSG"
      * authority is assumed.
-     *
-     * @param identifier
-     * @return
      */
     public String getSRS(String identifier) {
         int idx = identifier.indexOf(":");

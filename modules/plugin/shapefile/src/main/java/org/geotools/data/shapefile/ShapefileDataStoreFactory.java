@@ -16,7 +16,7 @@
  */
 package org.geotools.data.shapefile;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.IOException;
@@ -210,7 +210,7 @@ public class ShapefileDataStoreFactory implements FileDataStoreFactorySpi {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 
@@ -267,11 +267,7 @@ public class ShapefileDataStoreFactory implements FileDataStoreFactorySpi {
         return createDataStore(params);
     }
 
-    /**
-     * Looks up a parameter, if not found it returns the default value, assuming there is one, or null otherwise
-     *
-     * @param <T>
-     */
+    /** Looks up a parameter, if not found it returns the default value, assuming there is one, or null otherwise */
     <T> T lookup(Param param, Map<String, ?> params, Class<T> target) throws IOException {
         T result = target.cast(param.lookUp(params));
         if (result == null) {

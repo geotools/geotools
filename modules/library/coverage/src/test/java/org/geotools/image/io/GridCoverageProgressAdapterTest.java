@@ -16,6 +16,9 @@
  */
 package org.geotools.image.io;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
 import java.util.Timer;
@@ -31,11 +34,10 @@ import org.geotools.coverage.grid.GridCoverage2D;
 import org.geotools.data.util.DefaultProgressListener;
 import org.geotools.image.ImageWorkerTest;
 import org.geotools.util.logging.Logging;
-import org.junit.Assert;
 import org.junit.Test;
 
 /** @author Simone Giannecchini, GeoSolutions SAS */
-public class GridCoverageProgressAdapterTest extends Assert {
+public class GridCoverageProgressAdapterTest {
 
     /** The logger to use for this class. */
     private static final Logger LOGGER = Logging.getLogger(GridCoverageProgressAdapterTest.class);

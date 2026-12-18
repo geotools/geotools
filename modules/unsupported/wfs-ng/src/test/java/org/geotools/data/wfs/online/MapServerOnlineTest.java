@@ -111,7 +111,6 @@ public class MapServerOnlineTest {
 
         try {
             Map<String, Serializable> params = new HashMap<>();
-            params = new HashMap<>();
             params.put(WFSDataStoreFactory.URL.key, url_200);
             params.put(WFSDataStoreFactory.PROTOCOL.key, Boolean.FALSE);
             wfs200 = new WFSDataStoreFactory().createDataStore(params);

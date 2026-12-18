@@ -33,7 +33,7 @@ public class VectorTilesFeaturePropertyAccessorFactory implements PropertyAccess
 
     /**
      * Conventional property name used to indicate the "default geometry" of a feature, that is, the one returned by
-     * {@link Feature#getDefaultGeometryProperty()} or {@link SimpleFeature.getDefaultGeometry()}.
+     * {@link Feature#getDefaultGeometryProperty()} or {@link SimpleFeature#getDefaultGeometry()}.
      */
     private static final String DEFAULT_GEOMETRY_NAME = "";
 

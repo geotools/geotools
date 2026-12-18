@@ -257,8 +257,6 @@ public class PostGISDialect extends BasicSQLDialect {
     /**
      * Enables/disables usage of ST_SimplifyPreserveTopology, instead of ST_Simplify when simplification has to be
      * applied.
-     *
-     * @param topologyPreserved
      */
     public void setTopologyPreserved(boolean topologyPreserved) {
         this.topologyPreserved = topologyPreserved;
@@ -771,7 +769,7 @@ public class PostGISDialect extends BasicSQLDialect {
             // geometry_columns is a view populated from system tables, so we check for 0 and take
             // that to mean unset
 
-            if (srid == null || getVersion(cx).compareTo(V_2_0_0) >= 0 && srid == 0) {
+            if (srid == null || (getVersion(cx).compareTo(V_2_0_0) >= 0 && srid == 0)) {
                 String sql = "SELECT ST_SRID("
                         + escapeName(columnName)
                         + ") "

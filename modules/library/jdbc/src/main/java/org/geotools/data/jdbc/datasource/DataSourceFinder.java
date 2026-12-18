@@ -45,7 +45,7 @@ import org.geotools.util.factory.FactoryRegistry;
  */
 public final class DataSourceFinder {
     /** The logger for the filter module. */
-    protected static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(DataSourceFinder.class);
+    static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(DataSourceFinder.class);
 
     /** The service registry for this manager. Will be initialized only when first needed. */
     private static volatile FactoryRegistry registry;
@@ -74,7 +74,7 @@ public final class DataSourceFinder {
                     return fac.createDataSource(params);
                 }
             } catch (Throwable t) {
-                /** The logger for the filter module. */
+                /* The logger for the filter module. */
                 LOGGER.log(Level.WARNING, "Could not acquire " + fac.getDescription() + ":" + t, t);
                 // Protect against DataStores that don't carefully
                 // code canProcess
@@ -104,7 +104,7 @@ public final class DataSourceFinder {
                     return uw;
                 }
             } catch (Throwable t) {
-                /** The logger for the filter module. */
+                /* The logger for the filter module. */
                 LOGGER.log(Level.WARNING, "Could not test  " + uw + " for unwrapping abilities agaist " + conn, t);
                 // Protect against DataStores that don't carefully
                 // code canProcess
@@ -134,7 +134,7 @@ public final class DataSourceFinder {
                     return uw;
                 }
             } catch (Throwable t) {
-                /** The logger for the filter module. */
+                /* The logger for the filter module. */
                 LOGGER.log(Level.WARNING, "Could not test  " + uw + " for unwrapping abilities agaist " + st, t);
                 // Protect against DataStores that don't carefully
                 // code canProcess

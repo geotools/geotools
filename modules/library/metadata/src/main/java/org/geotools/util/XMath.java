@@ -130,8 +130,8 @@ public final class XMath {
      *       {@code +1}, then this method invokes {@link #previous(float)} or {@link #next(float)} in a loop for
      *       {@code abs(amount)} times.
      *   <li>
-     *       <p>If the {@code type} is an {@linkplain #isInteger integer}, then invoking this method is equivalent to
-     *       computing {@code value + amount}.
+     *       <p>If the {@code type} is an {@linkplain Classes#isInteger integer}, then invoking this method is
+     *       equivalent to computing {@code value + amount}.
      * </ul>
      *
      * @param type The type. Should be the class of {@link Double}, {@link Float}, {@link Long}, {@link Integer},

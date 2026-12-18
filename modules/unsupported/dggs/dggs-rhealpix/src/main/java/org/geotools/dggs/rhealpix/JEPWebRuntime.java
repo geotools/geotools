@@ -39,11 +39,7 @@ public class JEPWebRuntime implements JEPRuntime {
         // no disposing needed, some per request handling is needed
     }
 
-    /**
-     * Closes the {@link SharedInterpreter} associated to the current thread
-     *
-     * @throws JepException
-     */
+    /** Closes the {@link SharedInterpreter} associated to the current thread */
     public static void closeThreadIntepreter() throws JepException {
         @SuppressWarnings("PMD.CloseResource")
         SharedInterpreter interpreter = INTERPRETER.get();

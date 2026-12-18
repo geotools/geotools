@@ -29,18 +29,15 @@ public class TreeException extends IOException {
         super();
     }
 
-    /** @param message */
     public TreeException(String message) {
         super(message);
     }
 
-    /** */
     public TreeException(String message, Throwable cause) {
         super(message);
         initCause(cause);
     }
 
-    /** @param cause */
     public TreeException(Throwable cause) {
         super();
         initCause(cause);

@@ -218,8 +218,6 @@ public enum Aggregate {
     /**
      * Retruns the type of the result, given the type of the input. Will throw an exception if the input type is not
      * acceptable
-     *
-     * @return
      */
     public abstract Class getTargetType(Class inputType);
 

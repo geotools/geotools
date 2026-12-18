@@ -120,8 +120,6 @@ public class StreamingRendererDirectLayerTest {
     }
 
     private static class TestImageFrame extends JFrame {
-        BufferedImage image;
-
         public TestImageFrame(final BufferedImage image, final CountDownLatch latch) {
             super("Rendered image");
             ImageViewer comp = new ImageViewer();

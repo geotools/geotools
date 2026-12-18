@@ -16,6 +16,12 @@
  */
 package org.geotools.coverage.io.grib;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
 import java.awt.geom.Point2D;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -50,7 +56,6 @@ import org.geotools.imageio.netcdf.utilities.NetCDFUtilities;
 import org.geotools.parameter.DefaultParameterDescriptor;
 import org.geotools.referencing.operation.projection.RotatedPole;
 import org.geotools.test.TestData;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import ucar.nc2.Attribute;
@@ -59,7 +64,7 @@ import ucar.nc2.dataset.NetcdfDataset;
 import ucar.nc2.dataset.NetcdfDatasets;
 
 /** Unit test for testing Grib data. */
-public class GribTest extends Assert {
+public class GribTest {
 
     private static final Double DELTA = 1E-9;
 
@@ -135,15 +140,15 @@ public class GribTest extends Assert {
         // Creation of a NetCDFFormat object for checking if the GRIB format is accepted
         GRIBFormat format = new GRIBFormat();
         // Check if the format is accepted
-        Assert.assertTrue(format.accepts(file));
+        assertTrue(format.accepts(file));
         // Creation of a NetCDF reader SPI object for checking if it can decode the input file
         ImageReaderSpi spi = new NetCDFImageReaderSpi();
         // Check if the file can be decoded
-        Assert.assertTrue(spi.canDecodeInput(file));
+        assertTrue(spi.canDecodeInput(file));
 
         // Check not a grib file
         final File fileTif = TestData.file(this, "sample.tif");
-        Assert.assertFalse(format.accepts(fileTif));
+        assertFalse(format.accepts(fileTif));
     }
 
     /** Test if the Grib extension is supported by the NetCDF reader */
@@ -156,7 +161,7 @@ public class GribTest extends Assert {
         // Creation of a list of the grib extensions
         List<String> possibleExt = Arrays.asList(new String[] {"grb", "grb2", "grib"});
         // Check if the extensions are contained
-        Assert.assertTrue(extensions.containsAll(possibleExt));
+        assertTrue(extensions.containsAll(possibleExt));
 
         // Creation of a NetCDFReaderSPI objectfor checking if it supports the GRIB extension
         ImageReaderSpi spi = new NetCDFImageReaderSpi();
@@ -169,9 +174,9 @@ public class GribTest extends Assert {
         List<String> gribFormatNames = Arrays.asList(new String[] {"grib", "grib2", "GRIB", "GRIB2"});
         List<String> gribMIMETypes = Arrays.asList(new String[] {"application/octet-stream"});
         // Check if the grib informations are present
-        Assert.assertTrue(suffixes.containsAll(gribSuffixes));
-        Assert.assertTrue(formatNames.containsAll(gribFormatNames));
-        Assert.assertTrue(MIMETypes.containsAll(gribMIMETypes));
+        assertTrue(suffixes.containsAll(gribSuffixes));
+        assertTrue(formatNames.containsAll(gribFormatNames));
+        assertTrue(MIMETypes.containsAll(gribMIMETypes));
     }
 
     /** Test on a Grib image. */
@@ -212,12 +217,12 @@ public class GribTest extends Assert {
             // value is not a NaN
             float[] result = new float[1];
             grid.evaluate(validPoint, result);
-            Assert.assertFalse(Float.isNaN(result[0]));
+            assertFalse(Float.isNaN(result[0]));
             // Selection of one coordinate from the Coverage and check if the
             // value is NaN
             float[] result_2 = new float[1];
             grid.evaluate(nodataPoint, result_2);
-            Assert.assertTrue(Float.isNaN(result_2[0]));
+            assertTrue(Float.isNaN(result_2[0]));
         } finally {
             // Dispose
             if (reader != null) {

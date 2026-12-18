@@ -24,8 +24,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.measure.Unit;
-import javax.measure.quantity.Length;
 import org.geotools.api.parameter.ParameterValueGroup;
 import org.geotools.api.referencing.FactoryException;
 import org.geotools.api.referencing.crs.CRSAuthorityFactory;
@@ -34,7 +32,6 @@ import org.geotools.api.referencing.datum.Ellipsoid;
 import org.geotools.imageio.netcdf.utilities.NetCDFUtilities;
 import org.geotools.referencing.CRS;
 import org.geotools.referencing.ReferencingFactoryFinder;
-import si.uom.SI;
 import ucar.nc2.Attribute;
 import ucar.nc2.Variable;
 import ucar.nc2.constants.CF;
@@ -163,7 +160,7 @@ public class NetCDFProjection {
                 Map<String, Object> map = new HashMap<>(crsProperties);
                 map.put(NetCDFUtilities.NAME, projectionName);
                 return ProjectionBuilder.buildCRS(
-                        map, projection.getOgcParameters(netcdfParameters), buildEllipsoid(var, SI.METRE));
+                        map, projection.getOgcParameters(netcdfParameters), buildEllipsoid(var));
             }
         }
     }
@@ -544,9 +541,8 @@ public class NetCDFProjection {
      * Build a custom ellipsoid, looking for definition parameters from a GridMapping variable
      *
      * @param gridMappingVariable the variable to be analyzed
-     * @param linearUnit the linear Unit to be used for the ellipsoid
      */
-    private static Ellipsoid buildEllipsoid(Variable gridMappingVariable, Unit<Length> linearUnit) {
+    private static Ellipsoid buildEllipsoid(Variable gridMappingVariable) {
         Number semiMajorAxis = null;
         Number semiMinorAxis = null;
         Double inverseFlattening = Double.NEGATIVE_INFINITY;

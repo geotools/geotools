@@ -305,7 +305,7 @@ public class GeoPackageReader extends AbstractGridCoverage2DReader {
                 rightTile,
                 topTile,
                 bottomTile)) {
-            /**
+            /*
              * Composing the output is harder than it seems, GeoPackage does not mandate any uniformity in tiles, they
              * can be in different formats (a mix of PNG and JPEG) and can have different color models, thus a mix of
              * (possibly different) palettes, gray, RGB, RGBA. GDAL in particular defaults to generate a mix of PNG and

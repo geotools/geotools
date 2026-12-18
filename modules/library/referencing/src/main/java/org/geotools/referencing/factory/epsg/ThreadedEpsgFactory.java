@@ -378,7 +378,7 @@ public class ThreadedEpsgFactory extends DeferredAuthorityFactory
         return factory;
     }
 
-    /** For internal use by {@link #createFactory()} and {@link #createBackingStore()} only. */
+    /** For internal use by {@link #createBackingStore()} only. */
     private static void log(final LogRecord record) {
         record.setSourceClassName(ThreadedEpsgFactory.class.getName());
         record.setSourceMethodName("createBackingStore"); // The public caller.

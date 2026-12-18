@@ -57,7 +57,7 @@ class IntegerBgrAccessor implements RgbaAccessor {
         if (!hasAlpha) {
             a = 255;
         }
-        int pixel = a << 24 | r << 16 | g << 8 | b & 0xFF;
+        int pixel = a << 24 | r << 16 | g << 8 | (b & 0xFF);
         pixels[x] = pixel;
     }
 

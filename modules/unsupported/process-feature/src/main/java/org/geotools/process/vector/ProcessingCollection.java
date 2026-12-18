@@ -38,8 +38,6 @@ import org.geotools.geometry.jts.ReferencedEnvelope;
  * </ul>
  *
  * @author Andrea Aime - GeoSolutions
- * @param <T>
- * @param <F>
  */
 public abstract class ProcessingCollection<T extends FeatureType, F extends Feature>
         extends BaseFeatureCollection<T, F> {

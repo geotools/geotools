@@ -179,7 +179,7 @@ public class FilterOpsComplexTypes {
 
             /* Types implemented by ExpressionAttribute. */
 
-            /** Defines an attribute expression with a declared double type. */
+            /* Defines an attribute expression with a declared double type. */
             case org.geotools.filter.ExpressionType.ATTRIBUTE_DOUBLE:
             case org.geotools.filter.ExpressionType.ATTRIBUTE_INTEGER:
             case org.geotools.filter.ExpressionType.ATTRIBUTE_STRING:

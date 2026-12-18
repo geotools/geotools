@@ -509,7 +509,7 @@ public final class WorldImageReader extends AbstractGridCoverage2DReader impleme
     private void readCRS() throws IOException {
 
         // check to see if there is a projection file
-        if (source instanceof File || source instanceof URL rL && rL.getProtocol() == "file") {
+        if (source instanceof File || (source instanceof URL rL && rL.getProtocol() == "file")) {
             // getting name for the prj file
             final String sourceAsString;
 

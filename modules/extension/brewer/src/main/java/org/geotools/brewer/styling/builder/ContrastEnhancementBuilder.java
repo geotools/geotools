@@ -129,7 +129,6 @@ public class ContrastEnhancementBuilder extends AbstractStyleBuilder<ContrastEnh
         throw new UnsupportedOperationException("Cannot build a meaningful style out of a contrast enhancement alone");
     }
 
-    /** @return */
     public ContrastEnhancementBuilder normalize() {
         return contrastMethod("normalize", null);
     }

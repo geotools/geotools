@@ -38,10 +38,6 @@ public class EnumMapper {
         stringToInteger.put(value, key);
     }
 
-    /**
-     * @param key
-     * @return
-     */
     public String fromInteger(Integer key) {
         return integerToString.get(key);
     }

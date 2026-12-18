@@ -323,13 +323,13 @@ public final class ArcGridWriter extends AbstractGridCoverageWriter implements G
         final double W = oldEnv.getSpan(0);
         final double H = oldEnv.getSpan(1);
         if (dx - dy > ArcGridWriter.ROTATION_EPS) {
-            /** we have higher resolution on the Y axis we have to increase it on the X axis as well. */
+            /* we have higher resolution on the Y axis we have to increase it on the X axis as well. */
 
             // new number of columns
             _Nx = W / dy;
             Nx = (int) (_Nx + 0.5);
         } else {
-            /** we have higher resolution on the X axis we have to increase it on the Y axis as well. */
+            /* we have higher resolution on the X axis we have to increase it on the Y axis as well. */
 
             // new number of rows
             _Ny = H / dx;

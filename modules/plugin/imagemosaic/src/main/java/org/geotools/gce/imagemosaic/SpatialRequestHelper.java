@@ -156,11 +156,7 @@ public class SpatialRequestHelper {
         boolean reprojectionNeeded;
     }
 
-    /**
-     * Set an alternative coverageProperties object when supporting output to alternative CRS.
-     *
-     * @param alternativeProperties
-     */
+    /** Set an alternative coverageProperties object when supporting output to alternative CRS. */
     public void setAlternativeProperties(CoverageProperties alternativeProperties) {
         this.alternativeProperties = alternativeProperties;
     }

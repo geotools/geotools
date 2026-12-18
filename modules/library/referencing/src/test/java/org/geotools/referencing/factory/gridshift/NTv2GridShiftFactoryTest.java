@@ -40,11 +40,7 @@ public class NTv2GridShiftFactoryTest {
 
     private NTv2GridShiftFactory factory;
 
-    /**
-     * Instantiates the test {@link NTv2GridShiftFactory}
-     *
-     * @throws java.lang.Exception
-     */
+    /** Instantiates the test {@link NTv2GridShiftFactory} */
     @Before
     public void setUp() throws Exception {
         factory = new NTv2GridShiftFactory();

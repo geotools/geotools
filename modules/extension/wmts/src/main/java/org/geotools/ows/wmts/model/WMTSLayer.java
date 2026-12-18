@@ -49,7 +49,6 @@ public class WMTSLayer extends Layer {
 
     private StyleImpl defaultStyle;
 
-    /** @param title */
     public WMTSLayer(String title) {
         super(title);
     }
@@ -59,7 +58,6 @@ public class WMTSLayer extends Layer {
         return limits;
     }
 
-    /** @param limitList */
     public void addTileMatrixLinks(List<TileMatrixSetLink> limitList) {
 
         for (TileMatrixSetLink limit : limitList) {
@@ -91,12 +89,10 @@ public class WMTSLayer extends Layer {
         this.infoFormats = infoFormats;
     }
 
-    /** */
     public void putResourceURL(String format, String template) {
         templates.put(format, template);
     }
 
-    /** */
     public String getTemplate(String key) {
         return templates.get(key);
     }
@@ -118,7 +114,6 @@ public class WMTSLayer extends Layer {
         this.preferredCRS = preferredCRS;
     }
 
-    /** @param style */
     public void setDefaultStyle(StyleImpl style) {
         defaultStyle = style;
     }
@@ -128,11 +123,7 @@ public class WMTSLayer extends Layer {
         return defaultStyle;
     }
 
-    /**
-     * Return the possible templates for this layer keyed by format.
-     *
-     * @return
-     */
+    /** Return the possible templates for this layer keyed by format. */
     public Map<String, String> getTemplates() {
         return templates;
     }

@@ -21,17 +21,12 @@ import java.util.Optional;
 import org.geotools.api.filter.Filter;
 import org.geotools.api.style.FeatureTypeStyle;
 import org.geotools.api.style.Graphic;
-import org.geotools.api.style.PointSymbolizer;
 import org.geotools.api.style.Rule;
-import org.geotools.api.style.StyleFactory;
-import org.geotools.factory.CommonFactoryFinder;
 import org.geotools.filter.text.ecql.ECQL;
 import org.geotools.ysld.Tuple;
 
 /** Encodes a {@link Rule} as YSLD. Delegates to {@link SymbolizersEncoder}. */
 public class RuleEncoder extends YsldEncodeHandler<Rule> {
-
-    private static StyleFactory sf = CommonFactoryFinder.getStyleFactory();
 
     public RuleEncoder(FeatureTypeStyle featureStyle) {
         super(featureStyle.rules().iterator());
@@ -53,15 +48,7 @@ public class RuleEncoder extends YsldEncodeHandler<Rule> {
                         .map(t -> t.toString())
                         .orElse(null));
         if (rule.getLegend() != null) {
-            Graphic graphic = null;
-            if (rule.getLegend() instanceof Graphic) {
-                graphic = rule.getLegend();
-            } else {
-                // convert org.geotools.api.style.GraphicLegend to org.geotools.api.style.Graphic
-                PointSymbolizer point = sf.createPointSymbolizer();
-                point.setGraphic(rule.getLegend());
-                graphic = point.getGraphic();
-            }
+            Graphic graphic = rule.getLegend();
             push("legend").inline(new GraphicEncoder(graphic)).pop();
         }
         if (rule.getFilter() != null && rule.getFilter() != Filter.INCLUDE) {

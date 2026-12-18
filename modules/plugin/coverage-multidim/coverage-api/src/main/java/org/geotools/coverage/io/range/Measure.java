@@ -32,8 +32,6 @@ import javax.measure.UnitConverter;
  * Measurement recorded in provided unit.
  *
  * @author Jody Garnett
- * @param <V>
- * @param <Q>
  */
 public abstract class Measure<V extends Number, Q extends Quantity<Q>> implements Comparable<Measure<V, Q>> {
     /** value of this measure */

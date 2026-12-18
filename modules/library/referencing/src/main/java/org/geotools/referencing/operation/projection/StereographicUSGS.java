@@ -157,7 +157,7 @@ class StereographicUSGS extends Stereographic {
             final double phi = 2 * atan(tp * pow((1 + esinphi) / (1 - esinphi), halfe)) - PI / 2;
             if (abs(phi - phi0) < ITERATION_TOLERANCE) {
                 // TODO: checking rho may be redundant
-                x = rhoIs0 || abs(t) < EPSILON && abs(ct) < EPSILON ? 0.0 : atan2(t, ct);
+                x = rhoIs0 || (abs(t) < EPSILON && abs(ct) < EPSILON) ? 0.0 : atan2(t, ct);
                 y = phi;
                 break;
             }

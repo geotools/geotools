@@ -70,7 +70,7 @@ public class ElasticTemporalFilterIT extends ElasticTestSupport {
     @Test
     public void testCompareDateFilter() throws Exception {
         init();
-        Date testDate = DATE_FORMAT.parse("2009-06-28 00:00:00");
+        Date testDate = dateFormat.parse("2009-06-28 00:00:00");
         FilterFactory ff = dataStore.getFilterFactory();
 
         Filter f = ff.lessOrEqual(ff.property("installed_tdt"), ff.literal(testDate));
@@ -97,7 +97,7 @@ public class ElasticTemporalFilterIT extends ElasticTestSupport {
     @Test
     public void testAfterFilter() throws Exception {
         init();
-        Date testDate = DATE_FORMAT.parse("2009-28-06 00:00:00");
+        Date testDate = dateFormat.parse("2009-28-06 00:00:00");
         FilterFactory ff = dataStore.getFilterFactory();
         Filter f = ff.after(ff.property("installed_tdt"), ff.literal(testDate));
         SimpleFeatureCollection features = featureSource.getFeatures(f);
@@ -117,7 +117,7 @@ public class ElasticTemporalFilterIT extends ElasticTestSupport {
     @Test
     public void testBeforeFilter() throws Exception {
         init();
-        Date testDate = DATE_FORMAT.parse("2009-28-06 00:00:00");
+        Date testDate = dateFormat.parse("2009-28-06 00:00:00");
         FilterFactory ff = dataStore.getFilterFactory();
         Filter f = ff.before(ff.property("installed_tdt"), ff.literal(testDate));
         SimpleFeatureCollection features = featureSource.getFeatures(f);
@@ -197,7 +197,7 @@ public class ElasticTemporalFilterIT extends ElasticTestSupport {
     @Test
     public void testTEquals() throws Exception {
         init();
-        Date testDate = DATE_FORMAT.parse("2013-01-10 00:13:11");
+        Date testDate = dateFormat.parse("2013-01-10 00:13:11");
         FilterFactory ff = dataStore.getFilterFactory();
         Filter f = ff.tequals(ff.property("installed_tdt"), ff.literal(testDate));
         SimpleFeatureCollection features = featureSource.getFeatures(f);

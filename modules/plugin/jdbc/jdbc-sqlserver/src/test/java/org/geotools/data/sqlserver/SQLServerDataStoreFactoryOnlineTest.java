@@ -16,7 +16,6 @@
  */
 package org.geotools.data.sqlserver;
 
-import static org.geotools.data.sqlserver.SQLServerDataStoreFactory.INSTANCE;
 import static org.geotools.jdbc.JDBCDataStoreFactory.DATABASE;
 import static org.geotools.jdbc.JDBCDataStoreFactory.DBTYPE;
 import static org.geotools.jdbc.JDBCDataStoreFactory.HOST;
@@ -62,11 +61,11 @@ public class SQLServerDataStoreFactoryOnlineTest extends JDBCTestSupport {
         if (includedb) {
             params.put(DATABASE.key, db.getProperty(DATABASE.key));
         }
-        String instance = db.getProperty(INSTANCE.key);
+        String instance = db.getProperty(SQLServerDataStoreFactory.INSTANCE.key);
         if (instance == null || instance.isEmpty()) {
             params.put(PORT.key, db.getProperty(PORT.key));
         } else {
-            params.put(INSTANCE.key, instance);
+            params.put(SQLServerDataStoreFactory.INSTANCE.key, instance);
         }
         params.put(USER.key, db.getProperty(USER.key));
         String password = db.getProperty(PASSWD.key);

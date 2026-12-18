@@ -44,7 +44,8 @@ public abstract class DefaultTemporalPrimitive extends DefaultTemporalObject
         if (pos == RelativePosition.EQUALS) return 0;
 
         // TODO rethink this since it looks like it is a pretty dirty hack
-        if (this instanceof Period && that instanceof Instant || this instanceof Instant && that instanceof Period) {
+        if ((this instanceof Period && that instanceof Instant)
+                || (this instanceof Instant && that instanceof Period)) {
             if (pos == RelativePosition.ENDED_BY
                     || pos == RelativePosition.BEGUN_BY
                     || pos == RelativePosition.CONTAINS) return 0;
@@ -59,8 +60,7 @@ public abstract class DefaultTemporalPrimitive extends DefaultTemporalObject
             if (pos == RelativePosition.ENDED_BY) return -1;
             if (pos == RelativePosition.OVERLAPS) return -1;
             if (pos == RelativePosition.OVERLAPPED_BY) return +1;
-            if (pos == RelativePosition.DURING || pos == RelativePosition.CONTAINS || pos == RelativePosition.EQUALS)
-                return 0;
+            if (pos == RelativePosition.DURING || pos == RelativePosition.CONTAINS) return 0;
         }
 
         throw new IllegalStateException("Unable to compare the provided object with this one");

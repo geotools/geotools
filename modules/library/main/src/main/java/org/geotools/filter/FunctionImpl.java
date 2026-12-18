@@ -194,8 +194,8 @@ public class FunctionImpl extends ExpressionAbstract implements Function {
     /**
      * Gathers up and groups the parameters to the function based on the declared parameters.
      *
-     * <p>This method calls {@link #validateArguments()} which enforces java style argument conventions for multi valued
-     * parameters. Basically enforcing that only the last argument in a function can be variable.
+     * <p>This method follows the Java conventions for multi valued parameters: only the last argument of a function can
+     * be variable, and it receives every extra value.
      */
     @SuppressWarnings("NonApiType")
     protected LinkedHashMap<String, Object> dispatchArguments(Object obj) {

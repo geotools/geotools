@@ -163,7 +163,6 @@ public class GeoJSONFeatureWriter implements FeatureWriter<SimpleFeatureType, Si
         }
     }
 
-    /** @param writeBounds */
     public void setWriteBounds(boolean writeBounds) {
         this.writeBounds = writeBounds;
     }

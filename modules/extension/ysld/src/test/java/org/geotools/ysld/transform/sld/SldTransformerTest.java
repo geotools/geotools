@@ -1719,7 +1719,6 @@ public class SldTransformerTest {
         assertEquals("(200000000,)", rule.str("scale"));
 
         poly = rule.seq("symbolizers").map(0).map("polygon");
-        poly = rule.seq("symbolizers").map(0).map("polygon");
         assertEquals("#0000CC", poly.str("fill-color"));
         assertEquals("#000000", poly.str("stroke-color"));
         assertEquals(1, poly.integer("stroke-width").intValue());

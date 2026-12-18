@@ -138,7 +138,7 @@ public class NADCONTransform extends AbstractMathTransform implements MathTransf
     /** Longitude grid shift file names. Output in WKT. */
     private final URI longGridName;
 
-    /** The {@link #gridShift} values as a {@code LocalizationGridTransform2D}. Used for interpolating shift values. */
+    /** The grid shift values as a {@code LocalizationGridTransform2D}. Used for interpolating shift values. */
     private MathTransform gridShiftTransform;
 
     /** The inverse of this transform. Will be created only when needed. */

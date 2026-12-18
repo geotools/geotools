@@ -327,7 +327,7 @@ public class AbstractFactory implements Factory, RegistrableFactory {
      *
      * <p>The requirement for the <cite>exact same class</cite> is needed for consistency with the
      * {@linkplain FactoryRegistry factory registry} working, since at most one instance of a given class
-     * {@linkplain FactoryRegistry#getFactoryByClass) is allowed} in a registry.
+     * {@linkplain FactoryRegistry#getFactoryByClass is allowed} in a registry.
      *
      * @param object The object to compare.
      * @return {@code true} if the given object is equals to this factory.

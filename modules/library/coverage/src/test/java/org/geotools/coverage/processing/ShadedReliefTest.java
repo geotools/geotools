@@ -72,7 +72,6 @@ public class ShadedReliefTest extends GridProcessingTestBase {
      * Applies a scale on the photographic view of the given coverage.
      *
      * @param coverage The coverage to scale.
-     * @param interp The interpolation to use.
      */
     private void applyRelief(final GridCoverage2D coverage, final ParameterValueGroup params) {
 

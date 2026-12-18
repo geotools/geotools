@@ -74,11 +74,7 @@ public class ThreadedTransformTest {
 
     private Bounds envelope;
 
-    /**
-     * Instantiates the test data.
-     *
-     * @throws java.lang.Exception
-     */
+    /** Instantiates the test data. */
     @Before
     public void setUp() throws Exception {
         nad83 = CRS.decode("EPSG:4269");

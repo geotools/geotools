@@ -96,8 +96,7 @@ public class MapLayerEvent extends EventObject {
     }
 
     /**
-     * Returns the reason why this event is fired. It is one of {@link #VISIBILITY_CHANGED} or {@link #TITLE_CHANGED}
-     * constants.
+     * Returns the reason why this event is fired. It is {@link #PRE_DISPOSE} or one of the {@code *_CHANGED} constants.
      */
     public int getReason() {
         return reason;

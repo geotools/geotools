@@ -855,7 +855,6 @@ public final class CropTest extends GridProcessingTestBase {
 
         // first, does not blow up
         GridCoverage2D cropped = (GridCoverage2D) processor.doOperation(param);
-        cropped = (GridCoverage2D) processor.doOperation(param);
         RenderedImage raster = cropped.getRenderedImage();
 
         // The value should be zero since that portion has been cut away

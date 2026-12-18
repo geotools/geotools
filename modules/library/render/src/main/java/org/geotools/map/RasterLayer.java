@@ -46,11 +46,11 @@ public abstract class RasterLayer extends StyleLayer {
     }
 
     /**
-     * FetureSource representation of raster contents (in case a vector based renderer wishes to
-     * draw a polygon outline).
-     * <p>
-     * This method uses {@link DataUtilities#source(org.geotools.api.feature.simple.SimpleFeature[]) to
-     * wrap up the result of {@link #toFeatureCollection()}
+     * FetureSource representation of raster contents (in case a vector based renderer wishes to draw a polygon
+     * outline).
+     *
+     * <p>This method uses {@link DataUtilities#source(org.geotools.api.feature.simple.SimpleFeature[])} to wrap up the
+     * result of {@link #toFeatureCollection()}
      */
     @Override
     public synchronized SimpleFeatureSource getFeatureSource() {

@@ -79,54 +79,33 @@ public class CQLJsonCompiler implements ICompiler {
      * Get compiled filter
      *
      * @return Filter
-     * @throws CQLException
      */
     @Override
     public Filter getFilter() throws CQLException {
         return filter;
     }
 
-    /**
-     * Is this needed for CQL-JSON?
-     *
-     * @throws CQLException
-     */
+    /** Is this needed for CQL-JSON? */
     @Override
     public void compileExpression() throws CQLException {
         // Is this really necessary for CQL-JSON??
     }
-    /**
-     * Is this needed for CQL-JSON?
-     *
-     * @throws CQLException
-     */
+    /** Is this needed for CQL-JSON? */
     @Override
     public Expression getExpression() throws CQLException {
         return null;
     }
-    /**
-     * Is this needed for CQL-JSON?
-     *
-     * @throws CQLException
-     */
+    /** Is this needed for CQL-JSON? */
     @Override
     public void compileFilterList() throws CQLException {
         // Is this really necessary for CQL-JSON??
     }
-    /**
-     * Is this needed for CQL-JSON?
-     *
-     * @throws CQLException
-     */
+    /** Is this needed for CQL-JSON? */
     @Override
     public List<Filter> getFilterList() throws CQLException {
         return null;
     }
-    /**
-     * Is this needed for CQL-JSON?
-     *
-     * @throws CQLException
-     */
+    /** Is this needed for CQL-JSON? */
     @Override
     public IToken getTokenInPosition(int position) {
         return null;

@@ -784,11 +784,7 @@ public class SimplifyingFilterVisitorTest {
         assertEquals("simplified", simplified.evaluate(null, String.class));
     }
 
-    /**
-     * Check basic simplification works (the simplifiable arguments, are simplified)
-     *
-     * @throws Exception
-     */
+    /** Check basic simplification works (the simplifiable arguments, are simplified) */
     @Test
     public void testSimplifiableFunctionRecurse() throws Exception {
         MockSimplifiableFunction function = new MockSimplifiableFunction();
@@ -802,11 +798,7 @@ public class SimplifyingFilterVisitorTest {
         assertThat(p1.evaluate(null), equalTo(3d));
     }
 
-    /**
-     * Test it can do something else when a schema is provided
-     *
-     * @throws Exception
-     */
+    /** Test it can do something else when a schema is provided */
     @Test
     public void testSimplifiableFunctionWithSchema() throws Exception {
         SimpleFeatureType schema = DataUtilities.createType("typeName", "a:String");

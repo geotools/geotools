@@ -366,11 +366,7 @@ public class MultithreadedHttpClientTest {
         }
     }
 
-    /**
-     * Tests if additional headers are added to requests as expected
-     *
-     * @throws IOException
-     */
+    /** Tests if additional headers are added to requests as expected */
     @Test
     public void testRequestsWithAdditionalHeaders() throws IOException {
         String headerValue;

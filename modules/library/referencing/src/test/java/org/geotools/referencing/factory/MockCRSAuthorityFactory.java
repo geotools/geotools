@@ -34,7 +34,6 @@ import org.geotools.api.util.InternationalString;
 import org.geotools.referencing.NamedIdentifier;
 import org.geotools.text.Text;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.geotools.util.factory.OptionalFactory;
 
 public abstract class MockCRSAuthorityFactory extends AbstractAuthorityFactory
@@ -54,7 +53,7 @@ public abstract class MockCRSAuthorityFactory extends AbstractAuthorityFactory
         this.authority = authority;
         if (hints != null) {
             for (Entry<Object, Object> entry : hints.entrySet()) {
-                this.hints.putIfAbsent((Key) entry.getKey(), entry.getValue());
+                this.hints.putIfAbsent((Hints.Key) entry.getKey(), entry.getValue());
             }
         }
         this.codes = Collections.singleton("EPSG:99999");

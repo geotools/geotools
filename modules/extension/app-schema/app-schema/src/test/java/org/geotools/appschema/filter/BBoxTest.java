@@ -57,13 +57,13 @@ public class BBoxTest extends AppSchemaTestSupport {
     public static void onetimeSetUp() throws Exception {
 
         final String GSML_URI = "urn:cgi:xmlns:CGI:GeoSciML:2.0";
-        /** Set up filter factory */
+        /* Set up filter factory */
         NamespaceSupport namespaces = new NamespaceSupport();
         namespaces.declarePrefix("gsml", GSML_URI);
         namespaces.declarePrefix("gml", "http://www.opengis.net/gml");
         ff = new FilterFactoryImplNamespaceAware(namespaces);
 
-        /** Load data access */
+        /* Load data access */
         final Name FEATURE_TYPE = Types.typeName(GSML_URI, "MappedFeature");
         final String schemaBase = "/test-data/";
         Map<String, Serializable> dsParams = new HashMap<>();

@@ -78,15 +78,10 @@ public class H2GISFilterToSQLHelper {
     FilterToSQL filterToSQL;
     Writer out;
 
-    /** @param filterToSQL */
     public H2GISFilterToSQLHelper(FilterToSQL filterToSQL) {
         this.filterToSQL = filterToSQL;
     }
 
-    /**
-     * @param encodeFunctions
-     * @return
-     */
     public static FilterCapabilities createFilterCapabilities(boolean encodeFunctions, FilterCapabilities superCaps) {
         FilterCapabilities caps = superCaps;
         caps.addAll(SQLDialect.BASE_DBMS_CAPABILITIES);
@@ -130,14 +125,6 @@ public class H2GISFilterToSQLHelper {
         return caps;
     }
 
-    /**
-     * @param filter
-     * @param property
-     * @param geometry
-     * @param swapped
-     * @param extraData
-     * @return
-     */
     protected Object visitBinarySpatialOperator(
             BinarySpatialOperator filter, PropertyName property, Literal geometry, boolean swapped, Object extraData) {
         try {
@@ -152,13 +139,6 @@ public class H2GISFilterToSQLHelper {
         return extraData;
     }
 
-    /**
-     * @param filter
-     * @param e1
-     * @param e2
-     * @param extraData
-     * @return
-     */
     protected Object visitBinarySpatialOperator(
             BinarySpatialOperator filter, Expression e1, Expression e2, Object extraData) {
         try {
@@ -169,18 +149,10 @@ public class H2GISFilterToSQLHelper {
         return extraData;
     }
 
-    /**
-     * @param filter
-     * @param property
-     * @param geometry
-     * @param swapped
-     * @param extraData
-     * @throws IOException
-     */
     private void visitDistanceSpatialOperator(
             DistanceBufferOperator filter, PropertyName property, Literal geometry, boolean swapped, Object extraData)
             throws IOException {
-        if (filter instanceof DWithin && !swapped || filter instanceof Beyond && swapped) {
+        if ((filter instanceof DWithin && !swapped) || (filter instanceof Beyond && swapped)) {
             out.write("ST_DWithin(");
             property.accept(filterToSQL, extraData);
             out.write(",");
@@ -189,7 +161,7 @@ public class H2GISFilterToSQLHelper {
             out.write(String.valueOf(filter.getDistance()));
             out.write(")");
         }
-        if (filter instanceof DWithin && swapped || filter instanceof Beyond && !swapped) {
+        if ((filter instanceof DWithin && swapped) || (filter instanceof Beyond && !swapped)) {
             out.write("ST_Distance(");
             property.accept(filterToSQL, extraData);
             out.write(",");
@@ -199,14 +171,6 @@ public class H2GISFilterToSQLHelper {
         }
     }
 
-    /**
-     * @param filter
-     * @param property
-     * @param geometry
-     * @param swapped
-     * @param extraData
-     * @throws IOException
-     */
     private void visitComparisonSpatialOperator(
             BinarySpatialOperator filter, PropertyName property, Literal geometry, boolean swapped, Object extraData)
             throws IOException {
@@ -224,14 +188,6 @@ public class H2GISFilterToSQLHelper {
         visitBinarySpatialOperator(filter, (Expression) property, (Expression) geometry, swapped, extraData);
     }
 
-    /**
-     * @param filter
-     * @param e1
-     * @param e2
-     * @param swapped
-     * @param extraData
-     * @throws IOException
-     */
     private void visitBinarySpatialOperator(
             BinarySpatialOperator filter, Expression e1, Expression e2, boolean swapped, Object extraData)
             throws IOException {
@@ -271,12 +227,7 @@ public class H2GISFilterToSQLHelper {
         out.write(closingParenthesis);
     }
 
-    /**
-     * Maps a function to its native db equivalent
-     *
-     * @param function
-     * @return
-     */
+    /** Maps a function to its native db equivalent */
     public static String getFunctionName(Function function) {
         if (function instanceof FilterFunction_strLength) {
             return "length";
@@ -298,11 +249,6 @@ public class H2GISFilterToSQLHelper {
     /**
      * Performs custom visits for functions that cannot be encoded as <code>
      * functionName(p1, p2, ... pN).</code>
-     *
-     * @param function
-     * @param extraData
-     * @return
-     * @throws java.io.IOException
      */
     public boolean visitFunction(Function function, Object extraData) throws IOException {
         if (function instanceof FilterFunction_strConcat) {
@@ -389,12 +335,6 @@ public class H2GISFilterToSQLHelper {
         return true;
     }
 
-    /**
-     * @param function
-     * @param idx
-     * @param mandatory
-     * @return
-     */
     private Expression getParameter(Function function, int idx, boolean mandatory) {
         final List<Expression> params = function.getParameters();
         if (params == null || params.size() <= idx) {
@@ -409,11 +349,6 @@ public class H2GISFilterToSQLHelper {
         return params.get(idx);
     }
 
-    /**
-     * @param property
-     * @param target
-     * @return
-     */
     public String cast(String property, Class<?> target) {
         if (String.class.equals(target)) {
             return property + "::varchar";

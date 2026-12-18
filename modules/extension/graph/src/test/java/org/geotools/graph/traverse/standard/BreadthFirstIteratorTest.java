@@ -298,7 +298,7 @@ public class BreadthFirstIteratorTest {
 
         // ensure that only root and one of children is visited
         Assert.assertTrue(root.isVisited());
-        Assert.assertTrue(rn.isVisited() && !ln.isVisited() || !rn.isVisited() && ln.isVisited());
+        Assert.assertTrue((rn.isVisited() && !ln.isVisited()) || (!rn.isVisited() && ln.isVisited()));
 
         GraphVisitor visitor = component -> {
             if (component != root && component != ln && component != rn) {
@@ -357,7 +357,7 @@ public class BreadthFirstIteratorTest {
                         return GraphTraversal.KILL_BRANCH;
                     }
                 } else if (m_mode == 1) {
-                    Assert.assertTrue(ln.isVisited() && element == rn || rn.isVisited() && element == ln);
+                    Assert.assertTrue((ln.isVisited() && element == rn) || (rn.isVisited() && element == ln));
                     m_mode++;
                 }
 

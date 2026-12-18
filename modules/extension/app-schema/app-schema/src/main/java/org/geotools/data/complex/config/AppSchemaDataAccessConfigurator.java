@@ -102,7 +102,7 @@ import org.geotools.xsd.SchemaIndex;
 import org.xml.sax.helpers.NamespaceSupport;
 
 /**
- * Utility class to create a set of {@linkPlain org.geotools.data.complex.FeatureTypeMapping} objects from a complex
+ * Utility class to create a set of {@linkplain org.geotools.data.complex.FeatureTypeMapping} objects from a complex
  * datastore's configuration object ( {@link org.geotools.data.complex.config.AppSchemaDataAccessDTO}).
  *
  * @author Gabriel Roldan (Axios Engineering)
@@ -329,8 +329,8 @@ public class AppSchemaDataAccessConfigurator {
                 boolean usedDataAccess = false;
                 for (FeatureTypeMapping mapping : featureTypeMappings) {
                     if (mapping.getSource().getDataStore() == dataAccess
-                            || mapping.getIndexSource() != null
-                                    && Objects.equals(mapping.getIndexSource().getDataStore(), dataAccess)) {
+                            || (mapping.getIndexSource() != null
+                                    && Objects.equals(mapping.getIndexSource().getDataStore(), dataAccess))) {
                         usedDataAccess = true;
                         break;
                     }
@@ -374,8 +374,8 @@ public class AppSchemaDataAccessConfigurator {
 
                 boolean useJoining = isJoining() && isDatabaseBackend;
 
-                List<AttributeMapping> attMappings = getAttributeMappings(
-                        target, dto.getAttributeMappings(), dto.getItemXpath(), crs, isDatabaseBackend, useJoining);
+                List<AttributeMapping> attMappings =
+                        getAttributeMappings(target, dto.getAttributeMappings(), dto.getItemXpath(), crs, useJoining);
 
                 // if an external index (e.g. Solr) is used in the mappings, get its data store
                 FeatureSource<SimpleFeatureType, SimpleFeature> indexFeatureSource =
@@ -509,12 +509,11 @@ public class AppSchemaDataAccessConfigurator {
             final List attDtos,
             String itemXpath,
             CoordinateReferenceSystem crs,
-            boolean isJDBC,
             boolean useJoining)
             throws IOException {
         List<AttributeMapping> attMappings = new LinkedList<>();
 
-        /** Label and parent label are specific for web service backend */
+        /* Label and parent label are specific for web service backend */
         for (Object dto : attDtos) {
 
             org.geotools.data.complex.config.AttributeMapping attDto =
@@ -648,7 +647,7 @@ public class AppSchemaDataAccessConfigurator {
                 attMapping.setEncodeIfEmpty(true);
             }
 
-            /** Label and parent label are specific for web service backend */
+            /* Label and parent label are specific for web service backend */
             if (attDto.getLabel() != null) {
                 attMapping.setLabel(attDto.getLabel());
             }
@@ -877,8 +876,8 @@ public class AppSchemaDataAccessConfigurator {
     }
 
     /**
-     * Parses the target xml schema files and stores the generated types in {@link #typeRegistry} and
-     * AttributeDescriptors in {@link #descriptorRegistry}.
+     * Parses the target xml schema files and stores the generated types and attribute descriptors in
+     * {@link #typeRegistry}.
      *
      * <p>The list of file names to parse is obtained from config.getTargetSchemasUris(). If a file name contained in
      * that list is a relative path (i.e., does not starts with file: or http:, config.getBaseSchemasUrl() is used to

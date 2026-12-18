@@ -486,9 +486,9 @@ public class DateTimeParser {
         // special handling for 'current', 'now' and 'present' keyword (we accept both wms and wcs
         // ways)
         if (CURRENT_TIME_NAMES.contains(computedValue.toLowerCase())) {
-            if (computedValue.equalsIgnoreCase("current") && isFlagSet(FLAG_GET_TIME_ON_CURRENT)
-                    || computedValue.equalsIgnoreCase("now") && isFlagSet(FLAG_GET_TIME_ON_NOW)
-                    || computedValue.equalsIgnoreCase("present") && isFlagSet(FLAG_GET_TIME_ON_PRESENT)) {
+            if ((computedValue.equalsIgnoreCase("current") && isFlagSet(FLAG_GET_TIME_ON_CURRENT))
+                    || (computedValue.equalsIgnoreCase("now") && isFlagSet(FLAG_GET_TIME_ON_NOW))
+                    || (computedValue.equalsIgnoreCase("present") && isFlagSet(FLAG_GET_TIME_ON_PRESENT))) {
                 Calendar now = Calendar.getInstance();
                 now.set(Calendar.MILLISECOND, 0);
                 computedValue = FormatAndPrecision.MILLISECOND.getFormat().format(now.getTime());

@@ -116,8 +116,8 @@ public class ElasticAttributeTest {
 
     @Test
     public void testHashCode() {
-        assertEquals(attr.hashCode(), (new ElasticAttribute("theName")).hashCode());
-        assertNotEquals(attr.hashCode(), (new ElasticAttribute("name")).hashCode());
+        assertEquals(attr.hashCode(), new ElasticAttribute("theName").hashCode());
+        assertNotEquals(attr.hashCode(), new ElasticAttribute("name").hashCode());
     }
 
     @Test

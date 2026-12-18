@@ -62,7 +62,6 @@ public class ImageMosaicEventHandlers {
 
         private double percentage = 0;
 
-        /** @param source */
         public ProcessingEvent(final Object source, final String message, final double percentage) {
             super(source);
             this.message = message;
@@ -84,7 +83,6 @@ public class ImageMosaicEventHandlers {
 
         private boolean ingested;
 
-        /** @param source */
         public FileProcessingEvent(
                 final Object source,
                 final File file,
@@ -187,7 +185,6 @@ public class ImageMosaicEventHandlers {
     /** Event launched when processing completes */
     public static final class CompletionEvent extends ProcessingEvent {
 
-        /** */
         public CompletionEvent(Object source) {
             super(source, "Indexing complete", 100);
         }

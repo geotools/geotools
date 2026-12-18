@@ -56,7 +56,7 @@ import org.geotools.util.logging.Logging;
  * <p>This transformation depends on an external resource (the NTv2 grid file). If the file is not available, a
  * {@link NoSuchIdentifierException recoverable NoSuchIdentifierException} will be thrown on instantiation.
  *
- * @see {@link IdentifiedObjectSet IdentifiedObjectSet exception handling}.
+ * @see IdentifiedObjectSet IdentifiedObjectSet exception handling
  * @version $Id$
  * @author Oscar Fonts
  */

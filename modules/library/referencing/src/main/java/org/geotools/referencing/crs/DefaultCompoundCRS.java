@@ -60,8 +60,8 @@ public class DefaultCompoundCRS extends AbstractCRS implements CompoundCRS {
     private final List<? extends CoordinateReferenceSystem> crs;
 
     /**
-     * A decomposition of the CRS list into the single elements. Computed by {@link #getElements} on construction or
-     * deserialization.
+     * A decomposition of the CRS list into the single elements. Computed by {@link #computeSingleCRS} on construction
+     * or deserialization.
      */
     private transient List<SingleCRS> singles;
 

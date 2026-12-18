@@ -18,7 +18,6 @@ package org.geotools.data.postgis;
 
 import static java.lang.reflect.Array.get;
 import static java.lang.reflect.Array.getLength;
-import static java.lang.reflect.Array.newInstance;
 import static java.lang.reflect.Array.set;
 
 import java.sql.Array;
@@ -48,7 +47,7 @@ public class SQLArrayConverterFactory implements ConverterFactory {
             Object array = sqlArray.getArray();
             int length = getLength(array);
             Class<?> componentType = target.getComponentType();
-            Object result = newInstance(componentType, length);
+            Object result = java.lang.reflect.Array.newInstance(componentType, length);
             for (int i = 0; i < length; i++) {
                 Object original = get(array, i);
                 if (original == null) {

@@ -1959,7 +1959,7 @@ public class SymbolMBLayer extends MBLayer {
             // with variable anchors and no offset Mapbox places the label as with a zero radial offset
             // Mapbox ignores text-variable-anchor on line placement
             boolean variableAnchor = hasTextVariableAnchor() && !linePlacement;
-            boolean radial = hasTextRadialOffset() || variableAnchor && !hasTextOffset();
+            boolean radial = hasTextRadialOffset() || (variableAnchor && !hasTextOffset());
             // with variable anchors the label sits at the first anchor, and text-offset moves it away from it
             boolean anchored = radial || variableAnchor;
             Object radialAnchor = anchored ? radialAnchor() : null;
@@ -2211,8 +2211,8 @@ public class SymbolMBLayer extends MBLayer {
             // Check to see that hasTextField() is true check to see if IconPadding is greater to
             // put to spaceAround
             if (!hasTextField()
-                    || getIconPadding().doubleValue() > getTextPadding().doubleValue()
-                            && !"point".equalsIgnoreCase(symbolPlacementVal.trim())) {
+                    || (getIconPadding().doubleValue() > getTextPadding().doubleValue()
+                            && !"point".equalsIgnoreCase(symbolPlacementVal.trim()))) {
                 options.put(TextSymbolizer.SPACE_AROUND_KEY, spaceAround(iconPadding()));
             }
             // If we have an icon with a Point placement force graphic placement independ

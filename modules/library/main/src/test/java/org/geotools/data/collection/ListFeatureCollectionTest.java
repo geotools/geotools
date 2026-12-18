@@ -76,13 +76,13 @@ public class ListFeatureCollectionTest {
 
     @Test
     public void size() {
-        createPointFeatures(WORLD, 42);
+        createPointFeatures(42);
         assertEquals(42, featureCollection.size());
     }
 
     @Test
     public void clear() {
-        createPointFeatures(WORLD, 42);
+        createPointFeatures(42);
         featureCollection.clear();
         assertTrue(featureCollection.isEmpty());
     }
@@ -97,7 +97,7 @@ public class ListFeatureCollectionTest {
 
     @Test
     public void addFeatureIncrementsSize() {
-        createPointFeatures(WORLD, 1);
+        createPointFeatures(1);
         featureCollection.add(createPointFeature(WORLD.getMinX(), WORLD.getMinY()));
         assertEquals(2, featureCollection.size());
     }
@@ -134,7 +134,7 @@ public class ListFeatureCollectionTest {
     @Test
     public void removeAndAddFeatureBounds() {
         // create test points
-        createPointFeatures(WORLD, 3);
+        createPointFeatures(3);
         // remove last feature in collection
         List<SimpleFeature> copy = new ArrayList<>(featureList);
         SimpleFeature f = copy.get(2);
@@ -212,12 +212,11 @@ public class ListFeatureCollectionTest {
     }
 
     /**
-     * Creates {@code count} point features positioned randomly in the given envelope.
+     * Creates {@code count} point features positioned randomly in the {@code WORLD} envelope.
      *
-     * @param env bounding envelope
      * @param count number of features to create
      */
-    private void createPointFeatures(ReferencedEnvelope env, int count) {
+    private void createPointFeatures(int count) {
         for (int i = 0; i < count; i++) {
             double x = WORLD.getMinX() + rand.nextDouble() * WORLD.getWidth();
             double y = WORLD.getMinY() + rand.nextDouble() * WORLD.getHeight();

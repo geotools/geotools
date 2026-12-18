@@ -327,7 +327,7 @@ public class SqlServerBinaryReader {
         dis.setOrder(ByteOrderValues.LITTLE_ENDIAN);
         binary.setSrid(dis.readInt());
         byte version = dis.readByte();
-        if (!(version == 1 | version == 2)) {
+        if (!(version == 1 || version == 2)) {
             throw new SqlServerBinaryParseException("Unsupported version (only supports version 1 and 2): " + version);
         }
         binary.setVersion(version);

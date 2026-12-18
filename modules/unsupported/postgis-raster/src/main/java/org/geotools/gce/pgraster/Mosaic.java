@@ -19,7 +19,6 @@ package org.geotools.gce.pgraster;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
-import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.awt.image.ColorModel;
@@ -54,7 +53,7 @@ class Mosaic {
         this.factory = factory;
 
         // calculate image size
-        rescale = new Point.Double(read.raster.scale.x / read.resolution.x, read.raster.scale.y / read.resolution.y);
+        rescale = new Point2D.Double(read.raster.scale.x / read.resolution.x, read.raster.scale.y / read.resolution.y);
         this.size = new Dimension(
                 (int) Math.round(read.region.width / rescale.x), (int) Math.round(read.region.height / rescale.y));
 

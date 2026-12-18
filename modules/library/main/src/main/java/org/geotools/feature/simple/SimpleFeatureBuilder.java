@@ -549,11 +549,7 @@ public class SimpleFeatureBuilder extends FeatureBuilder<FeatureType, Feature> {
         return this;
     }
 
-    /**
-     * True if values are validated when added to builder.
-     *
-     * @return
-     */
+    /** True if values are validated when added to builder. */
     public boolean isValidating() {
         return validating;
     }

@@ -334,7 +334,7 @@ public class SimpleFeatureTypeBuilder {
      * Specifies a number of attribute type bindings.
      *
      * @param schema The schema containing the attribute types.
-     * @see {@link #addBinding(AttributeType)}.
+     * @see #addBinding(AttributeType)
      */
     public void addBindings(Schema schema) {
         for (AttributeType type : schema.values()) {
@@ -346,7 +346,7 @@ public class SimpleFeatureTypeBuilder {
      * Specifies a number of attribute type bindings clearing out all existing bindings.
      *
      * @param schema The schema contianing attribute types.
-     * @see {@link #addBinding(AttributeType)}.
+     * @see #addBinding(AttributeType)
      */
     public void setBindings(Schema schema) {
         bindings().clear();
@@ -587,7 +587,7 @@ public class SimpleFeatureTypeBuilder {
         // feature can be backed by another geometry model (like iso), we need
         // to remove this check
         //
-        if (defaultGeometry != null && defaultGeometry.equals(name) || Geometry.class.isAssignableFrom(binding)) {
+        if ((defaultGeometry != null && defaultGeometry.equals(name)) || Geometry.class.isAssignableFrom(binding)) {
 
             // if no crs was set, set to defaultCRS
             if (!attributeBuilder.isCRSSet()) {

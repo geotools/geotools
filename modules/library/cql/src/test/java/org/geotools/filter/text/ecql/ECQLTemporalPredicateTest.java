@@ -66,11 +66,11 @@ public class ECQLTemporalPredicateTest extends CQLTemporalPredicateTest {
 
         Literal expr1 = (Literal) lessFilter.getExpression1();
         Date leftHandDate = (Date) expr1.getValue();
-        Assert.assertTrue(leftHandDate instanceof Date);
+        Assert.assertNotNull(leftHandDate);
 
         Literal expr2 = (Literal) lessFilter.getExpression2();
         Date rightHandDate = (Date) expr2.getValue();
-        Assert.assertTrue(rightHandDate instanceof Date);
+        Assert.assertNotNull(rightHandDate);
 
         Assert.assertTrue(resultFilter.evaluate(null));
     }
@@ -87,11 +87,11 @@ public class ECQLTemporalPredicateTest extends CQLTemporalPredicateTest {
 
         Literal expr1 = (Literal) lessFilter.getExpression1();
         Date leftHandDate = (Date) expr1.getValue();
-        Assert.assertTrue(leftHandDate instanceof Date);
+        Assert.assertNotNull(leftHandDate);
 
         Literal expr2 = (Literal) lessFilter.getExpression2();
         Date rightHandDate = (Date) expr2.getValue();
-        Assert.assertTrue(rightHandDate instanceof Date);
+        Assert.assertNotNull(rightHandDate);
 
         Assert.assertFalse(resultFilter.evaluate(null));
     }

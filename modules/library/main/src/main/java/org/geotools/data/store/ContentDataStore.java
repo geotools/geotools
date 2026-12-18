@@ -40,7 +40,6 @@ import org.geotools.api.feature.type.FeatureTypeFactory;
 import org.geotools.api.feature.type.Name;
 import org.geotools.api.filter.Filter;
 import org.geotools.api.filter.FilterFactory;
-import org.geotools.api.util.TypeName;
 import org.geotools.data.DefaultServiceInfo;
 import org.geotools.data.InProcessLockingManager;
 import org.geotools.factory.CommonFactoryFinder;
@@ -476,7 +475,7 @@ public abstract class ContentDataStore implements DataStore {
      * <p>This method will create a new instance of {@link ContentEntry} if one does not exist.
      *
      * <p>In the event that the name does not map to an entry and one cannot be created <code>null
-     * </code> will be returned. Note that {@link #ensureEntry(TypeName)} will throw an exception in this case.
+     * </code> will be returned. Note that {@link #ensureEntry(Name)} will throw an exception in this case.
      *
      * @param name The name of the entry.
      * @return The entry, or <code>null</code> if it does not exist.
@@ -510,7 +509,7 @@ public abstract class ContentDataStore implements DataStore {
                 // do namespace-less matching if necessary
                 if (!found
                         && (tn.equals(name)
-                                || unqualifiedSearch && tn.getLocalPart().equals(name.getLocalPart()))) {
+                                || (unqualifiedSearch && tn.getLocalPart().equals(name.getLocalPart())))) {
                     name = tn;
                     found = true;
                 }

@@ -94,8 +94,8 @@ public class GridGeometry2D extends GeneralGridGeometry {
 
     /**
      * The ({@link #gridDimensionX}, {@link #gridDimensionY}) dimensions in the envelope space. They are index of
-     * (<var>x</var>, <var>y</var>) ordinates in a direct position after the {@linkplain #getGridToCoordinateSystem grid
-     * to CRS} transform.
+     * (<var>x</var>, <var>y</var>) ordinates in a direct position after the {@linkplain #getGridToCRS() grid to CRS}
+     * transform.
      *
      * <p>There is no garantee that {@link #gridDimensionX} maps to {@link #axisDimensionX} and {@link #gridDimensionY}
      * maps to {@link #axisDimensionY}, since axis may be interchanged.
@@ -652,7 +652,7 @@ public class GridGeometry2D extends GeneralGridGeometry {
      *
      * @return The coordinate reference system (never {@code null}).
      * @throws InvalidGridGeometryException if this grid geometry has no CRS (i.e. <code>
-     *     {@linkplain #isDefined isDefined}({@linkplain #CRS CRS})</code> returned {@code false}).
+     *     {@linkplain #isDefined isDefined}({@linkplain #CRS_BITMASK CRS})</code> returned {@code false}).
      * @see #getCoordinateReferenceSystem
      * @since 2.2
      */
@@ -852,7 +852,7 @@ public class GridGeometry2D extends GeneralGridGeometry {
      *
      * <p>Users needing more control over the nature of the conversion can access the {@linkplain MathsTransform}
      * provided by {@linkplain GridGeometry2D#getCRSToGrid2D(PixelOrientation) } which is accessed via
-     * {@linkplain #getGridGeometry()}.
+     * {@linkplain GridCoverage2D#getGridGeometry()}.
      *
      * @param point The point in world coordinate system.
      * @return A new point in the grid coordinate system as a GridCoordinates2D object
@@ -902,7 +902,7 @@ public class GridGeometry2D extends GeneralGridGeometry {
      *
      * <p>Users needing more control over the nature of the conversion can access the {@linkplain MathsTransform}
      * provided by {@linkplain GridGeometry2D#getCRSToGrid2D(PixelOrientation)} which is accessed via
-     * {@linkplain #getGridGeometry()}.
+     * {@linkplain GridCoverage2D#getGridGeometry()}.
      *
      * @param envelope The envelope in world coordinate system.
      * @return The corresponding rectangle in the grid coordinate system as a new {@code GridEnvelope2D} object
@@ -956,7 +956,7 @@ public class GridGeometry2D extends GeneralGridGeometry {
      *
      * <p>Users needing more control over the nature of the conversion can access the {@linkplain MathsTransform}
      * provided by {@linkplain GridGeometry2D#getCRSToGrid2D(PixelOrientation)} which is accessed via
-     * {@linkplain #getGridGeometry()}.
+     * {@linkplain GridCoverage2D#getGridGeometry()}.
      *
      * @param envelope The envelope in world coordinate system.
      * @return The corresponding rectangle in the grid coordinate system as a new {@code ReferencedEnvelope} object
@@ -1006,7 +1006,7 @@ public class GridGeometry2D extends GeneralGridGeometry {
      *
      * <p>Users needing more control over the nature of the conversion (e.g. calculating cell corner coordinates) can
      * use the {@code MathsTransform} provided by {@linkplain GridGeometry2D#getGridToCRS2D(PixelOrientation) } which is
-     * accessed via {@linkplain #getGridGeometry()}.
+     * accessed via {@linkplain GridCoverage2D#getGridGeometry()}.
      *
      * @param point The point in world coordinate system.
      * @return A new point in the grid coordinate system as a GridCoordinates2D object
@@ -1031,7 +1031,7 @@ public class GridGeometry2D extends GeneralGridGeometry {
      *
      * <p>Users needing more control over the nature of the conversion can use the {@code MathsTransform} provided by
      * {@linkplain GridGeometry2D#getGridToCRS2D(PixelOrientation) } which is accessed via
-     * {@linkplain #getGridGeometry()}.
+     * {@linkplain GridCoverage2D#getGridGeometry()}.
      *
      * @param gridEnv The rectangle of grid coordinates to convert
      * @return World coordinates of the rectangle as a new Envelope2D object
@@ -1187,7 +1187,8 @@ public class GridGeometry2D extends GeneralGridGeometry {
      * <p>Note that a succesful check at construction time may fails later if the image is part of a ImageN chain (i.e.
      * is a {@link org.eclipse.imagen.RenderedOp}) and its bounds has been edited (i.e the image node as been
      * re-rendered). Since {@code GridCoverage2D} are immutable by design, we are not allowed to propagate the image
-     * change here. The {@link #getGridGeometry} method will thrown an {@link IllegalStateException} in this case.
+     * change here. The {@link GridCoverage2D#getGridGeometry} method will thrown an {@link IllegalStateException} in
+     * this case.
      */
     static String checkConsistency(final RenderedImage image, final GridGeometry2D grid) {
         final GridEnvelope range = grid.getGridRange();

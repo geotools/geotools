@@ -585,15 +585,7 @@ public interface DataAccessFactory extends Factory {
         }
     }
 
-    /**
-     * Lookup the parameter in provided map and return default value if not found.
-     *
-     * @param param
-     * @param params
-     * @return
-     * @param <T>
-     * @throws IOException
-     */
+    /** Lookup the parameter in provided map and return default value if not found. */
     @SuppressWarnings("unchecked")
     static <T> T lookup(Param param, Map<String, ?> params) throws IOException {
         T result = (T) param.lookUp(params);

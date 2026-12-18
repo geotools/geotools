@@ -16,7 +16,7 @@
  */
 package org.geotools.data.directory;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.util.Set;
 import org.geotools.api.data.DataAccess;
@@ -101,7 +101,7 @@ public class DirectoryFeatureSource implements SimpleFeatureSource {
     }
 
     @Override
-    public Set<Key> getSupportedHints() {
+    public Set<RenderingHints.Key> getSupportedHints() {
         return fsource.getSupportedHints();
     }
 

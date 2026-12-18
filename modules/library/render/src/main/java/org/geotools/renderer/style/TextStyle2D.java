@@ -117,17 +117,14 @@ public class TextStyle2D extends Style2D {
         this.textGlyphVector = t.textGlyphVector;
     }
 
-    /** */
     public double getAnchorX() {
         return anchorX;
     }
 
-    /** */
     public double getAnchorY() {
         return anchorY;
     }
 
-    /** */
     public Font getFont() {
         if (fonts == null) {
             return null;
@@ -136,22 +133,18 @@ public class TextStyle2D extends Style2D {
         }
     }
 
-    /** */
     public Composite getHaloComposite() {
         return haloComposite;
     }
 
-    /** */
     public Paint getHaloFill() {
         return haloFill;
     }
 
-    /** */
     public float getHaloRadius() {
         return haloRadius;
     }
 
-    /** */
     public double getRotation() {
         return rotation;
     }
@@ -173,7 +166,6 @@ public class TextStyle2D extends Style2D {
         return textGlyphVector;
     }
 
-    /** */
     public Shape getHaloShape(Graphics2D graphics) {
         GlyphVector gv = getTextGlyphVector(graphics);
         haloShape = new BasicStroke(2f * haloRadius, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)
@@ -181,17 +173,14 @@ public class TextStyle2D extends Style2D {
         return haloShape;
     }
 
-    /** @param f */
     public void setAnchorX(double f) {
         anchorX = f;
     }
 
-    /** @param f */
     public void setAnchorY(double f) {
         anchorY = f;
     }
 
-    /** @param font */
     public void setFont(Font font) {
         if (font == null) {
             this.fonts = null;
@@ -200,22 +189,18 @@ public class TextStyle2D extends Style2D {
         }
     }
 
-    /** @param composite */
     public void setHaloComposite(Composite composite) {
         haloComposite = composite;
     }
 
-    /** @param paint */
     public void setHaloFill(Paint paint) {
         haloFill = paint;
     }
 
-    /** @param f */
     public void setHaloRadius(float f) {
         haloRadius = f;
     }
 
-    /** @param f */
     public void setRotation(double f) {
         rotation = f;
     }

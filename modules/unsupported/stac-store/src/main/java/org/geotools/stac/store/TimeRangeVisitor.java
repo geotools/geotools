@@ -94,11 +94,7 @@ public class TimeRangeVisitor extends NullFilterVisitor {
         this.timeProperty = timeProperty;
     }
 
-    /**
-     * Returns true if the date range exactly represents the filter, false if there are other components
-     *
-     * @return
-     */
+    /** Returns true if the date range exactly represents the filter, false if there are other components */
     public boolean isExact() {
         return exact;
     }
@@ -114,9 +110,6 @@ public class TimeRangeVisitor extends NullFilterVisitor {
     /**
      * Checks if a property is a time property, users can override if they have more sophisticated logic than matching a
      * single property name
-     *
-     * @param expression
-     * @return
      */
     protected boolean isTimeProperty(Expression expression) {
         return expression instanceof PropertyName pn && timeProperty.equals(pn.getPropertyName());

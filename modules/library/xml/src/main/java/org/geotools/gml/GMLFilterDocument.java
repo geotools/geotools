@@ -132,7 +132,7 @@ public class GMLFilterDocument extends org.xml.sax.helpers.XMLFilterImpl {
                 parent.geometrySub(localName);
             } else if (COORDINATES_NAME.equals(localName)) {
                 // if coordinate, set one of the internal coordinate methods
-                coordinateReader.insideCoordinates(true, atts);
+                coordinateReader.insideCoordinates(true);
                 buffer = new StringBuffer();
             } else if (COORD_NAME.equals(localName)) {
                 coordinateReader.insideCoord(true);
@@ -393,16 +393,6 @@ public class GMLFilterDocument extends org.xml.sax.helpers.XMLFilterImpl {
                 default:
                     break;
             }
-        }
-
-        /**
-         * Sets an entrance into a coordinates element.
-         *
-         * @param isInside Sets whether or not we are inside a coordinates tag.
-         * @param atts Passes the coordinates tag attributes.
-         */
-        public void insideCoordinates(boolean isInside, org.xml.sax.Attributes atts) {
-            this.insideCoordinates(isInside);
         }
 
         /**

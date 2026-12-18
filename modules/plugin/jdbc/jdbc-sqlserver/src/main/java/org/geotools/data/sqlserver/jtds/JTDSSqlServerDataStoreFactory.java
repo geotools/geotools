@@ -34,9 +34,7 @@ public class JTDSSqlServerDataStoreFactory extends SQLServerDataStoreFactory {
             true,
             "jtds-sqlserver",
             Collections.singletonMap(Parameter.LEVEL, "program"));
-    /* (non-Javadoc)
-     * @see org.geotools.data.sqlserver.SQLServerDataStoreFactory#getDescription()
-     */
+
     @Override
     public String getDescription() {
         return "Microsoft SQL Server (JTDS Driver)";
@@ -47,26 +45,17 @@ public class JTDSSqlServerDataStoreFactory extends SQLServerDataStoreFactory {
         return new JTDSSQLServerDialect(dataStore);
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.data.sqlserver.SQLServerDataStoreFactory#getDriverClassName()
-     */
     @Override
     protected String getDriverClassName() {
 
         return "net.sourceforge.jtds.jdbc.Driver";
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.data.sqlserver.SQLServerDataStoreFactory#getDatabaseID()
-     */
     @Override
     protected String getDatabaseID() {
         return (String) DBTYPE.sample;
     }
 
-    /* (non-Javadoc)
-     * @see org.geotools.data.sqlserver.SQLServerDataStoreFactory#getJDBCUrl(java.util.Map)
-     */
     @SuppressWarnings("unchecked")
     @Override
     protected String getJDBCUrl(Map params) throws IOException {

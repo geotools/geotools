@@ -198,7 +198,7 @@ public class DocumentFactory {
     /**
      * Safely check hints for provided key.
      *
-     * @param hints Map of hints, may be {@null} if not provided.
+     * @param hints Map of hints, may be {@code null} if not provided.
      * @param key Key to look up hint value
      * @param defaultValue Default value returned if value is not available, or not a {@code Boolean}.
      * @return Value of hint if available and a {@code Boolean}, otherwise {@code defaultValue}.
@@ -216,7 +216,7 @@ public class DocumentFactory {
     /**
      * Safely check hints for provided key.
      *
-     * @param hints Map of hints, may be {@null} if not provided.
+     * @param hints Map of hints, may be {@code null} if not provided.
      * @param key Key to look up hint value
      * @param defaultValue Default value returned if value is not available, or not a {@code Boolean}.
      * @return Value of hint if available and a {@code Boolean}, otherwise {@code defaultValue}.

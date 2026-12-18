@@ -68,7 +68,7 @@ public class TeradataDialectOnlineTest extends JDBCTestSupport {
         insertGeom(30000);
         insertGeom(60000);
         insertGeom(120000);
-        assertInline(cnt - 4, true, true, false, false);
+        assertInline(true, true, false, false);
     }
 
     @Test
@@ -145,11 +145,11 @@ public class TeradataDialectOnlineTest extends JDBCTestSupport {
         }
 
         // and LOB workaround
-        assertInline(id, expectInline);
+        assertInline(expectInline);
     }
 
     @SuppressWarnings("PMD.CheckResultSet")
-    private void assertInline(final int startIdx, boolean... expectInline) throws Exception {
+    private void assertInline(boolean... expectInline) throws Exception {
         SimpleFeatureSource featureSource = dataStore.getFeatureSource("ft3");
         // verify dialect encodes LOB workadound and reads correctly
         StringBuffer buf = new StringBuffer("select id, geometry");

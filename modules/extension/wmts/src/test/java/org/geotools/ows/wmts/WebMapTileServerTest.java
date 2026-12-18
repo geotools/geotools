@@ -196,11 +196,7 @@ public class WebMapTileServerTest {
         }
     }
 
-    /**
-     * Check that servers that don't support KVP work
-     *
-     * @throws Exception
-     */
+    /** Check that servers that don't support KVP work */
     @Test
     public void testGEOT6741() throws Exception {
         WebMapTileServer server = createServer(

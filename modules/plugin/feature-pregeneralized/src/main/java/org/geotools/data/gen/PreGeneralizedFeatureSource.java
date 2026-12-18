@@ -17,7 +17,7 @@
 
 package org.geotools.data.gen;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -75,7 +75,7 @@ public class PreGeneralizedFeatureSource implements SimpleFeatureSource {
 
     protected Logger log = Logging.getLogger(this.getClass());
 
-    private Set<Key> supportedHints;
+    private Set<RenderingHints.Key> supportedHints;
 
     private QueryCapabilities queryCapabilities;
 
@@ -388,9 +388,9 @@ public class PreGeneralizedFeatureSource implements SimpleFeatureSource {
      *      intersection of the the generalized features and adds Hints.GEOMETRY_DISTANCE
      */
     @Override
-    public Set<Key> getSupportedHints() {
+    public Set<RenderingHints.Key> getSupportedHints() {
         if (supportedHints != null) return supportedHints;
-        Set<Key> hints = new HashSet<>();
+        Set<RenderingHints.Key> hints = new HashSet<>();
 
         // calculate the supported hints, which is the intersection of supported Hints for all
         // feature sources

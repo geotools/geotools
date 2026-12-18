@@ -11,7 +11,7 @@
  */
 package org.geotools.referencing;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.awt.geom.Point2D;
 import java.util.Collections;
 import java.util.HashMap;
@@ -112,7 +112,7 @@ public class ReferencingExamples {
         Object mtFactory = null;
 
         // referencingFactoryContainer start
-        Map<Key, Object> map = new HashMap<>();
+        Map<RenderingHints.Key, Object> map = new HashMap<>();
 
         map.put(Hints.DATUM_FACTORY, datumFactory);
         map.put(Hints.CS_FACTORY, csFactory);

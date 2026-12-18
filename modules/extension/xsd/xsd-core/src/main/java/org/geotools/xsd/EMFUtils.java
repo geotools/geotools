@@ -136,7 +136,7 @@ public class EMFUtils {
      * Adds a value to a multi-valued propert of an eobject.
      *
      * <p>The <param>feature</param> must map to a multi-valued property of the eobject. The
-     * {@link #isCollection(EStructuralFeature)} method can be used to test this.
+     * {@link #isCollection(EObject, EStructuralFeature)} method can be used to test this.
      *
      * @param eobject The object.
      * @param feature The multi-valued feature.

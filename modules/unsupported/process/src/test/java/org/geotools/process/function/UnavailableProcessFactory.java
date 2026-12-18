@@ -1,6 +1,6 @@
 package org.geotools.process.function;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -16,7 +16,7 @@ public class UnavailableProcessFactory implements ProcessFactory {
     final Name NAME = new NameImpl("test", "unavailable");
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return null;
     }
 

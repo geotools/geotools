@@ -26,8 +26,9 @@ public class OracleDateOnlineTest extends JDBCDateOnlineTest {
         return new OracleDateTestSetup(new OracleTestSetup());
     }
 
-    /*
+    /**
      * Oracle has no concept of just "Time". Sigh...
+     *
      * @see org.geotools.jdbc.JDBCDateTest#testMappings()
      */
     @Override

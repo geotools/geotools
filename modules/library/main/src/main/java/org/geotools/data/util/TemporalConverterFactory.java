@@ -59,8 +59,6 @@ import org.geotools.util.factory.Hints;
  *
  * <p>The hint {@link ConverterFactory#SAFE_CONVERSION} is used to control which conversions will be applied.
  *
- * <p>The hint {@link #DATE_FORMAT} can be used to control the format of converting a temporal value to a String.
- *
  * @author Justin Deoliveira, The Open Planning Project
  * @since 2.4
  */

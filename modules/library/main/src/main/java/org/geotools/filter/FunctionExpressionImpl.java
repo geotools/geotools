@@ -16,7 +16,7 @@
  */
 package org.geotools.filter;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -152,7 +152,7 @@ public abstract class FunctionExpressionImpl extends org.geotools.filter.Default
 
     /** Returns the implementation hints. The default implementation returns an empty map. */
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

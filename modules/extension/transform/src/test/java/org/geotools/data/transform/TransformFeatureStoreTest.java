@@ -1,5 +1,8 @@
 package org.geotools.data.transform;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -60,7 +63,7 @@ public class TransformFeatureStoreTest extends AbstractTransformTest {
         assertTrue(transformWithRename() instanceof SimpleFeatureStore);
         assertTrue(transformWithPartialTransform() instanceof SimpleFeatureStore);
         // this one does not have any definition that can be inverted
-        assertTrue(transformWithExpressions() instanceof SimpleFeatureSource);
+        assertThat(transformWithExpressions(), not(instanceOf(SimpleFeatureStore.class)));
     }
 
     @Test

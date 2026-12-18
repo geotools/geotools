@@ -912,7 +912,7 @@ public class AbstractIdentifiedObject extends Formattable implements IdentifiedO
             final AbstractIdentifiedObject object1,
             final AbstractIdentifiedObject object2,
             final boolean compareMetadata) {
-        return object1 == object2 || object1 != null && object1.equals(object2, compareMetadata);
+        return object1 == object2 || (object1 != null && object1.equals(object2, compareMetadata));
     }
 
     /**

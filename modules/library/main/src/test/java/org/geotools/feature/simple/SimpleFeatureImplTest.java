@@ -21,7 +21,6 @@ import static org.junit.Assert.assertNotEquals;
 import org.geotools.api.feature.GeometryAttribute;
 import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.api.feature.simple.SimpleFeatureType;
-import org.geotools.api.feature.type.GeometryDescriptor;
 import org.geotools.data.DataUtilities;
 import org.junit.Assert;
 import org.junit.Before;
@@ -74,7 +73,6 @@ public class SimpleFeatureImplTest {
         Assert.assertNotNull(defaultGeometryProperty);
         Assert.assertNull(defaultGeometryProperty.getValue());
         Assert.assertNotNull(defaultGeometryProperty.getDescriptor());
-        Assert.assertTrue(defaultGeometryProperty.getDescriptor() instanceof GeometryDescriptor);
     }
 
     @Test

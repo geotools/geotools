@@ -43,7 +43,7 @@ import org.geotools.util.URLs;
  * <p>Only http/https URLs are supported.
  *
  * <p>Files are stored according to the Simple HTTP Resource Path (see
- * {@link SchemaResolver#getSimpleHttpResourcePath(URI))}.
+ * {@link SchemaResolver#getSimpleHttpResourcePath(URI)}).
  *
  * @author Ben Caradoc-Davies (CSIRO Earth Science and Resource Engineering)
  */

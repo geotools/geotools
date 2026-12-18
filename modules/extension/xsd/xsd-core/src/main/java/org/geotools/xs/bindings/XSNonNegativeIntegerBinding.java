@@ -68,7 +68,7 @@ public class XSNonNegativeIntegerBinding implements SimpleBinding {
     /**
      *
      * <!-- begin-user-doc -->
-     * This binding returns objects of type {@link Number.class}.
+     * This binding returns objects of type {@link Number}.
      * <!-- end-user-doc -->
      *
      * @generated modifiable

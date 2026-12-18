@@ -235,12 +235,7 @@ public class Resample extends Operation2D {
         }
         try {
             return Resampler2D.reproject(
-                    source,
-                    targetCRS,
-                    targetGG,
-                    interpolation,
-                    hints instanceof Hints ? hints : new Hints(hints),
-                    bgValues);
+                    source, targetCRS, targetGG, interpolation, hints != null ? hints : new Hints(), bgValues);
         } catch (FactoryException | TransformException exception) {
             final Object arg0 = source.getName();
             throw new CannotReprojectException(MessageFormat.format(ErrorKeys.CANT_REPROJECT_$1, arg0), exception);

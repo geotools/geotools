@@ -46,8 +46,6 @@ public class Collection<T> extends AbstractDocument {
     /**
      * Gets a single {@link ReferencedEnvelope} representing the full bounds of the collection, or null if they are not
      * found.
-     *
-     * @return
      */
     public ReferencedEnvelope getBounds() {
         return Optional.ofNullable(extent)

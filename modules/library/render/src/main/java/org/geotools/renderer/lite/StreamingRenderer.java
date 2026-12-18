@@ -27,7 +27,6 @@ import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
-import java.awt.RenderingHints.Key;
 import java.awt.Shape;
 import java.awt.font.GlyphVector;
 import java.awt.geom.AffineTransform;
@@ -1747,9 +1746,9 @@ public class StreamingRenderer implements GTRenderer {
             // default geometry is used. So, we no longer add EVERY geometry
             // column to the query!!
 
-            if (attName.getLocalPart().equalsIgnoreCase("grid") && !attributeNames.contains(attName.getLocalPart())
-                    || attName.getLocalPart().equalsIgnoreCase("params")
-                            && !attributeNames.contains(attName.getLocalPart())) {
+            if ((attName.getLocalPart().equalsIgnoreCase("grid") && !attributeNames.contains(attName.getLocalPart()))
+                    || (attName.getLocalPart().equalsIgnoreCase("params")
+                            && !attributeNames.contains(attName.getLocalPart()))) {
                 atts.add(filterFactory.property(attName));
                 if (LOGGER.isLoggable(Level.FINE)) LOGGER.fine("added attribute " + attName);
             }
@@ -1963,9 +1962,9 @@ public class StreamingRenderer implements GTRenderer {
     private boolean isFeatureTypeStyleActive(FeatureType ftype, FeatureTypeStyle fts) {
         // TODO: find a complex feature equivalent for this check
         return fts.featureTypeNames().isEmpty()
-                || ftype.getName().getLocalPart() != null
+                || (ftype.getName().getLocalPart() != null
                         && (fts.featureTypeNames().isEmpty()
-                                || fts.featureTypeNames().stream().anyMatch(tn -> FeatureTypes.matches(ftype, tn)));
+                                || fts.featureTypeNames().stream().anyMatch(tn -> FeatureTypes.matches(ftype, tn))));
     }
 
     /** Splits the rules into normal and else rules. With checkScale set, rules out of scale are left out. */
@@ -2260,9 +2259,9 @@ public class StreamingRenderer implements GTRenderer {
             } else {
                 // do they have the same transformation?
                 boolean differentTransformation = transformation != curr.transformation
-                        || transformation != null
+                        || (transformation != null
                                 && curr.transformation != null
-                                && !curr.transformation.equals(transformation);
+                                && !curr.transformation.equals(transformation));
 
                 // is sorting incompatible, that is, different from the one
                 // we are working against? "null" means not caring about sorting,
@@ -2614,7 +2613,7 @@ public class StreamingRenderer implements GTRenderer {
         // check if the features are detached, we can thus modify the geometries in place
         Layer layer = lfts.get(0).layer;
 
-        final Set<Key> hints = layer.getFeatureSource().getSupportedHints();
+        final Set<RenderingHints.Key> hints = layer.getFeatureSource().getSupportedHints();
         if (!hints.contains(Hints.FEATURE_DETACHED)) return true;
 
         // check if there is any conflicting geometry transformation.
@@ -2679,7 +2678,6 @@ public class StreamingRenderer implements GTRenderer {
                 || !Collections.disjoint(filterAndSymbolizerProperties, txGeometries);
     }
 
-    /** */
     void processFeature(RenderableFeature rf, LiteFeatureTypeStyle fts, ProjectionHandler projectionHandler) {
         try {
             // init the renderable feature for this fts
@@ -2807,7 +2805,7 @@ public class StreamingRenderer implements GTRenderer {
                     continue;
                 }
 
-                if (symbolizer instanceof TextSymbolizer textSymbolizer && drawMe.feature instanceof Feature) {
+                if (symbolizer instanceof TextSymbolizer textSymbolizer && drawMe.feature != null) {
                     labelCache.put(drawMe.layerId, textSymbolizer, drawMe.feature, shape, null);
                     paintCommands++;
                 } else {
@@ -3403,7 +3401,6 @@ public class StreamingRenderer implements GTRenderer {
             return shape;
         }
 
-        /** @throws org.geotools.api.referencing.operation.NoninvertibleTransformException */
         private Decimator getDecimator(MathTransform mathTransform) {
             // returns a decimator that does nothing if the currently set generalization
             // distance is zero (no generalization desired) or if the datastore has

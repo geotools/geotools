@@ -216,11 +216,7 @@ public abstract class DirectEpsgFactory extends DirectAuthorityFactory
     private static OperationOrder OPERATION_ORDER =
             OperationOrder.valueOf(System.getProperty(ORDER_KEY, OperationOrder.AccuracyFirst.name()));
 
-    /**
-     * Allows to programmatically switch between the possible orders orders for coordinate operation priority
-     *
-     * @param order
-     */
+    /** Allows to programmatically switch between the possible orders orders for coordinate operation priority */
     public static void setOperationOrder(OperationOrder order) {
         OPERATION_ORDER = order;
     }
@@ -665,7 +661,7 @@ public abstract class DirectEpsgFactory extends DirectAuthorityFactory
      * @param type The spatial reference objects type (may be {@code Object.class}).
      * @return The set of authority codes for spatial reference objects of the given type. If this factory doesn't
      *     contains any object of the given type, then this method returns an
-     *     {@linkplain java.util.Collections.emptySet() empty set}.
+     *     {@linkplain java.util.Collections#emptySet() empty set}.
      * @throws FactoryException if access to the underlying database failed.
      */
     @Override
@@ -778,7 +774,7 @@ public abstract class DirectEpsgFactory extends DirectAuthorityFactory
 
     /**
      * Returns a prepared statement for the specified name. Most {@link PreparedStatement} creations are performed
-     * through this method, except {@link #getNumericalIdentifier} and {@link #createObject}.
+     * through this method, except {@link #toPrimaryKey} and {@link #createObject}.
      *
      * @param key A key uniquely identifying the caller (e.g. {@code "Ellipsoid"} for {@link #createEllipsoid}).
      * @param sql The SQL statement to use if for creating the {@link PreparedStatement} object. Will be used only if no
@@ -2959,7 +2955,6 @@ public abstract class DirectEpsgFactory extends DirectAuthorityFactory
      *     first. The PostgreSQL's behavior is better for what we want (put operations with unknow accuracy last).
      *     Unfortunatly, I don't know yet how to instruct Access to put null values last using standard SQL ("IIF" is
      *     not standard, and Access doesn't seem to understand "CASE ... THEN" clauses).
-     * @return
      */
     @SuppressWarnings("unchecked")
     @Override

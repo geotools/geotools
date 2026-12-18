@@ -1494,11 +1494,7 @@ public class MemoryDataStoreTest extends DataTestCase {
         assertNotNull(names);
         Assert.assertEquals(2, names.size());
 
-        try {
-            data.removeSchema("typeThatDoesntExists");
-        } catch (IOException e) {
-            fail("remove Schema should act gracfully if it has never been created for that type");
-        }
+        data.removeSchema("typeThatDoesntExists");
 
         // still the same size and no IOException
         List<Name> namesAfterRemove = data.getNames();

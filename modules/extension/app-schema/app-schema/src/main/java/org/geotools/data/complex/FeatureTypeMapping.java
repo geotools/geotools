@@ -247,7 +247,6 @@ public class FeatureTypeMapping {
         return namespaces;
     }
 
-    /** Has to be called after {@link #setTargetType(FeatureType)} */
     public void setTargetFeature(AttributeDescriptor feature) {
         this.target = feature;
     }
@@ -326,29 +325,27 @@ public class FeatureTypeMapping {
         // could have been generated from an xpath of the form
         // @attName or propA/propB@attName
         if (candidates.isEmpty() && !propertyName.isEmpty()) {
-            XPath.Step clientPropertyStep = propertyName.get(propertyName.size() - 1);
+            Step clientPropertyStep = propertyName.get(propertyName.size() - 1);
             if (clientPropertyStep.isXmlAttribute()) {
                 Name clientPropertyName = Types.toTypeName(clientPropertyStep.getName());
-                XPath.StepList parentPath;
+                StepList parentPath;
 
                 if (propertyName.size() == 1) {
                     parentPath = XPath.rootElementSteps(this.target, this.namespaces);
                 } else {
-                    parentPath = new XPath.StepList(propertyName);
+                    parentPath = new StepList(propertyName);
                     parentPath.remove(parentPath.size() - 1);
                 }
 
                 candidates = getAttributeMappingsIgnoreIndex(parentPath);
-                expressions = getClientPropertyExpressions(candidates, clientPropertyName, parentPath);
+                expressions = getClientPropertyExpressions(candidates, clientPropertyName);
                 if (expressions.isEmpty()) {
                     // this might be a wrapper mapping for another complex mapping
                     // look for the client properties there
                     FeatureTypeMapping inputMapping = getUnderlyingComplexMapping();
                     if (inputMapping != null) {
                         return getClientPropertyExpressions(
-                                inputMapping.getAttributeMappingsIgnoreIndex(parentPath),
-                                clientPropertyName,
-                                parentPath);
+                                inputMapping.getAttributeMappingsIgnoreIndex(parentPath), clientPropertyName);
                     }
                 }
             }
@@ -357,7 +354,7 @@ public class FeatureTypeMapping {
     }
 
     private List<Expression> getClientPropertyExpressions(
-            final List<AttributeMapping> attributeMappings, final Name clientPropertyName, StepList parentPath) {
+            final List<AttributeMapping> attributeMappings, final Name clientPropertyName) {
         List<Expression> clientPropertyExpressions = new ArrayList<>(attributeMappings.size());
 
         AttributeMapping attMapping;
@@ -398,7 +395,7 @@ public class FeatureTypeMapping {
         return Objects.equals(attributeMappings, that.attributeMappings)
                 && Objects.equals(sourceDatastoreId, that.sourceDatastoreId)
                 && isDenormalised == that.isDenormalised
-                && (mappingName != null && Objects.equals(mappingName, that.mappingName)
+                && ((mappingName != null && Objects.equals(mappingName, that.mappingName))
                         || Objects.equals(
                                 getTargetFeature().getName(),
                                 that.getTargetFeature().getName()));

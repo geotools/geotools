@@ -59,9 +59,6 @@ public class CatalogConfigurationBeans {
     /**
      * Returns the first configuration associated to the specified type name. Multiple coverages might share the same
      * typename.
-     *
-     * @param typeName
-     * @return
      */
     public CatalogConfigurationBean getByTypeName(String typeName) {
         if (loneConfiguration != null) return loneConfiguration;

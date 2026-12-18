@@ -17,7 +17,7 @@
 
 package org.geotools.data.gen;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Collections;
@@ -134,7 +134,7 @@ public class PreGeneralizedDataStoreFactory implements DataStoreFactorySpi {
     }
 
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 }

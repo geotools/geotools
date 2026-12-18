@@ -151,7 +151,7 @@ public class Parser {
      * must be parsed one of the other parse methods should be used instead.
      *
      * @param source THe source of the instance document.
-     * @return @return The object representation of the root element of the document.
+     * @return The object representation of the root element of the document.
      * @since 2.6
      */
     public Object parse(Source source)

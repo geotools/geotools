@@ -46,39 +46,39 @@ public final class CustomPaletteBuilder {
     private static final Logger LOGGER = Logging.getLogger(CustomPaletteBuilder.class);
 
     /** maximum of tree depth */
-    protected int maxLevel;
+    int maxLevel;
 
-    protected RenderedImage src;
+    RenderedImage src;
 
-    protected ColorModel srcColorModel;
+    ColorModel srcColorModel;
 
-    protected int requiredSize;
+    int requiredSize;
 
-    protected ColorNode root;
+    ColorNode root;
 
-    protected int numNodes;
+    int numNodes;
 
-    protected int maxNodes;
+    int maxNodes;
 
-    protected int currLevel;
+    int currLevel;
 
-    protected int currSize;
+    int currSize;
 
-    protected ColorNode[] reduceList;
+    ColorNode[] reduceList;
 
-    protected ColorNode[] palette;
+    ColorNode[] palette;
 
-    protected int transparency;
+    int transparency;
 
-    protected ColorNode transColor;
+    ColorNode transColor;
 
-    protected int subsampleX;
+    int subsampleX;
 
-    protected int subsampley;
+    int subsampley;
 
-    protected int numBands;
+    int numBands;
 
-    protected int alphaThreshold;
+    int alphaThreshold;
 
     /**
      * Returns <code>true</code> if PaletteBuilder is able to create palette for given image type.
@@ -238,7 +238,7 @@ public final class CustomPaletteBuilder {
         }
     }
 
-    protected int findColorIndex(ColorNode aNode, int[] rgba, int transpBand) {
+    int findColorIndex(ColorNode aNode, int[] rgba, int transpBand) {
         if (transparency != Transparency.OPAQUE && rgba[transpBand] < alphaThreshold) {
             return 0; // default transparent pixel
         }
@@ -458,7 +458,7 @@ public final class CustomPaletteBuilder {
         return this;
     }
 
-    protected ColorNode insertNode(ColorNode aNode, int[] rgba, int aLevel) {
+    ColorNode insertNode(ColorNode aNode, int[] rgba, int aLevel) {
         if (aNode == null) {
             aNode = new ColorNode();
             numNodes++;
@@ -526,7 +526,7 @@ public final class CustomPaletteBuilder {
         return new IndexColorModel(8, currSize, red, green, blue);
     }
 
-    protected int findPaletteEntry(ColorNode aNode, int index, byte[] red, byte[] green, byte[] blue) {
+    int findPaletteEntry(ColorNode aNode, int index, byte[] red, byte[] green, byte[] blue) {
         if (aNode == null) {
             return index;
         }
@@ -551,7 +551,7 @@ public final class CustomPaletteBuilder {
         return index;
     }
 
-    protected int getBranchIndex(int[] rgba, int aLevel) {
+    int getBranchIndex(int[] rgba, int aLevel) {
         if (aLevel > maxLevel || aLevel < 0) {
             throw new IllegalArgumentException("Invalid octree node depth: " + aLevel);
         }
@@ -565,7 +565,7 @@ public final class CustomPaletteBuilder {
         return index;
     }
 
-    protected void reduceTree() {
+    void reduceTree() {
         if (LOGGER.isLoggable(Level.FINER)) {
             LOGGER.finer("reduceTree called");
         }
@@ -619,7 +619,7 @@ public final class CustomPaletteBuilder {
         thisNode.childCount = 0;
     }
 
-    protected ColorNode freeTree(ColorNode aNode) {
+    ColorNode freeTree(ColorNode aNode) {
         if (aNode == null) {
             return null;
         }
@@ -696,7 +696,7 @@ public final class CustomPaletteBuilder {
             int g = (int) green / colorCount;
             int b = (int) blue / colorCount;
 
-            int c = 0xff << 24 | (0xff & r) << 16 | (0xff & g) << 8 | 0xff & b;
+            int c = 0xff << 24 | (0xff & r) << 16 | (0xff & g) << 8 | (0xff & b);
 
             return c;
         }

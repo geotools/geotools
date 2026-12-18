@@ -159,7 +159,7 @@ final class Resampler2D extends GridCoverage2D {
             sampleDimensions = null;
         }
 
-        /**
+        /*
          * Build up transformation info properties: this can be used by the client to decide whether it wants to
          * actually do the resample (which might take hours with WarpAdapter on very large grids) or not
          */
@@ -584,7 +584,7 @@ final class Resampler2D extends GridCoverage2D {
         final Map<String, Object> imageProperties = new HashMap<>();
         Warp warp = null;
         if (allSteps.isIdentity()
-                || allSteps instanceof AffineTransform transform1 && XAffineTransform.isIdentity(transform1, EPS)) {
+                || (allSteps instanceof AffineTransform transform1 && XAffineTransform.isIdentity(transform1, EPS))) {
             sourceImage = PlanarImage.wrapRenderedImage(sourceCoverage.getRenderedImage());
             w.setImage(sourceImage);
             if (targetBB.equals(sourceBB)) {
@@ -681,9 +681,8 @@ final class Resampler2D extends GridCoverage2D {
                  */
                 // -------- End of ImageN bug workaround --------
                 final MathTransform2D transform = (MathTransform2D) allSteps2D;
-                final CharSequence name = sourceCoverage.getName();
                 operation = "Warp";
-                warp = createWarp(name, sourceBB, targetBB, transform, mtFactory, hints);
+                warp = createWarp(sourceBB, targetBB, transform, mtFactory, hints);
                 // store the transormation in the properties, as we might want to retrieve and chain
                 // it with affine transforms down the chain
                 imageProperties.put("MathTransform", transform);
@@ -791,8 +790,8 @@ final class Resampler2D extends GridCoverage2D {
             return null;
         }
         while (!equivalent(coverage.getGridGeometry(), targetGG)
-                || !CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem())
-                        && !CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem2D())) {
+                || (!CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem())
+                        && !CRS.equalsIgnoreMetadata(targetCRS, coverage.getCoordinateReferenceSystem2D()))) {
             if (!(coverage instanceof Resampler2D)) {
                 return null;
             }
@@ -941,7 +940,6 @@ final class Resampler2D extends GridCoverage2D {
      * {@link ArrayIndexOutOfBoundsException} which occurs sometime in
      * {@code MlibWarpPolynomialOpImage.computeTile(...)}.
      *
-     * @param name The coverage name, for information purpose.
      * @param sourceBB Bounding box of source image, or {@code null}.
      * @param targetBB Bounding box of target image, or {@code null}.
      * @param allSteps2D Transform from target to source CRS.
@@ -951,7 +949,6 @@ final class Resampler2D extends GridCoverage2D {
      * @throws TransformException if the warp can't be created.
      */
     private static Warp createWarp(
-            final CharSequence name,
             final Rectangle sourceBB,
             final Rectangle targetBB,
             final MathTransform2D allSteps2D,

@@ -63,13 +63,9 @@ public class GMLComplexTypesTest {
         LineString value = mock(LineString.class);
         when(value.getNumPoints()).thenReturn(2);
         PrintHandler printHandler = mock(PrintHandler.class);
-        try {
-            instance.encode(null, value, printHandler, null);
-            verify(printHandler).startElement(GMLSchema.NAMESPACE, "lineStringProperty", null);
-            verify(printHandler).endElement(GMLSchema.NAMESPACE, "lineStringProperty");
-        } catch (OperationNotSupportedException e) {
-            Assert.fail();
-        }
+        instance.encode(null, value, printHandler, null);
+        verify(printHandler).startElement(GMLSchema.NAMESPACE, "lineStringProperty", null);
+        verify(printHandler).endElement(GMLSchema.NAMESPACE, "lineStringProperty");
     }
 
     @Test
@@ -83,13 +79,9 @@ public class GMLComplexTypesTest {
         when(element.getNamespace()).thenReturn(uri);
         String nameElement = "elementName";
         when(element.getName()).thenReturn(nameElement);
-        try {
-            instance.encode(element, value, printHandler, null);
-            verify(printHandler).startElement(uri, nameElement, null);
-            verify(printHandler).endElement(uri, nameElement);
-        } catch (OperationNotSupportedException e) {
-            Assert.fail();
-        }
+        instance.encode(element, value, printHandler, null);
+        verify(printHandler).startElement(uri, nameElement, null);
+        verify(printHandler).endElement(uri, nameElement);
     }
 
     /** Test for encoding of null values. No exception must occur if features containing a null geometry are encoded. */

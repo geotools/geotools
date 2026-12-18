@@ -22,7 +22,6 @@
 		desc = "attribute";
 	}
 	
-	String ns = schema.getTargetNamespace();
 	String prefix = Schemas.getTargetPrefix( schema );
 %>
 

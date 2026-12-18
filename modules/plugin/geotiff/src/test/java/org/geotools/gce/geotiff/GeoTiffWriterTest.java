@@ -16,6 +16,12 @@
  */
 package org.geotools.gce.geotiff;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageio.plugins.tiff.BaselineTIFFTagSet;
 import it.geosolutions.io.output.adapter.OutputStreamAdapter;
 import java.awt.geom.AffineTransform;
@@ -75,11 +81,10 @@ import org.geotools.referencing.operation.transform.AffineTransform2D;
 import org.geotools.test.TestData;
 import org.geotools.util.factory.GeoTools;
 import org.geotools.util.factory.Hints;
-import org.junit.Assert;
 import org.junit.Test;
 
 /** @author Simone Giannecchini */
-public class GeoTiffWriterTest extends Assert {
+public class GeoTiffWriterTest {
     private static final Logger LOGGER = org.geotools.util.logging.Logging.getLogger(GeoTiffWriterTest.class);
 
     private static final double DELTA = 1E-4;
@@ -691,11 +696,11 @@ public class GeoTiffWriterTest extends Assert {
         String wkt = readCoverage.getCoordinateReferenceSystem().toWKT();
         readCoverage.dispose(true);
         reader.dispose();
-        org.junit.Assert.assertTrue(wkt.contains("PROJECTION[\"Azimuthal_Equidistant\"]"));
-        org.junit.Assert.assertTrue(wkt.contains("PARAMETER[\"latitude_of_center\", 42.42]"));
-        org.junit.Assert.assertTrue(wkt.contains("PARAMETER[\"longitude_of_center\", 16.16]"));
-        org.junit.Assert.assertTrue(wkt.contains("PARAMETER[\"false_easting\", 100000.0]"));
-        org.junit.Assert.assertTrue(wkt.contains("PARAMETER[\"false_northing\", 200000.0]"));
+        assertTrue(wkt.contains("PROJECTION[\"Azimuthal_Equidistant\"]"));
+        assertTrue(wkt.contains("PARAMETER[\"latitude_of_center\", 42.42]"));
+        assertTrue(wkt.contains("PARAMETER[\"longitude_of_center\", 16.16]"));
+        assertTrue(wkt.contains("PARAMETER[\"false_easting\", 100000.0]"));
+        assertTrue(wkt.contains("PARAMETER[\"false_northing\", 200000.0]"));
     }
 
     @Test
@@ -799,7 +804,7 @@ public class GeoTiffWriterTest extends Assert {
         writer.write(coverage, (GeneralParameterValue[]) null);
 
         // Check the writer actually used the wrapped ImageOutputStream for writing
-        Assert.assertSame(fos, writer.getDestination());
+        assertSame(fos, writer.getDestination());
 
         // then dispose
         writer.dispose();

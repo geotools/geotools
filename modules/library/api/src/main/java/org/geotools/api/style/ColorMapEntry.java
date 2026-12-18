@@ -36,7 +36,6 @@ public interface ColorMapEntry {
     /** Label for this Color Map Entry */
     String getLabel();
 
-    /** @param label */
     void setLabel(String label);
 
     /** Expression resulting in a color */

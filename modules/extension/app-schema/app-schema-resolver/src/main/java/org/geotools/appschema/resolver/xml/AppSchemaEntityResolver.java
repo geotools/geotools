@@ -39,11 +39,7 @@ public class AppSchemaEntityResolver implements EntityResolver3 {
     /** The resolver used to find XML schemas */
     SchemaResolver resolver;
 
-    /**
-     * EntityResolver backed by SchemaResolver to identify and trust local resources.
-     *
-     * @param resolver
-     */
+    /** EntityResolver backed by SchemaResolver to identify and trust local resources. */
     public AppSchemaEntityResolver(SchemaResolver resolver) {
         this.resolver = resolver;
         this.entityResolver = NullEntityResolver.INSTANCE;
@@ -53,9 +49,6 @@ public class AppSchemaEntityResolver implements EntityResolver3 {
     /**
      * EntityResolver backed by SchemaResolver to identify and trust local resources, then GeoTools library
      * configuration to locate resources.
-     *
-     * @param resolver
-     * @param hints
      */
     public AppSchemaEntityResolver(SchemaResolver resolver, Hints hints) {
         this.resolver = resolver;
@@ -66,9 +59,6 @@ public class AppSchemaEntityResolver implements EntityResolver3 {
     /**
      * EntityResolver backed by SchemaResolver to identify and trust local resources, then GeoTools library
      * configuration to locate resources.
-     *
-     * @param resolver
-     * @param entityResolver
      */
     public AppSchemaEntityResolver(SchemaResolver resolver, EntityResolver entityResolver) {
         this.resolver = resolver;

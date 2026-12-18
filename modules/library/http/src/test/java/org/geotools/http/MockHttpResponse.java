@@ -99,9 +99,6 @@ public class MockHttpResponse implements HTTPResponse {
      * MockHttpResponse with a URL as the response.
      *
      * @param response Pointing at a file resource
-     * @param contentType
-     * @param headers
-     * @throws IOException
      */
     public MockHttpResponse(URL response, String contentType, String... headers) throws IOException {
         this(response.openStream(), contentType, headers);

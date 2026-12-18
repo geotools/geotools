@@ -37,7 +37,6 @@ import org.geotools.api.filter.expression.Expression;
 import org.geotools.api.filter.expression.Literal;
 import org.geotools.api.filter.expression.PropertyName;
 import org.geotools.imageio.netcdf.slice.DimensionBindingResolver;
-import org.geotools.imageio.netcdf.slice.NetCDFDimensionBindingResolver;
 import org.geotools.imageio.netcdf.slice.filter.DimensionFilter.AdditionalDimensionFilter;
 import org.geotools.imageio.netcdf.slice.filter.DimensionFilter.ExactDimensionFilter;
 import org.geotools.imageio.netcdf.slice.filter.DimensionFilter.ListFilter;
@@ -181,7 +180,7 @@ public final class PreFilterDimensionExtractor {
 
     /** Adds a recognized filter to time, elevation, or an additional dimension. */
     private void addRecognizedFilter(String attributeName, DimensionFilter filter) {
-        NetCDFDimensionBindingResolver.Binding binding = bindings.resolve(attributeName);
+        DimensionBindingResolver.Binding binding = bindings.resolve(attributeName);
         if (binding == null) {
             throw new IllegalArgumentException("Unknown attribute found in pre-filter: " + attributeName);
         }

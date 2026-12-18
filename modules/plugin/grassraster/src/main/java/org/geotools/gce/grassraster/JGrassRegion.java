@@ -49,7 +49,7 @@ import org.locationtech.jts.geom.Envelope;
  *
  * @author Andrea Antonello - www.hydrologis.com
  * @since 3.0
- * @see {@link JGrassMapEnvironment}
+ * @see JGrassMapEnvironment
  */
 public class JGrassRegion {
 
@@ -536,7 +536,7 @@ public class JGrassRegion {
                      */
                     // this is to keep compatibility with GRASS, which seems to
                     // have changed
-                    if (key.indexOf("res") != -1 && key.indexOf("resol") == -1 // $NON-NLS-1$ //$NON-NLS-2$
+                    if ((key.indexOf("res") != -1 && key.indexOf("resol") == -1) // $NON-NLS-1$ //$NON-NLS-2$
                             || key.indexOf("res3") != -1) { // $NON-NLS-1$
                         if (!key.startsWith("compressed")) // $NON-NLS-1$
                         store.put(key.replaceAll("res", "resol"), value); // $NON-NLS-1$ //$NON-NLS-2$
@@ -748,7 +748,7 @@ public class JGrassRegion {
                      * this is now corrected, since GRASS seems to support only
                      * resol from 6.2 on
                      */
-                    if (key.indexOf("res") != -1 && key.indexOf("resol") == -1 // $NON-NLS-1$ //$NON-NLS-2$
+                    if ((key.indexOf("res") != -1 && key.indexOf("resol") == -1) // $NON-NLS-1$ //$NON-NLS-2$
                             || key.indexOf("res3") != -1) { // $NON-NLS-1$
                         store.put(key.replaceAll("res", "resol"), value); // $NON-NLS-1$ //$NON-NLS-2$
                     } else store.put(key, value);

@@ -265,11 +265,11 @@ public class CQLExtensionTest {
 
         // Test 1
         String cqlExpression = "strConcat(A, abs(B))";
-        Expression expression = CQL.toExpression(cqlExpression);
+        CQL.toExpression(cqlExpression);
 
         // Test 2
         cqlExpression = "strConcat(A, strConcat(B, strConcat(C, '.')))";
-        expression = CQL.toExpression(cqlExpression);
+        Expression expression = CQL.toExpression(cqlExpression);
         Assert.assertNotNull(expression);
         Assert.assertTrue(expression instanceof Function);
 
@@ -395,8 +395,6 @@ public class CQLExtensionTest {
         cqlUnaryExp = FilterCQLSample.FILTER__WITH_FUNCTION_STR_CONCAT;
         result = CQL.toFilter(cqlUnaryExp);
         Assert.assertNotNull("filter expected", result);
-
-        expected = FilterCQLSample.getSample(cqlUnaryExp);
 
         Assert.assertTrue("Functions", result instanceof PropertyIsEqualTo);
         Assert.assertTrue(

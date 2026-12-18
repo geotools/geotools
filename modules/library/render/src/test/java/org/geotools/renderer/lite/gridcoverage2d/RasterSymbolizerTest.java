@@ -16,6 +16,10 @@
  */
 package org.geotools.renderer.lite.gridcoverage2d;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageio.utilities.ImageIOUtilities;
 import java.awt.Color;
 import java.awt.Rectangle;
@@ -83,11 +87,10 @@ import org.geotools.test.TestData;
 import org.geotools.util.factory.FactoryRegistryException;
 import org.geotools.util.factory.GeoTools;
 import org.geotools.xml.styling.SLDParser;
-import org.junit.Assert;
 import org.junit.Test;
 
 /** @author Simone Giannecchini, GeoSolutions. */
-public class RasterSymbolizerTest extends org.junit.Assert {
+public class RasterSymbolizerTest {
 
     private static final StyleFactory sf = CommonFactoryFinder.getStyleFactory(GeoTools.getDefaultHints());
 
@@ -176,12 +179,10 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                         null,
                         null);
 
-        // the RasterSymbolizer Helper
-        SubchainStyleVisitorCoverageProcessingAdapter rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
-        rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
+        SubchainStyleVisitorCoverageProcessingAdapter rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
 
         final RasterSymbolizer rsb_1 = sldBuilder.createRasterSymbolizer();
         final ChannelSelection chSel = new ChannelSelectionImpl();
@@ -256,12 +257,10 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                                 new File(TestData.url(this, "hs.tif").toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
 
-        // the RasterSymbolizer Helper
-        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
-        rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
+        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
 
         final RasterSymbolizer rsb_2 = sldBuilder.createRasterSymbolizer();
         final ChannelSelection chSel_2 = new ChannelSelectionImpl();
@@ -338,12 +337,10 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                         null,
                         null);
 
-        // the RasterSymbolizer Helper
-        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
-        rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
+        RasterSymbolizerHelper rsh_StyleBuilder = new RasterSymbolizerHelper(gc, null);
 
         final RasterSymbolizer rsb_3 = sldBuilder.createRasterSymbolizer();
         final ChannelSelection chSel_3 = new ChannelSelectionImpl();
@@ -976,9 +973,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                         new GridSampleDimension[] {new GridSampleDimension("test1BandByte_SLD")},
                         null,
                         null);
-        ImageWorker worker = new ImageWorker(gc.getRenderedImage());
-        double[] min = worker.getMinimums();
-        double[] max = worker.getMaximums();
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1006,9 +1000,9 @@ public class RasterSymbolizerTest extends org.junit.Assert {
         GridCoverage2D output = (GridCoverage2D) rsh_StyleBuilder.getOutput();
         assertEquals(
                 DataBuffer.TYPE_BYTE, output.getRenderedImage().getSampleModel().getDataType()); // not preserved
-        worker = new ImageWorker(output.getRenderedImage());
-        min = worker.getMinimums();
-        max = worker.getMaximums();
+        ImageWorker worker = new ImageWorker(output.getRenderedImage());
+        double[] min = worker.getMinimums();
+        double[] max = worker.getMaximums();
         // Clip to Minimum Maximum does a Clamp by forcing
         // values outside the specified range to be clamped
         // to the range bounds
@@ -1038,9 +1032,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                         new GridSampleDimension[] {new GridSampleDimension("dem")},
                         null,
                         null);
-        ImageWorker worker = new ImageWorker(gc.getRenderedImage());
-        double[] min = worker.getMinimums();
-        double[] max = worker.getMaximums();
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1072,9 +1063,9 @@ public class RasterSymbolizerTest extends org.junit.Assert {
         // back
         // the dynamic to 8 Bits
 
-        worker = new ImageWorker(output.getRenderedImage());
-        min = worker.getMinimums();
-        max = worker.getMaximums();
+        ImageWorker worker = new ImageWorker(output.getRenderedImage());
+        double[] min = worker.getMinimums();
+        double[] max = worker.getMaximums();
         // Clip to Minimum Maximum does a Clamp by forcing
         // values outside the specified range to be clamped
         // to the range bounds
@@ -1104,9 +1095,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                         new GridSampleDimension[] {new GridSampleDimension("dem")},
                         null,
                         null);
-        ImageWorker worker = new ImageWorker(gc.getRenderedImage());
-        double[] min = worker.getMinimums();
-        double[] max = worker.getMaximums();
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1137,9 +1125,9 @@ public class RasterSymbolizerTest extends org.junit.Assert {
         // at the end the rastersymb does a rescale to byte for simplicity that tries to bring
         // back
         // the dynamic to 8 Bits
-        worker = new ImageWorker(output.getRenderedImage());
-        min = worker.getMinimums();
-        max = worker.getMaximums();
+        ImageWorker worker = new ImageWorker(output.getRenderedImage());
+        double[] min = worker.getMinimums();
+        double[] max = worker.getMaximums();
 
         assertEquals(0, min[0], DELTA); // the RasterSymbolizerHelper introduce a stretch to
         // BYTE
@@ -1204,8 +1192,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                                 new File(TestData.url(this, "small_1band_Float32.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1290,8 +1276,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                                 new File(TestData.url(this, "small_1band_Float32.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1393,8 +1377,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                                 new File(TestData.url(this, "small_4bands_UInt16.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1494,8 +1476,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                         null,
                         null,
                         properties);
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1580,8 +1560,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                                 new File(TestData.url(this, "small_3bands_Byte.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1705,8 +1683,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
 
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1802,8 +1778,6 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                                 new File(TestData.url(this, "small_1band_Byte.tif")
                                         .toURI())),
                         new GeneralBounds(new double[] {-90, -180}, new double[] {90, 180}));
-        // the RasterSymbolizer Helper
-        rsh = new RasterSymbolizerHelper(gc, null);
         // build the RasterSymbolizer
         StyleBuilder sldBuilder = new StyleBuilder();
         // the RasterSymbolizer Helper
@@ -1824,7 +1798,7 @@ public class RasterSymbolizerTest extends org.junit.Assert {
         // visit the RasterSymbolizer
         rsh.visit(rsb_1);
         final RenderedImage im = rsh.getOutput().getRenderedImage();
-        Assert.assertEquals(0, im.getSampleModel().getDataType());
+        assertEquals(0, im.getSampleModel().getDataType());
 
         testRasterSymbolizerHelper(rsh);
 
@@ -2030,7 +2004,7 @@ public class RasterSymbolizerTest extends org.junit.Assert {
                 (IndexColorModel) rsh.getOutput().getRenderedImage().getColorModel();
         testRasterSymbolizerHelper(rsh);
         // check that the two color models are equals!
-        Assert.assertEquals(icm1, icm2);
+        assertEquals(icm1, icm2);
     }
 
     @org.junit.Test
@@ -2249,8 +2223,8 @@ public class RasterSymbolizerTest extends org.junit.Assert {
         rsh.visit(rs);
 
         final RenderedImage ri = rsh.getOutput().getRenderedImage();
-        Assert.assertTrue(ri.getColorModel() instanceof ComponentColorModel);
-        Assert.assertEquals(3, ri.getColorModel().getNumComponents());
+        assertTrue(ri.getColorModel() instanceof ComponentColorModel);
+        assertEquals(3, ri.getColorModel().getNumComponents());
         testRasterSymbolizerHelper(rsh);
     }
 
@@ -2288,10 +2262,10 @@ public class RasterSymbolizerTest extends org.junit.Assert {
 
         // test
         final RenderedImage ri = rsh.getOutput().getRenderedImage();
-        Assert.assertTrue(ri.getColorModel() instanceof IndexColorModel);
+        assertTrue(ri.getColorModel() instanceof IndexColorModel);
         final IndexColorModel icm = (IndexColorModel) ri.getColorModel();
         final int mapSize = icm.getMapSize();
-        Assert.assertEquals(3, mapSize);
+        assertEquals(3, mapSize);
 
         // get colors
         final int[] rgb = new int[mapSize];

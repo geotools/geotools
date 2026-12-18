@@ -27,7 +27,6 @@ import org.locationtech.jts.geom.Geometry;
 /** @author ian.turton */
 public class JTDSSQLServerDialect extends SQLServerDialect {
 
-    /** @param dataStore */
     public JTDSSQLServerDialect(JDBCDataStore dataStore) {
         super(dataStore);
     }

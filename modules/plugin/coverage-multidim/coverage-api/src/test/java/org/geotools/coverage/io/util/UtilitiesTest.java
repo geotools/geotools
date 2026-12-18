@@ -16,6 +16,12 @@
  */
 package org.geotools.coverage.io.util;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
 import java.awt.Rectangle;
 import java.awt.geom.AffineTransform;
 import java.io.File;
@@ -51,12 +57,11 @@ import org.geotools.referencing.datum.DefaultGeodeticDatum;
 import org.geotools.referencing.operation.LinearTransform;
 import org.geotools.referencing.operation.transform.AffineTransform2D;
 import org.geotools.util.factory.GeoTools;
-import org.junit.Assert;
 import org.junit.Test;
 import si.uom.SI;
 
 /** Class testing the {@link Utilities} methods. */
-public class UtilitiesTest extends Assert {
+public class UtilitiesTest {
 
     private static final double DELTA = 1E-6;
 

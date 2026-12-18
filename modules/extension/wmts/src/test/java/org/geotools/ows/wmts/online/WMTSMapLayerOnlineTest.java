@@ -111,7 +111,6 @@ public class WMTSMapLayerOnlineTest extends OnlineTestCase {
     public void testIsNativelySupported() throws NoSuchAuthorityCodeException, FactoryException {
         CoordinateReferenceSystem crs = DefaultGeographicCRS.WGS84;
         assertTrue(kvpMapLayer.isNativelySupported(crs));
-        crs = CRS.decode("epsg:3857");
         // Sort out web mercator lookup
         // assertTrue(restMapLayer.isNativelySupported(crs));
         // assertTrue(kvpMapLayer.isNativelySupported(crs));

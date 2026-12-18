@@ -315,10 +315,6 @@ public class CoverageUtilities {
     /**
      * Setup lookup table from classification ranges.
      *
-     * @param classificationRanges
-     * @param outputPixelValues
-     * @param noDataValue
-     * @param transferType
      * @return lookup table
      */
     @SuppressWarnings("unchecked")

@@ -82,7 +82,7 @@ public class ShapeFileIndexerStressTest {
         SimpleFeatureType featureType = DataUtilities.createType(typeName, "id:0,the_geom:LineString");
         dataStore.createSchema(featureType);
         LOGGER.info("Setting up %,d features shapefile %s...".formatted(featureCount, file));
-        addFeatures(dataStore, featureType, featureCount);
+        addFeatures(dataStore, featureCount);
         LOGGER.info("%,d features shapefile %s, %,d bytes...".formatted(featureCount, file, file.length()));
     }
 
@@ -95,7 +95,7 @@ public class ShapeFileIndexerStressTest {
         }
     }
 
-    private void addFeatures(ShapefileDataStore store, SimpleFeatureType type, final int count) throws IOException {
+    private void addFeatures(ShapefileDataStore store, final int count) throws IOException {
         try (FeatureWriter<SimpleFeatureType, SimpleFeature> writer =
                 store.getFeatureWriterAppend(Transaction.AUTO_COMMIT)) {
             int recno = 0;

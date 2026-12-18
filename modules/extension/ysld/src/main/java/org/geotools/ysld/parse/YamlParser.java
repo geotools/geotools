@@ -28,7 +28,7 @@ import org.yaml.snakeyaml.reader.UnicodeReader;
 
 /**
  * Base Yaml parsing class, responsible for parsing the yaml input into a {@link YamlObject}} and then delegating to a
- * {@link YamlParseHandler}. See {@link #parse(YamlParseHandler, Map))}.
+ * {@link YamlParseHandler}. See {@link #parse(YamlParseHandler, Map)}.
  */
 public class YamlParser {
 

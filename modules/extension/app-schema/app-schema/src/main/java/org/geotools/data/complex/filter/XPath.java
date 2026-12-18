@@ -98,8 +98,9 @@ public class XPath extends XPathUtil {
     private CoordinateReferenceSystem crs;
 
     /**
-     * Used to create specific attribute descriptors for {@link #set(Attribute, String, Object, String, AttributeType)}
-     * when the actual attribute instance is of a derived type of the corresponding one declared in the feature type.
+     * Used to create specific attribute descriptors for {@link #set(Attribute, StepList, Object, String, AttributeType,
+     * boolean, Expression)} when the actual attribute instance is of a derived type of the corresponding one declared
+     * in the feature type.
      */
     private FeatureTypeFactory descriptorFactory;
 
@@ -208,7 +209,7 @@ public class XPath extends XPathUtil {
         Iterator<Step> stepsIterator = steps.iterator();
 
         while (stepsIterator.hasNext()) {
-            final XPath.Step currStep = stepsIterator.next();
+            final Step currStep = stepsIterator.next();
             AttributeDescriptor currStepDescriptor = null;
             final boolean isLastStep = !stepsIterator.hasNext();
             final QName stepName = currStep.getName();
@@ -385,7 +386,7 @@ public class XPath extends XPathUtil {
 
         Object convertedValue = null;
         Map<Object, Object> simpleContentProperties = null;
-        if (isFeatureChainedSimpleContent(descriptor, value)) {
+        if (isFeatureChainedSimpleContent(value)) {
             List<Property> nestedPropList = getSimpleContentList(value);
             if (!nestedPropList.isEmpty()) {
                 Property nestedProp = nestedPropList.iterator().next();
@@ -414,10 +415,10 @@ public class XPath extends XPathUtil {
         // case, as insufficient information at this point to evaluate xlink:href expressions and
         // remove duplicates, assume building multivalued xlink:href ClientProperty.
         if (leafAttribute == null
-                || descriptor.getMaxOccurs() > 1
+                || (descriptor.getMaxOccurs() > 1
                         && leafAttribute.getUserData().containsKey(Attributes.class)
                         && ((Map<Object, Object>) leafAttribute.getUserData().get(Attributes.class))
-                                .containsKey(AbstractMappingFeatureIterator.XLINK_HREF_NAME)) {
+                                .containsKey(AbstractMappingFeatureIterator.XLINK_HREF_NAME))) {
             AppSchemaAttributeBuilder builder = new AppSchemaAttributeBuilder(featureFactory);
             if (crs != null) {
                 builder.setCRS(crs);
@@ -435,7 +436,7 @@ public class XPath extends XPathUtil {
                     leafAttribute = builder.add(id, convertedValue, attributeName, targetNodeType);
                 }
             } else if (descriptor.getType().getName().equals(XSSchema.ANYTYPE_TYPE.getName())
-                    && (value == null || value instanceof Collection collection && collection.isEmpty())) {
+                    && (value == null || (value instanceof Collection collection && collection.isEmpty()))) {
                 // casting anyType as a complex attribute so we can set xlink:href
                 leafAttribute = builder.addComplexAnyTypeAttribute(convertedValue, descriptor, id);
             } else {
@@ -680,11 +681,10 @@ public class XPath extends XPathUtil {
      * Determine whether or not the value is a feature with target descriptor that is of the given attribute descriptor.
      * If it is, then it is a feature chained feature with only simple content.
      *
-     * @param descriptor The attribute descriptor
      * @param value value to check
      * @return true if the value is a {@link Collection} containing a feature with the descriptor.
      */
-    private boolean isFeatureChainedSimpleContent(AttributeDescriptor descriptor, Object value) {
+    private boolean isFeatureChainedSimpleContent(Object value) {
         boolean isFeatureChainedSimpleContent = false;
         if (value instanceof Collection<?> collection && !isEmpty(value)) {
             Object f = collection.iterator().next();

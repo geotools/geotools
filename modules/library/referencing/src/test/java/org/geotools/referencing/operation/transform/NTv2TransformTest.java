@@ -42,11 +42,7 @@ public class NTv2TransformTest {
 
     private NTv2Transform transform;
 
-    /**
-     * Instantiates the test {@link NTv2Transform}
-     *
-     * @throws java.lang.Exception
-     */
+    /** Instantiates the test {@link NTv2Transform} */
     @Before
     public void setUp() throws Exception {
         transform = new NTv2Transform(new URI(TEST_GRID));

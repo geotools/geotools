@@ -212,7 +212,7 @@ public class FeatureJSON {
     /**
      * Writes a feature as GeoJSON.
      *
-     * <p>This method calls through to {@link #writeFeature(FeatureCollection, Object)}
+     * <p>This method calls through to {@link #writeFeature(SimpleFeature, Object)}
      *
      * @param feature The feature.
      * @param output The output stream.

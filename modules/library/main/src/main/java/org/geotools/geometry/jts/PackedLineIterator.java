@@ -223,7 +223,7 @@ public final class PackedLineIterator extends AbstractLiteIterator {
      */
     @Override
     public void next() {
-        if (currentCoord == coordinateCount - 1 && !isClosed || currentCoord == coordinateCount && isClosed) {
+        if ((currentCoord == coordinateCount - 1 && !isClosed) || (currentCoord == coordinateCount && isClosed)) {
             done = true;
         } else {
             if (generalize) {
@@ -248,8 +248,8 @@ public final class PackedLineIterator extends AbstractLiteIterator {
                         }
                     } while (distx * xScale < maxDistance
                             && disty * yScale < maxDistance
-                            && (!isClosed && currentCoord < coordinateCount - 1
-                                    || isClosed && currentCoord < coordinateCount));
+                            && ((!isClosed && currentCoord < coordinateCount - 1)
+                                    || (isClosed && currentCoord < coordinateCount)));
 
                     if (currentCoord < coordinateCount) {
                         oldX = x;

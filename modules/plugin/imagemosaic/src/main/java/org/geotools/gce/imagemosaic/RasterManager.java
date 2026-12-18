@@ -492,7 +492,6 @@ public class RasterManager implements Cloneable {
             return descriptors.get(0);
         }
 
-        /** */
         private List<DimensionDescriptor> init(
                 Map<String, String> domainAttributes, SimpleFeatureType simpleFeatureType)
                 throws IllegalArgumentException {
@@ -581,9 +580,9 @@ public class RasterManager implements Cloneable {
             init(domainPairs, simpleFeatureType);
         }
 
-        /** @return @TODO We can surely improve it by making use of Regular Expressions */
+        /** @TODO We can surely improve it by making use of Regular Expressions */
         private String cleanupDomainName(String domainName) {
-            if (attributeHasRange(domainName) || domainName.contains("(") && domainName.contains(")")) {
+            if (attributeHasRange(domainName) || (domainName.contains("(") && domainName.contains(")"))) {
                 // Getting rid of the attributes definition to get only the domain name
                 domainName = domainName.substring(0, domainName.indexOf("("));
             }
@@ -1234,7 +1233,6 @@ public class RasterManager implements Cloneable {
         return typeName;
     }
 
-    /** */
     FeatureCalc createExtremaQuery(String metadataName, String attributeName) throws IOException {
         final Query query = new Query(typeName);
         query.setPropertyNames(Arrays.asList(attributeName));
@@ -1298,7 +1296,7 @@ public class RasterManager implements Cloneable {
      */
     public boolean hasAlternativeCRS(Integer epsgCode) throws IOException {
         try {
-            return epsgCode != null && heterogeneousCRS ? alternativeCRSCache.get(epsgCode) : false;
+            return (epsgCode != null && heterogeneousCRS) ? alternativeCRSCache.get(epsgCode) : false;
         } catch (ExecutionException e) {
             throw new IOException("Exception Occurred while checking for alternative CRS:" + epsgCode, e);
         }
@@ -1819,11 +1817,7 @@ public class RasterManager implements Cloneable {
         return pamDataset;
     }
 
-    /**
-     * Recomputes the summary PAM databaset
-     *
-     * @throws IOException
-     */
+    /** Recomputes the summary PAM databaset */
     public void reloadPamDataset() throws IOException {
         // TODO: PAM collection works only on local files, eventually we'll want to
         // make it work also on remote ones

@@ -360,22 +360,22 @@ public class NetCDFUtilities {
     }
 
     /**
-     * The dimension <strong>relative to the rank</strong> in {@link #variable} to use as image width. The actual
+     * The dimension <strong>relative to the rank</strong> in {@code variable} to use as image width. The actual
      * dimension is {@code variable.getRank() - X_DIMENSION}. Is hard-coded because the loop in the {@code read} method
      * expects this order.
      */
     public static final int X_DIMENSION = 1;
 
     /**
-     * The dimension <strong>relative to the rank</strong> in {@link #variable} to use as image height. The actual
+     * The dimension <strong>relative to the rank</strong> in {@code variable} to use as image height. The actual
      * dimension is {@code variable.getRank() - Y_DIMENSION}. Is hard-coded because the loop in the {@code read} method
      * expects this order.
      */
     public static final int Y_DIMENSION = 2;
 
     /**
-     * The default dimension <strong>relative to the rank</strong> in {@link #variable} to use as Z dimension. The
-     * actual dimension is {@code variable.getRank() - Z_DIMENSION}.
+     * The default dimension <strong>relative to the rank</strong> in {@code variable} to use as Z dimension. The actual
+     * dimension is {@code variable.getRank() - Z_DIMENSION}.
      *
      * <p>
      */
@@ -841,12 +841,10 @@ public class NetCDFUtilities {
     /**
      * Returns a {@code NetcdfDataset} given an input object
      *
-     *                the input object (usually a {@code File}, a
-     *                {@code String} or a {@code FileImageInputStreamExt).
+     * @param input the input object (usually a {@code File}, a {@code String} or a {@code FileImageInputStreamExt}).
      * @return {@code NetcdfDataset} in case of success.
-     *                 if some error occur while opening the dataset.
-     * @throws {@link IllegalArgumentException}
-     *                 in case the specified input is a directory
+     * @throws IOException if some error occur while opening the dataset.
+     * @throws IllegalArgumentException in case the specified input is a directory
      */
     public static NetcdfDataset getDataset(Object input) throws IOException {
         NetcdfDataset dataset = null;
@@ -1008,7 +1006,7 @@ public class NetCDFUtilities {
                     namedMonth = true;
                     dateLength++;
                     continue; // Letters are legal for month only.
-                } else if (field == 1 || monthFirst && field == 2) {
+                } else if (field == 1 || (monthFirst && field == 2)) {
                     dateSeparator = c;
                     dateLength++;
                 } else if (c == dateSeparator) {
@@ -1019,7 +1017,7 @@ public class NetCDFUtilities {
                     appendZ = true;
                 }
 
-                if ((field == 1 || yearLast && field == 3) && digitCount <= 2) {
+                if ((field == 1 || (yearLast && field == 3)) && digitCount <= 2) {
                     twoDigitYear = true;
                 }
 

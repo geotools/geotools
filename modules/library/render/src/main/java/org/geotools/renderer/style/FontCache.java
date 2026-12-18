@@ -270,13 +270,7 @@ public class FontCache {
         return result;
     }
 
-    /**
-     * Collects alternatives to font names, skipping the ones that are related to rendering
-     *
-     * @param name
-     * @param fontName
-     * @param result
-     */
+    /** Collects alternatives to font names, skipping the ones that are related to rendering */
     static void collectAlternative(String name, String fontName, List<String> result) {
         if (fontName.startsWith(name)) {
             String lowExtension = fontName.substring(name.length()).toLowerCase();

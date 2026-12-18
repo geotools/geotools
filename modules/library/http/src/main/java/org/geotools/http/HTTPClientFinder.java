@@ -74,9 +74,6 @@ public class HTTPClientFinder extends FactoryFinder {
      * Get a special HTTP client by specifying hint HTTP_CLIENT_FACTORY or HTTP_CLIENT
      *
      * <p>Merges with system defaults
-     *
-     * @param hints
-     * @return
      */
     public static HTTPClient createClient(Hints hints) {
         final Hints merged = mergeSystemHints(hints);

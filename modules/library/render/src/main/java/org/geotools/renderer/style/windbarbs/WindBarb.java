@@ -221,7 +221,7 @@ class WindBarb {
         shortBarbs = (knots - pennants * 50 - longBarbs * 10) / 5;
     }
 
-    /** Build a {@Shape} WindBarb */
+    /** Build a {@link Shape} WindBarb */
     Shape build() {
         if (knots < 0) {
             return buildAbsentModule();
@@ -230,7 +230,6 @@ class WindBarb {
         }
     }
 
-    /** @return */
     private Shape buildStandardBarb() {
         int positionOnPath = -windBarbDefinition.vectorLength;
 
@@ -278,7 +277,7 @@ class WindBarb {
         return createTransformedShape;
     }
 
-    /** Build a {@Shape} WindBarb */
+    /** Build a {@link Shape} WindBarb */
     Shape buildAbsentModule() {
 
         // Base barb
@@ -345,9 +344,9 @@ class WindBarb {
 
             // draw pennant
             path.moveTo(0, positionOnPath);
-            positionOnPath += windBarbDefinition.basePennantLength / 2.0;
+            positionOnPath = (int) (positionOnPath + windBarbDefinition.basePennantLength / 2.0);
             path.lineTo(windBarbDefinition.longBarbLength, positionOnPath); // first edge
-            positionOnPath += windBarbDefinition.basePennantLength / 2.0;
+            positionOnPath = (int) (positionOnPath + windBarbDefinition.basePennantLength / 2.0);
             path.lineTo(0, positionOnPath); // second edge
             path.closePath();
 

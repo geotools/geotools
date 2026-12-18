@@ -414,7 +414,7 @@ public class MaskOverviewProvider {
                 return true;
             }
             // Checks on the 0 level
-        } else if (imageIndex == 0 && numInternalMasks > 0 || hasExternalMasks) {
+        } else if ((imageIndex == 0 && numInternalMasks > 0) || hasExternalMasks) {
             return true;
         }
         return false;

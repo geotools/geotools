@@ -180,7 +180,7 @@ public abstract class AbstractCRS extends AbstractReferenceSystem implements Coo
      * Text</cite> (WKT)</A> element. The default implementation writes the following elements:
      *
      * <ul>
-     *   <li>The {@linkplain #datum datum}, if any.
+     *   <li>The {@linkplain AbstractSingleCRS#datum datum}, if any.
      *   <li>The unit if all axis use the same unit. Otherwise the unit is omitted and the WKT format is
      *       {@linkplain Formatter#isInvalidWKT flagged as invalid}.
      *   <li>All {@linkplain #coordinateSystem coordinate system}'s axis.

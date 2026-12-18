@@ -16,6 +16,11 @@
  */
 package org.geotools.coverage.io.netcdf;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
 import java.io.IOException;
 import java.util.List;
 import org.geotools.api.referencing.crs.TemporalCRS;
@@ -24,7 +29,6 @@ import org.geotools.imageio.netcdf.utilities.NetCDFCRSUtilities;
 import org.geotools.referencing.crs.DefaultTemporalCRS;
 import org.geotools.referencing.crs.DefaultVerticalCRS;
 import org.geotools.test.TestData;
-import org.junit.Assert;
 import org.junit.Test;
 import ucar.nc2.constants.AxisType;
 import ucar.nc2.dataset.CoordinateAxis;
@@ -32,7 +36,7 @@ import ucar.nc2.dataset.NetcdfDataset;
 import ucar.nc2.dataset.NetcdfDatasets;
 
 /** Test UnidataTimeUtilities */
-public final class NetCDFCRSUtilitiesTest extends Assert {
+public final class NetCDFCRSUtilitiesTest {
     @Test
     public void testBuildVerticalCRS() throws IOException {
         final String url = TestData.url(this, "O3-NO2.nc").toExternalForm();

@@ -27,7 +27,6 @@ public class Data {
     private DataDefinition def;
     private ArrayList<Object> values;
 
-    /** @param def */
     public Data(DataDefinition def) {
         this.def = def;
         this.values = new ArrayList<>(def.getFieldsCount());
@@ -79,7 +78,6 @@ public class Data {
         return this.values.size();
     }
 
-    /** @param i */
     public Object getValue(int i) {
         return this.values.get(i);
     }

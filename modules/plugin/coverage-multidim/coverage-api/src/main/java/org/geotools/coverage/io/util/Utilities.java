@@ -756,7 +756,6 @@ public class Utilities {
      * @param useMultithreading specify if the underlying read process should use multithreading when a ImageN ImageRead
      *     operation is requested
      * @return a {@code GridCoverage}
-     * @throws java.io.IOException
      */
     public static GridCoverage createCoverage(
             ImageReaderSpi spi,

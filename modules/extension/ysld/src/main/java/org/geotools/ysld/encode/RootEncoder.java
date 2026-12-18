@@ -47,8 +47,6 @@ public class RootEncoder extends YsldEncodeHandler<StyledLayerDescriptor> {
      *
      * <p>This method looks and encodes the {@link SLD#defaultStyle(StyledLayerDescriptor)} along with it's parent
      * layer.
-     *
-     * @param sld
      */
     @Override
     protected void encode(StyledLayerDescriptor sld) {
@@ -90,8 +88,6 @@ public class RootEncoder extends YsldEncodeHandler<StyledLayerDescriptor> {
     /**
      * Look up layer (example UserLayer) containing the provided style.
      *
-     * @param sld
-     * @param style
      * @return layer containing the provided style, or {@code null} if not found
      */
     private StyledLayer findParentLayer(StyledLayerDescriptor sld, Style style) {

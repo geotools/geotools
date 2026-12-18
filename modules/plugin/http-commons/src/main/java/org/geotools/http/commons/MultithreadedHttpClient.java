@@ -344,7 +344,6 @@ public class MultithreadedHttpClient extends AbstractHttpClient implements HTTPC
             this.methodResponse = methodResponse;
         }
 
-        /** @return */
         public int getStatusCode() {
             if (methodResponse != null) {
                 return methodResponse.getCode();

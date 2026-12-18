@@ -122,8 +122,8 @@ public class DefaultCoordinateOperationFactory extends AbstractCoordinateOperati
     public static final String PIVOT_CRS_LIST_KEY = "org.geotools.referencing.pivots";
 
     /**
-     * The operation to use by {@link #createTransformationStep(GeographicCRS,GeographicCRS)} for datum shift. This
-     * string can have one of the following values:
+     * The operation to use by {@link #createOperationStep(GeographicCRS,GeographicCRS)} for datum shift. This string
+     * can have one of the following values:
      *
      * <p>
      *

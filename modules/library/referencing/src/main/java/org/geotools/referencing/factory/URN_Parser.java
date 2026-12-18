@@ -35,7 +35,7 @@ final class URN_Parser extends URI_Parser {
     /**
      * The beginning parts of the URN, typically {@code "urn:ogc:def:"} and {@code "urn:x-ogc:def:"}. All elements in
      * the array are treated as synonymous. Those parts are up to, but do not include, the type part ({@code "crs"},
-     * {@code "cs"}, {@code "datum"}, <cite>etc.</cite>). They must include a trailing (@value #URN_SEPARATOR}
+     * {@code "cs"}, {@code "datum"}, <cite>etc.</cite>). They must include a trailing {@value #URN_SEPARATOR}
      * character.
      */
     private static final String[] URN_BASES = {"urn:ogc:def:", "urn:x-ogc:def:"};

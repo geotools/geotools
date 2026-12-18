@@ -323,7 +323,7 @@ public class IndexedResourceBundle extends ResourceBundle {
          * Computes maximum length for one half of the string. Take into
          * account the space needed for inserting the " (...) " string.
          */
-        maxLength = maxLength - 7 >> 1;
+        maxLength = (maxLength - 7) >> 1;
         if (maxLength <= 0) {
             return text;
         }

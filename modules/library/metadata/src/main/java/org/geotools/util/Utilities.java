@@ -302,7 +302,7 @@ public final class Utilities {
     public static boolean equals(final Object object1, final Object object2) throws AssertionError {
         assert object1 == null || !object1.getClass().isArray() : object1;
         assert object2 == null || !object2.getClass().isArray() : object2;
-        return object1 == object2 || object1 != null && object1.equals(object2);
+        return object1 == object2 || (object1 != null && object1.equals(object2));
     }
 
     /**

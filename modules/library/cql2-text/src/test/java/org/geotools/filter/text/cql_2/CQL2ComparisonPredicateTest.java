@@ -60,11 +60,7 @@ public class CQL2ComparisonPredicateTest extends ECQLComparisonPredicateTest {
         ensureFail("A > 2 && B < 1");
     }
 
-    /**
-     * Brackets are used for array literals now, trying to use them as alternative to parenthesis should fail.
-     *
-     * @throws Exception
-     */
+    /** Brackets are used for array literals now, trying to use them as alternative to parenthesis should fail. */
     @Override
     @Test
     public void bracketRoundtripFilter() {

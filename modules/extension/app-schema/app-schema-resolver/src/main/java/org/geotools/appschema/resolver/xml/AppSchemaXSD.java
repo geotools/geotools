@@ -46,7 +46,6 @@ public class AppSchemaXSD extends XSD {
     /** The {@link Configuration} used to encode documents with this schema. */
     private AppSchemaConfiguration configuration;
 
-    /** */
     public AppSchemaXSD(String namespaceUri, String schemaLocation, SchemaResolver resolver) {
         this.namespaceUri = namespaceUri;
         this.schemaLocation = resolver.resolve(schemaLocation);
@@ -65,7 +64,6 @@ public class AppSchemaXSD extends XSD {
         return schemaLocation;
     }
 
-    /** @param configuration */
     public void setConfiguration(AppSchemaConfiguration configuration) {
         this.configuration = configuration;
     }

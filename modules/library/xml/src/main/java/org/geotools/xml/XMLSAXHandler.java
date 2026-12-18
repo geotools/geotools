@@ -126,7 +126,7 @@ public class XMLSAXHandler extends DefaultHandler {
     private URI instanceDocument;
 
     /**
-     * This contructor is intended to create an XMLSAXHandler to be used when parsing an XML instance document. The
+     * This constructor is intended to create an XMLSAXHandler to be used when parsing an XML instance document. The
      * instance document's uri is also be provided, as this will allow the parser to resolve relative uri's.
      */
     public XMLSAXHandler(URI intendedDocument, Map<String, Object> hints) {
@@ -136,13 +136,10 @@ public class XMLSAXHandler extends DefaultHandler {
     }
 
     /**
-     * <p>
-     * This contructor is intended to create an XMLSAXHandler to be used when
-     * parsing an XML instance document. The instance document's uri is also
-     * be provided, as this will allow the parser to resolve relative uri's.
-     * </p>
+     * This constructor is intended to create an XMLSAXHandler to be used when parsing an XML instance document. The
+     * instance document's uri is also be provided, as this will allow the parser to resolve relative uri's.
      *
-     * @param hints Hints as per {@link {@link XMLHandlerHints}
+     * @param hints Hints as per {@link XMLHandlerHints}
      */
     public XMLSAXHandler(Map<String, Object> hints) {
         init(hints);

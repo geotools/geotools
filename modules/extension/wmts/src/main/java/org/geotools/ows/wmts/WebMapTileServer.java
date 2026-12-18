@@ -59,28 +59,13 @@ public class WebMapTileServer extends AbstractOpenWebService<WMTSCapabilities, L
 
     private WMTSServiceType type;
 
-    /**
-     * Set up the WebMapTileServer by the given serverUrl using the given http client.
-     *
-     * @param serverURL
-     * @param httpClient
-     * @throws ServiceException
-     * @throws IOException
-     */
+    /** Set up the WebMapTileServer by the given serverUrl using the given http client. */
     public WebMapTileServer(URL serverURL, HTTPClient httpClient) throws ServiceException, IOException {
         super(serverURL, httpClient);
         setupType();
     }
 
-    /**
-     * Set up the WebMapTileServer by the given serverUrl, using the http client with additional headers.
-     *
-     * @param serverURL
-     * @param httpClient
-     * @param headers
-     * @throws ServiceException
-     * @throws IOException
-     */
+    /** Set up the WebMapTileServer by the given serverUrl, using the http client with additional headers. */
     public WebMapTileServer(URL serverURL, HTTPClient httpClient, Map<String, String> headers)
             throws ServiceException, IOException {
         super(serverURL, httpClient, null, null, headers);
@@ -89,25 +74,12 @@ public class WebMapTileServer extends AbstractOpenWebService<WMTSCapabilities, L
 
     /**
      * Set up the WebMapTileServer by the given capabilities, with the given serverURL. Using the default httpClient.
-     *
-     * @param serverURL
-     * @param capabilities
-     * @throws ServiceException
-     * @throws IOException
      */
     public WebMapTileServer(URL serverURL, WMTSCapabilities capabilities) throws ServiceException, IOException {
         this(serverURL, HTTPClientFinder.createClient(), capabilities, null);
     }
 
-    /**
-     * Set up the WebMapTileServer by the given capabilities, with the given serverURL. Using the given httpClient.
-     *
-     * @param serverURL
-     * @param httpClient
-     * @param capabilities
-     * @throws ServiceException
-     * @throws IOException
-     */
+    /** Set up the WebMapTileServer by the given capabilities, with the given serverURL. Using the given httpClient. */
     public WebMapTileServer(URL serverURL, HTTPClient httpClient, WMTSCapabilities capabilities)
             throws ServiceException, IOException {
         this(serverURL, httpClient, capabilities, null);
@@ -116,13 +88,6 @@ public class WebMapTileServer extends AbstractOpenWebService<WMTSCapabilities, L
     /**
      * Set up the WebMapTileServer by the given capabilities, with the given serverURL and additional hints. Using the
      * given http client.
-     *
-     * @param serverURL
-     * @param httpClient
-     * @param capabilities
-     * @param hints
-     * @throws ServiceException
-     * @throws IOException
      */
     public WebMapTileServer(
             URL serverURL, HTTPClient httpClient, WMTSCapabilities capabilities, Map<String, Object> hints)
@@ -131,25 +96,13 @@ public class WebMapTileServer extends AbstractOpenWebService<WMTSCapabilities, L
         setupType();
     }
 
-    /**
-     * Set up the WebMapTileServer by calling serverURL with the default http client.
-     *
-     * @param serverURL
-     * @throws IOException
-     * @throws ServiceException
-     */
+    /** Set up the WebMapTileServer by calling serverURL with the default http client. */
     public WebMapTileServer(URL serverURL) throws IOException, ServiceException {
         super(serverURL);
         setupType();
     }
 
-    /**
-     * Set up a WebMapTileServer by the same serverURL, httpClient, capabilities and hints as delegate
-     *
-     * @param delegate
-     * @throws ServiceException
-     * @throws IOException
-     */
+    /** Set up a WebMapTileServer by the same serverURL, httpClient, capabilities and hints as delegate */
     public WebMapTileServer(WebMapTileServer delegate) throws ServiceException, IOException {
         this(delegate.serverURL, delegate.getHTTPClient(), delegate.capabilities, delegate.hints);
     }
@@ -323,12 +276,10 @@ public class WebMapTileServer extends AbstractOpenWebService<WMTSCapabilities, L
         return retMatrixSet;
     }
 
-    /** */
     public GetFeatureInfoRequest createGetFeatureInfoRequest(GetTileRequest getmap) {
         return null;
     }
 
-    /** */
     public GetFeatureInfoResponse issueRequest(GetFeatureInfoRequest request) {
         return null;
     }
@@ -337,7 +288,6 @@ public class WebMapTileServer extends AbstractOpenWebService<WMTSCapabilities, L
         this.type = getCapabilities().getType();
     }
 
-    /** @param type */
     public void setType(WMTSServiceType type) {
         this.type = type;
     }
@@ -346,7 +296,6 @@ public class WebMapTileServer extends AbstractOpenWebService<WMTSCapabilities, L
         return type;
     }
 
-    /** */
     public GeneralBounds getEnvelope(Layer layer, CoordinateReferenceSystem crs) {
         Map<String, CRSEnvelope> boundingBoxes = layer.getBoundingBoxes();
         CRSEnvelope box = boundingBoxes.get(crs.getName().getCode());

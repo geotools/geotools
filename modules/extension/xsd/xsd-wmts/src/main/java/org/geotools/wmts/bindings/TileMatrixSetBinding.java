@@ -96,11 +96,11 @@ import org.geotools.xsd.Node;
  */
 public class TileMatrixSetBinding extends DescriptionTypeBinding {
 
-    wmtsv_1Factory wmtsv_1Factory;
+    wmtsv_1Factory factory;
 
     public TileMatrixSetBinding(wmtsv_1Factory factory) {
         super(Ows10Factory.eINSTANCE);
-        this.wmtsv_1Factory = factory;
+        this.factory = factory;
     }
 
     /** @generated */
@@ -139,7 +139,7 @@ public class TileMatrixSetBinding extends DescriptionTypeBinding {
 
         // we are in a Contents/TileMatrixSet (complex) element
         if (!(value instanceof TileMatrixSetType)) {
-            value = wmtsv_1Factory.createTileMatrixSetType();
+            value = factory.createTileMatrixSetType();
         }
 
         // Call DescriptionType parser to load the object with the DescriptionType values

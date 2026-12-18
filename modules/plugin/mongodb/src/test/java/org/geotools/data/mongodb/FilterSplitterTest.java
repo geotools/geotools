@@ -67,7 +67,6 @@ public class FilterSplitterTest extends MongoTestSupport {
      * @param beforeSplit The input to the splitter
      * @param toMongo The part of the filter given to mongodb
      * @param toPostprocess The part of the filter done by postprocessing
-     * @throws Exception
      */
     private void checkSplitter(String beforeSplit, String toMongo, String toPostprocess) throws Exception {
         // FIXME getCountInternal ignores the toPostprocess, is this correct?

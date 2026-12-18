@@ -125,7 +125,7 @@ public final class InverseColorMapRasterOp implements RasterOp {
                 src.getPixel(x, y, rgba);
                 if (!sourceHasAlpha
                         || !hasAlpha
-                        || sourceHasAlpha && hasAlpha && rgba[alphaBand] >= this.alphaThreshold) {
+                        || (sourceHasAlpha && hasAlpha && rgba[alphaBand] >= this.alphaThreshold)) {
                     int val = invCM.getIndexNearest(
                             rgba[0] & 0xff, rgba[numBands == 1 ? 0 : 1] & 0xff, rgba[numBands == 1 ? 0 : 2]);
                     if (hasAlpha && val >= transparencyIndex) val++;

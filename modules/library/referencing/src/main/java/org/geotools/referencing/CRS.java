@@ -1119,7 +1119,7 @@ public final class CRS {
     /**
      * Looks up an EPSG code for the given {@linkplain CoordinateReferenceSystem coordinate reference system}). This is
      * a convenience method for <code>{@linkplain
-     * #lookupIdentifier(Citations, IdentifiedObject, boolean) lookupIdentifier}({@linkplain
+     * #lookupIdentifier(Citation, CoordinateReferenceSystem, boolean) lookupIdentifier}({@linkplain
      * Citations#EPSG}, crs, fullScan)</code> except that code is parsed as an integer.
      *
      * @param crs The coordinate reference system instance, or {@code null}.
@@ -1230,7 +1230,6 @@ public final class CRS {
      *     <code>
      *     {@linkplain #findMathTransform(CoordinateReferenceSystem, CoordinateReferenceSystem, String)}
      * findMathTransform}(sourceCRS, targetCRS, transformCode)</code>
-     * @throws FactoryException
      */
     public static Map<String, AbstractCoordinateOperation> getTransforms(
             CoordinateReferenceSystem sourceCRS, CoordinateReferenceSystem targetCRS) throws FactoryException {
@@ -1522,7 +1521,7 @@ public final class CRS {
     }
 
     /**
-     * Implementation of {@link #transform(MathTransform, Rectangle2D, Rectangle2D)} with the opportunity to save the
+     * Implementation of {@link #transform(MathTransform2D, Rectangle2D, Rectangle2D)} with the opportunity to save the
      * projected center coordinate. This method sets {@code point} to the center of the source envelope projected to the
      * target CRS.
      */
@@ -1690,7 +1689,7 @@ public final class CRS {
      * Determines the axis ordering of a specified crs object.
      *
      * @param crs The coordinate reference system.
-     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder@NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
+     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder#NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
      * @see AxisOrder
      * @since 2.7
      */
@@ -1707,7 +1706,7 @@ public final class CRS {
      *
      * @param crs The coordinate reference system.
      * @param useBaseGeoCRS Controls whether the base geo crs is used for projected crs.
-     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder@NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
+     * @return One of {@link AxisOrder#EAST_NORTH}, {@link AxisOrder#NORTH_EAST}, or {@link AxisOrder#INAPPLICABLE}
      */
     public static AxisOrder getAxisOrder(CoordinateReferenceSystem crs, boolean useBaseGeoCRS) {
         CoordinateSystem cs = null;

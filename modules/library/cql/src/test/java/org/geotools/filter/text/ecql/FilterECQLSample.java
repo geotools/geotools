@@ -38,7 +38,7 @@ import org.geotools.factory.CommonFactoryFinder;
  * @since 2.6
  */
 public final class FilterECQLSample {
-    protected static final FilterFactory FACTORY = CommonFactoryFinder.getFilterFactory(null);
+    static final FilterFactory FACTORY = CommonFactoryFinder.getFilterFactory(null);
 
     // ECQL Samples
     public static final String ABS_FUNCTION_LESS_PROPERTY = "abs(10) < aProperty";

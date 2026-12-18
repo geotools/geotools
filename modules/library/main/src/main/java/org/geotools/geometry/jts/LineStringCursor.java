@@ -292,7 +292,7 @@ public class LineStringCursor {
                 // but also to cover at least "step" distance (might require more than one segment)
                 double distance = segmentLenghts[delegate.segment] - delegate.offsetDistance;
                 delegate.offsetDistance = 0;
-                while ((distance < step && ordinate + distance < endOrdinate || delegate.segment == prevSegment)
+                while (((distance < step && ordinate + distance < endOrdinate) || delegate.segment == prevSegment)
                         && delegate.segment < delegate.segmentLenghts.length - 1) {
                     delegate.segment++;
                     distance += segmentLenghts[delegate.segment];

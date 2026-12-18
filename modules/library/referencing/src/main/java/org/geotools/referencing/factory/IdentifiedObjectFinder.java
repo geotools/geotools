@@ -289,7 +289,7 @@ public class IdentifiedObjectFinder {
 
     /**
      * Creates an object {@linkplain CRS#equalsIgnoreMetadata equals, ignoring metadata}, to the specified object. This
-     * method scans the {@linkplain #getAuthorityCodes authority codes}, create the objects and returns the first one
+     * method scans the {@linkplain #getCodeCandidates authority codes}, create the objects and returns the first one
      * which is equals to the specified object in the sense of {@link CRS#equalsIgnoreMetadata equalsIgnoreMetadata}.
      *
      * <p>This method may be used in order to get a fully {@linkplain IdentifiedObject identified object} from an object

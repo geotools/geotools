@@ -40,8 +40,8 @@ package org.geotools.gce.grassraster;
  *
  * @author Andrea Antonello (www.hydrologis.com)
  * @since 3.0
- * @see {@link JGrassRegion}
- * @see {@link JGrassMapEnvironment}
+ * @see JGrassRegion
+ * @see JGrassMapEnvironment
  */
 public class GrassCoverageReadParam {
 

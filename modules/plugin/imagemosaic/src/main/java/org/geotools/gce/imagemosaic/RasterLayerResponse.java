@@ -163,7 +163,6 @@ public class RasterLayerResponse {
 
     private static final class SimplifiedGridSampleDimension extends GridSampleDimension implements SampleDimension {
 
-        /** */
         private static final long serialVersionUID = 2227219522016820587L;
 
         private double nodata;
@@ -289,20 +288,6 @@ public class RasterLayerResponse {
 
         /** Default {@link Constructor} */
         private MosaicProducer(List<SubmosaicProducer> collectors) {
-            this(false, collectors);
-        }
-
-        /**
-         * {@link MosaicProducer} constructor. It can be used to specify that we want to perform a dry run just to count
-         * the granules we would load with the specified query.
-         *
-         * <p>
-         *
-         * <p>A dry run means: no tasks are executed.
-         *
-         * @param dryRun <code>true</code> for a dry run, <code>false</code> otherwise.
-         */
-        private MosaicProducer(final boolean dryRun, List<SubmosaicProducer> collectors) {
             this.granuleCollectors = collectors;
             this.mergeBehavior = request.getMergeBehavior();
             this.heterogeneousCRS = collectors.stream().anyMatch(c -> c.isReprojecting());
@@ -354,7 +339,7 @@ public class RasterLayerResponse {
             }
             if (!footprintBehavior.handleFootprints()
                     || inclusionGeometry == null
-                    || footprintBehavior.handleFootprints() && intersects) {
+                    || (footprintBehavior.handleFootprints() && intersects)) {
 
                 // find the right filter for this granule
                 boolean found = false;
@@ -584,8 +569,6 @@ public class RasterLayerResponse {
     /**
      * This method creates the GridCoverage2D from the underlying file given a specified envelope, and a requested
      * dimension.
-     *
-     * @throws java.io.IOException
      */
     private void processRequest() throws IOException {
 
@@ -708,7 +691,7 @@ public class RasterLayerResponse {
                 for (SubmosaicProducer producer : collectors) {
                     producer.init(query);
                 }
-                final MosaicProducer dryRunVisitor = new MosaicProducer(true, collectors);
+                final MosaicProducer dryRunVisitor = new MosaicProducer(collectors);
                 final Utils.BBOXFilterExtractor bboxExtractor = new Utils.BBOXFilterExtractor();
                 query.getFilter().accept(bboxExtractor, null);
                 query.setFilter(FeatureUtilities.DEFAULT_FILTER_FACTORY.bbox(

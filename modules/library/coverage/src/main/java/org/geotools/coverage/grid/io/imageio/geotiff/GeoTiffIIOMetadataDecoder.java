@@ -211,11 +211,7 @@ public final class GeoTiffIIOMetadataDecoder {
         return geoKeyDirTagsNum;
     }
 
-    /**
-     * Returns the {@link GeoTiffGCSCodes#GeogCitationGeoKey} value, parsed into its components.
-     *
-     * @return
-     */
+    /** Returns the {@link GeoTiffGCSCodes#GeogCitationGeoKey} value, parsed into its components. */
     public GeographicCitation getGeographicCitation() {
         return geographicCitation;
     }

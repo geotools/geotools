@@ -206,8 +206,7 @@ public class PointStackerProcess implements VectorProcess {
         double cellSizeSrc = cellSize * outputEnv.getWidth() / outputWidth;
 
         // create cluster points, based on cellSize and width and height of the viewd area.
-        Collection<StackedPoint> stackedPts = stackPoints(
-                data, crsTransform, cellSizeSrc, weightClusterPosition, outputEnv.getMinX(), outputEnv.getMinY());
+        Collection<StackedPoint> stackedPts = stackPoints(data, crsTransform, cellSizeSrc, weightClusterPosition);
 
         SimpleFeatureType schema = createType(srcCRS, normalize, data.getSchema());
         ListFeatureCollection result = new ListFeatureCollection(schema);
@@ -299,12 +298,7 @@ public class PointStackerProcess implements VectorProcess {
      * geometries, the centroid is used.
      */
     private Collection<StackedPoint> stackPoints(
-            SimpleFeatureCollection data,
-            MathTransform crsTransform,
-            double cellSize,
-            boolean weightClusterPosition,
-            double minX,
-            double minY)
+            SimpleFeatureCollection data, MathTransform crsTransform, double cellSize, boolean weightClusterPosition)
             throws TransformException {
 
         Map<Coordinate, StackedPoint> stackedPts = new HashMap<>();
@@ -333,7 +327,7 @@ public class PointStackerProcess implements VectorProcess {
                 StackedPoint stkPt = stackedPts.get(indexPt);
                 if (stkPt == null) {
 
-                    /** Note that we compute the cluster position in the middle of the grid */
+                    /* Note that we compute the cluster position in the middle of the grid */
                     double centreX = indexPt.x * cellSize + cellSize / 2;
                     double centreY = indexPt.y * cellSize + cellSize / 2;
 
@@ -369,7 +363,7 @@ public class PointStackerProcess implements VectorProcess {
 
         // TODO: is there any situation where this could result in too much loss
         // of precision?
-        /**
+        /*
          * The grid is based at the origin of the entire data space, not just the query window. This makes gridding
          * stable during panning.
          *
@@ -477,7 +471,7 @@ public class PointStackerProcess implements VectorProcess {
         /** @todo change GeometryFactory */
         public void add(Coordinate pt, boolean weightClusterPosition) {
             count++;
-            /** Only create set if this is the second point seen (and assum the first pt is in location) */
+            /* Only create set if this is the second point seen (and assume the first pt is in location) */
             if (uniquePts == null) {
                 uniquePts = new HashSet<>();
             }

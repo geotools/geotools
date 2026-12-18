@@ -81,7 +81,7 @@ public class SimpleFeatureTypeImplTest {
      * synchronization
      */
     @Test
-    public void testGetTypeThreadSafety() {
+    public void testGetTypeThreadSafety() throws InterruptedException {
         SimpleFeatureTypeBuilder builder = buildPartialBuilder();
         builder.add("location", Point.class, (CoordinateReferenceSystem) null);
         // add attributes to increase the time spend adding types to the array,
@@ -111,11 +111,7 @@ public class SimpleFeatureTypeImplTest {
             exec.submit(task);
         }
         exec.shutdown();
-        try {
-            exec.awaitTermination(5, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Assert.fail("Interrupted");
-        }
+        exec.awaitTermination(5, TimeUnit.SECONDS);
 
         // verify all threads ran successfully and triggered the latch
         Assert.assertEquals(0, latch.getCount());

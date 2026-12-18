@@ -23,11 +23,7 @@ import java.util.logging.Logger;
 import org.geotools.api.data.CloseableIterator;
 import org.geotools.util.logging.Logging;
 
-/**
- * Default implementation of CloseableIterator
- *
- * @param <T>
- */
+/** Default implementation of CloseableIterator */
 public class DefaultCloseableIterator<T> implements CloseableIterator<T> {
 
     private static final Logger LOGGER = Logging.getLogger(DefaultCloseableIterator.class);

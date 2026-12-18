@@ -143,7 +143,7 @@ public abstract class TestCaseSupport {
         return new File(f.getParent(), sibling(f.getName(), ext));
     }
 
-    /** Helper method for {@link #copyShapefiles}. */
+    /** Helper method for {@link #copy}. */
     private static String sibling(String name, final String ext) {
         final int s = name.lastIndexOf('.');
         if (s >= 0) {

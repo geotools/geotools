@@ -42,11 +42,7 @@ public class TestHttpResponse implements HTTPResponse {
         this.bodyContent = bodyContent;
     }
 
-    /**
-     * @param contentType
-     * @param charset
-     * @param contentInputStream A InputStream read into a String
-     */
+    /** @param contentInputStream A InputStream read into a String */
     public TestHttpResponse(String contentType, String charset, InputStream contentInputStream) {
         this.contentType = contentType;
         this.charset = charset;

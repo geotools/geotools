@@ -18,7 +18,6 @@ package org.geotools.map;
 
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.io.IOException;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -487,7 +486,6 @@ public class MapContent {
      * speed required for each layer, then null is returned. The bounds will be expressed in the Map coordinate system.
      *
      * @return The bounding box of the features or null if unknown and too expensive for the method to calculate.
-     * @throws IOException if an IOException occurs while accessing the FeatureSource bounds
      */
     public ReferencedEnvelope getMaxBounds() {
         monitor.readLock().lock();

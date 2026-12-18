@@ -34,7 +34,7 @@ public class SolrLayerConfiguration implements Serializable {
     /**
      * A KEY to store PK field name into "user data" of feature type
      *
-     * @see {@link SolrFeatureSource#buildFeatureType}
+     * @see SolrFeatureSource#buildFeatureType
      */
     public static final String ID = "id_field";
 

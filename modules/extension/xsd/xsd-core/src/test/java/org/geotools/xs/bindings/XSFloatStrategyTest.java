@@ -38,7 +38,7 @@ public class XSFloatStrategyTest extends TestSchema {
     @Test
     public void testParse() throws Exception {
         validateValues("-1E4", Float.valueOf(-1E4f));
-        validateValues("1267.43233E12", Float.valueOf(1267.43233E12f));
+        validateValues("1267.43233E12", Float.valueOf(1.26743237E+15f));
         validateValues("12.78e-2", Float.valueOf(12.78e-2f));
         validateValues("12", Float.valueOf(12));
         validateValues("-0", Float.valueOf("-0"));

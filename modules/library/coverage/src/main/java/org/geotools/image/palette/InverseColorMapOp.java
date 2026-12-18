@@ -41,15 +41,15 @@ import java.awt.image.WritableRaster;
  */
 public final class InverseColorMapOp implements BufferedImageOp {
 
-    protected final InverseColorMapRasterOp rasterOp;
+    final InverseColorMapRasterOp rasterOp;
 
-    protected final IndexColorModel icm;
+    final IndexColorModel icm;
 
-    protected final int alphaThreshold;
+    final int alphaThreshold;
 
-    protected final boolean hasAlpha;
+    final boolean hasAlpha;
 
-    protected final int transparencyIndex;
+    final int transparencyIndex;
 
     public InverseColorMapOp(final IndexColorModel destCM, final int quantizationColors, final int alphaThreshold) {
         this.rasterOp = new InverseColorMapRasterOp(destCM, quantizationColors, alphaThreshold);
@@ -176,7 +176,7 @@ public final class InverseColorMapOp implements BufferedImageOp {
 
                         if (!sourceHasAlpha
                                 || !hasAlpha
-                                || sourceHasAlpha && hasAlpha && rgba[alphaBand] >= this.alphaThreshold) {
+                                || (sourceHasAlpha && hasAlpha && rgba[alphaBand] >= this.alphaThreshold)) {
                             int val = invCM.getIndexNearest(
                                     rgba[0] & 0xff, rgba[numBands == 1 ? 0 : 1] & 0xff, rgba[numBands == 1 ? 0 : 2]);
                             if (hasAlpha && val >= transparencyIndex) val++;

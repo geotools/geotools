@@ -52,7 +52,7 @@ import org.locationtech.jts.geom.Geometry;
 /**
  * Encodes a OGC expression into a SOLR query syntax
  *
- * @see {@link FilterToSolr}
+ * @see FilterToSolr
  */
 public class ExpressionToSolr implements ExpressionVisitor {
     private static Logger LOGGER = org.geotools.util.logging.Logging.getLogger(ExpressionToSolr.class);

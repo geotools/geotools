@@ -16,12 +16,14 @@
  */
 package org.geotools.coverage.io;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
-import org.junit.Assert;
 import org.junit.Test;
 
-public class RasterLayoutTest extends Assert {
+public class RasterLayoutTest {
 
     /** The reference Test RasterLayout */
     public static RasterLayout testRasterLayout;

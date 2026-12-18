@@ -43,11 +43,7 @@ public class NADCONTransformTest {
 
     private NADCONTransform transform;
 
-    /**
-     * Instantiates the test {@link NADCONTransform}
-     *
-     * @throws java.lang.Exception
-     */
+    /** Instantiates the test {@link NADCONTransform} */
     @Before
     public void setUp() throws Exception {
         transform = new NADCONTransform(new URI(STPAUL_LAS), new URI(STPAUL_LOS));

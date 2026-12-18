@@ -127,7 +127,6 @@ import org.geotools.util.Range;
 import org.geotools.util.URLs;
 import org.geotools.util.Utilities;
 import org.geotools.util.factory.Hints;
-import org.geotools.util.factory.Hints.Key;
 import org.locationtech.jts.densify.Densifier;
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.Envelope;
@@ -152,20 +151,20 @@ public class Utils {
 
     private static final double RESOLUTION_TOLERANCE_FACTOR = 1E-2;
 
-    public static final Key EXCLUDE_MOSAIC = new Key(Boolean.class);
+    public static final Hints.Key EXCLUDE_MOSAIC = new Hints.Key(Boolean.class);
 
     /** Hints to use for avoiding to search for the imagemosaic format */
     public static final Hints EXCLUDE_MOSAIC_HINTS = new Hints(Utils.EXCLUDE_MOSAIC, true);
 
-    public static final Key CHECK_AUXILIARY_METADATA = new Key(Boolean.class);
+    public static final Hints.Key CHECK_AUXILIARY_METADATA = new Hints.Key(Boolean.class);
 
-    public static final Key COG_SETTINGS = new Hints.Key(Map.class);
+    public static final Hints.Key COG_SETTINGS = new Hints.Key(Map.class);
 
-    public static final Key AUXILIARY_FILES_PATH = new Key(String.class);
+    public static final Hints.Key AUXILIARY_FILES_PATH = new Hints.Key(String.class);
 
-    public static final Key PARENT_DIR = new Key(String.class);
+    public static final Hints.Key PARENT_DIR = new Hints.Key(String.class);
 
-    public static final Key MOSAIC_READER = new Key(ImageMosaicReader.class);
+    public static final Hints.Key MOSAIC_READER = new Hints.Key(ImageMosaicReader.class);
 
     public static final String RANGE_SPLITTER_CHAR = ";";
 
@@ -644,9 +643,7 @@ public class Utils {
      *       bound to use an existing store
      * </ul>
      *
-     * @param location
      * @return A list of coverage names, or an empty list if the conditions above to not apply
-     * @throws IOException
      */
     private static List<String> getNamesFromIndexer(String location) {
         try {
@@ -1315,7 +1312,6 @@ public class Utils {
         return message;
     }
 
-    /** */
     public static String checkDirectory(String testingDirectory, boolean writable) throws IllegalArgumentException {
 
         File inDir = new File(testingDirectory);
@@ -1404,7 +1400,6 @@ public class Utils {
 
     public static final RATGeometries DEFAULT_RAT_GEOMETRIES = RATGeometries.OFF;
 
-    /** */
     public static Map<String, Serializable> createDataStoreParamsFromPropertiesFile(final URL datastoreProperties)
             throws IOException {
         // read the properties file
@@ -2174,8 +2169,8 @@ public class Utils {
         int colorComponentsDifference = Math.abs(defNumComponents - actualNumComponents);
 
         if (colorComponentsDifference != 0) {
-            if (defNumComponents == 1 && defaultCM instanceof ComponentColorModel
-                    || actualNumComponents == 1 && actualCM instanceof ComponentColorModel) {
+            if ((defNumComponents == 1 && defaultCM instanceof ComponentColorModel)
+                    || (actualNumComponents == 1 && actualCM instanceof ComponentColorModel)) {
                 // gray expansion can be performed
                 return false;
             }

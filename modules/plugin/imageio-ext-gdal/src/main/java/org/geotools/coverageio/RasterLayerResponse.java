@@ -178,7 +178,6 @@ class RasterLayerResponse {
      * @param useJAI specify if the underlying read process should leverage on a ImageN ImageRead operation or a simple
      *     direct call to the {@code read} method of a proper {@code ImageReader}.
      * @return a {@code GridCoverage}
-     * @throws java.io.IOException
      */
     private GridCoverage createCoverage(
             File input, ImageReadParam imageReadParam, final boolean useJAI, final boolean adjustGridToWorld)
@@ -205,9 +204,9 @@ class RasterLayerResponse {
         final ReferencedEnvelope intersection =
                 new ReferencedEnvelope(bbox.intersection(cropBBox), cropBBox.getCoordinateReferenceSystem());
         if (intersection.isEmpty()
-                || useFootprint
+                || (useFootprint
                         && inclusionGeometry != null
-                        && !JTS.toGeometry(cropBBox).intersects(inclusionGeometry)) {
+                        && !JTS.toGeometry(cropBBox).intersects(inclusionGeometry))) {
             if (LOGGER.isLoggable(java.util.logging.Level.FINE)) {
                 LOGGER.fine("Got empty intersection for granule "
                         + this.toString()

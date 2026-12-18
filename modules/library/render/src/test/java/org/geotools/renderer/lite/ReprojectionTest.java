@@ -87,8 +87,8 @@ public class ReprojectionTest {
     @Test
     public void testSkipProjectionErrors() throws Exception {
         // build map context
-        MapContent MapContent = new MapContent();
-        MapContent.addLayer(new FeatureLayer(createLineCollection(), createLineStyle()));
+        MapContent mapContent = new MapContent();
+        mapContent.addLayer(new FeatureLayer(createLineCollection(), createLineStyle()));
 
         // build projected envelope to work with (small one around the area of
         // validity of utm zone 1, which being a Gauss projection is a vertical
@@ -102,7 +102,7 @@ public class ReprojectionTest {
 
         // setup the renderer and listen for errors
         StreamingRenderer sr = new StreamingRenderer();
-        sr.setMapContent(MapContent);
+        sr.setMapContent(mapContent);
         sr.addRenderListener(new RenderListener() {
             @Override
             public void featureRenderer(SimpleFeature feature) {}
@@ -115,7 +115,7 @@ public class ReprojectionTest {
         });
         errors = 0;
         sr.paint((Graphics2D) image.getGraphics(), new Rectangle(200, 200), reUtm);
-        MapContent.dispose();
+        mapContent.dispose();
         // we should get two errors since there are two features that cannot be
         // projected but the renderer itself should not throw exceptions
         Assert.assertEquals(1, errors);

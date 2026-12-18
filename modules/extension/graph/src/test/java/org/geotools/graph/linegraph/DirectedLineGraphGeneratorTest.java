@@ -67,8 +67,8 @@ public class DirectedLineGraphGeneratorTest {
             Coordinate c = (Coordinate) node.getObject();
 
             if (node.getDegree() == 1) {
-                Assert.assertTrue(node.getID() == 0 && node.getInDegree() == 0 && node.getOutDegree() == 1
-                        || node.getID() == n && node.getInDegree() == 1 && node.getOutDegree() == 0);
+                Assert.assertTrue((node.getID() == 0 && node.getInDegree() == 0 && node.getOutDegree() == 1)
+                        || (node.getID() == n && node.getInDegree() == 1 && node.getOutDegree() == 0));
             } else {
                 Assert.assertTrue(node.getInDegree() == 1 && node.getOutDegree() == 1);
             }
@@ -89,6 +89,7 @@ public class DirectedLineGraphGeneratorTest {
 
             return 0;
         };
+        built.visitEdges(visitor);
     }
 
     /**

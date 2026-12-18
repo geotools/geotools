@@ -22,7 +22,7 @@ import java.util.logging.Logger;
  * Default LoggerFactory using java util logging framework directly.
  *
  * <p>This is a no-op factory placeholder delegating directly to the java util logging framework. It is used by
- * {@link Logging} as a default (rather than null {@link null}).
+ * {@link Logging} as a default (rather than null {@code null}).
  *
  * @author Jody Garnett (GeoCat)
  */

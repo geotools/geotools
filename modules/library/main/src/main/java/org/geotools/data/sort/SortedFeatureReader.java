@@ -32,10 +32,8 @@ import org.geotools.util.factory.Hints;
 
 /**
  * FeatureReader used to sort contents.
- * <p>
- * The implementation makes use of {@link MergeSortDumper).
  *
- *
+ * <p>The implementation makes use of {@link MergeSortDumper}.
  */
 public class SortedFeatureReader implements SimpleFeatureReader {
 

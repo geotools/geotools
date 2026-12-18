@@ -485,7 +485,7 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
 
             if (gtcs != null
                     && metadata != null
-                    && (metadata.hasModelTrasformation() || metadata.hasPixelScales() && metadata.hasTiePoints())) {
+                    && (metadata.hasModelTrasformation() || (metadata.hasPixelScales() && metadata.hasTiePoints()))) {
                 this.raster2Model = GeoTiffMetadata2CRSAdapter.getRasterToModel(metadata);
             } else {
                 // world file
@@ -837,7 +837,7 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
     }
 
     private ImageInputStream getImageInputStream() throws IOException {
-        if (inStream instanceof ImageInputStream && !closeMe) {
+        if (inStream != null && !closeMe) {
             return inStream;
         } else if (inStreamSPI == null) {
             return ImageIO.createImageInputStream(source);
@@ -1006,7 +1006,7 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
 
     private CoordinateReferenceSystem getCRS(Object source) {
         CoordinateReferenceSystem crs = null;
-        if (source instanceof File || source instanceof URL rL && rL.getProtocol() == "file") {
+        if (source instanceof File || (source instanceof URL rL && rL.getProtocol() == "file")) {
             // getting name for the prj file
             final String sourceAsString;
 
@@ -1043,7 +1043,6 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
         return crs;
     }
 
-    /** @throws IOException */
     static MathTransform parseWorldFile(Object source) throws IOException {
         MathTransform raster2Model = null;
 
@@ -1083,7 +1082,6 @@ public class GeoTiffReader extends AbstractGridCoverage2DReader implements GridC
         return raster2Model;
     }
 
-    /** @throws IOException */
     static MapInfoFileReader parseMapInfoFile(Object source) throws IOException {
         if (source instanceof File sourceFile) {
             File file2Parse = getSibling(sourceFile, ".tab");

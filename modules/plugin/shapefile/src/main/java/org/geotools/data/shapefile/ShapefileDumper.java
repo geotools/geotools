@@ -86,7 +86,6 @@ public class ShapefileDumper {
 
         SimpleFeatureType schema;
 
-        /** */
         public StoreWriter(SimpleFeatureType schema) throws MalformedURLException, FileNotFoundException, IOException {
             // create the datastore for the current geom type
             this.schema = schema;
@@ -272,7 +271,6 @@ public class ShapefileDumper {
      * @param geometryName The name of the geometry column to be dumped, or null if the original collection had a single
      *     geometry column
      * @return True if at least one feature got written, false otherwise
-     * @throws IOException
      */
     @SuppressWarnings("PMD.UseTryWithResources")
     private boolean dumpSingleGeometry(String fileName, SimpleFeatureCollection fc, String geometryName)

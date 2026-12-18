@@ -352,12 +352,7 @@ public class PMTilesDataStoreFactory implements DataStoreFactorySpi {
         return pmTilesReader;
     }
 
-    /**
-     * Looks up a parameter, if not found it returns the default value, assuming there is one, or null otherwise
-     *
-     * @param <T>
-     * @throws IOException
-     */
+    /** Looks up a parameter, if not found it returns the default value, assuming there is one, or null otherwise */
     static <T> T lookup(Param param, Map<String, ?> params, Class<T> target) throws IOException {
         final Object rawValue = params.get(param.key);
         Object lookUp;

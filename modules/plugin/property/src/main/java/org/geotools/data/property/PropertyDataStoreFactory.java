@@ -16,7 +16,7 @@
  */
 package org.geotools.data.property;
 
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -118,7 +118,7 @@ public class PropertyDataStoreFactory implements DataStoreFactorySpi {
 
     /** No implementation hints are provided at this time. */
     @Override
-    public Map<Key, ?> getImplementationHints() {
+    public Map<RenderingHints.Key, ?> getImplementationHints() {
         return Collections.emptyMap();
     }
 

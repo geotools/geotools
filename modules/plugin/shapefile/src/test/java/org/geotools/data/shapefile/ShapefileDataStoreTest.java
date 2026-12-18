@@ -22,7 +22,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -38,7 +37,6 @@ import java.nio.charset.UnsupportedCharsetException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -1088,8 +1086,8 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
         SimpleFeatureType type = DataUtilities.createType("junk", "a:Point,b:java.lang.Float,c:java.lang.Double");
         DefaultFeatureCollection features = new DefaultFeatureCollection();
 
-        Double aFloat = 123456.78901234567890123456789;
-        Double aDouble = 1234567890.123456789;
+        Double aFloat = 123456.78901234567;
+        Double aDouble = 1234567890.1234567;
 
         SimpleFeatureBuilder build = new SimpleFeatureBuilder(type);
         build.add(new GeometryFactory().createPoint(new Coordinate(1, -1)));
@@ -1145,7 +1143,7 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
 
             assertEquals(
                     "big decimal", bigDecimal.doubleValue(), ((Number) f.getAttribute("b")).doubleValue(), 0.00001);
-            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue(), 0.00001);
+            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue());
         }
         s.dispose();
     }
@@ -1183,7 +1181,7 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
 
             assertEquals(
                     "big decimal", bigDecimal.doubleValue(), ((Number) f.getAttribute("b")).doubleValue(), 0.00001);
-            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue(), 0.00001);
+            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue());
         }
         s.dispose();
     }
@@ -1219,7 +1217,7 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
 
             assertEquals(
                     "big decimal", bigDecimal.doubleValue(), ((Number) f.getAttribute("b")).doubleValue(), 0.00001);
-            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue(), 0.00001);
+            assertEquals("big integer", bigInteger.longValue(), ((Number) f.getAttribute("c")).longValue());
         }
         s.dispose();
     }
@@ -1308,22 +1306,15 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
                         fromShape = fromShape.getGeometryN(0);
                     }
                 }
-                try {
-                    // check if the original is valid as we're going to fix unclosed rings
-                    // as we read them out of the shapefile
-                    if (geom.isValid()) {
-                        Coordinate[] c1 = geom.getCoordinates();
-                        Coordinate[] c2 = fromShape.getCoordinates();
-                        for (int cc = 0, ccc = c1.length; cc < ccc; cc++) {
-                            if (d3) assertTrue(c1[cc].equals3D(c2[cc]));
-                            else assertTrue(c1[cc].equals2D(c2[cc]));
-                        }
+                // check if the original is valid as we're going to fix unclosed rings
+                // as we read them out of the shapefile
+                if (geom.isValid()) {
+                    Coordinate[] c1 = geom.getCoordinates();
+                    Coordinate[] c2 = fromShape.getCoordinates();
+                    for (int cc = 0, ccc = c1.length; cc < ccc; cc++) {
+                        if (d3) assertTrue(c1[cc] + " vs " + c2[cc], c1[cc].equals3D(c2[cc]));
+                        else assertTrue(c1[cc] + " vs " + c2[cc], c1[cc].equals2D(c2[cc]));
                     }
-                } catch (Throwable t) {
-                    fail("Bogus : "
-                            + Arrays.asList(geom.getCoordinates())
-                            + " : "
-                            + Arrays.asList(fromShape.getCoordinates()));
                 }
             }
         }

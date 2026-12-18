@@ -273,12 +273,14 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
     /** Pool of naming systems, used for caching. There is usually few of them (about 15). */
     private final Map<String, LocalName> scopes = new HashMap<>();
 
-    /** The properties to be given the objects to construct. Reused every time {@link #createProperties} is invoked. */
+    /**
+     * The properties to be given the objects to construct. Reused every time {@link #generateProperties} is invoked.
+     */
     private final Map<String, Object> properties = new HashMap<>();
 
     /**
      * A safety guard for preventing never-ending loops in recursive calls to {@link #createDatum}. This is used by
-     * {@link #createBursaWolfParameters}, which need to create a target datum. The target datum could have its own
+     * {@link #generateBursaWolfParameters}, which need to create a target datum. The target datum could have its own
      * Bursa-Wolf parameters, with one of them pointing again to the source datum.
      */
     private final Set<String> safetyGuard = new HashSet<>();
@@ -479,7 +481,7 @@ public abstract class AbstractEpsgFactory extends AbstractCachedAuthorityFactory
 
     /**
      * Returns a prepared statement for the specified name. Most {@link PreparedStatement} creations are performed
-     * through this method, except {@link #getNumericalIdentifier} and {@link #createObject}.
+     * through this method, except {@link #toPrimaryKey} and {@link #createObject}.
      *
      * @param key A key uniquely identifying the caller (e.g. {@code "Ellipsoid"} for {@link #createEllipsoid}).
      * @param sql The SQL statement to use if for creating the {@link PreparedStatement} object. Will be used only if no

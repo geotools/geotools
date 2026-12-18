@@ -183,7 +183,6 @@ public class GeoJSONDataStore extends ContentDataStore implements FileDataStore 
         }
     }
 
-    /** @param booleanValue */
     public void setWriteBounds(boolean booleanValue) {
         writeBounds = booleanValue;
     }
@@ -193,7 +192,6 @@ public class GeoJSONDataStore extends ContentDataStore implements FileDataStore 
         return writeBounds;
     }
 
-    /** @param booleanValue */
     public void setQuickSchema(boolean booleanValue) {
         quick = booleanValue;
     }

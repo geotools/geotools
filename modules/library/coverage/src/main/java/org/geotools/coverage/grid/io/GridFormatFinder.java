@@ -140,7 +140,7 @@ public final class GridFormatFinder {
             // create a format for it
             final AbstractGridFormat retVal = spi.createFormat();
             // check if we can accept it
-            if (retVal instanceof AbstractGridFormat) {
+            if (retVal != null) {
                 if (retVal.accepts(o, hints)) formats.add(retVal);
             }
         }

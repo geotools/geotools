@@ -210,9 +210,8 @@ public class WMTSCoverageReader extends AbstractGridCoverage2DReader {
             time = requestedTime;
         }
 
-        Bounds requestedEnvelope = null;
         WMTSReadParameters readParameters = new WMTSReadParameters(parameters, getOriginalEnvelope());
-        requestedEnvelope = readParameters.getRequestedEnvelope();
+        Bounds requestedEnvelope = readParameters.getRequestedEnvelope();
 
         return getMap(reference(requestedEnvelope), time, readParameters);
     }
@@ -281,8 +280,6 @@ public class WMTSCoverageReader extends AbstractGridCoverage2DReader {
      *
      * @param envelope The referenced envelope.
      * @return The referenced envelope with EAST_NORTH axis order.
-     * @throws FactoryException
-     * @throws TransformException
      */
     private ReferencedEnvelope toEastNorthAxisOrder(ReferencedEnvelope envelope) throws FactoryException {
         CoordinateReferenceSystem crs = envelope.getCoordinateReferenceSystem();

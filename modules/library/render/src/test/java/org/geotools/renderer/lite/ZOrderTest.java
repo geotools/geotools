@@ -278,7 +278,7 @@ public class ZOrderTest {
     @Test
     public void testIncompatibleAttributes() throws Exception {
         final AtomicInteger failureCount = new AtomicInteger(0);
-        runRoadsBuildFailureTest("zorder/zpolygon.sld", "z", "cat", "theGroup", new RenderListener() {
+        runRoadsBuildFailureTest("z", "cat", "theGroup", new RenderListener() {
 
             @Override
             public void featureRenderer(SimpleFeature feature) {
@@ -300,7 +300,7 @@ public class ZOrderTest {
     @Test
     public void testIncompatibleDirections() throws Exception {
         final AtomicInteger failureCount = new AtomicInteger(0);
-        runRoadsBuildFailureTest("zorder/zpolygon.sld", "z A", "z D", "theGroup", new RenderListener() {
+        runRoadsBuildFailureTest("z A", "z D", "theGroup", new RenderListener() {
 
             @Override
             public void featureRenderer(SimpleFeature feature) {
@@ -320,7 +320,7 @@ public class ZOrderTest {
     @Test
     public void testDifferentLenghts() throws Exception {
         final AtomicInteger failureCount = new AtomicInteger(0);
-        runRoadsBuildFailureTest("zorder/zpolygon.sld", "z, cat", "z", "theGroup", new RenderListener() {
+        runRoadsBuildFailureTest("z, cat", "z", "theGroup", new RenderListener() {
 
             @Override
             public void featureRenderer(SimpleFeature feature) {
@@ -359,8 +359,7 @@ public class ZOrderTest {
     }
 
     private void runRoadsBuildFailureTest(
-            String styleName, String sortByRoads, String sortByBuildings, String sortByGroup, RenderListener listener)
-            throws Exception {
+            String sortByRoads, String sortByBuildings, String sortByGroup, RenderListener listener) throws Exception {
         Style roadsStyle = RendererBaseTest.loadStyle(this, "zorder/zroads.sld");
         forceSortBy(roadsStyle, sortByRoads);
         forceSortByGroup(roadsStyle, sortByGroup);

@@ -31,8 +31,8 @@ import java.io.Serializable;
  * <li>The native srid if the filed if a geometry type the geometry type and native srid (as in most databases those
  *     informations are not available on.
  *
- * @see {@link SolrUtils#decodeSolrFieldType}
- * @see {@link SolrDataStore#getSolrAttributes}
+ * @see SolrUtils#decodeSolrFieldType
+ * @see SolrDataStore#getSolrAttributes
  */
 public class SolrAttribute implements Serializable {
 

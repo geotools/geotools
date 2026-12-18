@@ -64,7 +64,7 @@ public class SweValuesTest {
 
     public static final String SWE_VALUES_MAPPING = "/test-data/sweValuesAsList.xml";
 
-    private static FilterFactory ff;
+    private FilterFactory ff;
 
     private static FeatureSource<FeatureType, Feature> obsSource;
 
@@ -88,7 +88,7 @@ public class SweValuesTest {
 
     /** Load all the data accesses. */
     private static void loadDataAccesses() throws Exception {
-        /** Load observation data access */
+        /* Load observation data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = SweValuesTest.class.getResource(SWE_VALUES_MAPPING);
         assertNotNull(url);

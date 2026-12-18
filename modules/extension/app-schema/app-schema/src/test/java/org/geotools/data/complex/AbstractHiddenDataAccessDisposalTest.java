@@ -44,7 +44,7 @@ public class AbstractHiddenDataAccessDisposalTest extends AppSchemaTestSupport {
     AppSchemaDataAccess guDataAccess;
 
     void loadGeologicUnit() throws Exception {
-        /** Load geologic unit data access */
+        /* Load geologic unit data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = getClass().getResource(schemaBase + "GeologicUnit.xml");
         assertNotNull(url);
@@ -56,7 +56,7 @@ public class AbstractHiddenDataAccessDisposalTest extends AppSchemaTestSupport {
         assertNotNull(guDataAccess.getSchema(GEOLOGIC_UNIT));
         assertFalse(guDataAccess.hidden);
 
-        /**
+        /*
          * Non-feature types that are included in geologicUnit.xml should be loaded when geologic unit data access is
          * created
          */

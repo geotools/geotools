@@ -59,13 +59,13 @@ public class ClientPropertiesTest extends AppSchemaTestSupport {
 
     @Before
     public void setUp() throws Exception {
-        /** Set up filter factory */
+        /* Set up filter factory */
         NamespaceSupport namespaces = new NamespaceSupport();
         namespaces.declarePrefix("gsml", GSMLNS);
         namespaces.declarePrefix("gml", GMLNS);
         ff = new FilterFactoryImplNamespaceAware(namespaces);
 
-        /** Load mapped feature data access */
+        /* Load mapped feature data access */
         Map<String, Serializable> dsParams = new HashMap<>();
         URL url = PropSelectionTest.class.getResource(schemaBase + "MappedFeatureClientProperties.xml");
         assertNotNull(url);
@@ -75,7 +75,7 @@ public class ClientPropertiesTest extends AppSchemaTestSupport {
         DataAccess<FeatureType, Feature> mfDataAccess = DataAccessFinder.getDataStore(dsParams);
         assertNotNull(mfDataAccess);
 
-        /** Load geologic unit data access */
+        /* Load geologic unit data access */
         url = PropSelectionTest.class.getResource(schemaBase + "GeologicUnit.xml");
         assertNotNull(url);
 

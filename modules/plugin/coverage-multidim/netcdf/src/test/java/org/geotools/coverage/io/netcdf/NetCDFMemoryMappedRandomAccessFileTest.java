@@ -16,6 +16,11 @@
  */
 package org.geotools.coverage.io.netcdf;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -88,7 +93,7 @@ public class NetCDFMemoryMappedRandomAccessFileTest extends NetCDFBaseTest {
     }
 
     @Test
-    /**
+    /*
      * This test is going to access a file that won't fit entirely in the memory mapped buffer and that will involve
      * some seek back and forth. (File is 122Kb whilst configured buffer limit is 32k)
      */
@@ -139,7 +144,7 @@ public class NetCDFMemoryMappedRandomAccessFileTest extends NetCDFBaseTest {
     }
 
     @Test
-    /** This tests memoryMapping for a file that can be fully mapped, also making sure that the file get cached */
+    /* This tests memoryMapping for a file that can be fully mapped, also making sure that the file get cached */
     public void testMemoryMapping() throws IOException {
         final File file = TestData.file(this, "sst.nc");
 

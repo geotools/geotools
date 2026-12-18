@@ -271,7 +271,7 @@ public abstract class JDBCGeneric3DOnlineTest extends JDBCTestSupport {
 
         // read feature back
 
-        /**
+        /*
          * Use a LiteCoordinateSequence, since this mimics GeoServer behaviour better, and it exposes bugs in
          * CoordinateSequence handling.
          */
@@ -284,7 +284,7 @@ public abstract class JDBCGeneric3DOnlineTest extends JDBCTestSupport {
             assertTrue(fr.hasNext());
             SimpleFeature f = fr.next();
 
-            /** Check the geometries are topologically equal. Check that the Z values are preserved */
+            /* Check the geometries are topologically equal. Check that the Z values are preserved */
             Geometry fgeom = (Geometry) f.getDefaultGeometry();
             assertTrue("2D topology does not match", poly.equalsTopo(fgeom));
             assertTrue("Z values do not match", hasMatchingZValues(poly, fgeom));
@@ -309,7 +309,7 @@ public abstract class JDBCGeneric3DOnlineTest extends JDBCTestSupport {
 
         for (Coordinate p2 : pt2) {
             double z = coordZMap.get(p2);
-            boolean isEqualZ = p2.getZ() == z || Double.isNaN(p2.getZ()) && Double.isNaN(z);
+            boolean isEqualZ = p2.getZ() == z || (Double.isNaN(p2.getZ()) && Double.isNaN(z));
             if (!isEqualZ) return false;
         }
 

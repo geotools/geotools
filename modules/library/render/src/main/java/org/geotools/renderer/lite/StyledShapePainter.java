@@ -22,7 +22,6 @@ import java.awt.Composite;
 import java.awt.Graphics2D;
 import java.awt.Paint;
 import java.awt.RenderingHints;
-import java.awt.RenderingHints.Key;
 import java.awt.Shape;
 import java.awt.Stroke;
 import java.awt.TexturePaint;
@@ -66,7 +65,7 @@ import org.locationtech.jts.geom.Polygon;
  * @author Andrea Aime
  */
 public class StyledShapePainter {
-    public static final Key TEXTURE_ANCHOR_HINT_KEY = new TextureAnchorKey();
+    public static final RenderingHints.Key TEXTURE_ANCHOR_HINT_KEY = new TextureAnchorKey();
     private static final AffineTransform IDENTITY_TRANSFORM = new AffineTransform();
 
     /** The logger for the rendering module. */
@@ -636,8 +635,8 @@ public class StyledShapePainter {
         AffineTransform markAT = new AffineTransform();
         if (ROUND_ICON_COORDS && rotation == 0) {
             // this results in sharper images to be painted
-            long tx = Math.round(x + dx);
-            long ty = Math.round(y + dy);
+            double tx = Math.round(x + dx);
+            double ty = Math.round(y + dy);
             markAT.translate(tx, ty);
         } else {
             markAT.translate(x, y);
@@ -895,7 +894,7 @@ public class StyledShapePainter {
         return new Point2D.Double(Math.round(anchor.getX()), Math.round(anchor.getY()));
     }
 
-    public static class TextureAnchorKey extends Key {
+    public static class TextureAnchorKey extends RenderingHints.Key {
         protected TextureAnchorKey() {
             super(0);
         }

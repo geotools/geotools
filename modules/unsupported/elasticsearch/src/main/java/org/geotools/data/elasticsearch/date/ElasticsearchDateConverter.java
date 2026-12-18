@@ -83,7 +83,7 @@ public final class ElasticsearchDateConverter {
     /**
      * Creates an ElasticsearchDateConverter for the given {@link DateFormat}.
      *
-     * @param dateFormat must not be @{literal null}
+     * @param dateFormat must not be {@literal null}
      * @return converter
      */
     public static ElasticsearchDateConverter of(DateFormat dateFormat) {

@@ -92,10 +92,6 @@ class LabelSplitter {
         } else {
             // Perform an auto-wrap, splitting each line at word boundaries
 
-            // setup the attributes
-            Map<TextAttribute, Object> map = new HashMap<>();
-            map.put(TextAttribute.FONT, fonts[0]);
-
             // balanced wrapping aims all lines of the label at the same width, whatever its newlines
             FontRenderContext frc = graphics.getFontRenderContext();
             int wrapWidth = labelItem.getAutoWrap();

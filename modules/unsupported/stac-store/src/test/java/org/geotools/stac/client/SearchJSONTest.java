@@ -30,11 +30,7 @@ import org.locationtech.jts.io.WKTReader;
 /** Tests proper JSON encoding of the Search request */
 public class SearchJSONTest {
 
-    /**
-     * Check easy stuff natively handled by
-     *
-     * @throws Exception
-     */
+    /** Check easy stuff natively handled by */
     @Test
     public void testBasics() throws Exception {
         SearchQuery search = new SearchQuery();

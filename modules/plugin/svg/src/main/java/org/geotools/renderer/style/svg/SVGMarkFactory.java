@@ -17,7 +17,7 @@
 package org.geotools.renderer.style.svg;
 
 import java.awt.Graphics2D;
-import java.awt.RenderingHints.Key;
+import java.awt.RenderingHints;
 import java.awt.Shape;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.GeneralPath;
@@ -39,7 +39,7 @@ public class SVGMarkFactory implements MarkFactory {
         this.cache = new RenderableSVGCache();
     }
 
-    public SVGMarkFactory(Map<Key, Object> hints) {
+    public SVGMarkFactory(Map<RenderingHints.Key, Object> hints) {
         this.cache = new RenderableSVGCache(hints);
     }
 

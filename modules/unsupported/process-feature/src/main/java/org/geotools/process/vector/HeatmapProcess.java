@@ -146,7 +146,7 @@ public class HeatmapProcess implements VectorProcess {
             ProgressListener monitor)
             throws ProcessException {
 
-        /** -------- Extract required information from process arguments ------------- */
+        /* -------- Extract required information from process arguments ------------- */
         int pixelsPerCell = 1;
         if (argPixelsPerCell != null && argPixelsPerCell > 1) {
             pixelsPerCell = argPixelsPerCell;
@@ -160,7 +160,7 @@ public class HeatmapProcess implements VectorProcess {
             gridHeight = outputHeight / pixelsPerCell;
         }
 
-        /** Compute transform to convert input coords into output CRS */
+        /* Compute transform to convert input coords into output CRS */
         CoordinateReferenceSystem srcCRS = obsFeatures.getSchema().getCoordinateReferenceSystem();
         CoordinateReferenceSystem dstCRS = argOutputEnv.getCoordinateReferenceSystem();
         MathTransform trans = null;
@@ -182,7 +182,7 @@ public class HeatmapProcess implements VectorProcess {
             radiusCells /= pixelsPerCell;
         }
 
-        /** -------------- Extract the input observation points ----------- */
+        /* -------------- Extract the input observation points ----------- */
         HeatmapSurface heatMap = new HeatmapSurface(radiusCells, argOutputEnv, gridWidth, gridHeight);
         try {
             extractPoints(obsFeatures, valueAttr, trans, heatMap);
@@ -190,7 +190,7 @@ public class HeatmapProcess implements VectorProcess {
             throw new ProcessException(e);
         }
 
-        /** --------------- Do the processing ------------------------------ */
+        /* --------------- Do the processing ------------------------------ */
         // Stopwatch sw = new Stopwatch();
         // compute the heatmap at the specified resolution
         float[][] heatMapGrid = heatMap.computeSurface();
@@ -274,7 +274,7 @@ public class HeatmapProcess implements VectorProcess {
 
         int radiusPixels = argRadiusPixels > 0 ? argRadiusPixels : 0;
         // input parameters are required, so should be non-null
-        double queryBuffer = radiusPixels / pixelSize(argOutputEnv, argOutputWidth, argOutputHeight);
+        double queryBuffer = radiusPixels / pixelSize(argOutputEnv, argOutputWidth);
         /*
          * if (argQueryBuffer != null) { queryBuffer = argQueryBuffer; }
          */
@@ -293,7 +293,7 @@ public class HeatmapProcess implements VectorProcess {
         return targetQuery;
     }
 
-    private double pixelSize(ReferencedEnvelope outputEnv, int outputWidth, int outputHeight) {
+    private double pixelSize(ReferencedEnvelope outputEnv, int outputWidth) {
         // error-proofing
         if (outputEnv.getWidth() <= 0) return 0;
         // assume view is isotropic

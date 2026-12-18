@@ -74,43 +74,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -187,43 +165,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -249,43 +205,21 @@ public class WMSComplexTypes {
             return capabilities;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "WMT_MS_Capabilities";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return WMSCapabilities.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -320,43 +254,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -382,43 +294,21 @@ public class WMSComplexTypes {
             return capabilities;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "WMS_Capabilities";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return WMSCapabilities.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -459,43 +349,21 @@ public class WMSComplexTypes {
 
         // private static All seq = new AllGT(elems);
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -511,43 +379,21 @@ public class WMSComplexTypes {
             return strings.toArray();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Format";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String[].class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -596,43 +442,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -690,43 +514,21 @@ public class WMSComplexTypes {
             return service;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Service";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return Service.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -747,43 +549,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -796,43 +576,21 @@ public class WMSComplexTypes {
             return keywords;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "KeywordList";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String[].class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -851,86 +609,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attributes;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return value[value.length - 1].getValue();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Keyword";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -950,43 +664,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -997,43 +689,21 @@ public class WMSComplexTypes {
             return ((String) keywords).split(" ");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Keywords";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String[].class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -1064,43 +734,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -1166,43 +814,21 @@ public class WMSComplexTypes {
             return contactPerson;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "ContactInformation";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return ResponsiblePartyImpl.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -1224,43 +850,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -1282,32 +886,16 @@ public class WMSComplexTypes {
             return responsibleParty;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "ContactPersonPrimary";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return ResponsiblePartyImpl.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
@@ -1338,43 +926,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -1417,43 +983,21 @@ public class WMSComplexTypes {
             return address;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "ContactAddress";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return AddressImpl.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -1480,43 +1024,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -1552,43 +1074,21 @@ public class WMSComplexTypes {
             return capabilities;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Capability";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return WMSCapabilities.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -1603,86 +1103,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "VendorSpecificCapabilities";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -1751,86 +1207,42 @@ public class WMSComplexTypes {
                     false)
         };
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "UserDefinedSymbolization";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -1850,43 +1262,21 @@ public class WMSComplexTypes {
             return true;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -1894,43 +1284,21 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -1972,43 +1340,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -2053,43 +1399,21 @@ public class WMSComplexTypes {
             return request;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Request";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return WMSRequest.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -2108,86 +1432,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return value[0].getValue();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "HTTP";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return org.geotools.data.ows.OperationType.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -2209,43 +1489,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -2264,43 +1522,21 @@ public class WMSComplexTypes {
             return operationType;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "HTTP";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return org.geotools.data.ows.OperationType.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -2333,43 +1569,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attributes;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -2382,43 +1596,21 @@ public class WMSComplexTypes {
             return value[0].getValue();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Get";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return URL.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -2450,43 +1642,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attributes;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -2499,43 +1669,21 @@ public class WMSComplexTypes {
             return value[0].getValue();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Post";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return URL.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -2556,43 +1704,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -2609,43 +1735,21 @@ public class WMSComplexTypes {
             return formatStrings;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Exception";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String[].class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -2757,13 +1861,6 @@ public class WMSComplexTypes {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -2904,43 +2001,21 @@ public class WMSComplexTypes {
             return layer;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Layer";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return Layer.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -2964,43 +2039,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -3024,43 +2077,21 @@ public class WMSComplexTypes {
             return bbox;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "EX_GeographicBoundingBox";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return CRSEnvelope.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -3114,43 +2145,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -3164,43 +2173,21 @@ public class WMSComplexTypes {
             return bbox;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "LatLonBoundingBox";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return CRSEnvelope.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -3274,43 +2261,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -3334,43 +2299,21 @@ public class WMSComplexTypes {
             return bbox;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "BoundingBox";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return CRSEnvelope.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -3427,50 +2370,26 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
         @Override
         public boolean isMixed() {
             return true;
         }
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
+
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map<String, Object> hints)
                 throws SAXException, OperationNotSupportedException {
@@ -3507,43 +2426,21 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Dimension";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return Dimension.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -3588,43 +2485,21 @@ public class WMSComplexTypes {
                     false)
         };
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -3646,43 +2521,21 @@ public class WMSComplexTypes {
             return new Extent(name, defaultValue, multipleValues, nearestValue, extractedValue);
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Extent";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return Extent.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -3710,43 +2563,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -3777,54 +2608,27 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Attribution";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return Attribution.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
             throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
         @Override
         public boolean isMixed() {
             // TODO Auto-generated method stub
@@ -3853,43 +2657,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -3933,43 +2715,21 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "LogoURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return LogoURL.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -4003,50 +2763,26 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
+
         @Override
         public boolean isMixed() {
             return true;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4059,43 +2795,21 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "MetadataURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -4127,43 +2841,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4171,54 +2863,27 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "AuthorityURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
             throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
         @Override
         public boolean isMixed() {
             // TODO Auto-generated method stub
@@ -4245,43 +2910,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4289,51 +2932,27 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Identifier";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
             throw new OperationNotSupportedException();
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
+
         @Override
         public boolean isMixed() {
             return true;
@@ -4354,43 +2973,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4398,51 +2995,27 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "DataURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
             throw new OperationNotSupportedException();
         }
-        /*
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
+        /** @see org.geotools.xml.schema.ComplexType#isMixed() */
         @Override
         public boolean isMixed() {
             return true;
@@ -4463,43 +3036,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4507,43 +3058,21 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "FeatureListURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -4569,43 +3098,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4645,43 +3152,21 @@ public class WMSComplexTypes {
             return style;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "Style";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -4708,43 +3193,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4764,51 +3227,27 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "LegendURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
             throw new OperationNotSupportedException();
         }
-        /*
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
+        /** @see org.geotools.xml.schema.ComplexType#isMixed() */
         @Override
         public boolean isMixed() {
             return true;
@@ -4829,43 +3268,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4873,43 +3290,21 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "StyleSheetURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -4931,43 +3326,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return elems;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -4975,51 +3348,27 @@ public class WMSComplexTypes {
             // throw new OperationNotSupportedException();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "StyleURL";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
             throw new OperationNotSupportedException();
         }
-        /*
-         * @see org.geotools.xml.schema.ComplexType#isMixed()
-         */
+        /** @see org.geotools.xml.schema.ComplexType#isMixed() */
         @Override
         public boolean isMixed() {
             return true;
@@ -5046,43 +3395,21 @@ public class WMSComplexTypes {
                     false)
         };
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -5092,43 +3419,21 @@ public class WMSComplexTypes {
             return scaleHint;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "ScaleHint";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return double[].class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5143,43 +3448,21 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return XLinkSchema.SimpleLink.getInstance().getAttributes();
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -5206,43 +3489,21 @@ public class WMSComplexTypes {
             }
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "OnlineResource";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return URL.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5269,36 +3530,24 @@ public class WMSComplexTypes {
             return attrs;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             // TODO Auto-generated method stub
             return null;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             // TODO Auto-generated method stub
             return null;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element, org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes, java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return new ServiceException((String) value[value.length - 1].getValue(), null);
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "WMTException";
@@ -5308,26 +3557,18 @@ public class WMSComplexTypes {
         public boolean isMixed() {
             return true;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
+
         @Override
         public Class getInstanceType() {
             return ServiceException.class;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element, java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             // TODO Auto-generated method stub
             return false;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element, java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5351,30 +3592,21 @@ public class WMSComplexTypes {
 
         private static Attribute[] attrs = {new WMSSchema.WMSAttribute("version", XSISimpleTypes.String.getInstance())};
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
+
         @Override
         public ElementGrouping getChild() {
             return seq;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
+
         @Override
         public Element[] getChildElements() {
             return elems;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element, org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes, java.util.Map)
-         */
+
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -5420,31 +3652,23 @@ public class WMSComplexTypes {
 
             return firstException;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getName()
-         */
+
         @Override
         public String getName() {
             return "ServiceExceptionReport";
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
+
         @Override
         public Class getInstanceType() {
             return ServiceException.class;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element, java.lang.Object, java.util.Map)
-         */
+
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             // TODO Auto-generated method stub
             return false;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element, java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
+
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5465,35 +3689,23 @@ public class WMSComplexTypes {
             new WMSSchema.WMSAttribute("location", XSISimpleTypes.String.getInstance())
         };
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return attrs;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             // TODO Auto-generated method stub
             return null;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             // TODO Auto-generated method stub
             return null;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element, org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes, java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
@@ -5503,9 +3715,6 @@ public class WMSComplexTypes {
             return new ServiceException(body, code, location);
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "ServiceException";
@@ -5515,26 +3724,18 @@ public class WMSComplexTypes {
         public boolean isMixed() {
             return true;
         }
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
+
         @Override
         public Class getInstanceType() {
             return ServiceException.class;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element, java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             // TODO Auto-generated method stub
             return false;
         }
 
-        /* (non-Javadoc)
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element, java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5550,86 +3751,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("GIF");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "GIF";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5644,86 +3801,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("JPEG");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "JPEG";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5738,86 +3851,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("PNG");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "PNG";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5832,86 +3901,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("PPM");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "PPM";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -5926,86 +3951,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("TIFF");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "TIFF";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6020,86 +4001,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("GeoTIFF");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "GeoTIFF";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6114,86 +4051,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("WebCGM");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "WebCGM";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6208,86 +4101,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("SVG");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "SVG";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6302,86 +4151,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("WMS_XML");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "WMS_XML";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6396,86 +4201,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("GML.1");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "GML.1";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6490,86 +4251,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("GML.2");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "GML.2";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6584,86 +4301,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("GML.3");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "GML.3";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6678,86 +4351,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("WBMP");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "WBMP";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6772,86 +4401,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("BMP");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "BMP";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6866,86 +4451,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("MIME");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "MIME";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -6960,86 +4501,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("INIMAGE");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "INIMAGE";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -7054,86 +4551,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("BLANK");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "BLANK";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -7148,86 +4601,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getAttributes()
-         */
         @Override
         public Attribute[] getAttributes() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChild()
-         */
         @Override
         public ElementGrouping getChild() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.ComplexType#getChildElements()
-         */
         @Override
         public Element[] getChildElements() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return WMS1_0_0.toFormatMIME("CW_WKB");
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "CW_WKB";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return String.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {
@@ -7297,86 +4706,42 @@ public class WMSComplexTypes {
             return instance;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.SimpleType#getChildType()
-         */
         @Override
         public int getChildType() {
             return Schema.RESTRICTION;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.SimpleType#getParents()
-         */
         @Override
         public SimpleType[] getParents() {
             return null;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.SimpleType#getFacets()
-         */
         @Override
         public Facet[] getFacets() {
             return facets;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getValue(org.geotools.xml.schema.Element,
-         *      org.geotools.xml.schema.ElementValue[], org.xml.sax.Attributes,
-         *      java.util.Map)
-         */
         @Override
         public Object getValue(Element element, ElementValue[] value, Attributes attrs, Map hints)
                 throws SAXException, OperationNotSupportedException {
             return Double.valueOf((String) value[0].getValue());
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getName()
-         */
         @Override
         public String getName() {
             return "latitudeType";
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#getInstanceType()
-         */
         @Override
         public Class getInstanceType() {
             return Double.class;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#canEncode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, java.util.Map)
-         */
         @Override
         public boolean canEncode(Element element, Object value, Map hints) {
             return false;
         }
 
-        /*
-         * (non-Javadoc)
-         *
-         * @see org.geotools.xml.schema.Type#encode(org.geotools.xml.schema.Element,
-         *      java.lang.Object, org.geotools.xml.PrintHandler, java.util.Map)
-         */
         @Override
         public void encode(Element element, Object value, PrintHandler output, Map hints)
                 throws IOException, OperationNotSupportedException {

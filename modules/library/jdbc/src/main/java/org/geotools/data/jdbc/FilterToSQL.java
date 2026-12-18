@@ -419,7 +419,7 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     // BEGIN IMPLEMENTING org.geotools.api.filter.FilterVisitor METHODS
 
     /**
-     * @see {@link FilterVisitor#visit(ExcludeFilter, Object)}
+     * @see FilterVisitor#visit(ExcludeFilter, Object)
      *     <p>Writes the SQL for the IncludeFilter by writing "FALSE".
      * @param filter the filter to be visited
      */
@@ -434,7 +434,7 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     }
 
     /**
-     * @see {@link FilterVisitor#visit(IncludeFilter, Object)}
+     * @see FilterVisitor#visit(IncludeFilter, Object)
      *     <p>Writes the SQL for the IncludeFilter by writing "TRUE".
      * @param filter the filter to be visited
      */
@@ -971,9 +971,6 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     /**
      * Standard SQL requires character string literals to be wrapped into single quotes. Otherwise, they will be treated
      * as identifiers.
-     *
-     * @param enumValue
-     * @return
      */
     private String wrapCharacterStringLiteralInSingleQuotes(String enumValue) {
         if (enumValue != null && !NUMBER_PATTERN.matcher(enumValue).matches()) {
@@ -1232,10 +1229,6 @@ public class FilterToSQL implements FilterVisitor, ExpressionVisitor {
     protected Object visitBinarySpatialOperator(BinarySpatialOperator filter, Object extraData) {
         // basic checks
         if (filter == null) throw new NullPointerException("Filter to be encoded cannot be null");
-        if (!(filter instanceof BinarySpatialOperator))
-            throw new IllegalArgumentException("This filter is not a binary spatial operator, "
-                    + "can't do SDO relate against it: "
-                    + filter.getClass());
 
         // extract the property name and the geometry literal
         BinarySpatialOperator op = filter;

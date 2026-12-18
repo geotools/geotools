@@ -171,7 +171,7 @@ class ElasticFeatureReader implements FeatureReader<SimpleFeatureType, SimpleFea
                             (List<String>) descriptor.getUserData().get(ElasticConstants.DATE_FORMAT);
                     ElasticsearchDateConverter dateFormatter = null;
                     Date date = null;
-                    if (!(validFormats == null) && !(validFormats.isEmpty())) {
+                    if (!(validFormats == null) && !validFormats.isEmpty()) {
                         for (String format : validFormats) {
                             try {
                                 dateFormatter = ElasticsearchDateConverter.forFormat(format);

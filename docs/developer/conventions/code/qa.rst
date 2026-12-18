@@ -121,6 +121,38 @@ with SuppressWarnings with the name of the rule, e.g., to get rid of the above t
 
    @SuppressWarnings("IdentityBinaryExpression")
 
+Applying the suggested fixes
+""""""""""""""""""""""""""""
+
+Many Error Prone checks come with a suggested fix. Error Prone can
+`apply these fixes to the sources <https://errorprone.info/docs/patching>`_, in place of reporting the problem.
+
+This is useful to turn on a check that is switched off in the root ``pom.xml``, with a ``-Xep:<Check>:OFF`` line
+in the ``errorprone`` profile, when the check reports many places.
+
+The command needs two properties:
+
+* ``errorPronePatchFlags`` contains the patch flags, with the name of the check. The build adds them to
+  ``errorProneFlags``, which some modules set for their own needs.
+* ``errorProneFailOnWarning=false`` lets the build pass even with warnings. Error Prone writes the fixes
+  only if the compile succeeds.
+
+For example, to fix ``UnnecessaryParentheses``::
+
+   mvn clean install -Perrorprone -DskipTests -DerrorProneFailOnWarning=false "-DerrorPronePatchFlags=-XepPatchChecks:UnnecessaryParentheses -XepPatchLocation:IN_PLACE"
+
+After the command:
+
+#. Run ``mvn validate`` to format the changed sources.
+#. Remove the ``-Xep:<Check>:OFF`` line of the check from the root ``pom.xml``.
+#. Run a full build with ``-Perrorprone`` and the tests. A fix can break a module that the command did not compile.
+#. Revert the changes to the generated code in ``modules/ogc`` and to the user guide snippets in ``docs``.
+   Error Prone applies the fixes of the named check also where a module switches that check off.
+#. Review every change. A fix that compiles can still be wrong.
+
+For example, when a Javadoc ``{@link}`` points to a method that was renamed, Error Prone turns it into ``{@code}``
+with the old name. The right fix is a link to the new name.
+
 Spotbugs
 ^^^^^^^^
 

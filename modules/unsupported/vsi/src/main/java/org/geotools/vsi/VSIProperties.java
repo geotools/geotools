@@ -44,11 +44,7 @@ public final class VSIProperties extends Properties {
         parse();
     }
 
-    /**
-     * Read the vsi.properties file for GDAL configuration options.
-     *
-     * @throws IOException
-     */
+    /** Read the vsi.properties file for GDAL configuration options. */
     public void parse() throws IOException {
         final String location = System.getProperty(LOCATION_PROPERTY);
 
@@ -67,11 +63,7 @@ public final class VSIProperties extends Properties {
         }
     }
 
-    /**
-     * Set the configuration options in GDAL, using those found in vsi.properties
-     *
-     * @throws IOException
-     */
+    /** Set the configuration options in GDAL, using those found in vsi.properties */
     public void apply() throws IOException {
         for (String option : stringPropertyNames()) {
             String value = getProperty(option);

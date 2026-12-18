@@ -23,12 +23,7 @@ import org.geotools.util.logging.Logging;
 public abstract class BaseDirectoryStrategy {
     private static final Logger LOGGER = Logging.getLogger(BaseDirectoryStrategy.class);
 
-    /**
-     * Get the base directory for ancillary files.
-     *
-     * @param parentDirectory
-     * @return
-     */
+    /** Get the base directory for ancillary files. */
     public abstract File getBaseDirectory(File parentDirectory);
 
     /** Creates the strategy for the base directory. */
@@ -54,9 +49,6 @@ public abstract class BaseDirectoryStrategy {
     /**
      * Fetch a directory from the system properties, check it exists, it's a directory, it's writable, otherwise return
      * <code>null</code>
-     *
-     * @param propertyName
-     * @return
      */
     static File getSystemPropertyDirectory(String propertyName) {
         return Optional.ofNullable(System.getProperty(propertyName))

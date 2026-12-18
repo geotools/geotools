@@ -63,8 +63,6 @@ public class MeteoMarkFactory implements MarkFactory {
     static {
         GeneralPath gp = new GeneralPath();
 
-        gp = new GeneralPath();
-
         gp.moveTo(-0.145f, 0.000f);
         gp.lineTo(0.000f, 0.175f);
         gp.lineTo(0.105f, 0.000f);

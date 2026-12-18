@@ -762,7 +762,7 @@ public abstract class AbstractAuthorityFactory extends ReferencingFactory implem
 
     /**
      * Creates an operation from coordinate reference system codes. The default implementation returns an
-     * {@linkplain Collections.emptySet() empty set}. We do not delegate to some kind of
+     * {@linkplain Collections#emptySet() empty set}. We do not delegate to some kind of
      * {@linkplain CoordinateOperationFactory#createOperation(CoordinateReferenceSystem, CoordinateReferenceSystem)
      * coordinate operation factory method} because the usual contract for this method is to extract the information
      * from an authority database like <A HREF="http://www.epsg.org">EPSG</A>, not to compute operations on-the-fly.

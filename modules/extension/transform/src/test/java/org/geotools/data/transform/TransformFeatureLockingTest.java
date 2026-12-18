@@ -16,13 +16,15 @@
  */
 package org.geotools.data.transform;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.io.IOException;
 import org.geotools.api.data.FeatureLock;
 import org.geotools.api.data.SimpleFeatureLocking;
-import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.api.filter.Filter;
 import org.geotools.data.DefaultTransaction;
 import org.geotools.filter.text.cql2.CQL;
@@ -37,7 +39,7 @@ public class TransformFeatureLockingTest extends AbstractTransformTest {
         assertTrue(transformWithSelection() instanceof SimpleFeatureLocking);
         assertTrue(transformWithRename() instanceof SimpleFeatureLocking);
         // this one does not have any definition that can be inverted
-        assertTrue(transformWithExpressions() instanceof SimpleFeatureSource);
+        assertThat(transformWithExpressions(), not(instanceOf(SimpleFeatureLocking.class)));
     }
 
     @Test

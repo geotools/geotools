@@ -27,8 +27,8 @@ import org.geotools.api.filter.expression.Function;
  * spatial queries.
  *
  * <p>The second use of Filter focuses on expressing constraints (or Facets). This use places restrictions on the
- * allowable and is captured as part of schema information (@linkplain FeatureType). This is similar to the XML concept
- * of "facets".
+ * allowable and is captured as part of schema information ({@linkplain org.geotools.api.feature.type.FeatureType
+ * FeatureType}). This is similar to the XML concept of "facets".
  *
  * @version <A HREF="http://www.opengis.org/docs/02-059.pdf">Implementation specification 1.0</A>
  * @author Chris Dillard (SYS Technologies)

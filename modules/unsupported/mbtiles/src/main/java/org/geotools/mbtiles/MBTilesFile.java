@@ -822,7 +822,7 @@ public class MBTilesFile implements AutoCloseable {
     }
 
     protected static long tilesForZoom(long zoomLevel) {
-        return Math.round(Math.pow(2, zoomLevel));
+        return 1L << zoomLevel;
     }
 
     /** Returns the actual tile bounds for the given zoom level, */

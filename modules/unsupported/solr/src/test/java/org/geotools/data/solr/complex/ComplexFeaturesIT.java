@@ -144,7 +144,7 @@ public final class ComplexFeaturesIT extends OnlineTestCase {
                 Property nameProperty = feature.getProperty(STATION_NAME);
                 assertThat(nameProperty, notNullValue());
                 assertThat(nameProperty.getValue(), notNullValue());
-                assertThat(nameProperty.getValue(), instanceOf(String.class));
+                assertThat(nameProperty.getValue(), is(name));
                 // check the station geometry
                 assertThat(feature.getDefaultGeometryProperty(), notNullValue());
                 Object geometryValue = feature.getDefaultGeometryProperty().getValue();

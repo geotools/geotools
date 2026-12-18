@@ -25,8 +25,8 @@ import org.geotools.api.feature.simple.SimpleFeatureType;
 /**
  * Encapsulates how documents of a solr index are mapped to feature types.
  *
- * @see {@link org.geotools.data.solr.FieldLayerMapper}
- * @see {@link org.geotools.data.solr.SingleLayerMapper}
+ * @see org.geotools.data.solr.FieldLayerMapper
+ * @see org.geotools.data.solr.SingleLayerMapper
  */
 public interface SolrLayerMapper {
 

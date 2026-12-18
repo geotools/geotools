@@ -34,23 +34,21 @@ import org.geotools.geometry.jts.ReferencedEnvelope;
 
 /**
  * Implement a feature collection just based on provision of a {@link FeatureIterator}.
- * <p>
- * This implementation asks you to implement:
+ *
+ * <p>This implementation asks you to implement:
+ *
  * <ul>
- * <li>{@link #features()}</li>
- * <li>
- * This is the direct decentent of the origional {@link AbstractFeatureCollection}
- * and represents the easiest way to package your content as a FeatureCollection.
- * <p>
- * As this class provides no optimization, it is strongly recommended that you implement
- * the following methods (which require a whole collection traversal):
- * <ul>
- * <li>{@link #size()}</li>
- * <li>{@link #getBounds()</li>
- * </ul>
+ *   <li>{@link #features()}
+ *   <li>This is the direct decentent of the original {@link AbstractFeatureCollection} and represents the easiest way
+ *       to package your content as a FeatureCollection.
+ *       <p>As this class provides no optimization, it is strongly recommended that you implement the following methods
+ *       (which require a whole collection traversal):
+ *       <ul>
+ *         <li>{@link #size()}
+ *         <li>{@link #getBounds()}
+ *       </ul>
  *
  * @author Jody Garnett (LISAsoft)
- *
  */
 public abstract class BaseFeatureCollection<T extends FeatureType, F extends Feature>
         implements FeatureCollection<T, F> {

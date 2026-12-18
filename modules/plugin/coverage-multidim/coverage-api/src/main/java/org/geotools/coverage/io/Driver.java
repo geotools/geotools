@@ -85,8 +85,8 @@ public interface Driver extends OptionalFactory, Factory {
     /**
      * Test to see if this {@link Driver} is available, if it has all the appropriate dependencies (jars or libraries).
      *
-     * <p>One may ask how this is different than {@link #canConnect(Map)}, and basically available can be used by finder
-     * mechanisms to list available {@link Driver}s.
+     * <p>One may ask how this is different than {@link #canAccess(DriverCapabilities, Map)}, and basically available
+     * can be used by finder mechanisms to list available {@link Driver}s.
      *
      * @return <tt>true</tt> if and only if this factory has all the appropriate dependencies on the classpath to create
      *     DataStores.

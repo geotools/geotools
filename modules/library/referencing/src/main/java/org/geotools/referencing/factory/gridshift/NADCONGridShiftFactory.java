@@ -119,11 +119,11 @@ public class NADCONGridShiftFactory extends ReferencingFactory implements Buffer
         String latGridName = URLs.urlToFile(latGridURL).getPath();
         String longGridName = URLs.urlToFile(longGridURL).getPath();
         try {
-            if (latGridName.endsWith(".las") && longGridName.endsWith(".los")
-                    || latGridName.endsWith(".LAS") && longGridName.endsWith(".LOS")) {
+            if ((latGridName.endsWith(".las") && longGridName.endsWith(".los"))
+                    || (latGridName.endsWith(".LAS") && longGridName.endsWith(".LOS"))) {
                 return loadBinaryGrid(latGridURL, longGridURL);
-            } else if (latGridName.endsWith(".laa") && longGridName.endsWith(".loa")
-                    || latGridName.endsWith(".LAA") && longGridName.endsWith(".LOA")) {
+            } else if ((latGridName.endsWith(".laa") && longGridName.endsWith(".loa"))
+                    || (latGridName.endsWith(".LAA") && longGridName.endsWith(".LOA"))) {
                 return loadTextGrid(latGridURL, longGridURL);
             } else {
                 throw new FactoryException(MessageFormat.format(
@@ -143,13 +143,13 @@ public class NADCONGridShiftFactory extends ReferencingFactory implements Buffer
     }
 
     /**
-     * Reads latitude and longitude binary grid shift file data into {@link grid}. The file is organized into records,
-     * with the first record containing the header information, followed by the shift data. The header values are: text
-     * describing grid (64 bytes), num. columns (int), num. rows (int), num. z (int), min x (float), delta x (float),
-     * min y (float), delta y (float) and angle (float). Each record is num. columns 4 bytes + 4 byte separator long and
-     * the file contains num. rows + 1 (for the header) records. The data records (with the grid shift values) are all
-     * floats and have a 4 byte separator (0's) before the data. Row records are organized from low y (latitude) to high
-     * and columns are orderd from low longitude to high. Everything is written in low byte order.
+     * Reads latitude and longitude binary grid shift file data. The file is organized into records, with the first
+     * record containing the header information, followed by the shift data. The header values are: text describing grid
+     * (64 bytes), num. columns (int), num. rows (int), num. z (int), min x (float), delta x (float), min y (float),
+     * delta y (float) and angle (float). Each record is num. columns 4 bytes + 4 byte separator long and the file
+     * contains num. rows + 1 (for the header) records. The data records (with the grid shift values) are all floats and
+     * have a 4 byte separator (0's) before the data. Row records are organized from low y (latitude) to high and
+     * columns are ordered from low longitude to high. Everything is written in low byte order.
      *
      * @param latGridUrl URL to the binary latitude shift file (.las extention).
      * @param longGridUrl URL to the binary longitude shift file (.los extention).
@@ -316,11 +316,11 @@ public class NADCONGridShiftFactory extends ReferencingFactory implements Buffer
     }
 
     /**
-     * Reads latitude and longitude text grid shift file data into {@link grid}. The first two lines of the shift data
-     * file contain the header, with the first being a description of the grid. The second line contains 8 values
-     * separated by spaces: num. columns, num. rows, num. z, min x, delta x, min y, delta y and angle. Shift data values
-     * follow this and are also separated by spaces. Row records are organized from low y (latitude) to high and columns
-     * are orderd from low longitude to high.
+     * Reads latitude and longitude text grid shift file data. The first two lines of the shift data file contain the
+     * header, with the first being a description of the grid. The second line contains 8 values separated by spaces:
+     * num. columns, num. rows, num. z, min x, delta x, min y, delta y and angle. Shift data values follow this and are
+     * also separated by spaces. Row records are organized from low y (latitude) to high and columns are ordered from
+     * low longitude to high.
      *
      * @param latGridUrl URL to the text latitude shift file (.laa extention).
      * @param longGridUrl URL to the text longitude shift file (.loa extention).

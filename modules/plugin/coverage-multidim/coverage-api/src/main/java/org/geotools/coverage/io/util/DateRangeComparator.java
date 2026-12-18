@@ -27,10 +27,10 @@ public class DateRangeComparator implements Comparator<DateRange> {
     public int compare(DateRange firstDateRange, DateRange secondDateRange) {
         Utilities.ensureNonNull("firstDateRange", firstDateRange);
         Utilities.ensureNonNull("secondDateRange", secondDateRange);
-        final long beginFirst = firstDateRange.getMinValue().getTime();
-        final long endFirst = firstDateRange.getMaxValue().getTime();
-        final long beginSecond = secondDateRange.getMinValue().getTime();
-        final long endSecond = secondDateRange.getMaxValue().getTime();
+        final double beginFirst = firstDateRange.getMinValue().getTime();
+        final double endFirst = firstDateRange.getMaxValue().getTime();
+        final double beginSecond = secondDateRange.getMinValue().getTime();
+        final double endSecond = secondDateRange.getMaxValue().getTime();
         return NumberRangeComparator.doubleCompare(beginFirst, endFirst, beginSecond, endSecond);
     }
 }

@@ -106,11 +106,6 @@ public class JSimpleStyleDialog extends JDialog {
 
     private Geometries geomType;
 
-    private static enum SourceType {
-        DATA_STORE,
-        MAP_LAYER
-    }
-
     private Color lineColor;
     private Color fillColor;
     private float lineWidth;
@@ -714,7 +709,7 @@ public class JSimpleStyleDialog extends JDialog {
             }
 
             if (featureTypeStyle != null && rule != null && symbolizer != null) {
-                initControls(featureTypeStyle, rule, symbolizer);
+                initControls(symbolizer);
             }
         }
     }
@@ -722,11 +717,9 @@ public class JSimpleStyleDialog extends JDialog {
     /**
      * Initialize the control states based on the given style objects
      *
-     * @param fts a {@code FeatureTypeStyle}
-     * @param rule a {@code Rule}
      * @param sym a {@code Symbolizer}
      */
-    private void initControls(FeatureTypeStyle fts, Rule rule, Symbolizer sym) {
+    private void initControls(Symbolizer sym) {
         switch (geomType) {
             case POLYGON:
             case MULTIPOLYGON:

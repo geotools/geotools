@@ -38,7 +38,7 @@ public class EMFUtils {
 
     private static boolean objectEquals(Object o1, Object o2) {
         boolean equals = true;
-        if (o1 == null && o2 != null || o1 != null && o2 == null) {
+        if ((o1 == null && o2 != null) || (o1 != null && o2 == null)) {
             equals = false;
         } else if (o1 instanceof EObject object) {
             if (!emfEquals(object, (EObject) o2)) {

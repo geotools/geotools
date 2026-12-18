@@ -109,7 +109,7 @@ public class DB2WKBReader {
     }
 
     /**
-     * Reads a {@link Geometry} from an {@link InStream).
+     * Reads a {@link Geometry} from an {@link InStream}.
      *
      * @param is the stream to read from
      * @return the Geometry read

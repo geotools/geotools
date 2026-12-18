@@ -17,6 +17,10 @@
 package org.geotools.gce.imagemosaic;
 
 import static org.geotools.util.URLs.fileToUrl;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import it.geosolutions.imageio.utilities.ImageIOUtilities;
 import java.awt.Rectangle;
@@ -48,10 +52,9 @@ import org.geotools.referencing.CRS;
 import org.geotools.test.TestData;
 import org.geotools.util.URLs;
 import org.geotools.util.factory.Hints;
-import org.junit.Assert;
 
 /** @author Simone Giannecchini, GeoSolutions SAS */
-final class TestUtils extends Assert {
+final class TestUtils {
 
     private TestUtils() {
         // TODO Auto-generated constructor stub
@@ -106,7 +109,7 @@ final class TestUtils extends Assert {
      * provided {@link ParameterValue}.
      *
      * @param reader to use for creating a {@link GridCoverage2D}.
-     * @param value that control the actions to take for creating a {@link GridCoverage2D}.
+     * @param values that control the actions to take for creating a {@link GridCoverage2D}.
      * @param title to print out as the head of the frame in case we visualize it.
      */
     static GridCoverage2D checkCoverage(final ImageMosaicReader reader, GeneralParameterValue[] values, String title)
@@ -131,7 +134,7 @@ final class TestUtils extends Assert {
             throws IOException {
         final GridCoverage2D coverage = reader.read(values);
         if (checkForNull) {
-            Assert.assertNotNull(coverage);
+            assertNotNull(coverage);
         }
         return coverage;
     }
@@ -158,8 +161,8 @@ final class TestUtils extends Assert {
             throws NoSuchAuthorityCodeException, FactoryException {
         // Get format
         final AbstractGridFormat format = GridFormatFinder.findFormat(testURL, hints);
-        Assert.assertNotNull(format);
-        Assert.assertFalse("UknownFormat", format instanceof UnknownFormat);
+        assertNotNull(format);
+        assertFalse("UknownFormat", format instanceof UnknownFormat);
         return format;
     }
 
@@ -188,7 +191,7 @@ final class TestUtils extends Assert {
             URL testURL, final AbstractGridFormat format, Hints hints, final boolean checkForNull) {
         // Get a reader
         final ImageMosaicReader reader = (ImageMosaicReader) format.getReader(testURL, hints);
-        if (checkForNull) Assert.assertNotNull(reader);
+        if (checkForNull) assertNotNull(reader);
         return reader;
     }
     /**

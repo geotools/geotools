@@ -48,9 +48,6 @@ public class TemporalFilterVisitor extends DuplicatingFilterVisitor {
     /**
      * Checks if a property is a time property, users can override if they have more sophisticated logic than matching a
      * single property name
-     *
-     * @param expression
-     * @return
      */
     protected boolean isTimeProperty(Expression expression) {
         if (!(expression instanceof PropertyName)) return false;

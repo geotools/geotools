@@ -16,6 +16,9 @@
  */
 package org.geotools.process.raster;
 
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
 import it.geosolutions.imageioimpl.plugins.tiff.TIFFImageReader;
 import it.geosolutions.imageioimpl.plugins.tiff.TIFFImageReaderSpi;
 import java.awt.image.BufferedImage;
@@ -47,7 +50,6 @@ import org.geotools.data.simple.SimpleFeatureIterator;
 import org.geotools.referencing.crs.DefaultGeographicCRS;
 import org.geotools.test.TestData;
 import org.junit.After;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -57,7 +59,7 @@ import org.junit.Test;
  *
  * @author geosolutions
  */
-public class ZonalStatsProcess2Test extends Assert {
+public class ZonalStatsProcess2Test {
 
     /** ZonalStats process */
     private RasterZonalStatistics2 process;

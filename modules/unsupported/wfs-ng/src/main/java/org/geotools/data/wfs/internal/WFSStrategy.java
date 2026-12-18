@@ -196,7 +196,6 @@ public abstract class WFSStrategy extends Specification {
      */
     public abstract Map<QName, Class<?>> getFieldTypeMappings();
 
-    /** @return */
     public boolean canLimit() {
         return true;
     }

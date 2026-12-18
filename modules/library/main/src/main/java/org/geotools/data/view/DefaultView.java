@@ -244,7 +244,7 @@ public class DefaultView implements SimpleFeatureSource {
      *
      * <p>Description ...
      *
-     * @return @see org.geotools.data.FeatureSource#getDataStore()
+     * @see org.geotools.data.FeatureSource#getDataStore()
      */
     @Override
     public DataStore getDataStore() {
@@ -370,7 +370,7 @@ public class DefaultView implements SimpleFeatureSource {
      *
      * <p>Description ...
      *
-     * @return @see org.geotools.data.FeatureSource#getSchema()
+     * @see org.geotools.data.FeatureSource#getSchema()
      */
     @Override
     public SimpleFeatureType getSchema() {

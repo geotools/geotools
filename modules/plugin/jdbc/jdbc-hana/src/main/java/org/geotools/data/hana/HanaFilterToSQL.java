@@ -183,7 +183,7 @@ public class HanaFilterToSQL extends PreparedFilterToSQL {
         if (filter instanceof DistanceBufferOperator operator) {
             return visitDistanceSpatialOperator(operator, property, geometry, swapped, extraData);
         } else if (filter instanceof BBOX oX) {
-            return visitBBOXSpatialOperator(oX, property, geometry, extraData);
+            return visitBBOXSpatialOperator(oX, property, extraData);
         } else {
             return visitBinarySpatialOperator(filter, property, (Expression) geometry, swapped, extraData);
         }
@@ -234,7 +234,7 @@ public class HanaFilterToSQL extends PreparedFilterToSQL {
 
     private static final int FLAT_OFFSET = 1000000000;
 
-    private Object visitBBOXSpatialOperator(BBOX filter, PropertyName property, Literal geometry, Object extraData) {
+    private Object visitBBOXSpatialOperator(BBOX filter, PropertyName property, Object extraData) {
         try {
             property.accept(this, extraData);
             if (hanaVersion.getVersion() > 1) {
@@ -381,7 +381,7 @@ public class HanaFilterToSQL extends PreparedFilterToSQL {
     public Object visit(Function function, Object extraData) throws RuntimeException {
         encodingFunction = true;
         try {
-            boolean encoded = visitFunction(function, extraData);
+            boolean encoded = visitFunction(function);
             if (encoded) {
                 return extraData;
             }
@@ -393,7 +393,7 @@ public class HanaFilterToSQL extends PreparedFilterToSQL {
         return super.visit(function, extraData);
     }
 
-    private boolean visitFunction(Function function, Object extraData) throws IOException {
+    private boolean visitFunction(Function function) throws IOException {
         if (function instanceof FilterFunction_strConcat) {
             Expression s1 = getParameter(function, 0, true);
             Expression s2 = getParameter(function, 1, true);

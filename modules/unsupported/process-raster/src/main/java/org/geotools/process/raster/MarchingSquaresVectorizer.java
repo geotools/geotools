@@ -227,8 +227,7 @@ public final class MarchingSquaresVectorizer {
         /** Reports that the scan area fully contains invalid pixels */
         boolean fullyInvalid = false;
 
-        private void isFullyInvalid(List<Polygon> geometriesList, RenderedImage inputRI, RenderingHints localHints)
-                throws Exception {
+        private void isFullyInvalid(List<Polygon> geometriesList, RenderedImage inputRI) throws Exception {
             if (geometriesList.isEmpty()) {
                 // Must be a fully "invalid-Pixels" image, or an error occurred
                 ImageWorker w = new ImageWorker(inputRI);
@@ -475,7 +474,7 @@ public final class MarchingSquaresVectorizer {
 
             final ScanInfo scanInfo = new ScanInfo();
             identifyGeometries(iter, sampleDataType, geometriesList, scanInfo);
-            scanInfo.isFullyInvalid(geometriesList, inputRI, localHints);
+            scanInfo.isFullyInvalid(geometriesList, inputRI);
 
             // Geometries validation
             geometriesList = validateGeometries(geometriesList);

@@ -1119,23 +1119,7 @@ public class ImageMosaicReaderTest {
     /** Simple test method to test emptyMosaic creation support followed by harvesting. dataset */
     @Test
     public void testEmptyMosaic() throws Exception {
-
-        final File workDir = new File(TestData.file(this, "."), "emptyMosaic");
-        if (!workDir.mkdir()) {
-            FileUtils.deleteDirectory(workDir);
-            assertTrue("Unable to create workdir:" + workDir, workDir.mkdir());
-        }
-        File zipFile = new File(workDir, "temperature.zip");
-        FileUtils.copyFile(TestData.file(this, "temperature.zip"), zipFile);
-        TestData.unzipFile(this, "emptyMosaic/temperature.zip");
-        try (FileWriter out = new FileWriter(
-                new File(TestData.file(this, "."), "/emptyMosaic/datastore.properties"), StandardCharsets.UTF_8)) {
-            out.write("database=imagemosaic\n");
-            out.write(GEOPKG_SAMPLE_PROPERTIES);
-            out.flush();
-        }
-
-        FileUtils.deleteQuietly(zipFile);
+        createEmptyMosaic("emptyMosaic");
 
         final URL emptyMosaicURL = TestData.url(this, "emptyMosaic");
         final AbstractGridFormat mosaicFormat = TestUtils.getFormat(emptyMosaicURL);
@@ -1189,6 +1173,61 @@ public class ImageMosaicReaderTest {
                 assertEquals("2008-11-01T00:00:00.000Z", ConvertersHack.convert(f.getAttribute("time"), String.class));
             }
 
+        } finally {
+            reader.dispose();
+        }
+    }
+
+    /** Creates a mosaic with no granules and no coverage in the test data directory. */
+    private File createEmptyMosaic(String name) throws Exception {
+        File workDir = new File(TestData.file(this, "."), name);
+        if (!workDir.mkdir()) {
+            FileUtils.deleteDirectory(workDir);
+            assertTrue("Unable to create workdir:" + workDir, workDir.mkdir());
+        }
+        File zipFile = new File(workDir, "temperature.zip");
+        FileUtils.copyFile(TestData.file(this, "temperature.zip"), zipFile);
+        TestData.unzipFile(this, name + "/temperature.zip");
+        try (FileWriter out = new FileWriter(new File(workDir, "datastore.properties"), StandardCharsets.UTF_8)) {
+            out.write("database=imagemosaic\n");
+            out.write(GEOPKG_SAMPLE_PROPERTIES);
+        }
+        FileUtils.deleteQuietly(zipFile);
+        return workDir;
+    }
+
+    /**
+     * The first harvest into an empty mosaic writes its configuration files. A second harvest that does not change the
+     * configuration leaves them untouched.
+     */
+    @Test
+    public void testEmptyMosaicSecondHarvest() throws Exception {
+        File mosaicDir = createEmptyMosaic("emptyMosaicSecondHarvest");
+        File granulesDir = new File(TestData.file(this, "."), "emptyMosaicSecondHarvestGranules");
+        FileUtils.deleteDirectory(granulesDir);
+        FileUtils.copyDirectory(URLs.urlToFile(timeRangesURL), granulesDir);
+        URL mosaicURL = fileToUrl(mosaicDir);
+        ImageMosaicReader reader = getReader(mosaicURL, TestUtils.getFormat(mosaicURL));
+        try {
+            File first = new File(granulesDir, "temp_020_099_20081101T000000_20081104T000000.tiff");
+            assertTrue(reader.harvest(null, first, null).get(0).success());
+
+            // set old timestamps: a rewrite would set them to now
+            String coverageName = reader.getGridCoverageNames()[0];
+            File propertiesFile = new File(mosaicDir, coverageName + ".properties");
+            File sampleImageFile = new File(mosaicDir, Utils.SAMPLE_IMAGE_NAME);
+            long past = System.currentTimeMillis() - 3_600_000;
+            assertTrue(propertiesFile.setLastModified(past));
+            assertTrue(sampleImageFile.setLastModified(past));
+            long propertiesStamp = propertiesFile.lastModified();
+            long sampleImageStamp = sampleImageFile.lastModified();
+
+            File second = new File(granulesDir, "temp_020_099_20081105T000000_20081107T000000.tiff");
+            assertTrue(reader.harvest(null, second, null).get(0).success());
+
+            assertEquals(2, reader.getGranules(coverageName, true).getCount(Query.ALL));
+            assertEquals(propertiesStamp, propertiesFile.lastModified());
+            assertEquals(sampleImageStamp, sampleImageFile.lastModified());
         } finally {
             reader.dispose();
         }
@@ -2426,6 +2465,12 @@ public class ImageMosaicReaderTest {
             assertEquals("true", reader.getMetadataValue("HAS_TIME_DOMAIN"));
             assertEquals("2004-02-01T00:00:00.000Z", reader.getMetadataValue(metadataNames[0]));
 
+            // set an old timestamp: a rewrite would set it to now
+            File propertiesFile = new File(directory1, directory1.getName() + ".properties");
+            long past = System.currentTimeMillis() - 3_600_000;
+            assertTrue(propertiesFile.setLastModified(past));
+            long propertiesStamp = propertiesFile.lastModified();
+
             // now go and harvest the other file
             List<HarvestedSource> summary = reader.harvest(null, renamed, null);
             assertSame(originalCatalog, reader.granuleCatalog);
@@ -2457,6 +2502,9 @@ public class ImageMosaicReaderTest {
                 assertEquals(expected, f.getAttribute("location"));
                 assertEquals("2004-05-01T00:00:00.000Z", ConvertersHack.convert(f.getAttribute("time"), String.class));
             }
+
+            // unchanged configuration: the file keeps its old timestamp
+            assertEquals(propertiesStamp, propertiesFile.lastModified());
 
         } finally {
             reader.dispose();

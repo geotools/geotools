@@ -223,22 +223,22 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
     protected String databaseSchema;
 
     /** sql type to java class mappings */
-    protected HashMap<Integer, Class<?>> sqlTypeToClassMappings;
+    protected volatile HashMap<Integer, Class<?>> sqlTypeToClassMappings;
 
     /** sql type name to java class mappings */
-    protected HashMap<String, Class<?>> sqlTypeNameToClassMappings;
+    protected volatile HashMap<String, Class<?>> sqlTypeNameToClassMappings;
 
     /** java class to sql type mappings; */
-    protected HashMap<Class<?>, Integer> classToSqlTypeMappings;
+    protected volatile HashMap<Class<?>, Integer> classToSqlTypeMappings;
 
     /** sql type to sql type name overrides */
-    protected HashMap<Integer, String> sqlTypeToSqlTypeNameOverrides;
+    protected volatile HashMap<Integer, String> sqlTypeToSqlTypeNameOverrides;
 
     /** cache of sqltypes found in database */
     protected ConcurrentHashMap<Integer, String> dBsqlTypesCache;
 
     /** Feature visitor to aggregate function name */
-    protected HashMap<Class<? extends FeatureVisitor>, String> aggregateFunctions;
+    protected volatile HashMap<Class<? extends FeatureVisitor>, String> aggregateFunctions;
 
     /** java supported filter function mappings to dialect name; */
     protected HashMap<String, String> supportedFunctions;
@@ -511,12 +511,14 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @return The mappings, never <code>null</code>.
      */
     public Map<Integer, Class<?>> getSqlTypeToClassMappings() {
-        if (sqlTypeToClassMappings == null) {
-            sqlTypeToClassMappings = new HashMap<>();
-            dialect.registerSqlTypeToClassMappings(sqlTypeToClassMappings);
+        HashMap<Integer, Class<?>> mappings = sqlTypeToClassMappings;
+        if (mappings == null) {
+            // populate before publishing, other threads must never see a partially filled map
+            mappings = new HashMap<>();
+            dialect.registerSqlTypeToClassMappings(mappings);
+            sqlTypeToClassMappings = mappings;
         }
-
-        return sqlTypeToClassMappings;
+        return mappings;
     }
 
     /**
@@ -529,12 +531,14 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @return The mappings, never <code>null<code>.
      */
     public Map<String, Class<?>> getSqlTypeNameToClassMappings() {
-        if (sqlTypeNameToClassMappings == null) {
-            sqlTypeNameToClassMappings = new HashMap<>();
-            dialect.registerSqlTypeNameToClassMappings(sqlTypeNameToClassMappings);
+        HashMap<String, Class<?>> mappings = sqlTypeNameToClassMappings;
+        if (mappings == null) {
+            // populate before publishing, other threads must never see a partially filled map
+            mappings = new HashMap<>();
+            dialect.registerSqlTypeNameToClassMappings(mappings);
+            sqlTypeNameToClassMappings = mappings;
         }
-
-        return sqlTypeNameToClassMappings;
+        return mappings;
     }
 
     /**
@@ -546,12 +550,14 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * @return The mappings, never <code>null</code>.
      */
     public Map<Class<?>, Integer> getClassToSqlTypeMappings() {
-        if (classToSqlTypeMappings == null) {
-            HashMap<Class<?>, Integer> classToSqlTypeMappings = new HashMap<>();
-            dialect.registerClassToSqlMappings(classToSqlTypeMappings);
-            this.classToSqlTypeMappings = classToSqlTypeMappings;
+        HashMap<Class<?>, Integer> mappings = classToSqlTypeMappings;
+        if (mappings == null) {
+            // populate before publishing, other threads must never see a partially filled map
+            mappings = new HashMap<>();
+            dialect.registerClassToSqlMappings(mappings);
+            classToSqlTypeMappings = mappings;
         }
-        return classToSqlTypeMappings;
+        return mappings;
     }
 
     /**
@@ -560,12 +566,14 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
      * <p>This method will return an empty map when there are no overrides.
      */
     public Map<Integer, String> getSqlTypeToSqlTypeNameOverrides() {
-        if (sqlTypeToSqlTypeNameOverrides == null) {
-            sqlTypeToSqlTypeNameOverrides = new HashMap<>();
-            dialect.registerSqlTypeToSqlTypeNameOverrides(sqlTypeToSqlTypeNameOverrides);
+        HashMap<Integer, String> overrides = sqlTypeToSqlTypeNameOverrides;
+        if (overrides == null) {
+            // populate before publishing, other threads must never see a partially filled map
+            overrides = new HashMap<>();
+            dialect.registerSqlTypeToSqlTypeNameOverrides(overrides);
+            sqlTypeToSqlTypeNameOverrides = overrides;
         }
-
-        return sqlTypeToSqlTypeNameOverrides;
+        return overrides;
     }
 
     /**
@@ -583,11 +591,14 @@ public final class JDBCDataStore extends ContentDataStore implements GmlObjectSt
 
     /** Returns the supported aggregate functions and the visitors they map to. */
     public Map<Class<? extends FeatureVisitor>, String> getAggregateFunctions() {
-        if (aggregateFunctions == null) {
-            aggregateFunctions = new HashMap<>();
-            dialect.registerAggregateFunctions(aggregateFunctions);
+        HashMap<Class<? extends FeatureVisitor>, String> functions = aggregateFunctions;
+        if (functions == null) {
+            // populate before publishing, other threads must never see a partially filled map
+            functions = new HashMap<>();
+            dialect.registerAggregateFunctions(functions);
+            aggregateFunctions = functions;
         }
-        return aggregateFunctions;
+        return functions;
     }
 
     /**

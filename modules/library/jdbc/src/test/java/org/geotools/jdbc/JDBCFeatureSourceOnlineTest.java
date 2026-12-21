@@ -22,6 +22,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.junit.Assume.assumeNotNull;
 
 import java.sql.Connection;
 import java.util.Arrays;
@@ -164,6 +165,20 @@ public abstract class JDBCFeatureSourceOnlineTest extends JDBCTestSupport {
         Query query = new Query();
         query.setStartIndex(1);
         query.setMaxFeatures(1);
+        assertEquals(1, featureSource.getCount(query));
+    }
+
+    @Test
+    public void testCountWithPostFilterAndReprojection() throws Exception {
+        // reprojection needs a native CRS
+        assumeNotNull(featureSource.getSchema().getCoordinateReferenceSystem());
+        // strMatches cannot be encoded in SQL, so the count is calculated manually
+        // on top of a reprojecting reader
+        FilterFactory ff = dataStore.getFilterFactory();
+        Function function = ff.function("strToLowerCase", ff.property(aname("stringProperty")));
+        PropertyIsEqualTo filter = ff.equals(ff.function("strMatches", function, ff.literal("^z.*")), ff.literal(true));
+        Query query = new Query(featureSource.getSchema().getTypeName(), filter);
+        query.setCoordinateSystemReproject(decodeEPSG(3857));
         assertEquals(1, featureSource.getCount(query));
     }
 

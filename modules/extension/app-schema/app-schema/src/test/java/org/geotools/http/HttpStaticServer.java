@@ -17,6 +17,7 @@
 package org.geotools.http;
 
 import java.io.InputStream;
+import java.net.InetAddress;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -41,7 +42,7 @@ final class HttpStaticServer {
 
     private static final Logger LOGGER = Logging.getLogger(HttpStaticServer.class);
 
-    private static final String LOOPBACK = "127.0.0.1";
+    private static final String LOOPBACK = InetAddress.getLoopbackAddress().getHostAddress();
 
     private final Map<String, String> resources = new HashMap<>();
 

@@ -17,7 +17,6 @@
 package org.geotools.http;
 
 import java.io.InputStream;
-import java.net.InetAddress;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -42,6 +41,8 @@ final class HttpStaticServer {
 
     private static final Logger LOGGER = Logging.getLogger(HttpStaticServer.class);
 
+    private static final String LOOPBACK = "127.0.0.1";
+
     private final Map<String, String> resources = new HashMap<>();
 
     private final ServerConnector connector;
@@ -50,6 +51,8 @@ final class HttpStaticServer {
     HttpStaticServer() {
         server = new Server(new QueuedThreadPool(7));
         connector = new ServerConnector(server);
+        // loopback only: URLs built from the host name or a public address may not route back to this machine
+        connector.setHost(LOOPBACK);
         connector.setPort(0);
         server.setConnectors(new Connector[] {connector});
         server.setHandler(new Handler.Abstract() {
@@ -105,7 +108,7 @@ final class HttpStaticServer {
                             URLs.getParentUrl(this.getClass().getResource(resourcePath)))
                     .getPath();
             resource = resource.replace("{relative}", relativePath);
-            resource = resource.replace("{host}", getHost());
+            resource = resource.replace("{host}", LOOPBACK);
             resource = resource.replace("{port}", String.valueOf(getPort()));
             // register the resource
             resources.put(resourceName, resource);
@@ -120,7 +123,7 @@ final class HttpStaticServer {
     void start() {
         try {
             server.start();
-            LOGGER.info("HTTP static server started '%s:%d'.".formatted(getHost(), getPort()));
+            LOGGER.info("HTTP static server started '%s:%d'.".formatted(LOOPBACK, getPort()));
         } catch (Exception exception) {
             throw new RuntimeException("Error starting the HTTP server.", exception);
         }
@@ -134,22 +137,6 @@ final class HttpStaticServer {
         } catch (Exception exception) {
             throw new RuntimeException("Error stopping the HTTP server.", exception);
         }
-    }
-
-    /** Gets the host on which the static HTTP static server is listen on * */
-    String getHost() {
-        String host = connector.getHost();
-        if (host == null) {
-            // this means that server is listening on all the available interfaces
-            try {
-                // get a valid address that cna be used to build valid URLs
-                return InetAddress.getLocalHost().getHostName();
-            } catch (Exception exception) {
-                throw new RuntimeException("Error get local host name.");
-            }
-        }
-        // return the host name the HTTP static server is bind to
-        return host;
     }
 
     /**
@@ -170,7 +157,7 @@ final class HttpStaticServer {
      * associated with the provided resource name.
      */
     String buildUrl(String resourceName) {
-        return "http://%s:%d/%s".formatted(getHost(), getPort(), resourceName);
+        return "http://%s:%d/%s".formatted(LOOPBACK, getPort(), resourceName);
     }
 
     /** Helper method to let the HTTP static server run in the background, this useful for debugging. */

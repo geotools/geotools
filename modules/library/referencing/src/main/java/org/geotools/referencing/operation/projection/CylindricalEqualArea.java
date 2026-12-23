@@ -219,7 +219,7 @@ public class CylindricalEqualArea extends MapProjection {
         private static final double P11 = .06640211640211640211;
         private static final double P20 = .01641501294219154443;
 
-        public static double[] authset(double es) {
+        static double[] authset(double es) {
             double[] APA = new double[3];
             APA[0] = es * P00;
             double t = es * es;
@@ -232,7 +232,7 @@ public class CylindricalEqualArea extends MapProjection {
             return APA;
         }
 
-        public static double qsfn(double sinphi, double e, double one_es) {
+        static double qsfn(double sinphi, double e, double one_es) {
             double con;
 
             if (e >= 1.0e-7) {
@@ -241,7 +241,7 @@ public class CylindricalEqualArea extends MapProjection {
             } else return sinphi + sinphi;
         }
 
-        public static double authlat(double beta, double[] APA) {
+        static double authlat(double beta, double[] APA) {
             double t = beta + beta;
             return beta + APA[0] * Math.sin(t) + APA[1] * Math.sin(t + t) + APA[2] * Math.sin(t + t + t);
         }

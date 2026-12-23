@@ -78,7 +78,7 @@ public class BasicFactories {
     /** Returns a default common factory instance. */
     public static synchronized BasicFactories getDefault() {
         if (DEFAULT == null) {
-            DEFAULT = new BasicFactories(new Hints(Hints.LENIENT_DATUM_SHIFT, Boolean.TRUE));
+            DEFAULT = new BasicFactories(new Hints(Hints.LENIENT_DATUM_SHIFT, true));
         }
         return DEFAULT;
     }

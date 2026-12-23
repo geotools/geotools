@@ -855,7 +855,7 @@ public class ThreadedAuthorityFactory extends AbstractAuthorityFactory implement
     private static final class CodePair {
         private final String source, target;
 
-        public CodePair(final String source, final String target) {
+        CodePair(final String source, final String target) {
             this.source = source;
             this.target = target;
         }

@@ -301,7 +301,7 @@ public class NTv2Transform extends AbstractMathTransform implements MathTransfor
         private static final long serialVersionUID = -4707304160205218546L;
 
         /** Default constructor. */
-        public Inverse() {
+        Inverse() {
             NTv2Transform.this.super();
         }
 

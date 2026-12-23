@@ -92,11 +92,9 @@ public abstract class PropertyImpl implements Property {
             return true;
         }
 
-        if (!(obj instanceof PropertyImpl)) {
+        if (!(obj instanceof PropertyImpl other)) {
             return false;
         }
-
-        PropertyImpl other = (PropertyImpl) obj;
 
         if (!Utilities.equals(descriptor, other.descriptor)) return false;
 

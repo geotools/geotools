@@ -38,6 +38,7 @@ import org.geotools.metadata.i18n.Vocabulary;
 import org.geotools.metadata.i18n.VocabularyKeys;
 import org.geotools.parameter.Parameter;
 import org.geotools.parameter.ParameterGroup;
+import org.geotools.referencing.operation.builder.LocalizationGrid;
 import org.geotools.util.Utilities;
 import org.geotools.util.XArray;
 
@@ -580,11 +581,11 @@ public class WarpTransform2D extends AbstractMathTransform implements MathTransf
      */
     @SuppressWarnings("serial")
     private static final class PointDouble extends Point2D.Double {
-        public PointDouble() {
+        PointDouble() {
             super();
         }
 
-        public PointDouble(double x, double y) {
+        PointDouble(double x, double y) {
             super(x, y);
         }
 

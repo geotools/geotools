@@ -201,10 +201,14 @@ public class AuthorityFactoryAdapter extends AbstractAuthorityFactory implements
         if (this instanceof CoordinateOperationAuthorityFactory) {
             ensureNonNull("opFactory", opFactory);
         }
-        store(Hints.DATUM_AUTHORITY_FACTORY, this.datumFactory = datumFactory);
-        store(Hints.CS_AUTHORITY_FACTORY, this.csFactory = csFactory);
-        store(Hints.CRS_AUTHORITY_FACTORY, this.crsFactory = crsFactory);
-        store(Hints.COORDINATE_OPERATION_AUTHORITY_FACTORY, this.operationFactory = opFactory);
+        this.datumFactory = datumFactory;
+        this.csFactory = csFactory;
+        this.crsFactory = crsFactory;
+        this.operationFactory = opFactory;
+        store(Hints.DATUM_AUTHORITY_FACTORY, datumFactory);
+        store(Hints.CS_AUTHORITY_FACTORY, csFactory);
+        store(Hints.CRS_AUTHORITY_FACTORY, crsFactory);
+        store(Hints.COORDINATE_OPERATION_AUTHORITY_FACTORY, opFactory);
     }
 
     /** Returns the priority of the specified factory, or {@link #NORMAL_PRIORITY} if unknown. */
@@ -385,7 +389,7 @@ public class AuthorityFactoryAdapter extends AbstractAuthorityFactory implements
 
     /** Checks the availability of the specified factory. */
     private static boolean isAvailable(final AuthorityFactory factory) {
-        return !(factory instanceof OptionalFactory) || ((OptionalFactory) factory).isAvailable();
+        return !(factory instanceof OptionalFactory optionalFactory) || optionalFactory.isAvailable();
     }
 
     /**

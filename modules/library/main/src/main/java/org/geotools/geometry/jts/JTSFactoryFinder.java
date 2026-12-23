@@ -19,6 +19,7 @@ package org.geotools.geometry.jts;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Set;
+import javax.imageio.spi.ServiceRegistry;
 import org.geotools.util.LazySet;
 import org.geotools.util.factory.FactoryCreator;
 import org.geotools.util.factory.FactoryFinder;
@@ -167,7 +168,7 @@ public class JTSFactoryFinder extends FactoryFinder {
     @SuppressWarnings("UnusedNestedClass") // revisit, this class is unused
     private static final class Registry extends FactoryCreator {
         /** Creates a registry for JTS factories. */
-        public Registry() {
+        Registry() {
             super(Arrays.asList(
                     new Class<?>[] {GeometryFactory.class, PrecisionModel.class, CoordinateSequenceFactory.class}));
         }

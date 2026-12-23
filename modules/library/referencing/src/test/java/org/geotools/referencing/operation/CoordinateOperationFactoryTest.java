@@ -103,9 +103,9 @@ public final class CoordinateOperationFactoryTest extends TransformTestBase {
     @Test
     public void testFactoryWithHints() {
         final Hints hints = new Hints();
-        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.TRUE);
-        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.TRUE);
+        hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
+        hints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, true);
+        hints.put(Hints.FORCE_STANDARD_AXIS_UNITS, true);
 
         final CoordinateOperationFactory factory = ReferencingFactoryFinder.getCoordinateOperationFactory(hints);
         assertSame(opFactory, factory);
@@ -285,10 +285,10 @@ public final class CoordinateOperationFactoryTest extends TransformTestBase {
         /*
          * Try again with hints, asking for a lenient factory.
          */
-        Hints hints = new Hints(Hints.LENIENT_DATUM_SHIFT, Boolean.FALSE);
+        Hints hints = new Hints(Hints.LENIENT_DATUM_SHIFT, false);
         CoordinateOperationFactory lenientFactory = ReferencingFactoryFinder.getCoordinateOperationFactory(hints);
         assertSame(opFactory, lenientFactory);
-        hints.put(Hints.LENIENT_DATUM_SHIFT, Boolean.TRUE);
+        hints.put(Hints.LENIENT_DATUM_SHIFT, true);
         lenientFactory = ReferencingFactoryFinder.getCoordinateOperationFactory(hints);
         assertNotSame(opFactory, lenientFactory);
         final CoordinateOperation lenient = lenientFactory.createOperation(amputedCRS, targetCRS);
@@ -329,7 +329,7 @@ public final class CoordinateOperationFactoryTest extends TransformTestBase {
          * Try again using lenient factory. The result should be identical, since we do have
          * Bursa-Wolf parameters. This test failed before GEOT-661 fix.
          */
-        final Hints hints = new Hints(Hints.LENIENT_DATUM_SHIFT, Boolean.TRUE);
+        final Hints hints = new Hints(Hints.LENIENT_DATUM_SHIFT, true);
         final CoordinateOperationFactory lenientFactory = ReferencingFactoryFinder.getCoordinateOperationFactory(hints);
         assertNotSame(opFactory, lenientFactory);
         operation = lenientFactory.createOperation(sourceCRS, targetCRS);

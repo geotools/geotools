@@ -159,7 +159,7 @@ public class FileSystemNode extends Node {
         double[] envelope = new double[4];
         boolean useMemoryMapping;
 
-        public ScrollingBuffer(FileChannel channel, ByteOrder order, boolean useMemoryMapping) throws IOException {
+        ScrollingBuffer(FileChannel channel, ByteOrder order, boolean useMemoryMapping) throws IOException {
             this.channel = channel;
             this.order = order;
             this.useMemoryMapping = useMemoryMapping;
@@ -177,21 +177,21 @@ public class FileSystemNode extends Node {
             }
         }
 
-        public void close() {
+        void close() {
             if (buffer != null) {
                 NIOUtilities.clean(buffer, useMemoryMapping);
                 buffer = null;
             }
         }
 
-        public int getInt() throws IOException {
+        int getInt() throws IOException {
             if (!useMemoryMapping && buffer.remaining() < 4) {
                 refillBuffer(4);
             }
             return buffer.getInt();
         }
 
-        public Envelope getEnvelope() throws IOException {
+        Envelope getEnvelope() throws IOException {
             if (!useMemoryMapping && buffer.remaining() < 32) refillBuffer(32);
 
             buffer.asDoubleBuffer().get(envelope);
@@ -199,7 +199,7 @@ public class FileSystemNode extends Node {
             return new Envelope(envelope[0], envelope[2], envelope[1], envelope[3]);
         }
 
-        public void getIntArray(int[] array) throws IOException {
+        void getIntArray(int[] array) throws IOException {
             int size = array.length * 4;
             if (buffer.remaining() < size) refillBuffer(size);
             // read the array using a view

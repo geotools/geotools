@@ -140,15 +140,12 @@ public class FeatureEvent extends EventObject {
         }
 
         public static Type fromValue(int value) {
-            switch (value) {
-                case FEATURES_ADDED:
-                    return ADDED;
-                case FEATURES_CHANGED:
-                    return CHANGED;
-                case FEATURES_REMOVED:
-                    return REMOVED;
-            }
-            return CHANGED;
+            return switch (value) {
+                case FEATURES_ADDED -> ADDED;
+                case FEATURES_CHANGED -> CHANGED;
+                case FEATURES_REMOVED -> REMOVED;
+                default -> CHANGED;
+            };
         }
 
         /** FeatureEvent static constant: FEATURES_ADDED, FEATURES_CHANGED */

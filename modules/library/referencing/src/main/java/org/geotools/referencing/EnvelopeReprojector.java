@@ -627,11 +627,13 @@ class EnvelopeReprojector {
                     }
                     if (b1) {
                         sourcePt.setOrdinate(i, v1);
-                        transformed.add(targetPt = mt.transform(sourcePt, targetPt));
+                        targetPt = mt.transform(sourcePt, targetPt);
+                        transformed.add(targetPt);
                     }
                     if (b2) {
                         sourcePt.setOrdinate(i, v2);
-                        transformed.add(targetPt = mt.transform(sourcePt, targetPt));
+                        targetPt = mt.transform(sourcePt, targetPt);
+                        transformed.add(targetPt);
                     }
                     sourcePt.setOrdinate(i, envelope.getMedian(i));
                 }
@@ -750,10 +752,9 @@ class EnvelopeReprojector {
 
         for (GeneralParameterValue gpv : projection.getParameterValues().values()) {
             // for safety
-            if (!(gpv instanceof ParameterValue)) {
+            if (!(gpv instanceof ParameterValue pv)) {
                 continue;
             }
-            ParameterValue pv = (ParameterValue) gpv;
             ReferenceIdentifier pvName = pv.getDescriptor().getName();
             if (MapProjection.AbstractProvider.LATITUDE_OF_ORIGIN.getName().equals(pvName)) {
                 centerPt.setOrdinate(1, pv.doubleValue());

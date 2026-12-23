@@ -416,16 +416,11 @@ public abstract class MathTransformBuilder {
         if (oppositeCRS != null) {
             cs = oppositeCRS.getCoordinateSystem();
         } else {
-            switch (getDimension()) {
-                case 2:
-                    cs = DefaultCartesianCS.GENERIC_2D;
-                    break;
-                case 3:
-                    cs = DefaultCartesianCS.GENERIC_3D;
-                    break;
-                default:
-                    throw new FactoryException(ErrorKeys.UNSPECIFIED_CRS);
-            }
+            cs = switch (getDimension()) {
+                case 2 -> DefaultCartesianCS.GENERIC_2D;
+                case 3 -> DefaultCartesianCS.GENERIC_3D;
+                default -> throw new FactoryException(ErrorKeys.UNSPECIFIED_CRS);
+            };
         }
         return crsFactory.createEngineeringCRS(properties, datumFactory.createEngineeringDatum(properties), cs);
     }

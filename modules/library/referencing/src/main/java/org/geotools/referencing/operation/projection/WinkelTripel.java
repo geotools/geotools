@@ -111,7 +111,8 @@ public class WinkelTripel extends MapProjection {
         double c, d;
         double x, y;
 
-        if ((d = acos(cos(phi) * cos(c = 0.5 * lam))) != 0) {
+        c = 0.5 * lam;
+        if ((d = acos(cos(phi) * cos(c))) != 0) {
             /* basic Aitoff */
             x = 2. * d * cos(phi) * sin(c) * (y = 1. / sin(d));
             y *= d * sin(phi);

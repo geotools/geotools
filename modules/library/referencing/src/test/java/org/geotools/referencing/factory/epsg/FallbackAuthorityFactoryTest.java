@@ -145,7 +145,7 @@ public final class FallbackAuthorityFactoryTest {
      */
     private static class FactoryEPSGExtra extends FactoryUsingWKT {
         /** Creates a factory to be registered before {@link FactoryUsingWKT} in the fallback chain. */
-        public FactoryEPSGExtra() {
+        FactoryEPSGExtra() {
             // make sure we are before FactoryUsingWKT in the fallback chain
             super(null, DEFAULT_PRIORITY + 5);
         }

@@ -39,18 +39,13 @@ public final class MatrixFactory {
      * @return An identity matrix of the given size.
      */
     public static XMatrix create(final int size) {
-        switch (size) {
-            case 1:
-                return new Matrix1();
-            case 2:
-                return new Matrix2();
-            case 3:
-                return new Matrix3();
-            case 4:
-                return new Matrix4();
-            default:
-                return new GeneralMatrix(size);
-        }
+        return switch (size) {
+            case 1 -> new Matrix1();
+            case 2 -> new Matrix2();
+            case 3 -> new Matrix3();
+            case 4 -> new Matrix4();
+            default -> new GeneralMatrix(size);
+        };
     }
 
     /**
@@ -76,14 +71,18 @@ public final class MatrixFactory {
         final int size = matrix.getNumRow();
         if (size == matrix.getNumCol()) {
             switch (size) {
-                case 1:
+                case 1 -> {
                     return new Matrix1(matrix);
-                case 2:
+                }
+                case 2 -> {
                     return new Matrix2(matrix);
-                case 3:
+                }
+                case 3 -> {
                     return new Matrix3(matrix);
-                case 4:
+                }
+                case 4 -> {
                     return new Matrix4(matrix);
+                }
             }
         }
         return new GeneralMatrix(matrix);

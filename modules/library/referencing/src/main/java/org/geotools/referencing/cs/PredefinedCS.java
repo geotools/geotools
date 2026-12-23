@@ -91,7 +91,7 @@ final class PredefinedCS implements Comparator<CoordinateSystem> {
         final int dimension = cs.getDimension();
         if (cs instanceof CartesianCS cS) {
             switch (dimension) {
-                case 2: {
+                case 2 -> {
                     if (DefaultCartesianCS.PROJECTED.axisColinearWith(cs)) {
                         return DefaultCartesianCS.PROJECTED;
                     }
@@ -103,7 +103,7 @@ final class PredefinedCS implements Comparator<CoordinateSystem> {
                     }
                     return rightHanded(cS);
                 }
-                case 3: {
+                case 3 -> {
                     if (DefaultCartesianCS.GEOCENTRIC.axisColinearWith(cs)) {
                         return DefaultCartesianCS.GEOCENTRIC;
                     }
@@ -119,29 +119,27 @@ final class PredefinedCS implements Comparator<CoordinateSystem> {
         }
         if (cs instanceof EllipsoidalCS) {
             switch (dimension) {
-                case 2:
+                case 2 -> {
                     return DefaultEllipsoidalCS.GEODETIC_2D;
-                case 3:
+                }
+                case 3 -> {
                     return DefaultEllipsoidalCS.GEODETIC_3D;
-            }
-        }
-        if (cs instanceof SphericalCS) {
-            switch (dimension) {
-                case 3:
-                    return DefaultSphericalCS.GEOCENTRIC;
-            }
-        }
-        if (cs instanceof VerticalCS) {
-            switch (dimension) {
-                case 1: {
-                    return DefaultVerticalCS.ELLIPSOIDAL_HEIGHT;
                 }
             }
         }
+        if (cs instanceof SphericalCS) {
+            if (dimension == 3) {
+                return DefaultSphericalCS.GEOCENTRIC;
+            }
+        }
+        if (cs instanceof VerticalCS) {
+            if (dimension == 1) {
+                return DefaultVerticalCS.ELLIPSOIDAL_HEIGHT;
+            }
+        }
         if (cs instanceof TimeCS) {
-            switch (dimension) {
-                case 1:
-                    return DefaultTimeCS.DAYS;
+            if (dimension == 1) {
+                return DefaultTimeCS.DAYS;
             }
         }
         if (cs instanceof DefaultCompoundCS cS) {
@@ -149,7 +147,8 @@ final class PredefinedCS implements Comparator<CoordinateSystem> {
             final CoordinateSystem[] user = new CoordinateSystem[components.size()];
             final CoordinateSystem[] std = new CoordinateSystem[user.length];
             for (int i = 0; i < std.length; i++) {
-                std[i] = standard(user[i] = components.get(i));
+                user[i] = components.get(i);
+                std[i] = standard(user[i]);
             }
             if (csComparator == null) {
                 csComparator = new PredefinedCS();
@@ -176,7 +175,8 @@ final class PredefinedCS implements Comparator<CoordinateSystem> {
              * names with metres or degrees units, so it is pretty close to the "standard" axis
              * we are looking for.
              */
-            CoordinateSystemAxis axe = axis[i] = cs.getAxis(i);
+            axis[i] = cs.getAxis(i);
+            CoordinateSystemAxis axe = axis[i];
             DefaultCoordinateSystemAxis standard = DefaultCoordinateSystemAxis.getPredefined(axe);
             if (standard != null) {
                 axe = standard;

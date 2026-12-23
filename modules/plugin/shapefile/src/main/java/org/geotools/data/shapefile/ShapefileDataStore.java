@@ -333,6 +333,7 @@ public class ShapefileDataStore extends ContentDataStore implements FileDataStor
      * Attempt to create a DbaseFileHeader for the FeatureType. Note, we cannot set the number of records until the
      * write has completed.
      */
+    @SuppressWarnings("RedundantControlFlow")
     protected static DbaseFileHeader createDbaseHeader(SimpleFeatureType featureType, Charset charset)
             throws IOException, DbaseFileException {
 

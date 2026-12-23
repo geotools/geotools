@@ -23,6 +23,7 @@ import java.io.Serial;
 import java.util.Map;
 import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 import org.geotools.api.referencing.operation.MathTransform;
+import org.geotools.api.referencing.operation.MathTransformFactory;
 import org.geotools.api.referencing.operation.Operation;
 import org.geotools.api.referencing.operation.PassThroughOperation;
 import org.geotools.referencing.operation.transform.PassThroughTransform;
@@ -122,10 +123,10 @@ public class DefaultPassThroughOperation extends DefaultSingleOperation implemen
      */
     @Override
     public int[] getModifiedCoordinates() {
-        if (!(transform instanceof PassThroughTransform)) {
+        if (!(transform instanceof PassThroughTransform passThrough)) {
             throw new UnsupportedImplementationException(transform.getClass());
         }
-        return ((PassThroughTransform) transform).getModifiedCoordinates();
+        return passThrough.getModifiedCoordinates();
     }
 
     /** {@inheritDoc} */

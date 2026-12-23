@@ -110,11 +110,9 @@ public class GeometryAttributeImpl extends AttributeImpl implements GeometryAttr
             return true;
         }
 
-        if (!(o instanceof GeometryAttributeImpl)) {
+        if (!(o instanceof GeometryAttributeImpl att)) {
             return false;
         }
-
-        GeometryAttributeImpl att = (GeometryAttributeImpl) o;
 
         if (!Utilities.equals(descriptor, att.descriptor)) return false;
 

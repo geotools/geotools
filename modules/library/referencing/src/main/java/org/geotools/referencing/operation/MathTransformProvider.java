@@ -39,6 +39,7 @@ import org.geotools.api.referencing.operation.OperationMethod;
 import org.geotools.api.referencing.operation.Projection;
 import org.geotools.api.util.GenericName;
 import org.geotools.metadata.i18n.ErrorKeys;
+import org.geotools.metadata.iso.citation.Citations;
 import org.geotools.parameter.DefaultParameterDescriptor;
 import org.geotools.parameter.DefaultParameterDescriptorGroup;
 import org.geotools.parameter.Parameters;
@@ -301,7 +302,7 @@ public abstract class MathTransformProvider extends DefaultOperationMethod {
             throws InvalidParameterNameException, InvalidParameterValueException {
         for (final GeneralParameterValue value : values.values()) {
             final String name = value.getDescriptor().getName().getCode();
-            if (value instanceof ParameterValueGroup) {
+            if (value instanceof ParameterValueGroup group) {
                 /*
                  * Contains sub-group - invokes 'copy' recursively.
                  */
@@ -309,7 +310,7 @@ public abstract class MathTransformProvider extends DefaultOperationMethod {
                         copy.getDescriptor().descriptor(name);
                 if (descriptor instanceof ParameterDescriptorGroup) {
                     final ParameterValueGroup groups = (ParameterValueGroup) descriptor.createValue();
-                    copy((ParameterValueGroup) value, groups);
+                    copy(group, groups);
                     values.groups(name).add(groups);
                     continue;
                 } else {

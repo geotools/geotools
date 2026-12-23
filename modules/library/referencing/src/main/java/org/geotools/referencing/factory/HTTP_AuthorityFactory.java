@@ -19,6 +19,7 @@ package org.geotools.referencing.factory;
 
 import java.text.MessageFormat;
 import org.geotools.api.metadata.citation.Citation;
+import org.geotools.api.referencing.AuthorityFactory;
 import org.geotools.api.referencing.FactoryException;
 import org.geotools.api.referencing.NoSuchAuthorityCodeException;
 import org.geotools.api.referencing.crs.CRSAuthorityFactory;
@@ -27,6 +28,7 @@ import org.geotools.api.referencing.datum.DatumAuthorityFactory;
 import org.geotools.api.referencing.operation.CoordinateOperationAuthorityFactory;
 import org.geotools.metadata.i18n.ErrorKeys;
 import org.geotools.metadata.iso.citation.Citations;
+import org.geotools.referencing.ReferencingFactoryFinder;
 import org.geotools.util.GenericName;
 import org.geotools.util.factory.Hints;
 
@@ -105,7 +107,7 @@ public class HTTP_AuthorityFactory extends AuthorityFactoryAdapter
     static AllAuthoritiesFactory getFactory(Hints hints, final String authority) {
         if (!defaultAxisOrderHints(hints, authority)) {
             hints = new Hints(hints);
-            hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
+            hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
         }
         return new AllAuthoritiesFactory(hints);
     }

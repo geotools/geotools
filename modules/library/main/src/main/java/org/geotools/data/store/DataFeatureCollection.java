@@ -287,8 +287,7 @@ public abstract class DataFeatureCollection implements SimpleFeatureCollection {
 
     @Override
     public boolean contains(Object o) {
-        if (!(o instanceof SimpleFeature)) return false;
-        SimpleFeature value = (SimpleFeature) o;
+        if (!(o instanceof SimpleFeature value)) return false;
         String ID = value.getID();
 
         try (FeatureReader<SimpleFeatureType, SimpleFeature> reader = reader()) {

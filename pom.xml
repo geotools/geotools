@@ -1967,21 +1967,6 @@
         </plugins>
       </build>
     </profile>
-    <profile>
-      <id>linux-github-build</id>
-      <build>
-        <plugins>
-          <plugin>
-            <artifactId>maven-surefire-plugin</artifactId>
-            <configuration>
-              <systemPropertyVariables>
-                <linux-github-build>true</linux-github-build>
-              </systemPropertyVariables>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
     <!-- code coverage -->
     <profile>
       <id>jacoco</id>

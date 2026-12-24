@@ -158,6 +158,9 @@ class ZGroupLayerFactory {
 
     /** Makes sure the properties needed for in-memory sorting are available by adding them into the query */
     private static Query ensureSortProperties(Query nativeQuery, SortBy[] sortBy) {
+        if (sortBy == null) {
+            return nativeQuery;
+        }
         LinkedHashSet<PropertyName> sortProperties = new LinkedHashSet<>();
         for (SortBy sb : sortBy) {
             PropertyName pn = sb.getPropertyName();

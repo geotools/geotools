@@ -669,6 +669,11 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
         if (file.exists()) {
             file.deleteOnExit();
         }
+
+        file = new File("test.cpg");
+        if (file.exists()) {
+            file.deleteOnExit();
+        }
     }
 
     @Test
@@ -704,6 +709,11 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
         }
 
         file = new File("test.prj");
+        if (file.exists()) {
+            file.deleteOnExit();
+        }
+
+        file = new File("test.cpg");
         if (file.exists()) {
             file.deleteOnExit();
         }
@@ -745,6 +755,11 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
         if (file.exists()) {
             file.deleteOnExit();
         }
+
+        file = new File("test.cpg");
+        if (file.exists()) {
+            file.deleteOnExit();
+        }
     }
 
     @Test
@@ -777,6 +792,9 @@ public class ShapefileDataStoreTest extends TestCaseSupport {
         if (file.exists()) file.deleteOnExit();
 
         file = new File("test.shx");
+        if (file.exists()) file.deleteOnExit();
+
+        file = new File("test.cpg");
         if (file.exists()) file.deleteOnExit();
     }
 

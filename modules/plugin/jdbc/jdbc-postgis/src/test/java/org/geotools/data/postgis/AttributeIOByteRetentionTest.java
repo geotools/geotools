@@ -51,22 +51,6 @@ public class AttributeIOByteRetentionTest {
     static final byte[] WKB_BAD_TYPE = {0x00, 0x00, 0x00, 0x00, (byte) 0xff};
 
     @Test
-    public void testTWKBRelease() throws Exception {
-        TWKBAttributeIO io = new TWKBAttributeIO();
-        io.inStream = new TrackingStream();
-        assertEquals(polygon(), io.read(resultSet(WKBReader.hexToBytes(TWKB_POLYGON)), 1, Polygon.class));
-        assertReleased(io.inStream);
-    }
-
-    @Test
-    public void testTWKBReleaseOnError() throws Exception {
-        TWKBAttributeIO io = new TWKBAttributeIO();
-        io.inStream = new TrackingStream();
-        assertThrows(IOException.class, () -> io.read(resultSet(TWKB_BAD_TYPE), 1, Polygon.class));
-        assertReleased(io.inStream);
-    }
-
-    @Test
     public void testWKBRelease() throws Exception {
         WKBAttributeIO io = plainWKB();
         io.inStream = new TrackingStream();

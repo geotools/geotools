@@ -24,8 +24,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import org.geotools.api.data.DataSourceException;
-import org.geotools.geometry.jts.LiteCoordinateSequence;
-import org.geotools.geometry.jts.LiteCoordinateSequenceFactory;
 import org.geotools.util.Base64;
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.CoordinateSequences;
@@ -37,70 +35,30 @@ import org.locationtech.jts.geom.MultiLineString;
 import org.locationtech.jts.geom.MultiPolygon;
 import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.geom.Polygon;
-import org.locationtech.jts.io.ByteArrayInStream;
 import org.locationtech.jts.io.WKBWriter;
+import org.locationtech.jts.io.twkb.TWKBReader;
 
 /**
- * A helper ransforming a TWKB into a Geometry from a byte[] or {@link ResultSet}, without having to reallocate a
- * InStream over and over for each geometry parsed during a database read. This class is stateful as a consequence, thus
- * not thread safe, use a separate instance per thread.
+ * A helper transforming a TWKB into a Geometry from a byte[] or {@link ResultSet}. This class is stateful, thus not
+ * thread safe, use a separate instance per thread.
  */
 class TWKBAttributeIO {
-    TWKBReader twkbReader;
-    private static final byte[] EMPTY = new byte[0];
-
-    ByteArrayInStream inStream = new ByteArrayInStream(EMPTY);
+    private TWKBReader twkbReader;
     GeometryFactory gf;
     boolean base64EncodingEnabled;
-
-    /** A variation of TWKBReader tha optimizes conversion of collapsed point expressed using LiteCoordinateSequence */
-    static final class LiteTWKBReader extends TWKBReader {
-
-        public LiteTWKBReader(GeometryFactory geometryFactory) {
-            super(geometryFactory);
-        }
-
-        @Override
-        protected CoordinateSequence readCoordinateSequence(int numPts, TWKBMetadata metadata) throws IOException {
-            if (!(csFactory instanceof LiteCoordinateSequenceFactory)) {
-                return super.readCoordinateSequence(numPts, metadata);
-            }
-
-            final int dims = metadata.getDims();
-            final LiteCoordinateSequence seq = (LiteCoordinateSequence) csFactory.create(numPts, dims);
-            final double[] ordinates = new double[numPts * dims];
-            final double[] scales = new double[dims];
-            for (int i = 0; i < scales.length; i++) {
-                scales[i] = metadata.getScale(i);
-            }
-            int k = 0;
-            for (int i = 0; i < numPts; i++) {
-                for (int j = 0; j < dims; j++) {
-                    double ordinateDelta = readNextDouble(scales[j]);
-                    double value = metadata.valueArray[j] + ordinateDelta;
-                    metadata.valueArray[j] = value;
-                    ordinates[k++] = value;
-                }
-            }
-            seq.setArray(ordinates);
-
-            return seq;
-        }
-    }
 
     public TWKBAttributeIO() {
         this(new GeometryFactory());
     }
 
     public TWKBAttributeIO(GeometryFactory gf) {
-        twkbReader = new LiteTWKBReader(gf);
-        this.gf = gf;
+        setGeometryFactory(gf);
     }
 
     public void setGeometryFactory(GeometryFactory gf) {
         if (gf != this.gf) {
             this.gf = gf;
-            twkbReader = new LiteTWKBReader(gf);
+            twkbReader = new TWKBReader(gf);
         }
     }
 
@@ -127,13 +85,9 @@ class TWKBAttributeIO {
     private Geometry wkb2Geometry(byte[] wkbBytes) throws IOException {
         if (wkbBytes == null) return null;
         try {
-            inStream.setBytes(wkbBytes);
-            return twkbReader.read(inStream);
+            return twkbReader.read(wkbBytes);
         } catch (Exception e) {
             throw new DataSourceException("An exception occurred while parsing TWKB data", e);
-        } finally {
-            // instances live in PostGISDialect thread locals, do not keep the last geometry bytes alive
-            inStream.setBytes(EMPTY);
         }
     }
 

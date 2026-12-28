@@ -45,7 +45,9 @@ import org.locationtech.jts.io.ParseException;
  *
  * @author James Hughes
  * @author Andrea Aime
+ * @deprecated Use {@link org.locationtech.jts.io.twkb.TWKBReader}
  */
+@Deprecated
 public class TWKBReader {
 
     static final int twkbPoint = 1;

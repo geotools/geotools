@@ -20,11 +20,15 @@ package org.geotools.data.postgis;
 import static org.junit.Assert.assertEquals;
 
 import java.io.IOException;
+import org.geotools.geometry.jts.LiteCoordinateSequence;
 import org.geotools.geometry.jts.LiteCoordinateSequenceFactory;
 import org.junit.Test;
 import org.locationtech.jts.geom.CoordinateSequenceComparator;
 import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryComponentFilter;
 import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.LineString;
+import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.io.ParseException;
 import org.locationtech.jts.io.WKBReader;
 import org.locationtech.jts.io.WKTReader;
@@ -294,16 +298,31 @@ public class TWKBReaderTest {
         checkTWKBGeometry(wkbHex, expectedWKT, 2);
     }
 
+    @SuppressWarnings("deprecation")
     private void checkTWKBGeometry(String wkbHex, String expectedWKT, int dimension)
             throws ParseException, IOException {
         GeometryFactory geomFactory = new GeometryFactory(new LiteCoordinateSequenceFactory());
         WKTReader rdr = new WKTReader(geomFactory);
-        TWKBReader twkbReader = new TWKBReader(geomFactory);
         byte[] wkb = WKBReader.hexToBytes(wkbHex);
-        Geometry actual = twkbReader.read(wkb);
-
         Geometry expected = rdr.read(expectedWKT);
+        checkEquals(expected, new TWKBReader(geomFactory).read(wkb), dimension);
 
+        Geometry actual = new org.locationtech.jts.io.twkb.TWKBReader(geomFactory).read(wkb);
+        checkEquals(expected, actual, dimension);
+        actual.apply((GeometryComponentFilter) this::checkLiteCoordinateSequence);
+    }
+
+    private void checkLiteCoordinateSequence(Geometry component) {
+        if (component instanceof Point point) {
+            assertEquals(
+                    LiteCoordinateSequence.class, point.getCoordinateSequence().getClass());
+        } else if (component instanceof LineString line) {
+            assertEquals(
+                    LiteCoordinateSequence.class, line.getCoordinateSequence().getClass());
+        }
+    }
+
+    private void checkEquals(Geometry expected, Geometry actual, int dimension) {
         CoordinateSequenceComparator comp = null;
         switch (dimension) {
             case 2:

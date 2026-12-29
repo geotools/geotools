@@ -39,6 +39,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -52,6 +53,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import javax.sql.DataSource;
 import org.geotools.api.data.Query;
 import org.geotools.api.data.Transaction;
@@ -148,6 +150,116 @@ public class JDBCDataStoreTest {
         }
         executorService.shutdown();
         executorService.awaitTermination(30, TimeUnit.SECONDS);
+    }
+
+    /**
+     * The sql type mappings must not be visible to other threads until they are fully populated. Otherwise a thread
+     * reading them while another thread is still initializing them can fail to map a column type, and the column is
+     * then silently dropped from the feature type (GEOT-8056).
+     *
+     * <p>The race window is too small to hit reliably with free running threads, so the test opens it on purpose: the
+     * dialect below pauses the first thread that registers each mapping, after it has added only some of the entries.
+     * While those threads are paused, the test thread looks up a mapping that has not been added yet. Before the fix
+     * the partially filled map was already stored in the field, so the lookup returned <code>null</code>. With the fix
+     * the field is still <code>null</code> at that point, so the test thread builds its own complete map instead.
+     */
+    @Test
+    public void testMappingsNotVisibleWhilePartiallyInitialized() throws Exception {
+        // counted down by each of the two worker threads once it is paused inside a register method
+        final CountDownLatch halfway = new CountDownLatch(2);
+        // counted down by the test thread to let the paused worker threads finish registering
+        final CountDownLatch release = new CountDownLatch(1);
+        // make sure only the first call of each register method pauses, later calls (from the test thread) run through
+        final AtomicBoolean typeBlocked = new AtomicBoolean();
+        final AtomicBoolean typeNameBlocked = new AtomicBoolean();
+        final JDBCDataStore store = new JDBCDataStore();
+        SQLDialect dialect = new BasicSQLDialect(store) {
+            @Override
+            public void registerSqlTypeToClassMappings(Map<Integer, Class<?>> mappings) {
+                // register a first entry, so the map is partially filled while paused (Types.INTEGER is still
+                // missing, it is added by super)
+                mappings.put(Types.VARCHAR, String.class);
+                if (typeBlocked.compareAndSet(false, true)) {
+                    pause(halfway, release);
+                }
+                super.registerSqlTypeToClassMappings(mappings);
+            }
+
+            @Override
+            public void registerSqlTypeNameToClassMappings(Map<String, Class<?>> mappings) {
+                // same as above, "int4" is only added after the pause
+                mappings.put("varchar", String.class);
+                if (typeNameBlocked.compareAndSet(false, true)) {
+                    pause(halfway, release);
+                }
+                super.registerSqlTypeNameToClassMappings(mappings);
+                // the base dialect registers no type names, so add the one a database dialect such as PostGIS would
+                mappings.put("int4", Integer.class);
+            }
+
+            @Override
+            public void encodeGeometryValue(Geometry value, int dimension, int srid, StringBuffer sql)
+                    throws IOException {}
+
+            @Override
+            public void encodeGeometryEnvelope(String tableName, String geometryColumn, StringBuffer sql) {}
+
+            @Override
+            public Envelope decodeGeometryEnvelope(ResultSet rs, int column, Connection cx)
+                    throws SQLException, IOException {
+                return null;
+            }
+
+            @Override
+            public Geometry decodeGeometryValue(
+                    GeometryDescriptor descriptor,
+                    ResultSet rs,
+                    String column,
+                    GeometryFactory factory,
+                    Connection cx,
+                    Hints hints)
+                    throws IOException, SQLException {
+                return null;
+            }
+        };
+        store.setSQLDialect(dialect);
+
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        try {
+            // these two threads start initializing the mappings, and stop half way through
+            // (one thread per map, getMapping(int) and getMapping(String) initialize different maps)
+            Future<Class<?>> byType = executor.submit(() -> store.getMapping(Types.INTEGER));
+            Future<Class<?>> byTypeName = executor.submit(() -> store.getMapping("int4"));
+            // wait until both are paused, from here on the race window is held open
+            Assert.assertTrue(halfway.await(10, TimeUnit.SECONDS));
+
+            // a partially populated mapping must not be visible to other threads: before the fix these lookups used
+            // the paused threads' maps, which only contain the varchar entries, and returned null
+            Assert.assertEquals(Integer.class, store.getMapping(Types.INTEGER));
+            Assert.assertEquals(Integer.class, store.getMapping("int4"));
+
+            // let the paused threads finish, they must also end up with complete mappings
+            release.countDown();
+            Assert.assertEquals(Integer.class, byType.get(10, TimeUnit.SECONDS));
+            Assert.assertEquals(Integer.class, byTypeName.get(10, TimeUnit.SECONDS));
+        } finally {
+            // never leave the worker threads paused, even if an assertion failed
+            release.countDown();
+            executor.shutdownNow();
+        }
+    }
+
+    /** Signals that the calling thread reached the pause point, then blocks until the test releases it. */
+    private static void pause(CountDownLatch halfway, CountDownLatch release) {
+        halfway.countDown();
+        try {
+            if (!release.await(10, TimeUnit.SECONDS)) {
+                throw new IllegalStateException("Timed out waiting to resume mapping initialization");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(e);
+        }
     }
 
     @Test(expected = IOException.class)

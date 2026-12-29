@@ -55,13 +55,13 @@ public class GeometryTypeImpl extends AttributeTypeImpl implements GeometryType 
 
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof GeometryType)) {
+        if (!(other instanceof GeometryType o)) {
             return false;
         }
         if (!super.equals(other)) {
             return false;
         }
-        GeometryType o = (GeometryType) other;
+
         if (CRS == null) {
             return o.getCoordinateReferenceSystem() == null;
         }

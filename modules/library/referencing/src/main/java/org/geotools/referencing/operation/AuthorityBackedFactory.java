@@ -136,9 +136,9 @@ public class AuthorityBackedFactory extends DefaultCoordinateOperationFactory im
      * @see http://jira.codehaus.org/browse/GEOT-1161
      */
     private static void noForce(final Hints userHints) {
-        userHints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE);
-        userHints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, Boolean.FALSE);
-        userHints.put(Hints.FORCE_STANDARD_AXIS_UNITS, Boolean.FALSE);
+        userHints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false);
+        userHints.put(Hints.FORCE_STANDARD_AXIS_DIRECTIONS, false);
+        userHints.put(Hints.FORCE_STANDARD_AXIS_UNITS, false);
     }
 
     /** Returns the underlying coordinate operation authority factory. */

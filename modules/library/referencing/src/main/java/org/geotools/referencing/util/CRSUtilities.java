@@ -323,10 +323,9 @@ public final class CRSUtilities {
             return DefaultGeographicCRS.WGS84;
         }
         final Datum datum = ((SingleCRS) crs).getDatum();
-        if (!(datum instanceof GeodeticDatum)) {
+        if (!(datum instanceof GeodeticDatum geoDatum)) {
             return DefaultGeographicCRS.WGS84;
         }
-        GeodeticDatum geoDatum = (GeodeticDatum) datum;
         if (geoDatum.getPrimeMeridian().getGreenwichLongitude() != 0) {
             geoDatum = new DefaultGeodeticDatum(
                     geoDatum.getName().getCode(), geoDatum.getEllipsoid(), DefaultPrimeMeridian.GREENWICH);

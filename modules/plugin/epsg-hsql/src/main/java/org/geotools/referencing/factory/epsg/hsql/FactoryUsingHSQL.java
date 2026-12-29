@@ -67,14 +67,11 @@ class FactoryUsingHSQL extends FactoryUsingAnsiSQL {
                     return query;
                 }
                 switch (query.charAt(closing)) {
-                    case '(':
-                        count++;
-                        break;
-                    case ')':
-                        count--;
-                        break;
-                    default:
+                    case '(' -> count++;
+                    case ')' -> count--;
+                    default -> {
                         continue;
+                    }
                 }
                 if (count == 0) {
                     break;

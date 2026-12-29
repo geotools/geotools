@@ -94,15 +94,13 @@ public class AttributeImpl extends PropertyImpl implements Attribute {
             return true;
         }
 
-        if (!(obj instanceof Attribute)) {
+        if (!(obj instanceof Attribute att)) {
             return false;
         }
 
         if (!super.equals(obj)) {
             return false;
         }
-
-        Attribute att = (Attribute) obj;
 
         return Utilities.equals(id, att.getIdentifier());
     }

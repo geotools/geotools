@@ -402,16 +402,16 @@ public class Preprocessor extends Format {
          * The definition as a string. This string should not contains anymore shortcut to substitute by an other WKT
          * (i.e. compound definitions must be resolved before to construct a {@code Definition} object).
          */
-        public final String asString;
+        final String asString;
 
         /**
          * The definition as an object (usually a {@linkplain CoordinateReferenceSystem} or a {@linkplain MathTransform}
          * object).
          */
-        public final Object asObject;
+        final Object asObject;
 
         /** Constructs a new definition. */
-        public Definition(final String asString, final Object asObject) {
+        Definition(final String asString, final Object asObject) {
             this.asString = asString;
             this.asObject = asObject;
         }
@@ -425,16 +425,16 @@ public class Preprocessor extends Format {
      */
     private static final class Replacement {
         /** The lower index in the target string, inclusive. */
-        public final int lower;
+        final int lower;
         /** The upper index in the target string, exclusive. */
-        public final int upper;
+        final int upper;
         /** The shift from source string to target string. */
-        public final int shift;
+        final int shift;
         /** The next element in the linked list. */
-        public Replacement next;
+        Replacement next;
 
         /** Constructs a new index shift initialized with the given values. */
-        public Replacement(final int lower, final int upper, final int shift) {
+        Replacement(final int lower, final int upper, final int shift) {
             this.lower = lower;
             this.upper = upper;
             this.shift = shift;

@@ -40,7 +40,7 @@ public class ManyCoordinateOperationFactory extends DefaultCoordinateOperationFa
         // support attempt to recreate factories with the desired hints, which is otherwise done only
         // when asking for a single factory calling ReferencingFactoryFinder.getCoordinateOperationFactory(hints)
         Hints recreateHints = new Hints(hints);
-        recreateHints.put(Hints.CREATE_FACTORIES_WITH_HINTS, Boolean.TRUE);
+        recreateHints.put(Hints.CREATE_FACTORIES_WITH_HINTS, true);
         List<CoordinateOperationFactory> factories =
                 new ArrayList<>(ReferencingFactoryFinder.getCoordinateOperationFactories(recreateHints));
         // get rid of duplicated buffered factories, this factory is meant to be wrapped in a buffered factory itself

@@ -38,7 +38,7 @@ public class EqualAreaListVisitor implements FeatureCalc {
         Comparable<Object> value;
         double area;
 
-        public ValueArea(Comparable<Object> value, double area) {
+        ValueArea(Comparable<Object> value, double area) {
             this.value = value;
             this.area = area;
         }

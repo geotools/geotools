@@ -90,7 +90,7 @@ public class HTTP_URI_AuthorityFactoryTest {
     public void testWhenForceXY() throws FactoryException {
         try {
             Hints.putSystemDefault(Hints.FORCE_AXIS_ORDER_HONORING, "http");
-            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
             try {
                 ReferencingFactoryFinder.getCRSAuthorityFactory("http://www.opengis.net/def", null);
                 fail("HTTP URI factory should not accept FORCE_LONGITUDE_FIRST_AXIS_ORDER = true");

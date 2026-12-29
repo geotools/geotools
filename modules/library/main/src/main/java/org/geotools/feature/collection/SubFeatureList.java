@@ -252,14 +252,14 @@ public class SubFeatureList extends SubFeatureCollection implements RandomFeatur
         SoftValueHashMap<String, SimpleFeature> featureCache;
         private boolean cacheFeatures;
 
-        public FeatureIdAccessor(boolean cacheFeatures) {
+        FeatureIdAccessor(boolean cacheFeatures) {
             this.cacheFeatures = cacheFeatures;
             if (cacheFeatures) {
                 featureCache = new SoftValueHashMap<>();
             }
         }
 
-        protected SimpleFeature getFeature(String id) {
+        SimpleFeature getFeature(String id) {
             if (collection instanceof RandomFeatureAccess random) {
                 return random.getFeatureMember(id);
             } else if (cacheFeatures) {

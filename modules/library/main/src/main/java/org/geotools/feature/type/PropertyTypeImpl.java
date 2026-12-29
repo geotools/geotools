@@ -114,11 +114,9 @@ public abstract class PropertyTypeImpl implements PropertyType {
     public boolean equals(Object other) {
         if (this == other) return true;
 
-        if (!(other instanceof PropertyType)) {
+        if (!(other instanceof PropertyType prop)) {
             return false;
         }
-
-        PropertyType prop = (PropertyType) other;
 
         if (!Utilities.equals(name, prop.getName())) {
             return false;

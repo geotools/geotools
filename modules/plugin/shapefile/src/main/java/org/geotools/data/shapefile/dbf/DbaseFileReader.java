@@ -470,24 +470,14 @@ public class DbaseFileReader implements FileReader, Closeable {
                 case 'l':
                 case 'L':
                     final char c = (char) bytes[fieldOffset];
-                    switch (c) {
-                        case 't':
-                        case 'T':
-                        case 'Y':
-                        case 'y':
-                            object = Boolean.TRUE;
-                            break;
-                        case 'f':
-                        case 'F':
-                        case 'N':
-                        case 'n':
-                            object = Boolean.FALSE;
-                            break;
-                        default:
+                    object = switch (c) {
+                        case 't', 'T', 'Y', 'y' -> Boolean.TRUE;
+                        case 'f', 'F', 'N', 'n' -> Boolean.FALSE;
+                        default ->
                             // 0x20 should be interpreted as null, but we're going to be a bit more
                             // lax
-                            object = null;
-                    }
+                            null;
+                    };
                     break;
                 // (C)character (String)
                 case 'c':

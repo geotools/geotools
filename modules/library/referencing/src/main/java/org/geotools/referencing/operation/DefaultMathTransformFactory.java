@@ -169,7 +169,7 @@ public class DefaultMathTransformFactory extends ReferencingFactory implements M
         private final Class<? extends Operation> type;
 
         /** Constructs a filter for the set of math operations methods. */
-        public MethodFilter(final Class<? extends Operation> type) {
+        MethodFilter(final Class<? extends Operation> type) {
             this.type = type;
         }
 
@@ -242,7 +242,8 @@ public class DefaultMathTransformFactory extends ReferencingFactory implements M
                 .orElseThrow(() -> new NoSuchIdentifierException(
                         MessageFormat.format(ErrorKeys.NO_TRANSFORM_FOR_CLASSIFICATION_$1, method), method));
 
-        return lastProvider = provider;
+        lastProvider = provider;
+        return provider;
     }
 
     /**

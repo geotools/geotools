@@ -53,7 +53,7 @@ public final class BoundingBoxes {
      * {@link GeographicBoundingBox} are usually for approximative bounds (e.g. the area of validity of some CRS). If a
      * user wants accurate bounds, he should probably use an {@link Bounds} with the appropriate CRS.
      */
-    private static final Hints LENIENT = new Hints(Hints.LENIENT_DATUM_SHIFT, Boolean.TRUE);
+    private static final Hints LENIENT = new Hints(Hints.LENIENT_DATUM_SHIFT, true);
 
     /** Prevents the creation of instances of this class. */
     private BoundingBoxes() {}

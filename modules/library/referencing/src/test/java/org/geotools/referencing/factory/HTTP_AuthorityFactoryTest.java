@@ -54,7 +54,7 @@ public final class HTTP_AuthorityFactoryTest {
 
         try {
             // The hints should be ignored.
-            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
             assertFalse(HTTP_AuthorityFactory.defaultAxisOrderHints(null, "http"));
 
             // The hints should be honored.

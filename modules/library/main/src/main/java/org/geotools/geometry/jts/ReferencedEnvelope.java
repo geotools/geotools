@@ -364,46 +364,31 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
     /** Returns the minimal ordinate along the specified dimension. */
     @Override
     public double getMinimum(final int dimension) {
-        switch (dimension) {
-            case 0:
-                return getMinX();
-
-            case 1:
-                return getMinY();
-
-            default:
-                throw new IndexOutOfBoundsException(String.valueOf(dimension));
-        }
+        return switch (dimension) {
+            case 0 -> getMinX();
+            case 1 -> getMinY();
+            default -> throw new IndexOutOfBoundsException(String.valueOf(dimension));
+        };
     }
 
     /** Returns the maximal ordinate along the specified dimension. */
     @Override
     public double getMaximum(final int dimension) {
-        switch (dimension) {
-            case 0:
-                return getMaxX();
-
-            case 1:
-                return getMaxY();
-
-            default:
-                throw new IndexOutOfBoundsException(String.valueOf(dimension));
-        }
+        return switch (dimension) {
+            case 0 -> getMaxX();
+            case 1 -> getMaxY();
+            default -> throw new IndexOutOfBoundsException(String.valueOf(dimension));
+        };
     }
 
     /** Returns the center ordinate along the specified dimension. */
     @Override
     public double getMedian(final int dimension) {
-        switch (dimension) {
-            case 0:
-                return 0.5 * (getMinX() + getMaxX());
-
-            case 1:
-                return 0.5 * (getMinY() + getMaxY());
-
-            default:
-                throw new IndexOutOfBoundsException(String.valueOf(dimension));
-        }
+        return switch (dimension) {
+            case 0 -> 0.5 * (getMinX() + getMaxX());
+            case 1 -> 0.5 * (getMinY() + getMaxY());
+            default -> throw new IndexOutOfBoundsException(String.valueOf(dimension));
+        };
     }
 
     /**
@@ -412,16 +397,11 @@ public class ReferencedEnvelope extends Envelope implements Bounds, BoundingBox 
      */
     @Override
     public double getSpan(final int dimension) {
-        switch (dimension) {
-            case 0:
-                return getWidth();
-
-            case 1:
-                return getHeight();
-
-            default:
-                throw new IndexOutOfBoundsException(String.valueOf(dimension));
-        }
+        return switch (dimension) {
+            case 0 -> getWidth();
+            case 1 -> getHeight();
+            default -> throw new IndexOutOfBoundsException(String.valueOf(dimension));
+        };
     }
 
     /**

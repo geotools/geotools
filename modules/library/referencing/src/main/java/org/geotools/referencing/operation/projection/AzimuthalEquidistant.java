@@ -299,20 +299,20 @@ public class AzimuthalEquidistant {
         protected Ellipsoidal(ParameterValueGroup parameters) throws ParameterNotFoundException {
             super(parameters);
             switch (mode) {
-                case NORTH_POLAR:
+                case NORTH_POLAR -> {
                     Mp = mlfn(HALF_PI, 1, 0);
                     geodesic = null;
-                    break;
-                case SOUTH_POLAR:
+                }
+                case SOUTH_POLAR -> {
                     Mp = mlfn(-HALF_PI, -1, 0);
                     geodesic = null;
-                    break;
-                case EQUATORIAL:
-                case OBLIQUE:
+                }
+                case EQUATORIAL, OBLIQUE -> {
                     Mp = Double.NaN;
                     geodesic = buildGeodesic();
-                    break;
-                default:
+                }
+
+                default ->
                     throw new RuntimeException(
                             "Unexpected mode " + mode + " for ellipsoidal AzimuthalEquidistant projection");
             }

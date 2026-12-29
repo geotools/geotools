@@ -387,11 +387,11 @@ public abstract class ContentDataStore implements DataStore {
     protected final ContentFeatureStore ensureFeatureStore(String typeName, Transaction tx) throws IOException {
 
         ContentFeatureSource featureSource = getFeatureSource(typeName, tx);
-        if (!(featureSource instanceof ContentFeatureStore)) {
+        if (!(featureSource instanceof ContentFeatureStore featureStore)) {
             throw new IOException(typeName + " is read only");
         }
 
-        return (ContentFeatureStore) featureSource;
+        return featureStore;
     }
 
     /**

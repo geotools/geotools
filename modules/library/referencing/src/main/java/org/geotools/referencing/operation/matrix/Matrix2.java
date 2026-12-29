@@ -103,57 +103,43 @@ public class Matrix2 implements XMatrix, Serializable {
     /** {@inheritDoc} */
     @Override
     public final double getElement(final int row, final int col) {
-        switch (row) {
-            case 0: {
+        return switch (row) {
+            case 0 ->
                 switch (col) {
-                    case 0:
-                        return m00;
-                    case 1:
-                        return m01;
-                }
-                break;
-            }
-            case 1: {
+                    case 0 -> m00;
+                    case 1 -> m01;
+                    default -> throw new IndexOutOfBoundsException();
+                };
+            case 1 ->
                 switch (col) {
-                    case 0:
-                        return m10;
-                    case 1:
-                        return m11;
-                }
-                break;
-            }
-        }
-        throw new IndexOutOfBoundsException();
+                    case 0 -> m10;
+                    case 1 -> m11;
+                    default -> throw new IndexOutOfBoundsException();
+                };
+            default -> throw new IndexOutOfBoundsException();
+        };
     }
 
     /** {@inheritDoc} */
     @Override
     public final void setElement(final int row, final int col, final double value) {
         switch (row) {
-            case 0: {
+            case 0 -> {
                 switch (col) {
-                    case 0:
-                        m00 = value;
-                        return;
-                    case 1:
-                        m01 = value;
-                        return;
+                    case 0 -> m00 = value;
+                    case 1 -> m01 = value;
+                    default -> throw new IndexOutOfBoundsException();
                 }
-                break;
             }
-            case 1: {
+            case 1 -> {
                 switch (col) {
-                    case 0:
-                        m10 = value;
-                        return;
-                    case 1:
-                        m11 = value;
-                        return;
+                    case 0 -> m10 = value;
+                    case 1 -> m11 = value;
+                    default -> throw new IndexOutOfBoundsException();
                 }
-                break;
             }
+            default -> throw new IndexOutOfBoundsException();
         }
-        throw new IndexOutOfBoundsException();
     }
 
     /** {@inheritDoc} */

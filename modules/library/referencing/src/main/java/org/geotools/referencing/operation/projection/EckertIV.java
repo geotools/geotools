@@ -89,7 +89,8 @@ public class EckertIV extends MapProjection {
         for (; i > 0; --i) {
             double c = cos(phi);
             double s = sin(phi);
-            phi -= V = (phi + s * (c + 2d) - p) / (1d + c * (c + 2d) - s * s);
+            V = (phi + s * (c + 2d) - p) / (1d + c * (c + 2d) - s * s);
+            phi -= V;
             if (abs(V) < EPS) {
                 break;
             }

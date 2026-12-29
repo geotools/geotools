@@ -321,8 +321,11 @@ public class ConcatenatedTransform extends AbstractMathTransform implements Seri
             ParameterValueGroup params = mathTransform.getParameterValues();
             if (params != null) {
                 String name = params.getDescriptor().getName().getCode();
-                if (name != null && (name = name.trim()).length() != 0) {
-                    return name;
+                if (name != null) {
+                    name = name.trim();
+                    if (!name.isEmpty()) {
+                        return name;
+                    }
                 }
             }
         }
@@ -364,10 +367,10 @@ public class ConcatenatedTransform extends AbstractMathTransform implements Seri
         if (transform.isIdentity()) {
             return 0;
         }
-        if (!(transform instanceof ConcatenatedTransform)) {
+        if (!(transform instanceof ConcatenatedTransform concatenatedTransform)) {
             return 1;
         }
-        return ((ConcatenatedTransform) transform).getStepCount();
+        return concatenatedTransform.getStepCount();
     }
 
     /** Transforms the specified {@code ptSrc} and stores the result in {@code ptDst}. */

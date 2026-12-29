@@ -146,27 +146,22 @@ public class LambertAzimuthalEqualArea extends MapProjection {
             cosb1 = sqrt(1.0 - sinb1 * sinb1);
         }
         switch (mode) {
-            case NORTH_POLE: // Fall through
-            case SOUTH_POLE: {
+            case NORTH_POLE, // fall through
+                    SOUTH_POLE -> {
                 dd = 1.0;
                 xmf = ymf = rq;
-                break;
             }
-            case EQUATORIAL: {
+            case EQUATORIAL -> {
                 dd = 1.0 / rq;
                 xmf = 1.0;
                 ymf = 0.5 * qp;
-                break;
             }
-            case OBLIQUE: {
+            case OBLIQUE -> {
                 dd = cos(latitudeOfOrigin) / (sqrt(1.0 - excentricitySquared * sinphi * sinphi) * rq * cosb1);
                 xmf = rq * dd;
                 ymf = rq / dd;
-                break;
             }
-            default: {
-                throw new AssertionError(mode);
-            }
+            default -> throw new AssertionError(mode);
         }
     }
 
@@ -200,25 +195,23 @@ public class LambertAzimuthalEqualArea extends MapProjection {
         double q = qsfn(sinphi);
         final double sinb, cosb, b, c, x, y;
         switch (mode) {
-            case OBLIQUE: {
+            case OBLIQUE -> {
                 sinb = q / qp;
                 cosb = sqrt(1.0 - sinb * sinb);
                 c = 1.0 + sinb1 * sinb + cosb1 * cosb * coslam;
                 b = sqrt(2.0 / c);
                 y = ymf * b * (cosb1 * sinb - sinb1 * cosb * coslam);
                 x = xmf * b * cosb * sinlam;
-                break;
             }
-            case EQUATORIAL: {
+            case EQUATORIAL -> {
                 sinb = q / qp;
                 cosb = sqrt(1.0 - sinb * sinb);
                 c = 1.0 + cosb * coslam;
                 b = sqrt(2.0 / c);
                 y = ymf * b * sinb;
                 x = xmf * b * cosb * sinlam;
-                break;
             }
-            case NORTH_POLE: {
+            case NORTH_POLE -> {
                 c = PI / 2 + phi;
                 q = qp - q;
                 if (q >= 0.0) {
@@ -228,9 +221,8 @@ public class LambertAzimuthalEqualArea extends MapProjection {
                 } else {
                     x = y = 0.;
                 }
-                break;
             }
-            case SOUTH_POLE: {
+            case SOUTH_POLE -> {
                 c = phi - PI / 2;
                 q = qp + q;
                 if (q >= 0.0) {
@@ -240,11 +232,8 @@ public class LambertAzimuthalEqualArea extends MapProjection {
                 } else {
                     x = y = 0.;
                 }
-                break;
             }
-            default: {
-                throw new AssertionError(mode);
-            }
+            default -> throw new AssertionError(mode);
         }
         if (abs(c) < EPSILON_LATITUDE) {
             throw new ProjectionException(ErrorKeys.TOLERANCE_ERROR);
@@ -355,7 +344,7 @@ public class LambertAzimuthalEqualArea extends MapProjection {
             final double coslam = cos(lambda);
             double x, y;
             switch (mode) {
-                case EQUATORIAL: {
+                case EQUATORIAL -> {
                     y = 1.0 + cosphi * coslam;
                     if (y <= FINE_EPSILON) {
                         throw new ProjectionException(ErrorKeys.TOLERANCE_ERROR);
@@ -363,9 +352,8 @@ public class LambertAzimuthalEqualArea extends MapProjection {
                     y = sqrt(2.0 / y);
                     x = y * cosphi * sin(lambda);
                     y *= sinphi;
-                    break;
                 }
-                case OBLIQUE: {
+                case OBLIQUE -> {
                     y = 1.0 + sinb1 * sinphi + cosb1 * cosphi * coslam;
                     if (y <= FINE_EPSILON) {
                         throw new ProjectionException(ErrorKeys.TOLERANCE_ERROR);
@@ -373,9 +361,8 @@ public class LambertAzimuthalEqualArea extends MapProjection {
                     y = sqrt(2.0 / y);
                     x = y * cosphi * sin(lambda);
                     y *= cosb1 * sinphi - sinb1 * cosphi * coslam;
-                    break;
                 }
-                case NORTH_POLE: {
+                case NORTH_POLE -> {
                     if (abs(phi + latitudeOfOrigin) < EPSILON_LATITUDE) {
                         throw new ProjectionException(ErrorKeys.TOLERANCE_ERROR);
                     }
@@ -383,9 +370,8 @@ public class LambertAzimuthalEqualArea extends MapProjection {
                     y = 2.0 * sin(y);
                     x = y * sin(lambda);
                     y *= -coslam;
-                    break;
                 }
-                case SOUTH_POLE: {
+                case SOUTH_POLE -> {
                     if (abs(phi + latitudeOfOrigin) < EPSILON_LATITUDE) {
                         throw new ProjectionException(ErrorKeys.TOLERANCE_ERROR);
                     }
@@ -393,11 +379,8 @@ public class LambertAzimuthalEqualArea extends MapProjection {
                     y = 2.0 * cos(y);
                     x = y * sin(lambda);
                     y *= +coslam;
-                    break;
                 }
-                default: {
-                    throw new AssertionError(mode);
-                }
+                default -> throw new AssertionError(mode);
             }
             assert checkTransform(x, y, ptDst);
             if (ptDst != null) {
@@ -424,37 +407,31 @@ public class LambertAzimuthalEqualArea extends MapProjection {
             }
             phi = 2.0 * asin(phi);
             switch (mode) {
-                case EQUATORIAL: {
+                case EQUATORIAL -> {
                     final double sinz = sin(phi);
                     final double cosz = cos(phi);
                     phi = abs(rh) <= FINE_EPSILON ? 0.0 : asin(y * sinz / rh);
                     x *= sinz;
                     y = cosz * rh;
                     lambda = y == 0 ? 0.0 : atan2(x, y);
-                    break;
                 }
-                case OBLIQUE: {
+                case OBLIQUE -> {
                     final double sinz = sin(phi);
                     final double cosz = cos(phi);
                     phi = abs(rh) <= FINE_EPSILON ? latitudeOfOrigin : asin(cosz * sinb1 + y * sinz * cosb1 / rh);
                     x *= sinz * cosb1;
                     y = (cosz - sin(phi) * sinb1) * rh;
                     lambda = y == 0 ? 0.0 : atan2(x, y);
-                    break;
                 }
-                case NORTH_POLE: {
+                case NORTH_POLE -> {
                     phi = PI / 2 - phi;
                     lambda = atan2(x, -y);
-                    break;
                 }
-                case SOUTH_POLE: {
+                case SOUTH_POLE -> {
                     phi -= PI / 2;
                     lambda = atan2(x, y);
-                    break;
                 }
-                default: {
-                    throw new AssertionError(mode);
-                }
+                default -> throw new AssertionError(mode);
             }
             assert checkInverseTransform(lambda, phi, ptDst);
             if (ptDst != null) {

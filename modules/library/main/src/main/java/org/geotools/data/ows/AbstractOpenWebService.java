@@ -268,7 +268,7 @@ public abstract class AbstractOpenWebService<C extends Capabilities, R> {
             GetCapabilitiesRequest request = tempSpecification.createGetCapabilitiesRequest(serverURL);
             Map<String, Object> specificationHints = hints != null ? new HashMap<>(hints) : new HashMap<>();
             if (tempSpecification.supportsDTD()) {
-                specificationHints.put("DocumentFactory_ENABLE_DTD", Boolean.TRUE);
+                specificationHints.put("DocumentFactory_ENABLE_DTD", true);
             }
             // Suppress warnings and failures during version negotiation
             // (WMS1.0 DTD support will trigger failures when parsed with newer specifications)

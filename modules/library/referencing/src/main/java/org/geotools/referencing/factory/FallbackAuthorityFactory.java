@@ -1019,47 +1019,33 @@ public class FallbackAuthorityFactory extends AuthorityFactoryAdapter {
          * interfaces not supported by the primary or fallback factory.
          */
         assert (mask & ~(interfaceMask(primary) | interfaceMask(fallback))) == 0 : mask;
-        final AuthorityFactory factory;
         /*
          * In the 'switch' statement below, we do not implement all possible combinations
          * of authority factories. Only a few common combinations are listed. Other
          * combinations will fallback on some reasonable default. We may complete the
          * list later if there is a need for that.
          */
-        switch (mask) {
-            case 15:
-                factory = new All(primary, fallback);
-                break;
-            case 14:
-                factory = new CRS_Datum_CS(primary, fallback);
-                break;
-            case 13: //      = new CRS_Datum_Operation     (primary, fallback); break;
-            case 12: //      = new CRS_Datum               (primary, fallback); break;
-            case 11: //      = new CRS_CS_Operation        (primary, fallback); break;
-            case 10: //      = new CRS_CS                  (primary, fallback); break;
-            case 9: //      = new CRS_Operation           (primary, fallback); break;
-            case 8:
-                factory = new CRS(primary, fallback);
-                break;
-            case 7: //      = new Datum_CS_Operation      (primary, fallback); break;
-            case 6: //      = new Datum_CS                (primary, fallback); break;
-            case 5: //      = new Datum_Operation         (primary, fallback); break;
-            case 4:
-                factory = new Datum(primary, fallback);
-                break;
-            case 3: //      = new CS_Operation            (primary, fallback); break;
-            case 2:
-                factory = new CS(primary, fallback);
-                break;
-            case 1:
-                factory = new Operation(primary, fallback);
-                break;
-            case 0:
-                factory = new FallbackAuthorityFactory(primary, fallback);
-                break;
-            default:
-                throw new AssertionError(mask); // Should never happen.
-        }
+        final AuthorityFactory factory =
+                switch (mask) {
+                    case 15 -> new All(primary, fallback);
+                    case 14 -> new CRS_Datum_CS(primary, fallback);
+                    case 13, // new CRS_Datum_Operation
+                            12, // new CRS_Datum
+                            11, // new CRS_CS_Operation
+                            10, // new CRS_CS
+                            9, // new CRS_Operation
+                            8 -> new CRS(primary, fallback);
+                    case 7, // new Datum_CS_Operation
+                            6, // new Datum_CS
+                            5, // new Datum_Operation
+                            4 -> new Datum(primary, fallback);
+                    case 3, // new CS_Operation
+                            2 -> new CS(primary, fallback);
+                    case 1 -> new Operation(primary, fallback);
+                    case 0 -> new FallbackAuthorityFactory(primary, fallback);
+                    default -> throw new AssertionError(mask); // Should never happen.
+                };
+
         /*
          * The following assertion fails if 'factory' implements some interfaces
          * that wasn't requested. The opposite is allowed however: 'factory' may

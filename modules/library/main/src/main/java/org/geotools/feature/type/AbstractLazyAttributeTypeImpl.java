@@ -150,10 +150,10 @@ public abstract class AbstractLazyAttributeTypeImpl implements AttributeType {
      */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof AttributeType)) {
+        if (!(other instanceof AttributeType att)) {
             return false;
         } else {
-            return name.equals(((AttributeType) other).getName());
+            return name.equals(att.getName());
         }
     }
 

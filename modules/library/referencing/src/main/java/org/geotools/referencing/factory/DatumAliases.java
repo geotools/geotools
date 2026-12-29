@@ -206,8 +206,13 @@ public class DatumAliases extends ReferencingFactory implements DatumFactory {
      */
     private static String readLine(final BufferedReader in) throws IOException {
         String line;
-        do line = in.readLine();
-        while (line != null && ((line = line.trim()).length() == 0 || line.charAt(0) == '#'));
+        do {
+            line = in.readLine();
+            if (line == null) {
+                return null;
+            }
+            line = line.trim();
+        } while (line.isEmpty() || line.charAt(0) == '#');
         return line;
     }
 

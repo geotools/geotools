@@ -160,38 +160,15 @@ public class WorldFileReader {
                     }
 
                     switch (index) {
-                        case 0:
-                            xPixelSize = value;
-
+                        case 0 -> xPixelSize = value;
+                        case 1 -> rotationX = value;
+                        case 2 -> rotationY = value;
+                        case 3 -> yPixelSize = value;
+                        case 4 -> xULC = value;
+                        case 5 -> yULC = value;
+                        default -> {
                             break;
-
-                        case 1:
-                            rotationX = value;
-
-                            break;
-
-                        case 2:
-                            rotationY = value;
-
-                            break;
-
-                        case 3:
-                            yPixelSize = value;
-
-                            break;
-
-                        case 4:
-                            xULC = value;
-
-                            break;
-
-                        case 5:
-                            yULC = value;
-
-                            break;
-
-                        default:
-                            break;
+                        }
                     }
 
                     index++;

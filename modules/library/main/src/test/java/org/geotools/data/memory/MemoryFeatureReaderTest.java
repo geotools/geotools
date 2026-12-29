@@ -30,18 +30,25 @@ import org.geotools.api.filter.Filter;
 import org.geotools.data.DataTestCase;
 import org.geotools.data.DefaultTransaction;
 import org.geotools.feature.simple.SimpleFeatureBuilder;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 public class MemoryFeatureReaderTest extends DataTestCase {
 
     private MemoryDataStore memoryDataStore;
 
-    private final Transaction transaction = new DefaultTransaction();
+    private Transaction transaction;
 
     @Override
     public void init() throws Exception {
         super.init();
         memoryDataStore = new MemoryDataStore(roadFeatures);
+    }
+
+    @Before
+    public void setUp() throws Exception {
+        transaction = new DefaultTransaction();
     }
 
     @Test
@@ -98,6 +105,7 @@ public class MemoryFeatureReaderTest extends DataTestCase {
         }
     }
 
+    @After
     public void shutDown() throws IOException {
         transaction.close();
     }

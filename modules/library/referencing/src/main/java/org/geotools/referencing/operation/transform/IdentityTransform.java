@@ -66,17 +66,11 @@ public class IdentityTransform extends AbstractMathTransform implements LinearTr
                 return candidate;
             }
         }
-        switch (dimension) {
-            case 1:
-                candidate = LinearTransform1D.IDENTITY;
-                break;
-            case 2:
-                candidate = new AffineTransform2D(new AffineTransform());
-                break;
-            default:
-                candidate = new IdentityTransform(dimension);
-                break;
-        }
+        candidate = switch (dimension) {
+            case 1 -> LinearTransform1D.IDENTITY;
+            case 2 -> new AffineTransform2D(new AffineTransform());
+            default -> new IdentityTransform(dimension);
+        };
         if (dimension < POOL.length) {
             POOL[dimension] = candidate;
         }

@@ -165,7 +165,7 @@ class ShpFilesLocker {
 
         private static final long serialVersionUID = 1L;
 
-        public Trace(String message) {
+        Trace(String message) {
             super(message);
         }
     }

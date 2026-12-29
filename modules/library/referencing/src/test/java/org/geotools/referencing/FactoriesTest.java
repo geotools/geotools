@@ -255,17 +255,10 @@ public final class FactoriesTest {
 
         for (int i = 0; i < 3; i++) {
             switch (i) {
-                case 0:
-                    factory = new DatumAliases(factory);
-                    break;
-                case 1:
-                    factory = ReferencingFactoryFinder.getDatumFactory(null);
-                    break;
-                case 2:
-                    ((DatumAliases) factory).freeUnused();
-                    break;
-                default:
-                    throw new AssertionError(); // Should not occurs.
+                case 0 -> factory = new DatumAliases(factory);
+                case 1 -> factory = ReferencingFactoryFinder.getDatumFactory(null);
+                case 2 -> ((DatumAliases) factory).freeUnused();
+                default -> throw new AssertionError(); // Should not occur.
             }
             final String pass = "Pass #" + i;
             datum = factory.createGeodeticDatum(properties, ellipsoid, meridian);

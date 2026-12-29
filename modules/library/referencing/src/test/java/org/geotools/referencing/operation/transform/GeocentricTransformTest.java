@@ -137,21 +137,13 @@ public final class GeocentricTransformTest extends TransformTestBase {
         final double[] orthodromicDistance = new double[4];
         final double[] array0 = new double[900]; // Must be divisible by 3.
         for (int i = 0; i < array0.length; i++) {
-            final int range;
-            switch (i % 3) {
-                case 0:
-                    range = 360;
-                    break; // Longitude
-                case 1:
-                    range = 180;
-                    break; // Latitidue
-                case 2:
-                    range = 10000;
-                    break; // Altitude
-                default:
-                    range = 0;
-                    break; // Should not happen
-            }
+            final int range =
+                    switch (i % 3) {
+                        case 0 -> 360; // Longitude
+                        case 1 -> 180; // Latitidue
+                        case 2 -> 10000; // Altitude
+                        default -> 0; // Should not happen
+                    };
             array0[i] = range * random.nextDouble() - range / 2.0;
         }
         array0[0] = 35.0;

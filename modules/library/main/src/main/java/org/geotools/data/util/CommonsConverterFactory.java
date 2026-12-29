@@ -212,7 +212,7 @@ public class CommonsConverterFactory implements ConverterFactory {
 
         // target.cast won't work for both the object wrapper and the primitive class
         @Override
-        @SuppressWarnings("unchecked")
+        @SuppressWarnings({"unchecked", "BooleanLiteral"})
         public <T> T convert(Object source, Class<T> target) throws Exception {
             if (source == null) return null;
             String string = (String) source;

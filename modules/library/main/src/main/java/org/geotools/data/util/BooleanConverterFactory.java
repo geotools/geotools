@@ -58,10 +58,10 @@ public class BooleanConverterFactory implements ConverterFactory {
                     @Override
                     public <T> T convert(Object source, Class<T> target) throws Exception {
                         if ("true".equals(source) || "1".equals(source)) {
-                            return target.cast(Boolean.TRUE);
+                            return target.cast(true);
                         }
                         if ("false".equals(source) || "0".equals(source)) {
-                            return target.cast(Boolean.FALSE);
+                            return target.cast(false);
                         }
 
                         return null;
@@ -76,10 +76,10 @@ public class BooleanConverterFactory implements ConverterFactory {
                     @Override
                     public <T> T convert(Object source, Class<T> target) throws Exception {
                         if (Integer.valueOf(1).equals(source)) {
-                            return target.cast(Boolean.TRUE);
+                            return target.cast(true);
                         }
                         if (Integer.valueOf(0).equals(source)) {
-                            return target.cast(Boolean.FALSE);
+                            return target.cast(false);
                         }
 
                         return null;
@@ -95,10 +95,10 @@ public class BooleanConverterFactory implements ConverterFactory {
                     @SuppressWarnings("BigDecimalEquals")
                     public <T> T convert(Object source, Class<T> target) throws Exception {
                         if (BigDecimal.ONE.equals(source)) {
-                            return target.cast(Boolean.TRUE);
+                            return target.cast(true);
                         }
                         if (BigDecimal.ZERO.equals(source)) {
-                            return target.cast(Boolean.FALSE);
+                            return target.cast(false);
                         }
 
                         return null;

@@ -52,20 +52,10 @@ public class CollectionEvent extends EventObject {
         super(collection);
 
         switch (event.getType()) {
-            case ADDED:
-                this.type = CollectionEvent.FEATURES_ADDED;
-                break;
-
-            case CHANGED:
-                this.type = CollectionEvent.FEATURES_CHANGED;
-                break;
-
-            case REMOVED:
-                this.type = CollectionEvent.FEATURES_REMOVED;
-                break;
-
-            default:
-                this.type = CollectionEvent.FEATURES_REMOVED;
+            case ADDED -> this.type = CollectionEvent.FEATURES_ADDED;
+            case CHANGED -> this.type = CollectionEvent.FEATURES_CHANGED;
+            case REMOVED -> this.type = CollectionEvent.FEATURES_REMOVED;
+            default -> this.type = CollectionEvent.FEATURES_REMOVED;
         }
         this.features = null;
     }

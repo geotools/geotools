@@ -182,7 +182,7 @@ class ShapefileIndexerBoundsHelper {
      */
     private static class BufferBoundsReader implements BoundsReader {
 
-        protected DoubleBuffer buff;
+        DoubleBuffer buff;
         private final boolean pointBounds;
         private final int ordinatesPerRec;
 

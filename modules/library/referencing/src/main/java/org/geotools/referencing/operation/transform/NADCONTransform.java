@@ -447,7 +447,7 @@ public class NADCONTransform extends AbstractMathTransform implements MathTransf
         private static final long serialVersionUID = -4707304160205218546L;
 
         /** Default constructor. */
-        public Inverse() {
+        Inverse() {
             NADCONTransform.this.super();
         }
 

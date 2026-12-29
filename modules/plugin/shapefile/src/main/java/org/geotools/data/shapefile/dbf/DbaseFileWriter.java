@@ -115,37 +115,19 @@ public class DbaseFileWriter implements Closeable {
         // the constructor, to save time and memory.
         nullValues = new byte[header.getNumFields()][];
         for (int i = 0; i < nullValues.length; i++) {
-            char nullChar;
-            switch (header.getFieldType(i)) {
-                case 'C':
-                case 'c':
-                case 'M':
-                case 'G':
-                    nullChar = '\0';
-                    break;
-                case 'L':
-                case 'l':
-                    nullChar = '?';
-                    break;
-                case 'N':
-                case 'n':
-                case 'F':
-                case 'f':
-                    nullChar = '*';
-                    break;
-                case 'D':
-                case 'd':
-                    nullChar = '0';
-                    break;
-                case '@':
-                    // becomes day 0 time 0.
-                    nullChar = '\0';
-                    break;
-                default:
-                    // catches at least 'D', and 'd'
-                    nullChar = '0';
-                    break;
-            }
+            char nullChar =
+                    switch (header.getFieldType(i)) {
+                        case 'C', 'c', 'M', 'G' -> '\0';
+                        case 'L', 'l' -> '?';
+                        case 'N', 'n', 'F', 'f' -> '*';
+                        case 'D', 'd' -> '0';
+                        case '@' ->
+                            // becomes day 0 time 0.
+                            '\0';
+                        default ->
+                            // catches at least 'D', and 'd'
+                            '0';
+                    };
             nullValues[i] = new byte[header.getFieldLength(i)];
             Arrays.fill(nullValues[i], (byte) nullChar);
         }

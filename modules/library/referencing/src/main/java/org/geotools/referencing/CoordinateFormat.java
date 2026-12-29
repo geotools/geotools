@@ -159,7 +159,9 @@ public class CoordinateFormat extends Format {
      * @param crs The new coordinate system.
      */
     public void setCoordinateReferenceSystem(final CoordinateReferenceSystem crs) {
-        if (CRS.equalsIgnoreMetadata(this.crs, this.crs = crs)) {
+        final CoordinateReferenceSystem oldCrs = this.crs;
+        this.crs = crs;
+        if (CRS.equalsIgnoreMetadata(oldCrs, crs)) {
             return;
         }
         Format numberFormat = null;
@@ -400,31 +402,22 @@ public class CoordinateFormat extends Format {
         for (int i = 0; i < dimension; i++) {
             final double value = point.getOrdinate(i);
             final int fi = Math.min(i, formats.length - 1);
-            final Object object;
             final byte type = types[fi];
-            switch (type) {
-                default:
-                    object = Double.valueOf(value);
-                    break;
-                case LONGITUDE:
-                    object = new Longitude(value);
-                    break;
-                case LATITUDE:
-                    object = new Latitude(value);
-                    break;
-                case ANGLE:
-                    object = new Angle(value);
-                    break;
-                case DATE: {
-                    final CoordinateSystemAxis axis = cs.getAxis(i);
-                    long offset = Math.round(toMillis[fi].convert(value));
-                    if (AxisDirection.PAST.equals(axis.getDirection())) {
-                        offset = -offset;
-                    }
-                    object = new Date(epochs[fi] + offset);
-                    break;
-                }
-            }
+            final Object object =
+                    switch (type) {
+                        case LONGITUDE -> new Longitude(value);
+                        case LATITUDE -> new Latitude(value);
+                        case ANGLE -> new Angle(value);
+                        case DATE -> {
+                            final CoordinateSystemAxis axis = cs.getAxis(i);
+                            long offset = Math.round(toMillis[fi].convert(value));
+                            if (AxisDirection.PAST.equals(axis.getDirection())) {
+                                offset = -offset;
+                            }
+                            yield new Date(epochs[fi] + offset);
+                        }
+                        default -> Double.valueOf(value);
+                    };
             if (i != 0) {
                 toAppendTo.append(separator);
             }

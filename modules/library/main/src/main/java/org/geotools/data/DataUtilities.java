@@ -855,19 +855,19 @@ public class DataUtilities {
             return "";
         }
         if (type == Integer.class) {
-            return Integer.valueOf(0);
+            return 0;
         }
         if (type == Double.class) {
-            return Double.valueOf(0);
+            return (double) 0;
         }
         if (type == Long.class) {
-            return Long.valueOf(0);
+            return 0L;
         }
         if (type == Short.class) {
-            return Short.valueOf((short) 0);
+            return (short) 0;
         }
         if (type == Float.class) {
-            return Float.valueOf(0.0f);
+            return 0.0f;
         }
         if (type == BigDecimal.class) {
             return BigDecimal.valueOf(0);
@@ -876,10 +876,10 @@ public class DataUtilities {
             return BigInteger.valueOf(0);
         }
         if (type == Character.class) {
-            return Character.valueOf(' ');
+            return ' ';
         }
         if (type == Boolean.class) {
-            return Boolean.FALSE;
+            return false;
         }
         if (type == UUID.class) {
             return UUID.fromString("00000000-0000-0000-0000-000000000000");
@@ -1173,9 +1173,9 @@ public class DataUtilities {
      * <p>Any problems are logged at {@link Level#FINE}.
      */
     public static void close(Iterator<?> iterator) {
-        if (iterator instanceof Closeable) {
+        if (iterator instanceof Closeable closeable) {
             try {
-                ((Closeable) iterator).close();
+                closeable.close();
             } catch (IOException e) {
                 String name = iterator.getClass().getPackage().toString();
                 Logger log = Logger.getLogger(name);
@@ -1924,7 +1924,7 @@ public class DataUtilities {
                 try {
                     return Map.entry(authority, Integer.parseInt(id.getCode()));
                 } catch (NumberFormatException nanException) {
-                    continue;
+                    // ignore, continue
                 }
             }
         }
@@ -2877,13 +2877,12 @@ public class DataUtilities {
         Collection<Property> value = new ArrayList<>();
 
         for (PropertyDescriptor pd : schema.getDescriptors()) {
-            if (pd instanceof AttributeDescriptor) {
-                if (pd instanceof GeometryDescriptor) {
-                    value.add(new GeometryAttributeImpl(
-                            ((AttributeDescriptor) pd).getDefaultValue(), (GeometryDescriptor) pd, null));
+            if (pd instanceof AttributeDescriptor attributeDescriptor) {
+                if (pd instanceof GeometryDescriptor featureDescriptor) {
+                    value.add(
+                            new GeometryAttributeImpl(attributeDescriptor.getDefaultValue(), featureDescriptor, null));
                 } else {
-                    value.add(new AttributeImpl(
-                            ((AttributeDescriptor) pd).getDefaultValue(), (AttributeDescriptor) pd, null));
+                    value.add(new AttributeImpl(attributeDescriptor.getDefaultValue(), attributeDescriptor, null));
                 }
             }
         }

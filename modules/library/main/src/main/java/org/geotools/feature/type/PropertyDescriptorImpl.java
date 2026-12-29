@@ -86,11 +86,10 @@ public class PropertyDescriptorImpl implements PropertyDescriptor {
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof PropertyDescriptorImpl)) {
+        if (!(obj instanceof PropertyDescriptorImpl other)) {
             return false;
         }
 
-        PropertyDescriptorImpl other = (PropertyDescriptorImpl) obj;
         return Utilities.equals(type, other.type)
                 && Utilities.equals(name, other.name)
                 && minOccurs == other.minOccurs

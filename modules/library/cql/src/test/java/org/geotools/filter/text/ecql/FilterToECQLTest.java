@@ -44,8 +44,9 @@ public class FilterToECQLTest extends FilterToCQLTest {
         cqlTest("IN ('cb606c93-8642-4cff-84e8-1817e8307097')");
     }
 
+    @Test
     public void intersectWhithGeomExpressions() throws Exception {
-        cqlTest("INTERSECTS(POLYGON((1 2, 2 2, 2 3, 1 2)), POINT(1 2))");
+        cqlTest("INTERSECTS(POLYGON ((1 2, 2 2, 2 3, 1 2)), POINT (1 2))");
     }
 
     @Test

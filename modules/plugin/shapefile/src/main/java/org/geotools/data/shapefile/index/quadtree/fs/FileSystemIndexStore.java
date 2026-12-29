@@ -251,28 +251,13 @@ public class FileSystemIndexStore implements FileReader, IndexStore {
 
     /** @param order */
     private static ByteOrder byteToOrder(byte order) {
-        ByteOrder ret = null;
 
-        switch (order) {
-            case IndexHeader.NATIVE_ORDER:
-                ret = ByteOrder.nativeOrder();
-
-                break;
-
-            case IndexHeader.LSB_ORDER:
-            case IndexHeader.NEW_LSB_ORDER:
-                ret = ByteOrder.LITTLE_ENDIAN;
-
-                break;
-
-            case IndexHeader.MSB_ORDER:
-            case IndexHeader.NEW_MSB_ORDER:
-                ret = ByteOrder.BIG_ENDIAN;
-
-                break;
-        }
-
-        return ret;
+        return switch (order) {
+            case IndexHeader.NATIVE_ORDER -> ByteOrder.nativeOrder();
+            case IndexHeader.LSB_ORDER, IndexHeader.NEW_LSB_ORDER -> ByteOrder.LITTLE_ENDIAN;
+            case IndexHeader.MSB_ORDER, IndexHeader.NEW_MSB_ORDER -> ByteOrder.BIG_ENDIAN;
+            default -> null;
+        };
     }
 
     /** @return Returns the byteOrder. */

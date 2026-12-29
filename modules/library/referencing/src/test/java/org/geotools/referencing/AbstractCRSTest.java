@@ -99,10 +99,10 @@ public abstract class AbstractCRSTest extends OnlineTestCase {
 
         final CoordinateReferenceSystem def;
         try {
-            assertNull(Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE));
+            assertNull(Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true));
             def = CRS.decode("EPSG:4326");
         } finally {
-            assertEquals(Boolean.TRUE, Hints.removeSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER));
+            assertEquals(true, Hints.removeSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER));
         }
         assertEquals("Expected (long,lat) axis order.", crs, def);
         assertSame("Should be back to (lat,long) axis order.", standard, CRS.decode("EPSG:4326"));
@@ -376,7 +376,7 @@ public abstract class AbstractCRSTest extends OnlineTestCase {
         try {
             CoordinateReferenceSystem crs = CRS.decode("EPSG:4326");
             assertEquals("EPSG:4326", CRS.toSRS(crs));
-            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
             CRS.reset("ALL");
             assertEquals("urn:ogc:def:crs:EPSG::4326", CRS.toSRS(crs));
         } finally {
@@ -387,7 +387,7 @@ public abstract class AbstractCRSTest extends OnlineTestCase {
     @Test
     public void testSRSAxisOrder2() throws Exception {
         try {
-            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
             CoordinateReferenceSystem crsEN = CRS.decode("EPSG:4326");
             assertEquals(AxisOrder.EAST_NORTH, CRS.getAxisOrder(crsEN));
             CoordinateReferenceSystem crsNE = CRS.decode("urn:ogc:def:crs:EPSG::4326");
@@ -487,7 +487,7 @@ public abstract class AbstractCRSTest extends OnlineTestCase {
         }
         try {
             CRS.reset("all");
-            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            Hints.putSystemDefault(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
             assertEquals(AxisOrder.EAST_NORTH, CRS.getAxisOrder(CRS.decode("EPSG:4326", false)));
             assertEquals(AxisOrder.EAST_NORTH, CRS.getAxisOrder(CRS.decode("EPSG:4326", true)));
             assertEquals(AxisOrder.NORTH_EAST, CRS.getAxisOrder(CRS.decode("urn:x-ogc:def:crs:EPSG::4326", false)));

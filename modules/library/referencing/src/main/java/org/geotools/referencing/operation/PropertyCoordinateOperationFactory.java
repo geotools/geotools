@@ -207,14 +207,10 @@ public abstract class PropertyCoordinateOperationFactory extends DefaultCoordina
         // Extract name from the transform, if possible, or use class name.
         String methodName;
         try {
-            if (mt instanceof AbstractMathTransform) {
-                methodName = ((AbstractMathTransform) mt)
-                        .getParameterValues()
-                        .getDescriptor()
-                        .getName()
-                        .getCode();
-            } else if (mt instanceof AffineTransform2D) {
-                methodName = ((AffineTransform2D) mt)
+            if (mt instanceof AbstractMathTransform amt) {
+                methodName = amt.getParameterValues().getDescriptor().getName().getCode();
+            } else if (mt instanceof AffineTransform2D transform2D) {
+                methodName = transform2D
                         .getParameterValues()
                         .getDescriptor()
                         .getName()

@@ -157,7 +157,7 @@ public class DefaultGeographicCRS extends AbstractSingleCRS implements Geographi
 
     /**
      * Computes the orthodromic distance between two points. This convenience method delegates the work to the
-     * underlyling {@linkplain DefaultEllipsoid ellipsoid}, if possible.
+     * underlying {@linkplain DefaultEllipsoid ellipsoid}, if possible.
      *
      * @param coord1 Coordinates of the first point.
      * @param coord2 Coordinates of the second point.
@@ -168,15 +168,13 @@ public class DefaultGeographicCRS extends AbstractSingleCRS implements Geographi
     @Override
     public Measure distance(final double[] coord1, final double[] coord2)
             throws UnsupportedOperationException, MismatchedDimensionException {
-        if (!(coordinateSystem instanceof DefaultEllipsoidalCS)) {
+        if (!(coordinateSystem instanceof DefaultEllipsoidalCS cs)) {
             throw new UnsupportedImplementationException(coordinateSystem.getClass());
         }
         final Ellipsoid ellipsoid = ((GeodeticDatum) datum).getEllipsoid();
-        if (!(ellipsoid instanceof DefaultEllipsoid)) {
+        if (!(ellipsoid instanceof DefaultEllipsoid e)) {
             throw new UnsupportedImplementationException(ellipsoid.getClass());
         }
-        final DefaultEllipsoidalCS cs = (DefaultEllipsoidalCS) coordinateSystem;
-        final DefaultEllipsoid e = (DefaultEllipsoid) ellipsoid;
         if (coord1.length != 2 || coord2.length != 2 || cs.getDimension() != 2) {
             /*
              * Not yet implemented (an exception will be thrown later).

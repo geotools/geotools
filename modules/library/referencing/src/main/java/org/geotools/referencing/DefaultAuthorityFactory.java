@@ -70,7 +70,7 @@ final class DefaultAuthorityFactory extends ThreadedAuthorityFactory implements 
     private static AbstractAuthorityFactory getBackingFactory(final boolean longitudeFirst) {
         final Hints hints = GeoTools.getDefaultHints();
         if (longitudeFirst) {
-            hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.TRUE);
+            hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, true);
             /*
              * Otherwise do NOT set the hint to false. If 'longitudeFirst' is false, this means
              * "use the system default", not "latitude first". The longitude may or may
@@ -81,9 +81,9 @@ final class DefaultAuthorityFactory extends ThreadedAuthorityFactory implements 
 
         Collection<CRSAuthorityFactory> factories =
                 new ArrayList<>(ReferencingFactoryFinder.getCRSAuthorityFactories(hints));
-        if (Boolean.TRUE.equals(hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, Boolean.FALSE))) {
+        if (Boolean.TRUE.equals(hints.put(Hints.FORCE_LONGITUDE_FIRST_AXIS_ORDER, false))) {
             /*
-             * If hints contain a requirement for "longitude first", then we may loose some
+             * If hints contain a requirement for "longitude first", then we may lose some
              * authorities like "URN:OGC:...". Search again without such requirement and add
              * any new authorities found.
              */

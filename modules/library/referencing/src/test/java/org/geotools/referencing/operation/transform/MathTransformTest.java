@@ -156,7 +156,8 @@ public final class MathTransformTest {
                 final GeneralMatrix sub = new GeneralMatrix(i + 1, i + 1);
                 matrix.copySubMatrix(0, 0, i, i, 0, 0, sub); // Scale terms
                 matrix.copySubMatrix(0, dimension, i, 1, 0, i, sub); // Translation terms
-                final MathTransform transform = transforms[i - 1] = factory.createAffineTransform(sub);
+                transforms[i - 1] = factory.createAffineTransform(sub);
+                final MathTransform transform = transforms[i - 1];
                 assertTrue(sub.isAffine());
                 assertEquals(sub, new GeneralMatrix(((LinearTransform) transform).getMatrix()));
                 assertInterfaced(transform);

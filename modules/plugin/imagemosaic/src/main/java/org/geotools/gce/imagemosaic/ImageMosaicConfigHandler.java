@@ -19,11 +19,8 @@ package org.geotools.gce.imagemosaic;
 import java.awt.image.ColorModel;
 import java.awt.image.IndexColorModel;
 import java.awt.image.SampleModel;
-import java.io.BufferedOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
@@ -1237,8 +1234,8 @@ public class ImageMosaicConfigHandler {
                 // + runConfiguration.getIndexName() + ".properties"));
                 + mosaicConfiguration.getName()
                 + ".properties";
-        try (OutputStream outStream = new BufferedOutputStream(new FileOutputStream(filePath))) {
-            properties.store(outStream, "-Automagically created from GeoTools-");
+        try {
+            Utils.storePropertiesIfChanged(new File(filePath), properties);
         } catch (IOException e) {
             eventHandler.fireEvent(Level.SEVERE, e.getLocalizedMessage(), 0);
         }

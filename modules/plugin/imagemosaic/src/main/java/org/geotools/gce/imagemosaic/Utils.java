@@ -36,17 +36,18 @@ import java.awt.image.ComponentColorModel;
 import java.awt.image.IndexColorModel;
 import java.awt.image.RenderedImage;
 import java.awt.image.SampleModel;
-import java.io.BufferedOutputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.FilenameFilter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.nio.file.Files;
 import java.text.MessageFormat;
 import java.util.Arrays;
 import java.util.Collections;
@@ -71,6 +72,7 @@ import javax.imageio.ImageReader;
 import javax.imageio.spi.ImageInputStreamSpi;
 import javax.imageio.spi.ImageReaderSpi;
 import javax.imageio.stream.ImageInputStream;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.filefilter.FileFilterUtils;
 import org.apache.commons.io.filefilter.IOFileFilter;
@@ -1439,11 +1441,32 @@ public class Utils {
 
         SampleImage sampleImage = new SampleImage(defaultSM, defaultCM);
 
-        // serialize it
-        try (ObjectOutputStream ooStream =
-                new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(sampleImageFile)))) {
+        // serialize in memory first: the file is written only when its content changes
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        try (ObjectOutputStream ooStream = new ObjectOutputStream(bos)) {
             ooStream.writeObject(sampleImage);
         }
+        byte[] content = bos.toByteArray();
+        if (!sampleImageFile.isFile() || !Arrays.equals(Files.readAllBytes(sampleImageFile.toPath()), content)) {
+            FileUtils.writeByteArrayToFile(sampleImageFile, content);
+        }
+    }
+
+    /** Stores the properties in the target file, unless the file already contains equal properties. */
+    static void storePropertiesIfChanged(File target, Properties properties) throws IOException {
+        // compare the loaded properties, not the bytes: Properties.store writes the current date as a comment
+        if (checkFileReadable(target)) {
+            Properties existing = new Properties();
+            try (InputStream is = Files.newInputStream(target.toPath())) {
+                existing.load(is);
+            }
+            if (existing.equals(properties)) {
+                return;
+            }
+        }
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        properties.store(bos, "-Automagically created from GeoTools-");
+        FileUtils.writeByteArrayToFile(target, bos.toByteArray());
     }
 
     /**

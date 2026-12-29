@@ -21,6 +21,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 
 import it.geosolutions.imageio.pam.PAMDataset;
 import it.geosolutions.imageio.pam.PAMDataset.PAMRasterBand;
@@ -30,10 +31,13 @@ import java.awt.image.BufferedImage;
 import java.awt.image.RenderedImage;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.List;
 import java.util.PriorityQueue;
+import java.util.Properties;
 import org.eclipse.imagen.ComponentSampleModelImageN;
 import org.eclipse.imagen.Histogram;
 import org.hamcrest.CoreMatchers;
@@ -53,6 +57,39 @@ public class UtilsTest {
     public void reset() {
         System.clearProperty(Utils.SAMPLE_IMAGE_ALLOWLIST_KEY);
         Utils.resetSampleImageAllowlist();
+    }
+
+    @Test
+    public void testStorePropertiesUnchanged() throws Exception {
+        File target = new File(folder.newFolder(), "test.properties");
+        Properties properties = new Properties();
+        properties.setProperty("Caching", "false");
+        Utils.storePropertiesIfChanged(target, properties);
+        long past = System.currentTimeMillis() - 3_600_000;
+        assertTrue(target.setLastModified(past));
+        long stamp = target.lastModified();
+
+        Utils.storePropertiesIfChanged(target, properties);
+
+        assertEquals(stamp, target.lastModified());
+    }
+
+    @Test
+    public void testStorePropertiesChanged() throws Exception {
+        File target = new File(folder.newFolder(), "test.properties");
+        Properties properties = new Properties();
+        properties.setProperty("Caching", "false");
+        Utils.storePropertiesIfChanged(target, properties);
+
+        Properties changed = new Properties();
+        changed.setProperty("Caching", "true");
+        Utils.storePropertiesIfChanged(target, changed);
+
+        Properties reloaded = new Properties();
+        try (InputStream is = Files.newInputStream(target.toPath())) {
+            reloaded.load(is);
+        }
+        assertEquals(changed, reloaded);
     }
 
     @Test

@@ -204,6 +204,19 @@ public class GML3MockData {
         return lineString;
     }
 
+    public static Element lineStringWithPointProperty(Document document, Node parent) {
+        Element lineString = element(qName("LineString"), document, parent);
+
+        for (String coordinates : new String[] {"1.0 2.0", "3.0 4.0", "5.0 6.0"}) {
+            Element pointProperty = element(qName("pointProperty"), document, lineString);
+            Element point = element(qName("Point"), document, pointProperty);
+            Element pos = element(qName("pos"), document, point);
+            pos.appendChild(document.createTextNode(coordinates));
+        }
+
+        return lineString;
+    }
+
     public static Element lineStringWithPosList(Document document, Node parent) {
         Element lineString = element(qName("LineString"), document, parent);
         Element posList = element(qName("posList"), document, lineString);

@@ -51,6 +51,19 @@ public class LineStringTypeBindingTest extends GML3TestSupport {
     }
 
     @Test
+    public void testPointProperty() throws Exception {
+        document.appendChild(GML3MockData.lineStringWithPointProperty(document, null));
+
+        LineString line = (LineString) parse();
+        assertNotNull(line);
+
+        assertEquals(3, line.getNumPoints());
+        assertEquals(new Coordinate(1d, 2d), line.getPointN(0).getCoordinate());
+        assertEquals(new Coordinate(3d, 4d), line.getPointN(1).getCoordinate());
+        assertEquals(new Coordinate(5d, 6d), line.getPointN(2).getCoordinate());
+    }
+
+    @Test
     public void testPosList() throws Exception {
         document.appendChild(GML3MockData.lineStringWithPosList(document, null));
 

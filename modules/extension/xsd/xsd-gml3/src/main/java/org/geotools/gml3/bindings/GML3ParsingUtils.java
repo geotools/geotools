@@ -140,7 +140,7 @@ public class GML3ParsingUtils {
             Coordinate[] coordinates = new Coordinate[points.size()];
 
             for (int i = 0; i < points.size(); i++) {
-                coordinates[i] = ((Point) points.get(0)).getCoordinate();
+                coordinates[i] = ((Point) points.get(i)).getCoordinate();
             }
 
             return ring ? gf.createLinearRing(coordinates) : gf.createLineString(coordinates);

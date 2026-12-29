@@ -633,7 +633,13 @@ public class WMTSTileService extends TileService {
         GetSingleTileRequest request = createGetTileRequest(tileMatrix, tileCol, tileRow);
         try {
             GetTileResponse response = tileServer.issueRequest(request);
-            return response.getTileImage();
+            BufferedImage image = response.getTileImage();
+            if (image == null) {
+                // the answer is not an image (e.g. an error page sent with status 200): GetTileResponse leaves it open
+                // for callers that read the stream, nobody does here
+                response.dispose();
+            }
+            return image;
         } catch (ServiceException e) {
             LOGGER.log(Level.SEVERE, "WMTS server returned exception", e);
             throw new IOException("WMTS server returned exception", e);

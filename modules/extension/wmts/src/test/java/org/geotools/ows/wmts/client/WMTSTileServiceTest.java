@@ -20,6 +20,7 @@ import java.awt.image.BufferedImage;
 import java.net.URL;
 import java.util.Arrays;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.geotools.TestData;
 import org.geotools.geometry.jts.JTSFactoryFinder;
 import org.geotools.geometry.jts.ReferencedEnvelope;
@@ -69,6 +70,33 @@ public class WMTSTileServiceTest {
         WMTSTile testTile = new WMTSTile(2, 2, new WMTSZoomLevel(3, tileService), tileService);
         BufferedImage image = tileService.loadImageTileImage(testTile);
         Assert.assertNotNull(image);
+    }
+
+    /** An answer that is not an image (e.g. an error page sent with status 200) has to release its connection. */
+    @Test
+    public void loadImageDisposesResponseThatIsNotAnImage() throws Exception {
+        AtomicInteger disposed = new AtomicInteger();
+        MockHttpResponse errorPage = new MockHttpResponse("<html><body>Try again later</body></html>", "text/html") {
+            @Override
+            public void dispose() {
+                disposed.incrementAndGet();
+            }
+        };
+        WMTSCapabilities caps = WMTSTestUtils.createCapabilities("noaa-tileserver.xml");
+        MockHttpClient client = new MockHttpClient();
+        client.expectGet(
+                new URL("http://tileservice.charts.noaa.gov/tiles/wmts/11006_1/GoogleMapsCompatible/2/3/0.png"),
+                errorPage);
+
+        WebMapTileServer tileServer = new WebMapTileServer(
+                new URL("http://tileservice.charts.noaa.gov/tiles/wmts/1.0.0/WMTSCapabilities.xml"), client, caps);
+        WMTSLayer layer = caps.getLayer("11006_1");
+        TileMatrixSet matrixSet = tileServer.selectMatrixSet(layer, CRS.decode("EPSG:3857"));
+
+        WMTSTileService tileService = new WMTSTileService(tileServer, layer, matrixSet);
+        WMTSTile testTile = new WMTSTile(3, 0, new WMTSZoomLevel(2, tileService), tileService);
+        Assert.assertNull(tileService.loadImageTileImage(testTile));
+        Assert.assertEquals(1, disposed.get());
     }
 
     @Test

@@ -79,7 +79,7 @@
     <ojdbc17.version>23.26.4.0.0</ojdbc17.version>
     <ojdbc14.version>10.2.0.3.0</ojdbc14.version>
     <opencsv.version>5.12.0</opencsv.version>
-    <opendap.version>2.1</opendap.version>
+    <opendap.version>5.5.3</opendap.version>
     <oro.version>2.0.8</oro.version>
     <picocontainer.version>1.2</picocontainer.version>
     <postgresql.jdbc.version>42.7.15</postgresql.jdbc.version>

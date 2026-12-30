@@ -128,7 +128,7 @@ public class ShapefileDumperTest {
         assertEquals(2, actual.size());
         assertFieldsNotEmpty(actual);
         checkTypeStructure(actual.getSchema(), MultiPolygon.class, "FID", "VERYLONGNA", "VERYLONGN0");
-        assertCst(LONGNAMES, "ISO-8859-1");
+        assertCstCpg(LONGNAMES, "ISO-8859-1");
     }
 
     @Test
@@ -140,7 +140,7 @@ public class ShapefileDumperTest {
         SimpleFeatureCollection actual = getFeaturesFromShapefile(NULLGEOM);
         assertEquals(2, actual.size());
         checkTypeStructure(actual.getSchema(), MultiPolygon.class, "FID", "NAME");
-        assertCst(NULLGEOM, "ISO-8859-1");
+        assertCstCpg(NULLGEOM, "ISO-8859-1");
 
         // check features attributes
         List<SimpleFeature> features = getFeaturesSortedById(fc);
@@ -167,7 +167,7 @@ public class ShapefileDumperTest {
         assertEquals(3, actual.size());
         assertFieldsNotEmpty(actual);
         checkTypeStructure(actual.getSchema(), MultiPolygon.class, "ID");
-        assertCst(BASIC_POLYGONS, "ISO-8859-15");
+        assertCstCpg(BASIC_POLYGONS, "ISO-8859-15");
     }
 
     private SimpleFeatureCollection testBasicPolygonCollection(int expectedSize, String typeName) throws IOException {
@@ -175,7 +175,7 @@ public class ShapefileDumperTest {
         assertEquals(expectedSize, fc.size());
         assertFieldsNotEmpty(fc);
         checkTypeStructure(fc.getSchema(), MultiPolygon.class, "ID");
-        assertCst(typeName, "ISO-8859-1");
+        assertCstCpg(typeName, "ISO-8859-1");
         return fc;
     }
 
@@ -199,28 +199,28 @@ public class ShapefileDumperTest {
         assertEquals(1, point.size());
         assertFieldsNotEmpty(point);
         checkTypeStructure(point.getSchema(), Point.class, "name");
-        assertCst(baseTypeName + "Point", "ISO-8859-1");
+        assertCstCpg(baseTypeName + "Point", "ISO-8859-1");
 
         // multipoints
         SimpleFeatureCollection mpoint = getFeaturesFromShapefile(baseTypeName + "MPoint");
         assertEquals(1, mpoint.size());
         assertFieldsNotEmpty(mpoint);
         checkTypeStructure(mpoint.getSchema(), MultiPoint.class, "name");
-        assertCst(baseTypeName + "MPoint", "ISO-8859-1");
+        assertCstCpg(baseTypeName + "MPoint", "ISO-8859-1");
 
         // polygon (and multipolygon)
         SimpleFeatureCollection polygon = getFeaturesFromShapefile(baseTypeName + "Polygon");
         assertEquals(2, polygon.size());
         assertFieldsNotEmpty(polygon);
         checkTypeStructure(polygon.getSchema(), MultiPolygon.class, "name");
-        assertCst(baseTypeName + "Polygon", "ISO-8859-1");
+        assertCstCpg(baseTypeName + "Polygon", "ISO-8859-1");
 
         // line (and multiline)
         SimpleFeatureCollection line = getFeaturesFromShapefile(baseTypeName + "Line");
         assertEquals(2, line.size());
         assertFieldsNotEmpty(line);
         checkTypeStructure(line.getSchema(), MultiLineString.class, "name");
-        assertCst(baseTypeName + "Line", "ISO-8859-1");
+        assertCstCpg(baseTypeName + "Line", "ISO-8859-1");
     }
 
     @Test
@@ -231,7 +231,7 @@ public class ShapefileDumperTest {
         SimpleFeatureCollection nullGeometries = getFeaturesFromShapefile(ALL_TYPES_WITH_NULL + "_NULL");
         assertEquals(2, nullGeometries.size());
         checkTypeStructure(nullGeometries.getSchema(), Point.class, "name");
-        assertCst(ALL_TYPES_WITH_NULL + "_NULL", "ISO-8859-1");
+        assertCstCpg(ALL_TYPES_WITH_NULL + "_NULL", "ISO-8859-1");
         // check that name attribute was correctly handled
         getFeaturesSortedById(nullGeometries).forEach(feature -> {
             assertThat(feature.getAttribute("name"), notNullValue());
@@ -311,11 +311,13 @@ public class ShapefileDumperTest {
         testBasicPolygonCollection(1, BASIC_POLYGONS + "2");
     }
 
-    /** Verifies the contents of the CST file are the expected ones */
-    private void assertCst(String typeName, String expectedCharset) throws IOException {
-        File cst = new File(dumperFolder, typeName + ".cst");
-        String actualCharset = FileUtils.readFileToString(cst, StandardCharsets.UTF_8);
-        assertEquals(expectedCharset, actualCharset);
+    /** Verifies the contents of the CST & CPG files are the expected ones */
+    private void assertCstCpg(String typeName, String expectedCharset) throws IOException {
+        for (String ext : List.of(".cst", ".cpg")) {
+            File cst = new File(dumperFolder, typeName + ext);
+            String actualCharset = FileUtils.readFileToString(cst, StandardCharsets.UTF_8);
+            assertEquals(expectedCharset, actualCharset);
+        }
     }
 
     /**
@@ -424,14 +426,14 @@ public class ShapefileDumperTest {
         assertEquals(1, point.size());
         assertNull(DataUtilities.first(point).getDefaultGeometry());
         checkTypeStructure(point.getSchema(), Point.class, "name");
-        assertCst(EMPTYGEOMS + "Point", "ISO-8859-1");
+        assertCstCpg(EMPTYGEOMS + "Point", "ISO-8859-1");
 
         // multipoints
         SimpleFeatureCollection mpoint = getFeaturesFromShapefile(EMPTYGEOMS + "MPoint");
         assertEquals(1, mpoint.size());
         assertNull(DataUtilities.first(mpoint).getDefaultGeometry());
         checkTypeStructure(mpoint.getSchema(), MultiPoint.class, "name");
-        assertCst(EMPTYGEOMS + "MPoint", "ISO-8859-1");
+        assertCstCpg(EMPTYGEOMS + "MPoint", "ISO-8859-1");
 
         // polygon and multipolygon
         SimpleFeatureCollection polygon = getFeaturesFromShapefile(EMPTYGEOMS + "Polygon");
@@ -440,7 +442,7 @@ public class ShapefileDumperTest {
         assertNull(polygonFeatures.get(0).getDefaultGeometry());
         assertNull(polygonFeatures.get(1).getDefaultGeometry());
         checkTypeStructure(polygon.getSchema(), MultiPolygon.class, "name");
-        assertCst(EMPTYGEOMS + "Polygon", "ISO-8859-1");
+        assertCstCpg(EMPTYGEOMS + "Polygon", "ISO-8859-1");
 
         // line and multiline
         SimpleFeatureCollection line = getFeaturesFromShapefile(EMPTYGEOMS + "Line");
@@ -449,7 +451,7 @@ public class ShapefileDumperTest {
         assertNull(lineFeatures.get(0).getDefaultGeometry());
         assertNull(lineFeatures.get(1).getDefaultGeometry());
         checkTypeStructure(line.getSchema(), MultiLineString.class, "name");
-        assertCst(EMPTYGEOMS + "Line", "ISO-8859-1");
+        assertCstCpg(EMPTYGEOMS + "Line", "ISO-8859-1");
     }
 
     @Test

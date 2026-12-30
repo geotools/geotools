@@ -389,7 +389,8 @@ public class ShapefileDumper {
 
         // handle shapefile encoding
         // and dump the charset into a .cst file, for debugging and control purposes
-        // (.cst is not a standard extension)
+        // (.cst is not a standard extension). The standard .cpg file is written by
+        // ShapefileDataStore.createSchema()
         sfds.setCharset(charset);
         File charsetFile = new File(targetDirectory, schema.getTypeName() + ".cst");
         try (PrintWriter pw = new PrintWriter(charsetFile, StandardCharsets.UTF_8)) {

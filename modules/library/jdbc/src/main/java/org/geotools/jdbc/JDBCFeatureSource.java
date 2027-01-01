@@ -454,14 +454,12 @@ public class JDBCFeatureSource extends ContentFeatureSource {
                 // grab a reader
                 Query preQuery = new Query(query);
                 query.setFilter(preFilter);
-                try (FeatureReader<SimpleFeatureType, SimpleFeature> preReader = getReader(preQuery)) {
-                    // wrap with post filter
-                    try (FilteringFeatureReader<SimpleFeatureType, SimpleFeature> reader =
-                            new FilteringFeatureReader<>(preReader, postFilter)) {
-                        while (reader.hasNext()) {
-                            reader.next();
-                            count++;
-                        }
+                // wrap with post filter, closing it also closes the wrapped reader
+                try (FilteringFeatureReader<SimpleFeatureType, SimpleFeature> reader =
+                        new FilteringFeatureReader<>(getReader(preQuery), postFilter)) {
+                    while (reader.hasNext()) {
+                        reader.next();
+                        count++;
                     }
                 }
 
